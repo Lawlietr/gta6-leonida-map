@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""把 gtadb.org 的 upstream landmark 資料轉成前端用的正規化資料。
+
+輸入：
+  data/upstream/gtadb/landmarks.json   （CC BY 4.0，見 data/upstream/gtadb/MANIFEST.json）
+
+輸出：
+  data/build/landmarks.json    前端讀的地點陣列
+  data/build/report.json       建置統計與上游欄位的填滿率
+  data/build/tags.json         tag 頻率表，供自建分類表時參考
+
+上游每筆是陣列，欄位順序固定。欄位語意見 doc/gtadb-source-notes.md 三。
+"""
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+UPSTREAM = ROOT / "data/upstream/gtadb"
+BUILD = ROOT / "data/build"
+
+# 上游陣列的欄位序。idx 2、5、7 用途未確認，這裡不用。
+F_TITLE = 0
+F_COORDS = 1
+F_REAL_ADDR = 3
+F_REAL_LATLNG = 4
+F_TAGS = 6
+F_TIMESTAMPS = 8
+
+
+def split_title(title):
+    """上游名稱欄位形如 "Vice Regal, Washington Beach, Vice Beach"。
+
+    第一段是地點名，其餘是地區名。回傳 (name, area)。
+    """
+    title = (title or "").strip()
+    if not title:
+        return "", ""
+    parts = [p.strip() for p in title.split(",") if p.strip()]
+    if not parts:
+        return "", ""
+    return parts[0], ", ".join(parts[1:])
+
+
+def norm_key(name):
+    """把名稱化成可比對的鍵：小寫、去變音、壓縮空白。"""
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    s = s.lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def get(row, idx):
+    return row[idx] if len(row) > idx else None
+
+
+def is_pair(v):
+    return isinstance(v, list) and len(v) >= 2 and all(isinstance(x, (int, float)) for x in v[:2])
+
+
+def main():
+    raw = json.loads((UPSTREAM / "landmarks.json").read_text(encoding="utf-8"))
+    manifest = json.loads((UPSTREAM / "MANIFEST.json").read_text(encoding="utf-8"))
+
+    out = []
+    tag_count = {}
+    filled = [0] * 9
+    skipped_no_name = 0
+    skipped_no_coords = 0
+
+    for lid, row in raw.items():
+        for i in range(min(9, len(row))):
+            v = row[i]
+            if v not in (None, "", [], {}, 0):
+                filled[i] += 1
+
+        name, area = split_title(get(row, F_TITLE))
+        coords = get(row, F_COORDS)
+        if not name:
+            skipped_no_name += 1
+        if not is_pair(coords):
+            skipped_no_coords += 1
+
+        tags = get(row, F_TAGS) or []
+        for t in tags:
+            tag_count[t] = tag_count.get(t, 0) + 1
+
+        real_addr = get(row, F_REAL_ADDR) or ""
+        real = get(row, F_REAL_LATLNG)
+        reallife = None
+        if real_addr or is_pair(real):
+            reallife = {
+                "addr": real_addr,
+                # 上游是 [lat, lng]
+                "lat": real[0] if is_pair(real) else None,
+                "lng": real[1] if is_pair(real) else None,
+            }
+
+        out.append(
+            {
+                "id": lid,
+                "name_en": name,
+                "name_key": norm_key(name),
+                "area_en": area,
+                # 遊戲內座標（gtadb 的 in-game 空間，與 gtabase marker 同域）
+                "x": coords[0] if is_pair(coords) else None,
+                "y": coords[1] if is_pair(coords) else None,
+                "tags": tags,
+                "reallife": reallife,
+                # 圖檔由 self-host 的 gtadb 照片決定，建置照片時才填
+                "photo_ig": False,
+                "photo_rl": False,
+                "image_source": None,
+                # 譯名未經遊戲內核對前一律 false
+                "name_zh": None,
+                "verified": False,
+                "src": "gtadb",
+                "ts": get(row, F_TIMESTAMPS),
+            }
+        )
+
+    out.sort(key=lambda r: r["id"])
+    BUILD.mkdir(parents=True, exist_ok=True)
+
+    (BUILD / "landmarks.json").write_text(
+        json.dumps(
+            {
+                "attribution": manifest["attribution"],
+                "license": manifest["license"],
+                "upstream": {
+                    "repo": manifest["source"],
+                    "path": manifest["path"],
+                    "commit": manifest["upstream_commit"],
+                    "commit_date": manifest["upstream_commit_date"],
+                },
+                "crs": "gtadb-in-game",
+                "count": len(out),
+                "places": out,
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ),
+        encoding="utf-8",
+    )
+
+    (BUILD / "tags.json").write_text(
+        json.dumps(
+            sorted(tag_count.items(), key=lambda kv: (-kv[1], kv[0])),
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+
+    dup = {}
+    for r in out:
+        if r["name_key"]:
+            dup.setdefault(r["name_key"], []).append(r["id"])
+    dup_groups = {k: v for k, v in dup.items() if len(v) > 1}
+
+    report = {
+        "upstream_records": len(raw),
+        "built_records": len(out),
+        "no_name": skipped_no_name,
+        "no_in_game_coords": skipped_no_coords,
+        "has_area": sum(1 for r in out if r["area_en"]),
+        "has_reallife": sum(1 for r in out if r["reallife"]),
+        "has_tags": sum(1 for r in out if r["tags"]),
+        "distinct_tags": len(tag_count),
+        "duplicate_name_groups": len(dup_groups),
+        "largest_duplicate": sorted(dup_groups.items(), key=lambda kv: -len(kv[1]))[:5],
+        "upstream_field_fill": {str(i): filled[i] for i in range(9)},
+    }
+    (BUILD / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
