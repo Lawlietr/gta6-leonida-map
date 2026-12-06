@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名稱核對工具｜GTAVI-MAPS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="audit-body">
+<header id="audit-head">
+  <div id="brand"><h1>GTAVI-MAPS</h1><p>名稱核對工具（抽查對照頁）</p></div>
+  <div class="audit-nav">
+    <a href="index.html">回地圖</a>
+    <div id="theme-ctl" class="theme-ctl" role="group" aria-label="日夜模式">
+      <button data-theme="auto">跟隨系統</button>
+      <button data-theme="light">日</button>
+      <button data-theme="dark">夜</button>
+    </div>
+  </div>
+</header>
+
+<div id="audit-bar">
+  <input id="a-search" type="search" placeholder="搜尋：中文／英文／id／地區">
+  <div class="seg" id="a-status" role="group" aria-label="核對狀態">
+    <button data-st="todo">待核對</button>
+    <button data-st="done">已核對</button>
+    <button data-st="mismatch">不一致</button>
+    <button data-st="all">全部</button>
+  </div>
+  <div class="seg" id="a-scope" role="group" aria-label="名稱來源">
+    <button data-scope="oplay">暫用 oplay 譯名</button>
+    <button data-scope="all">全部名稱</button>
+  </div>
+  <div id="a-progress" class="hint"></div>
+</div>
+
+<div id="achips" class="audit-chips"></div>
+
+<div id="a-list"></div>
+<div id="a-pager"></div>
+
+<details id="a-io">
+  <summary>匯出／匯入核對結果（代碼）</summary>
+  <div class="io-row">
+    <button id="a-export">匯出（複製＋顯示）</button>
+    <textarea id="a-out" rows="3" readonly placeholder="匯出代碼会出现這裡"></textarea>
+  </div>
+  <div class="io-row">
+    <button id="a-import">匯入下方代碼</button>
+    <textarea id="a-in" rows="3" placeholder="貼上別臺機器匯出的代碼"></textarea>
+  </div>
+  <p class="hint">核對結果存在本瀏覽器（localStorage），換瀏覽器／機器前請先匯出。
+  代碼＝base64(JSON)＋checksum，可跨瀏覽器完整還原。</p>
+</details>
+
+<footer id="attrib">
+  名稱核對：左欄是本站目前名稱，右欄填你在遊戲內看到的繁中名稱。
+  通過＝verified；不一致且填了正確名稱＝build 時蓋掉暫用譯名。
+  <a href="index.html">回地圖</a>。
+</footer>
+
+<script src="config.js"></script>
+<script src="labels.js"></script>
+<script src="audit.js"></script>
+</body>
+</html>

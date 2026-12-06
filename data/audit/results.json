@@ -1,0 +1,7 @@
+{
+ "kind": "audit-results",
+ "v": 1,
+ "updated": "2026-12-06T10:01:19.890482+00:00",
+ "note": "人工核對記錄（audit.html 匯出→scripts/audit_merge.py 併入）。語意見 build_data.apply_audit。",
+ "results": {}
+}

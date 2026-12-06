@@ -1,6 +1,6 @@
 #!/bin/sh
 # 組出 Cloudflare Pages 部署目錄 dist/：
-#   index.html／app.js／style.css／config.js（生成、路徑改站內）／vendor／data／tiles／credits.html
+#   index.html／audit.html／app.js／audit.js／labels.js／style.css／config.js（生成、路徑改站內）／vendor／data／tiles／credits.html
 # 來源：src/（前端）、data/build/（正規化資料）、.cache/gtadb-up/（tile，gitignore、不入 repo）。
 # dist/ 已 gitignore；每次部署前重跑。
 set -e
@@ -14,11 +14,19 @@ V=$(date +%Y%m%d%H%M%S)
 sed \
   -e "s|href=\"style.css\"|href=\"style.css?v=$V\"|" \
   -e "s|href=\"credits.html\"|href=\"credits.html?v=$V\"|" \
+  -e "s|href=\"audit.html\"|href=\"audit.html?v=$V\"|" \
   -e "s|src=\"config.js\"|src=\"config.js?v=$V\"|" \
+  -e "s|src=\"labels.js\"|src=\"labels.js?v=$V\"|" \
   -e "s|src=\"vendor/ol.js\"|src=\"vendor/ol.js?v=$V\"|" \
   -e "s|src=\"app.js\"|src=\"app.js?v=$V\"|" \
   "$ROOT/src/index.html" > "$OUT/index.html"
-cp "$ROOT/src/app.js" "$ROOT/src/style.css" "$OUT/"
+sed \
+  -e "s|href=\"style.css\"|href=\"style.css?v=$V\"|" \
+  -e "s|src=\"config.js\"|src=\"config.js?v=$V\"|" \
+  -e "s|src=\"labels.js\"|src=\"labels.js?v=$V\"|" \
+  -e "s|src=\"audit.js\"|src=\"audit.js?v=$V\"|" \
+  "$ROOT/src/audit.html" > "$OUT/audit.html"
+cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/style.css" "$OUT/"
 cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
 cp "$ROOT/src/credits.html" "$OUT/credits.html"
 # config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
@@ -69,9 +77,7 @@ for fn in os.listdir(src):
         rl += 1
 print(f"rl photos copied: {rl}")
 PY
-# 兩套目錄：gtadb（CC BY）附署名檔；gtabase 留空殼＋風險聲明（可整組移除）。
+# 兩套目錄：gtadb（CC BY）附署名檔。gtabase 圖未採用（調查見 doc/gtabase-investigation.md），空殼目錄已移除。
 { echo "GTA VI in-game photos — GTA VI Landmarks Data (CC BY 4.0)"; echo "Source: https://github.com/rolux/gtadb.org (map/photos/6)"; echo "Upstream commit: ab8ea601dbdd5ff508eabf9d54e5f336aa244d00"; echo "License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"; } > "$OUT/assets/img/gtadb/CREDITS.txt"
-mkdir -p "$OUT/assets/img/gtabase"
-{ echo "gtabase 社群提交截圖目錄（v1 空）"; echo "授權風險接受、非商業；如商業化或要移除授權來源，整目錄可砍。"; echo "上游：https://gtabase.com（非官方授權）"; } > "$OUT/assets/img/gtabase/README.txt"
 
 echo "files: $(find "$OUT" -type f | wc -l)  size: $(du -sh "$OUT" | cut -f1)"

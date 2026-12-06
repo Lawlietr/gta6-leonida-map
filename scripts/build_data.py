@@ -23,6 +23,8 @@ BUILD = ROOT / "data/build"
 TRANSLATIONS = ROOT / "data/translations/names-zh.json"
 PHOTO_DIR = ROOT / ".cache/gtadb-up/gtadb/map/photos/6"
 OPLAY = ROOT / ".cache/oplay/points.json"
+# 人工核對結果（audit.html 匯出 → scripts/audit_merge.py 併入；我們自己的記錄、入 repo）
+AUDIT = ROOT / "data/audit/results.json"
 
 # oplay 分類 slug → 前端分類鍵（圖示集 CAT_COLOR／CAT_ZH 的鍵）
 CAT_OPLAY = {
@@ -91,6 +93,41 @@ def apply_oplay(out):
         by_id[pid] = rec
         added += 1
     return merged, added
+
+
+def apply_audit(out):
+    """套人工核對結果（data/audit/results.json，由 audit.html 匯出經
+    scripts/audit_merge.py 併入）。語意：
+      match            → verified=True（名稱不變）
+      mismatch＋新名  → name_zh 蓋成遊戲內名稱、zh_src="game"、verified=True
+      mismatch無新名 → zh_mismatch=True（名稱保留但標待重譯）
+    沒列在結果裡的點不動。回統計供 report。
+    """
+    stats = {"match": 0, "mismatch_renamed": 0, "mismatch_blank": 0, "unknown_id": 0}
+    if not AUDIT.is_file():
+        return stats
+    results = json.loads(AUDIT.read_text(encoding="utf-8")).get("results", {})
+    by_id = {r["id"]: r for r in out}
+    for pid, a in results.items():
+        r = by_id.get(pid)
+        if r is None:
+            stats["unknown_id"] += 1
+            continue
+        v = (a.get("v") or "").strip()
+        newname = (a.get("n") or "").strip()
+        if v == "match":
+            r["verified"] = True
+            stats["match"] += 1
+        elif v == "mismatch":
+            if newname and newname != r.get("name_zh"):
+                r["name_zh"] = newname
+                r["zh_src"] = "game"
+                r["verified"] = True
+                stats["mismatch_renamed"] += 1
+            else:
+                r["zh_mismatch"] = True
+                stats["mismatch_blank"] += 1
+    return stats
 
 
 def scan_photos():
@@ -258,6 +295,8 @@ def main():
 
     # oplay 併入放在自建譯之後：oplay 名稱蓋草稿譯（使用者裁定）
     oplay_merged, oplay_added = apply_oplay(out)
+    # 人工核對結果套用於所有名稱之上（最高權威：遊戲內名稱親手確認過）
+    audit_stats = apply_audit(out)
     out.sort(key=lambda r: r["id"])
 
     BUILD.mkdir(parents=True, exist_ok=True)
@@ -319,6 +358,7 @@ def main():
         "name_zh_draft": with_zh,
         "oplay_merged": oplay_merged,
         "oplay_added": oplay_added,
+        "audit": audit_stats,
         "with_cat": sum(1 for r in out if r.get("cat")),
         "uncertain": sum(1 for r in out if r["uncertain"]),
         "label_collisions": len(label_collisions),
