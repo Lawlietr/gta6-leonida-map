@@ -1,0 +1,30 @@
+/* 骨架版樣式：中性灰階，風格方向（階段 4）未定前不帶任何主題色。 */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, "Noto Sans TC", sans-serif; font-size: 14px; color: #222; }
+body { display: flex; flex-direction: column; }
+#layout { flex: 1; display: flex; min-height: 0; }
+#side {
+  width: 300px; flex: none; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border-right: 1px solid #ccc; background: #fafafa; overflow-y: auto;
+}
+#search { width: 100%; padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; }
+#results { list-style: none; margin: 0; padding: 0; }
+#results li { padding: 4px 6px; cursor: pointer; border-radius: 4px; }
+#results li:hover { background: #e8e8e8; }
+.hint { color: #666; font-size: 12px; margin-bottom: 4px; }
+#tagchips { display: flex; flex-wrap: wrap; gap: 4px; }
+#tagchips button {
+  font-size: 12px; padding: 2px 8px; border: 1px solid #bbb; border-radius: 10px;
+  background: #fff; cursor: pointer;
+}
+#tagchips button.on { background: #444; color: #fff; border-color: #444; }
+.toggle { font-size: 13px; }
+#info {
+  margin-top: auto; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+  background: #fff; white-space: pre-wrap; font-size: 13px; min-height: 120px;
+}
+#map { flex: 1; min-width: 0; background: #3f8fa8; }
+#attrib {
+  flex: none; padding: 4px 10px; font-size: 12px; color: #555;
+  border-top: 1px solid #ccc; background: #fafafa;
+}

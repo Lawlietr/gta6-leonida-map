@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTAVI-MAPS（骨架版）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="layout">
+  <aside id="side">
+    <input id="search" type="search" placeholder="搜尋：中文／英文／地區" autocomplete="off">
+    <ul id="results"></ul>
+    <div id="filters">
+      <div class="hint">標籤過濾（分類表完成前用 gtadb tag 代用）</div>
+      <div id="tagchips"></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="cb-unnamed"> 顯示未命名點</label>
+    <div id="info">點一個地標看卡片</div>
+  </aside>
+  <div id="map"></div>
+</div>
+<footer id="attrib">
+  資料與地圖 tile：GTA VI Landmarks Data／Map Tiles © gtadb.org（CC BY 4.0）。骨架頁，非最終成品。
+</footer>
+<script src="config.js"></script>
+<script src="vendor/ol.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
