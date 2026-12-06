@@ -292,12 +292,30 @@ document.getElementById("btn-import").addEventListener("click", () => {
     alert("匯入失敗：checksum 不符（代碼被截斷或改過）");
     return;
   }
-  // 彙整而非覆蓋：同 id 取 updatedAt 較新者
+  // 彙整語意：verified 取聯集（任一來源核對過就保持核對）；
+  // 備註取 updatedAt 較新者。不用“整筆取較新”——否則本地剛取消核對
+  // （updatedAt 較新）會反過來擋掉快照的核對狀態，匯入還原不了（2026-12-06 bug）。
   let merged = 0;
   for (const [id, r] of Object.entries(snap.records)) {
     const cur = records[id];
-    if (!cur || (r.updatedAt || 0) > (cur.updatedAt || 0)) {
-      records[id] = r;
+    if (!cur) {
+      records[id] = {
+        verified: !!r.verified,
+        note: r.note || "",
+        updatedAt: r.updatedAt || Date.now(),
+      };
+      merged++;
+      continue;
+    }
+    const nv = !!cur.verified || !!r.verified;
+    const newerNote = (r.updatedAt || 0) > (cur.updatedAt || 0);
+    const nn = newerNote ? r.note || "" : cur.note || "";
+    if (nv !== !!cur.verified || nn !== (cur.note || "")) {
+      records[id] = {
+        verified: nv,
+        note: nn,
+        updatedAt: Math.max(cur.updatedAt || 0, r.updatedAt || 0),
+      };
       merged++;
     }
   }
@@ -305,7 +323,7 @@ document.getElementById("btn-import").addEventListener("click", () => {
   refreshRegUI();
   // 重開當前卡（核對狀態可能變）
   if (selected) showInfo(selected.get("p"));
-  alert(`匯入完成：彙整 ${merged} 筆`);
+  alert(merged ? `匯入完成：彙整 ${merged} 筆` : "匯入完成：與本機登記相同，無變更");
 });
 
 function select(f) {
