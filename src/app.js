@@ -264,9 +264,18 @@ const unnamedLayer = new ol.layer.Vector({
   visible: false,
 });
 
+// 選取點高亮層（2026-12-06）：群聚開時 raw 層隐藏、select() 改樣式看不見，
+// 所以選取點另外畫一個獨立圖層（黃環＋圖示）壓在泡泡上面，永遠individually可見。
+const selectedSource = new ol.source.Vector();
+const selectedLayer = new ol.layer.Vector({
+  source: selectedSource,
+  style: (feat) => [ringStyle("#ffdd00", 13, 3), ...pointStyle(feat.get("p"))],
+  zIndex: 10,
+});
+
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, unnamedLayer, rawNamedLayer, clusterLayer],
+  layers: [tileLayer, unnamedLayer, rawNamedLayer, clusterLayer, selectedLayer],
   view: new ol.View({
     projection: GTADB,
     center: [0, 0],
@@ -575,10 +584,10 @@ document.getElementById("btn-import").addEventListener("click", () => {
 });
 
 function select(f) {
-  if (selected) selected.setStyle(null);
   selected = f;
-  // 選取＝黃環＋原本樣式（圖示或圓點）
-  selected.setStyle([ringStyle("#ffdd00", 13, 3), ...pointStyle(f.get("p"))]);
+  // 高亮層重畫選取點（clone 一份幾何＋屬性，不與 pointSource 共享 feature 物件）
+  selectedSource.clear();
+  selectedSource.addFeature(f.clone());
   const p = f.get("p");
   // 網址同步 ?p=<id>：重新整理／分頁內導覽都停在當前點
   const u = new URL(location.href);
