@@ -189,3 +189,17 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
 .drop button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); }
 .drop hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
 .drop label { font-size: 13px; padding: 4px 8px; cursor: pointer; }
+
+/* 截圖 lightbox（2026-12-06 裁示：不另開視窗、地圖上開畫框、點框外 fade out） */
+#lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+#lightbox.show { opacity: 1; }
+#lightbox[hidden] { display: none; } /* 关＝display none，地圖恢復可操作 */
+#lightbox img {
+  max-width: 92vw; max-height: 92vh; object-fit: contain;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); border-radius: 4px; background: #000;
+}

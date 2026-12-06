@@ -244,7 +244,13 @@ const clusterLayer = new ol.layer.Vector({ source: clusterSource, style: cluster
 // 預設關群聚（使用者判定泡泡影響觀賞性、必要性未證）。
 const rawNamedLayer = new ol.layer.Vector({
   source: pointSource,
-  style: (feat) => pointStyle(feat.get("p")),
+  // 关群聚时的图标上限（2026-12-06 裁示：取消勾选也不该卡死）：
+  // 低缩放只绘优先级前 rawCap 个；zoom in 放宽上限、街区尺度全绘。
+  // rank 排序见 load 处的 CAT_RANK。
+  style: (feat) => {
+    if (!clusterEnabled && feat.get("rank") >= rawCap) return null;
+    return pointStyle(feat.get("p"));
+  },
   visible: false,
 });
 // 預設開群聚（2026-12-06 使用者裁示：預設全繪 11.5k 圖示太卡；
@@ -274,6 +280,7 @@ const map = new ol.Map({
 function toFeature(p) {
   const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
   f.set("p", p);
+  f.set("rank", p.rank == null ? 0 : p.rank);
   return f;
 }
 
@@ -298,6 +305,30 @@ function loadUnnamed() {
     if (p.unnamed && p.x != null) unnamedSource.addFeature(toFeature(p));
   }
 }
+
+// ---- 截圖 lightbox（2026-12-06 裁示：地圖內畫框、點框外 fade out 回地圖）----
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+function openLightbox(url, alt) {
+  lightboxImg.alt = alt || "遊戲截圖";
+  lightboxImg.src = url;
+  lightbox.hidden = false;
+  // 兩層 rAF：先讓 display:flex 生效再改 opacity，否則 transition 不跑
+  requestAnimationFrame(() => requestAnimationFrame(() => lightbox.classList.add("show")));
+}
+function closeLightbox() {
+  lightbox.classList.remove("show");
+  setTimeout(() => {
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+  }, 260);
+}
+lightbox.addEventListener("click", (e) => {
+  if (e.target !== lightboxImg) closeLightbox(); // 點框外（背板）才关
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+});
 
 // ---- 搜尋 ----
 const search = document.getElementById("search");
@@ -401,7 +432,7 @@ function showInfo(p) {
     img.alt = `${p.id} in-game 照片（gtadb.org）`;
     img.loading = "lazy";
     img.addEventListener("error", () => img.remove());
-    img.addEventListener("click", () => window.open(url, "_blank"));
+    img.addEventListener("click", () => openLightbox(url, img.alt));
     info.appendChild(img);
   }
   // 登記控件：核對勾＋備註（存 localStorage，不存個人資料）
@@ -555,6 +586,8 @@ map.on("singleclick", (evt) => {
   map.forEachFeatureAtPixel(
     evt.pixel,
     (feat) => {
+      // 关群聚且超出上限的 raw 点不响应点击（style 回 null 但几何仍在）
+      if (!clusterEnabled && feat.get("rank") >= rawCap) return false;
       // 群聚特徵只有 "features"（沒有 "count"）；多成員＝飛到成員範圍放大，
       // 單成員＝直接開卡
       const members = feat.get("features");
@@ -619,15 +652,25 @@ document.getElementById("cb-unnamed").addEventListener("change", (e) => {
   applyMarkerVisibility();
 });
 
-// 縮放換檔時重建群聚 source（距離分級見 CLUSTER_DIST）
+// 关群聚时的图标数量上限分級：z<=1 600、z2 1500、z3 3000、z4 6000、z5+ 全绘。
+const RAW_CAP = (z) => (z <= 1 ? 600 : z === 2 ? 1500 : z === 3 ? 3000 : z === 4 ? 6000 : Infinity);
+let rawCap = RAW_CAP(1);
+
+// 縮放換檔時重建群聚 source（距離分級見 CLUSTER_DIST）＋更新 raw 上限
 map.on("moveend", () => {
-  const d = CLUSTER_DIST(Math.round(map.getView().getZoom()));
+  const z = Math.round(map.getView().getZoom());
+  const d = CLUSTER_DIST(z);
   if (d !== clusterDist) {
     clusterDist = d;
     const old = clusterLayer.getSource();
     clusterSource = new ol.source.Cluster({ distance: d, source: pointSource });
     clusterLayer.setSource(clusterSource);
     if (old && old !== clusterSource) old.dispose();
+  }
+  const c = RAW_CAP(z);
+  if (c !== rawCap) {
+    rawCap = c;
+    rawNamedLayer.changed(); // 重跑 style、让上限生效
   }
 });
 
@@ -683,6 +726,21 @@ fetch(CFG.dataUrl)
   .then((r) => r.json())
   .then((d) => {
     places = (d.places || []).filter((p) => p.x != null && p.y != null);
+    // 优先级排序（关群聚时 raw 上限用）：gtadb 具名地点最前、
+    // 再 mission→crime→stunt→vehicle→weapon→activity、其余最后。rank 小者先绘。
+    const CAT_RANK = { mission: 0, crime: 1, stunt: 2, vehicle: 3, weapon: 4, activity: 5 };
+    const rankKey = (p) => {
+      const c = catOf(p);
+      if (!c) return 0;
+      const w = CAT_RANK[c];
+      return (w === undefined ? 7 : w) + 1;
+    };
+    places
+      .filter((p) => !p.unnamed)
+      .sort((a, b) => rankKey(a) - rankKey(b))
+      .forEach((p, i) => {
+        p.rank = i;
+      });
     applyFilter();
     loadUnnamed();
     buildChips();
