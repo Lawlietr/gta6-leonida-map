@@ -2,37 +2,45 @@
 * { box-sizing: border-box; }
 
 :root {
-  --bg: #fafafa;
-  --fg: #222;
-  --panel: #fff;
-  --border: #ccc;
-  --border-strong: #bbb;
-  --muted: #666;
-  --muted-2: #555;
-  --hover: #e8e8e8;
-  --chip-on-bg: #444;
+  /* 視覺 v1：Vice City 日落。暖沙底＋深梅色字。 */
+  --bg: #fdf4e7;
+  --fg: #2b1b2e;
+  --panel: #fffaf2;
+  --border: #e6d8c2;
+  --border-strong: #d4c2a6;
+  --muted: #7d6a55;
+  --muted-2: #6b5a47;
+  --hover: #f4e7d0;
+  --chip-on-bg: #e8437a;
   --chip-on-fg: #fff;
-  --ocean: #3f8fa8;
-  --code-bg: #eee;
-  --accent: #f98000;
+  --ocean: #7fb0c4;
+  --code-bg: #f1e6d4;
+  --accent: #ff5a36;
+  --accent-2: #e8437a;
+  --accent-3: #ffb020;
+  --grad-sunset: linear-gradient(100deg, #ffb020, #ff5a36 45%, #e8437a 80%, #8a2eff);
 }
 
 /* 注意選擇器要 html 前綴：主題按鈕自帶 data-theme 屬性，
    裸的 [data-theme="dark"] 會命中按鈕自己、把 dark 變數範圍縮在按鈕上（2026-12-06 bug）。 */
 html[data-theme="dark"] {
-  --bg: #17191c;
-  --fg: #e6e6e6;
-  --panel: #212429;
-  --border: #3a3f46;
-  --border-strong: #4a5058;
-  --muted: #9aa0a6;
-  --muted-2: #9aa0a6;
-  --hover: #2c3036;
-  --chip-on-bg: #e6e6e6;
-  --chip-on-fg: #17191c;
-  --ocean: #275f70;
-  --code-bg: #2c3036;
-  --accent: #f98000;
+  /* 夜：深梅靛底＋霓虹（tile 暗化另有 filter 規則）。 */
+  --bg: #140f1d;
+  --fg: #f2e9f4;
+  --panel: #1e1729;
+  --border: #372a44;
+  --border-strong: #4a3a58;
+  --muted: #a896b0;
+  --muted-2: #b6a6bd;
+  --hover: #292038;
+  --chip-on-bg: #ff2e88;
+  --chip-on-fg: #140f1d;
+  --ocean: #17394a;
+  --code-bg: #292038;
+  --accent: #ff7a45;
+  --accent-2: #ff2e88;
+  --accent-3: #ffc24b;
+  --grad-sunset: linear-gradient(100deg, #ffc24b, #ff7a45 45%, #ff2e88 80%, #8a2eff);
 }
 
 html, body { margin: 0; height: 100%; font-family: system-ui, "Noto Sans TC", sans-serif; font-size: 14px; color: var(--fg); background: var(--bg); }
@@ -120,3 +128,31 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
 #reg-details summary { cursor: pointer; font-size: 13px; }
 #reg-details[open] summary { margin-bottom: 6px; }
 .share-btn { margin-top: 6px; align-self: flex-start; }
+
+/* ---- 視覺 v1：Vice City 日落（2026-12-06 設計提案 v1，待使用者審）----
+   方向：暖沙／深梅底＋霓虹日落漸層（琥珀→橙→玫→紫）。
+   標記紅／綠是語意色、選取點黃在 tile 上能見度最高，皆不動。 */
+#brand { padding: 2px 2px 8px; border-bottom: 1px solid var(--border); }
+#brand .word {
+  font-size: 20px; font-weight: 800; letter-spacing: 1px;
+  background: var(--grad-sunset); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#brand .sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
+#brand .rule { height: 3px; margin-top: 8px; border-radius: 2px; background: var(--grad-sunset); }
+
+#search { border-radius: 6px; }
+#tagchips button { border-radius: 999px; padding: 3px 10px; }
+.theme-ctl button { border-radius: 999px; }
+
+#info {
+  position: relative; overflow: hidden; padding: 10px 10px 10px 14px; border-radius: 8px;
+}
+#info::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--grad-sunset);
+}
+
+.reg-exp button, .share-btn {
+  background: var(--grad-sunset); color: #fff; border: none; font-weight: 600; border-radius: 6px;
+}
+.reg-exp button:hover, .share-btn:hover { filter: brightness(1.1); color: #fff; }
