@@ -19,6 +19,8 @@ const results = document.getElementById("results");
 const search = document.getElementById("search");
 const cbMarkers = document.getElementById("cb-markers");
 const cbGrid = document.getElementById("cb-grid");
+const cbUnnamed = document.getElementById("cb-unnamed");
+const unnamedCount = document.getElementById("unnamed-count");
 
 let places = [];
 let view = { cx: -4000, cy: 2000, z: 1 }; // gtadb 預設視點
@@ -109,12 +111,13 @@ function render() {
   if (cbMarkers.checked) {
     for (const p of places) {
       if (p.x == null || p.y == null) continue;
+      if (p.unnamed && !cbUnnamed.checked) continue;
       const [sx, sy] = worldToScreen(p.x, p.y);
       if (sx < -8 || sy < -8 || sx > W + 8 || sy > H + 8) continue;
       const isSel = selected && selected.id === p.id;
       ctx.beginPath();
-      ctx.arc(sx, sy, isSel ? 6 : 3, 0, Math.PI * 2);
-      ctx.fillStyle = isSel ? "#ffdd00" : "#cc2233";
+      ctx.arc(sx, sy, isSel ? 6 : (p.unnamed ? 2 : 3), 0, Math.PI * 2);
+      ctx.fillStyle = isSel ? "#ffdd00" : (p.unnamed ? "#7fb2c9" : "#cc2233");
       ctx.fill();
       ctx.lineWidth = 1; ctx.strokeStyle = "#fff"; ctx.stroke();
     }
@@ -134,6 +137,7 @@ function pick(sx, sy) {
   let best = null, bestD = 100;
   for (const p of places) {
     if (p.x == null || p.y == null) continue;
+    if (p.unnamed && !cbUnnamed.checked) continue;
     const [px, py] = worldToScreen(p.x, p.y);
     const d = (px - sx) ** 2 + (py - sy) ** 2;
     if (d < bestD) { bestD = d; best = p; }
@@ -145,7 +149,7 @@ function showInfo(p) {
   selected = p;
   const [tx, ty] = toTile(p.x, p.y, view.z);
   info.textContent =
-    `${p.id}　${p.name_en}\n` +
+    `${p.id}　${p.label_en || "（未命名）"}${p.uncertain ? "（名稱未核對）" : ""}\n` +
     `地區：${p.area_en || "—"}\n` +
     `座標：X ${p.x.toFixed(0)}　Y ${p.y.toFixed(0)}\n` +
     `tile(z${view.z})：${view.z},${ty},${tx}\n` +
@@ -184,7 +188,7 @@ canvas.addEventListener("mousemove", (e) => {
   if (p && p !== hover) {
     hover = p;
     tip.hidden = false;
-    tip.textContent = `${p.id} ${p.name_en}`;
+    tip.textContent = `${p.id} ${p.label_en || "（未命名）"}`;
     tip.style.left = (e.clientX + 12) + "px";
     tip.style.top = (e.clientY + 12) + "px";
   } else if (!p && hover) {
@@ -212,10 +216,10 @@ search.addEventListener("input", () => {
   const q = search.value.trim().toLowerCase();
   results.innerHTML = "";
   if (!q) return;
-  const hits = places.filter((p) => (p.name_en || "").toLowerCase().includes(q)).slice(0, 25);
+  const hits = places.filter((p) => (p.label_en || "").toLowerCase().includes(q)).slice(0, 25);
   for (const p of hits) {
     const li = document.createElement("li");
-    li.textContent = `${p.id} ${p.name_en}（${p.area_en || "—"}）`;
+    li.textContent = `${p.id} ${p.label_en}（${p.area_en || "—"}）`;
     li.onclick = () => {
       view.cx = p.x; view.cy = p.y;
       if (view.z < 4) view.z = 4;
@@ -227,10 +231,12 @@ search.addEventListener("input", () => {
 
 cbMarkers.addEventListener("change", render);
 cbGrid.addEventListener("change", render);
+cbUnnamed.addEventListener("change", render);
 window.addEventListener("resize", render);
 
 fetch("data/landmarks.json").then((r) => r.json()).then((d) => {
   places = d.places || [];
+  unnamedCount.textContent = `（${places.filter((p) => p.unnamed).length}）`;
   render();
 });
 render();
