@@ -121,6 +121,40 @@ def main():
         )
 
     out.sort(key=lambda r: r["id"])
+
+    # 名稱清洗（2026-12-06 定案規則）：
+    # - 空名或佔位名（'?'、'? (N)'）：unnamed=true、label_en=null。
+    #   UI 預設不讓這些點進搜尋／清單，用獨立圖層顯示（去留由使用者決定）。
+    # - 結尾帶 '?' 的猜名（'Train Station?'）：uncertain=true，
+    #   label 去掉 '?'；核對遊戲內前不轉譯。
+    # - 同名群：label_en 加地區成「名稱 (地區)」。
+    # - 同名＋同地區（或無地區）仍相撞：標 dup=true，UI 以座標區分，不編流水號。
+    PLACEHOLDER = re.compile(r"^\?(?:\s*\([A-Za-z]\))?$")
+    groups = {}
+    for r in out:
+        name = r["name_en"]
+        r["unnamed"] = (not name) or bool(PLACEHOLDER.match(name))
+        r["uncertain"] = (not r["unnamed"]) and name.endswith("?")
+        if not r["unnamed"]:
+            groups.setdefault(r["name_en"], []).append(r)
+    unnamed = 0
+    for r in out:
+        if r["unnamed"]:
+            unnamed += 1
+            r["label_en"] = None
+            r["dup"] = False
+            continue
+        base = r["name_en"].rstrip("?").strip() if r["uncertain"] else r["name_en"]
+        r["dup"] = len(groups[r["name_en"]]) > 1
+        r["label_en"] = (
+            f"{base} ({r['area_en']})" if r["dup"] and r["area_en"] else base
+        )
+    label_groups = {}
+    for r in out:
+        if r["label_en"]:
+            label_groups.setdefault(r["label_en"], []).append(r["id"])
+    label_collisions = {k: v for k, v in label_groups.items() if len(v) > 1}
+
     BUILD.mkdir(parents=True, exist_ok=True)
 
     (BUILD / "landmarks.json").write_text(
@@ -170,6 +204,12 @@ def main():
         "distinct_tags": len(tag_count),
         "duplicate_name_groups": len(dup_groups),
         "largest_duplicate": sorted(dup_groups.items(), key=lambda kv: -len(kv[1]))[:5],
+        "unnamed": unnamed,
+        "uncertain": sum(1 for r in out if r["uncertain"]),
+        "label_collisions": len(label_collisions),
+        "largest_label_collision": sorted(
+            label_collisions.items(), key=lambda kv: -len(kv[1])
+        )[:3],
         "upstream_field_fill": {str(i): filled[i] for i in range(9)},
     }
     (BUILD / "report.json").write_text(
