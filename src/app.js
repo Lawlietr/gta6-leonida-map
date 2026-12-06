@@ -424,12 +424,17 @@ function showInfo(p) {
   });
   info.appendChild(share);
   // ig 照片（CC BY 4.0）：有檔才嵌；檔缺就 hide；點圖開原圖
-  if (p.photo_ig) {
-    const url = CFG.photoUrl.replaceAll("{id}", p.id);
+  // 照片：ig（遊戲內）優先、缺時退 rl（實景）；兩組都 CC BY 4.0（gtadb.org）
+  const igUrl = p.photo_ig ? CFG.photoUrl.replaceAll("{id}", p.id) : null;
+  const rlUrl = p.photo_rl
+    ? CFG.photoUrl.replace(/([,-])ig\.jpg$/, "-rl.jpg").replaceAll("{id}", p.id)
+    : null;
+  const url = igUrl || rlUrl;
+  if (url) {
     const img = document.createElement("img");
     img.className = "card-img";
     img.src = url;
-    img.alt = `${p.id} in-game 照片（gtadb.org）`;
+    img.alt = `${p.id} ${igUrl ? "in-game 照片" : "實景照片"}（gtadb.org）`;
     img.loading = "lazy";
     img.addEventListener("error", () => img.remove());
     img.addEventListener("click", () => openLightbox(url, img.alt));

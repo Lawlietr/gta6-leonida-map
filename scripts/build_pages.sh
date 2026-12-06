@@ -62,6 +62,12 @@ for fn in os.listdir(src):
     shutil.copy2(os.path.join(src, fn), os.path.join(dst, fn.replace(",", "-")))
     n += 1
 print(f"photos copied: {n}")
+rl = 0
+for fn in os.listdir(src):
+    if fn.endswith(",rl.jpg"):
+        shutil.copy2(os.path.join(src, fn), os.path.join(dst, fn.replace(",", "-")))
+        rl += 1
+print(f"rl photos copied: {rl}")
 PY
 # 兩套目錄：gtadb（CC BY）附署名檔；gtabase 留空殼＋風險聲明（可整組移除）。
 { echo "GTA VI in-game photos — GTA VI Landmarks Data (CC BY 4.0)"; echo "Source: https://github.com/rolux/gtadb.org (map/photos/6)"; echo "Upstream commit: ab8ea601dbdd5ff508eabf9d54e5f336aa244d00"; echo "License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"; } > "$OUT/assets/img/gtadb/CREDITS.txt"
