@@ -625,7 +625,7 @@ function applyMarkerVisibility() {
     b.classList.toggle("on", b.dataset.mv === (markersVisible ? "show" : "hide"))
   );
 }
-document.querySelectorAll("#marker-drop button[data-mv]").forEach((b) =>
+document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
   b.addEventListener("click", () => {
     markersVisible = b.dataset.mv === "show";
     applyMarkerVisibility();
