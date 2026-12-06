@@ -68,7 +68,11 @@ const clusterStyle = (feat) => {
   // OL v9 的群聚特徵只有 "features" 屬性，沒有 "count"
   const members = feat.get("features");
   const n = members ? members.length : 1;
-  if (n <= 1) return circleStyle("#cc2233", 4); // 單點：一般地標樣式
+  if (n <= 1) {
+    const p = members ? members[0].get("p") : feat.get("p");
+    const v = p && records[p.id] && records[p.id].verified;
+    return circleStyle(v ? "#2e7d32" : "#cc2233", 4); // 單點：已核對＝綠
+  }
   const r = Math.min(22, 9 + Math.log2(n) * 2.5);
   return new ol.style.Style({
     image: new ol.style.Circle({
@@ -89,7 +93,11 @@ const clusterLayer = new ol.layer.Vector({ source: clusterSource, style: cluster
 // 預設關群聚（使用者判定泡泡影響觀賞性、必要性未證）。
 const rawNamedLayer = new ol.layer.Vector({
   source: pointSource,
-  style: circleStyle("#cc2233", 4),
+  style: (feat) => {
+    const p = feat.get("p");
+    const v = p && records[p.id] && records[p.id].verified;
+    return circleStyle(v ? "#2e7d32" : "#cc2233", 4);
+  },
   visible: false,
 });
 const clusterVisible = false; // 預設：不顯示群聚
@@ -178,14 +186,67 @@ function showInfo(p) {
   const z = Math.round(map.getView().getZoom()); // 動畫中 getZoom() 是小數，tile 索引無意義
   const tx = Math.floor(((p.x + 16384) * Math.pow(2, z)) / 8192);
   const ty = Math.floor(((16384 - p.y) * Math.pow(2, z)) / 8192);
-  info.textContent =
-    `${p.id}　${p.name_zh ? p.name_zh + "（草稿譯名，未核對）" : "（無繁中譯名）"}\n` +
+  const rec = records[p.id] || { verified: false, note: "" };
+  info.textContent = "";
+  const fields = document.createElement("div");
+  fields.textContent =
+    `${p.id}　${p.name_zh ? p.name_zh : "（無繁中譯名）"}\n` +
     `${p.label_en || "（未命名）"}\n` +
     `地區：${p.area_en || "—"}\n` +
     `座標：X ${p.x.toFixed(0)}　Y ${p.y.toFixed(0)}\n` +
     `tile(z${z})：${z},${ty},${tx}\n` +
     `tags：${(p.tags || []).join(", ") || "—"}\n` +
     `照片：ig=${p.photo_ig ? "有" : "無"} rl=${p.photo_rl ? "有" : "無"}`;
+  info.appendChild(fields);
+  // 登記控件：核對勾＋備註（存 localStorage，不存個人資料）
+  const ctl = document.createElement("div");
+  ctl.className = "reg-ctl";
+  const cbLabel = document.createElement("label");
+  const cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.checked = !!rec.verified;
+  cbLabel.appendChild(cb);
+  cbLabel.appendChild(document.createTextNode(" 已核對"));
+  cb.addEventListener("change", () => saveRecord(p.id, { verified: cb.checked }));
+  const ta = document.createElement("textarea");
+  ta.value = rec.note || "";
+  ta.placeholder = "備註（存本瀏覽器）";
+  let deb;
+  ta.addEventListener("input", () => {
+    clearTimeout(deb);
+    deb = setTimeout(() => saveRecord(p.id, { note: ta.value }), 400);
+  });
+  ctl.appendChild(cbLabel);
+  ctl.appendChild(ta);
+  info.appendChild(ctl);
+}
+
+// ---- 用戶登記（階段 3）----
+// 記錄模型：{ [id]: { verified, note, updatedAt } }；不存任何個人資料（免登入前提）。
+const STORE_KEY = "gtavi-maps-records-v1";
+let records = {};
+try {
+  records = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+} catch {
+  records = {};
+}
+function saveRecord(id, patch) {
+  const r = records[id] || { verified: false, note: "", updatedAt: null };
+  Object.assign(r, patch, { updatedAt: Date.now() });
+  records[id] = r;
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(records));
+  } catch {
+    /* 存不了（容量／隱私模式）不中斷操作 */
+  }
+  refreshRegUI();
+}
+function refreshRegUI() {
+  const n = Object.values(records).filter((r) => r.verified).length;
+  const el = document.getElementById("regcount");
+  if (el) el.textContent = n ? `已核對 ${n} 筆` : "";
+  pointSource.changed();
+  clusterSource.refresh();
 }
 
 function select(f) {
@@ -269,4 +330,5 @@ fetch(CFG.dataUrl)
     applyFilter();
     loadUnnamed();
     buildChips();
+    refreshRegUI(); // 側欄“已核對 N 筆”計數
   });

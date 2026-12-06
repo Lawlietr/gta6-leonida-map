@@ -33,3 +33,11 @@ body { display: flex; flex-direction: column; }
 .credits h1 { font-size: 22px; }
 .credits h2 { font-size: 16px; margin-top: 24px; }
 .credits code { background: #eee; padding: 0 4px; border-radius: 3px; word-break: break-all; }
+
+/* 登記控件（地點卡內） */
+.reg-ctl { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.reg-ctl label { font-size: 13px; cursor: pointer; }
+.reg-ctl textarea {
+  width: 100%; box-sizing: border-box; min-height: 64px; resize: vertical;
+  font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid #ccc; border-radius: 4px;
+}
