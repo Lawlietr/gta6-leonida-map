@@ -65,8 +65,10 @@ const circleStyle = (color, radius) =>
   });
 
 const clusterStyle = (feat) => {
-  const n = feat.get("count") || 1;
-  if (n <= 1) return circleStyle("#cc2233", 4); // Cluster 的單點：一般地標樣式
+  // OL v9 的群聚特徵只有 "features" 屬性，沒有 "count"
+  const members = feat.get("features");
+  const n = members ? members.length : 1;
+  if (n <= 1) return circleStyle("#cc2233", 4); // 單點：一般地標樣式
   const r = Math.min(22, 9 + Math.log2(n) * 2.5);
   return new ol.style.Style({
     image: new ol.style.Circle({
@@ -187,13 +189,24 @@ map.on("singleclick", (evt) => {
   map.forEachFeatureAtPixel(
     evt.pixel,
     (feat) => {
-      if (feat.get("count") > 1) {
-        const ext = ol.extent.createEmpty();
-        for (const f of feat.getFeatures()) {
-          ol.extent.extend(ext, f.getGeometry().getCoordinates());
+      // 群聚特徵只有 "features"（沒有 "count"）；多成員＝飛到成員範圍放大，
+      // 單成員＝直接開卡
+      const members = feat.get("features");
+      if (members) {
+        if (members.length > 1) {
+          const ext = ol.extent.createEmpty();
+          for (const f of members) {
+            ol.extent.extendCoordinate(ext, f.getGeometry().getCoordinates());
+          }
+          map.getView().fit(ext, { padding: [60, 60, 60, 60], maxZoom: 5 });
+          return true;
         }
-        map.getView().fit(ext, { padding: [60, 60, 60, 60], maxZoom: 5 });
-        return true;
+        const p1 = members[0].get("p");
+        if (p1) {
+          select(members[0]);
+          return true;
+        }
+        return false;
       }
       const p = feat.get("p");
       if (p) {
