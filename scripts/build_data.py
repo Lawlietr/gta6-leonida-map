@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = ROOT / "data/upstream/gtadb"
 BUILD = ROOT / "data/build"
+TRANSLATIONS = ROOT / "data/translations/names-zh.json"
 
 # 上游陣列的欄位序。idx 2、5、7 用途未確認，這裡不用。
 F_TITLE = 0
@@ -155,6 +156,18 @@ def main():
             label_groups.setdefault(r["label_en"], []).append(r["id"])
     label_collisions = {k: v for k, v in label_groups.items() if len(v) > 1}
 
+    # 草稿譯名（2026-12-06，Index-Translate）：只填 name_zh；verified 保持 false，
+    # 直到使用者對遊戲內繁中 UI 逐筆核對。猜名（結尾 ?）先剝 ? 再查表。
+    zh_map = {}
+    if TRANSLATIONS.exists():
+        zh_map = json.loads(TRANSLATIONS.read_text(encoding="utf-8")).get("translations", {})
+    with_zh = 0
+    for r in out:
+        zh = zh_map.get(r["name_en"]) or zh_map.get(r["name_en"].rstrip("?").strip())
+        if zh:
+            r["name_zh"] = zh
+            with_zh += 1
+
     BUILD.mkdir(parents=True, exist_ok=True)
 
     (BUILD / "landmarks.json").write_text(
@@ -205,6 +218,7 @@ def main():
         "duplicate_name_groups": len(dup_groups),
         "largest_duplicate": sorted(dup_groups.items(), key=lambda kv: -len(kv[1]))[:5],
         "unnamed": unnamed,
+        "name_zh_draft": with_zh,
         "uncertain": sum(1 for r in out if r["uncertain"]),
         "label_collisions": len(label_collisions),
         "largest_label_collision": sorted(
