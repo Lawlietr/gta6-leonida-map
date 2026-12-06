@@ -177,6 +177,8 @@ const CAT_PRIORITY = [
   "leisure", "nature", "landmark", "building", "service",
 ];
 function catOf(p) {
+  // oplay 分類 slug 映射後進 base 的 cat 欄位優先；沒有才從 tag 推
+  if (p.cat && CAT_COLOR[p.cat]) return p.cat;
   const tags = p.tags || [];
   for (const c of CAT_PRIORITY) if (tags.some((t) => TAG2CAT[t] === c)) return c;
   return null;
@@ -349,7 +351,7 @@ function showInfo(p) {
   fields.textContent =
     `${p.id}　${p.name_zh ? p.name_zh : "（無繁中譯名）"}\n` +
     `${p.label_en || "（未命名）"}\n` +
-    `地區：${p.area_en || "—"}\n` +
+    `地區：${p.area_zh ? p.area_zh + "／" : ""}${p.area_en || "—"}\n` +
     `座標：X ${p.x.toFixed(0)}　Y ${p.y.toFixed(0)}\n` +
     `tile(z${z})：${z},${ty},${tx}\n` +
     `標籤：${visTags(p).map(tagLabel).join("、") || "—"}\n` +
@@ -595,14 +597,36 @@ function buildChips() {
 }
 
 document.getElementById("cb-unnamed").addEventListener("change", (e) => {
-  unnamedLayer.setVisible(e.target.checked);
+  unnamedEnabled = e.target.checked;
+  applyMarkerVisibility();
 });
+
+// ---- 顯示全部／隱藏全部地圖標記（2026-12-06 需求）----
+// 與登記核對無關：這裡只控制圖層可見性，不動 records。
+let markersVisible = true;
+let clusterEnabled = false;
+let unnamedEnabled = false;
+function applyMarkerVisibility() {
+  clusterLayer.setVisible(markersVisible && clusterEnabled);
+  rawNamedLayer.setVisible(markersVisible && !clusterEnabled);
+  unnamedLayer.setVisible(markersVisible && unnamedEnabled);
+  document.querySelectorAll("#marker-ctl button").forEach((b) =>
+    b.classList.toggle("on", b.dataset.mv === (markersVisible ? "show" : "hide"))
+  );
+}
+document.querySelectorAll("#marker-ctl button").forEach((b) =>
+  b.addEventListener("click", () => {
+    markersVisible = b.dataset.mv === "show";
+    applyMarkerVisibility();
+  })
+);
+applyMarkerVisibility();
 document.querySelectorAll("#theme-ctl button").forEach((b) => {
   b.addEventListener("click", () => setTheme(b.dataset.theme));
 });
 document.getElementById("cb-cluster").addEventListener("change", (e) => {
-  clusterLayer.setVisible(e.target.checked);
-  rawNamedLayer.setVisible(!e.target.checked);
+  clusterEnabled = e.target.checked;
+  applyMarkerVisibility();
 });
 
 // ---- 載入 ----

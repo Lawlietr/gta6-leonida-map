@@ -22,6 +22,75 @@ UPSTREAM = ROOT / "data/upstream/gtadb"
 BUILD = ROOT / "data/build"
 TRANSLATIONS = ROOT / "data/translations/names-zh.json"
 PHOTO_DIR = ROOT / ".cache/gtadb-up/gtadb/map/photos/6"
+OPLAY = ROOT / ".cache/oplay/points.json"
+
+# oplay 分類 slug → 前端分類鍵（圖示集 CAT_COLOR／CAT_ZH 的鍵）
+CAT_OPLAY = {
+    "building": "building", "collectible": "collectible", "mission": "mission",
+    "crime": "robbery", "food": "food", "transit": "transit", "vehicle": "vehicle",
+    "stunt": "stunt", "activity": "leisure", "shop": "shop", "place": "landmark",
+    "public": "service", "weapon": "weapon", "property": "building",
+}
+
+
+def apply_oplay(out):
+    """併 oplay 點位（2026-12-06 使用者裁定：其名稱與遊戲內官方繁中一致→可用，
+    附抽查核對流程；抓取記錄與速率自律見 .cache/oplay/FETCH-NOTES.md）。
+
+    - 既有 id：名稱蓋自建譯並標 zh_src="oplay"；分類／地區繁中補上。
+    - 新 id（玩法層：任務／收集品／特技／犯罪搶劫／載具／武器…）：新增記錄。
+    """
+    if not OPLAY.is_file():
+        return 0, 0
+    pts = json.loads(OPLAY.read_text(encoding="utf-8"))["points"]
+    by_id = {r["id"]: r for r in out}
+    merged = added = 0
+    for p in pts:
+        pid = p.get("id")
+        if not pid:
+            continue
+        zh = (p.get("z") or "").strip()
+        area_zh = (p.get("a") or "").strip() or None
+        cat = CAT_OPLAY.get(p.get("c"))
+        r = by_id.get(pid)
+        if r is not None:
+            r["cat"] = cat
+            r["area_zh"] = area_zh
+            if zh:
+                r["name_zh"] = zh
+                r["zh_src"] = "oplay"
+            else:
+                r.setdefault("zh_src", "self")
+            merged += 1
+            continue
+        name = (p.get("n") or "").strip()
+        rec = {
+            "id": pid,
+            "name_en": name,
+            "name_key": norm_key(name),
+            "area_en": " / ".join(p.get("s") or []),
+            "area_zh": area_zh,
+            # oplay 與 gtadb 同一座標空間（in-game），實測 L1 兩者一致
+            "x": p.get("x"),
+            "y": p.get("y"),
+            "tags": [t.lstrip("#") for t in (p.get("t") or [])],
+            "reallife": None,
+            "photo_ig": False,
+            "photo_rl": False,
+            "image_source": None,
+            "name_zh": zh or None,
+            "zh_src": "oplay" if zh else None,
+            "verified": False,
+            "cat": cat,
+            "src": "oplay",
+            "ts": None,
+        }
+        rec["unnamed"] = not name
+        rec["uncertain"] = False
+        out.append(rec)
+        by_id[pid] = rec
+        added += 1
+    return merged, added
 
 
 def scan_photos():
@@ -102,7 +171,7 @@ def main():
         if not is_pair(coords):
             skipped_no_coords += 1
 
-        tags = get(row, F_TAGS) or []
+        tags = [t.lstrip("#") for t in (get(row, F_TAGS) or [])]  # 正規化 # 前綴（#airbase 與 airbase 同義）
         for t in tags:
             tag_count[t] = tag_count.get(t, 0) + 1
 
@@ -187,6 +256,10 @@ def main():
             r["name_zh"] = zh
             with_zh += 1
 
+    # oplay 併入放在自建譯之後：oplay 名稱蓋草稿譯（使用者裁定）
+    oplay_merged, oplay_added = apply_oplay(out)
+    out.sort(key=lambda r: r["id"])
+
     BUILD.mkdir(parents=True, exist_ok=True)
 
     (BUILD / "landmarks.json").write_text(
@@ -244,6 +317,9 @@ def main():
         "largest_duplicate": sorted(dup_groups.items(), key=lambda kv: -len(kv[1]))[:5],
         "unnamed": unnamed,
         "name_zh_draft": with_zh,
+        "oplay_merged": oplay_merged,
+        "oplay_added": oplay_added,
+        "with_cat": sum(1 for r in out if r.get("cat")),
         "uncertain": sum(1 for r in out if r["uncertain"]),
         "label_collisions": len(label_collisions),
         "largest_label_collision": sorted(
