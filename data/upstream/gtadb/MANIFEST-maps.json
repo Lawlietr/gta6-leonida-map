@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/rolux/gtadb.org",
+  "path": "maps/maps.js",
+  "upstream_commit": "7c64dae0f7ca1a7487b4ef0655b0efafbc2b98c1",
+  "upstream_commit_date": "2026-12-05T08:41:22Z",
+  "fetched_at": "2026-12-06T04:00:00Z",
+  "bytes": 58385,
+  "sha256": "3002d7e4a563f69b3984f71b31ad202af799b32458bc18a1021f8c27c00be769",
+  "license": "CC BY 4.0 (see LICENSE-DATA in upstream repo)",
+  "attribution": [
+    "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org"
+  ],
+  "note": "gtadb 官方前端的地圖渲染腳本。本專案用它收斂 tile 座標公式（doc/crs-and-tiles.md 三、五）。fetch 時 main 已前進到 7c64dae，與 landmarks.json 的快照 commit（ab8ea60）不同版。已核對：本版 maps.js 的 day tileSetRanges 七層層計數（12／30／99／374／1,496／5,829／23,182）與 ab8ea60 的 repo 實際檔案樹逐層一致（2026-12-06 經 GitHub API）。"
+}

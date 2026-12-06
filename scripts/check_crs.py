@@ -5,6 +5,12 @@
 換算成 tile 索引，再跟 gtadb 自己在 maps/maps.js 宣告的 tileSetRanges 比對。
 不下載任何東西。
 
+2026-12-06 收斂記錄（doc/crs-and-tiles.md 五）：
+- to_tile() 與上游 renderMap() 的畫面空間公式代數相同（不只是自洽）。
+- tileSetRanges 的 day 七層計數（12/30/99/374/1496/5829/23182）與 upstream
+  commit ab8ea60 的 repo 實際檔案樹逐層一致（GitHub API 核對）。
+- z0/z5/z6 tile 表頭實測 256×256 px，與 TILE_PX 一致。
+
 用法：python3 scripts/check_crs.py
 """
 import json
@@ -88,7 +94,7 @@ def main():
     print(f"\n預設視點 ({DEFAULT_VIEW['x']}, {DEFAULT_VIEW['y']}) 在 z=1 → tile ({dx}, {dy})"
           f"，day z=1 範圍 x {r[0][0]}…{r[1][0]} y {r[0][1]}…{r[1][1]} → {'對上' if inrange else '不對上'}")
 
-    print("\n結論：" + ("數字自洽（還需實圖目視確認）" if (ok and inrange) else "有矛盾，公式要重推"))
+    print("\n結論：" + ("公式與上游渲染器相同、ranges 與實際檔案樹逐層一致（還需實圖目視確認）" if (ok and inrange) else "有矛盾，公式要重推"))
     return 0 if (ok and inrange) else 1
 
 

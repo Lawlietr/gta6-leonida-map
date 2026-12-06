@@ -12,5 +12,5 @@
     "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org",
     "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org"
   ],
-  "note": "上游建議用 git 取。本專案只需 landmarks.json，改用 raw 取一次并記 SHA；避免把 4 GB tile 全包拄下來。相應的區間用 git sparse-checkout 時，把 upstream_commit 改為 checkout 的 SHA。"
+  "note": "上游建議用 git 取。本專案只需 landmarks.json，改用 raw 取一次並記 SHA；避免把 4 GB 的 tile 全包下來。相應的區間用 git sparse-checkout 時，把 upstream_commit 改為 checkout 的 SHA。渲染腳本 maps.js 另見 MANIFEST-maps.json。"
 }
