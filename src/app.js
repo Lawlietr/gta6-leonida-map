@@ -23,8 +23,15 @@ function effectiveTheme() {
 }
 function applyTheme() {
   document.documentElement.dataset.theme = effectiveTheme();
-  for (const b of document.querySelectorAll("#theme-ctl button")) {
+  for (const b of document.querySelectorAll("#theme-drop button")) {
     b.classList.toggle("on", b.dataset.theme === themePref);
+  }
+  // icon 跟 themePref：跟隨系統＝半日半月、日＝太陽、夜＝月亮
+  const tb = document.getElementById("theme-btn");
+  if (tb) {
+    tb.classList.toggle("eff-auto", themePref === "auto");
+    tb.classList.toggle("eff-light", themePref === "light");
+    tb.classList.toggle("eff-dark", themePref === "dark");
   }
 }
 function setTheme(t) {
@@ -614,11 +621,9 @@ function applyMarkerVisibility() {
   clusterLayer.setVisible(markersVisible && clusterEnabled);
   rawNamedLayer.setVisible(markersVisible && !clusterEnabled);
   unnamedLayer.setVisible(markersVisible && unnamedEnabled);
-  document.querySelectorAll("#marker-drop button[data-mv]").forEach((b) =>
+  document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
     b.classList.toggle("on", b.dataset.mv === (markersVisible ? "show" : "hide"))
   );
-  // icon 按鈕：隱藏＝眼加斜線
-  document.getElementById("marker-btn").classList.toggle("off", !markersVisible);
 }
 document.querySelectorAll("#marker-drop button[data-mv]").forEach((b) =>
   b.addEventListener("click", () => {
@@ -626,28 +631,29 @@ document.querySelectorAll("#marker-drop button[data-mv]").forEach((b) =>
     applyMarkerVisibility();
   })
 );
-// 下拉開關：點按鈕Toggle、點外面／Esc 关（2026-12-06 使用者要求：icon 下拉）
-const markerBtn = document.getElementById("marker-btn");
-const markerDrop = document.getElementById("marker-drop");
-function closeMarkerDrop() {
-  markerDrop.hidden = true;
-  markerBtn.setAttribute("aria-expanded", "false");
+// 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
+// 點按鈕 toggle、點外面／Esc 收合
+const themeBtn = document.getElementById("theme-btn");
+const themeDrop = document.getElementById("theme-drop");
+function closeThemeDrop() {
+  themeDrop.hidden = true;
+  themeBtn.setAttribute("aria-expanded", "false");
 }
-markerBtn.addEventListener("click", (e) => {
+themeBtn.addEventListener("click", (e) => {
   e.stopPropagation();
-  markerDrop.hidden = !markerDrop.hidden;
-  markerBtn.setAttribute("aria-expanded", String(!markerDrop.hidden));
+  themeDrop.hidden = !themeDrop.hidden;
+  themeBtn.setAttribute("aria-expanded", String(!themeDrop.hidden));
 });
 document.addEventListener("click", (e) => {
-  if (!markerDrop.hidden && !markerDrop.contains(e.target)) closeMarkerDrop();
+  if (!themeDrop.hidden && !themeDrop.contains(e.target)) closeThemeDrop();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeMarkerDrop();
+  if (e.key === "Escape") closeThemeDrop();
 });
+document.querySelectorAll("#theme-drop button").forEach((b) =>
+  b.addEventListener("click", () => setTheme(b.dataset.theme))
+);
 applyMarkerVisibility();
-document.querySelectorAll("#theme-ctl button").forEach((b) => {
-  b.addEventListener("click", () => setTheme(b.dataset.theme));
-});
 document.getElementById("cb-cluster").addEventListener("change", (e) => {
   clusterEnabled = e.target.checked;
   applyMarkerVisibility();

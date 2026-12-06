@@ -157,34 +157,35 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
 }
 .reg-exp button:hover, .share-btn:hover { filter: brightness(1.1); color: #fff; }
 
-/* 側欄頭：brand＋marker icon 下拉（2026-12-06 使用者要求：與日夜切換分开） */
+/* 側欄頭：brand＋右上角 icon 下拉（2026-12-06 使用者裁定：icon＝日夜切換） */
 #side-head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
   border-bottom: 1px solid var(--border);
 }
 #brand { padding: 2px 0 8px; flex: 1; min-width: 0; }
-#brand .rule { margin-bottom: 0; }
-#marker-menu { position: relative; flex: none; padding-top: 2px; }
-#marker-btn {
+#theme-menu { position: relative; flex: none; padding-top: 2px; }
+.icon-btn {
   width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--border-strong); border-radius: 6px;
   background: var(--panel); color: var(--fg); cursor: pointer;
 }
-#marker-btn:hover { background: var(--hover); }
-#marker-btn .ic-eye-off { display: none; }
-#marker-btn.off .ic-eye { display: none; }
-#marker-btn.off .ic-eye-off { display: inline; }
-#marker-drop {
+.icon-btn:hover { background: var(--hover); }
+.icon-btn .ic-sun, .icon-btn .ic-moon, .icon-btn .ic-auto { display: none; }
+.icon-btn.eff-auto .ic-auto { display: inline; }
+.icon-btn.eff-light .ic-sun { display: inline; }
+.icon-btn.eff-dark .ic-moon { display: inline; }
+.drop {
   position: absolute; right: 0; top: 34px; z-index: 60; min-width: 170px;
   display: flex; flex-direction: column; gap: 2px; padding: 4px;
   background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
-#marker-drop button {
+.drop[hidden] { display: none; } /* author 的 display:flex 會蓋掉 hidden 屬性，要明確補 */
+.drop button {
   text-align: left; font-size: 13px; padding: 6px 8px; border: none; border-radius: 6px;
   background: transparent; color: var(--fg); cursor: pointer;
 }
-#marker-drop button:hover { background: var(--hover); }
-#marker-drop button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); }
-#marker-drop hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
-#marker-drop label { font-size: 13px; padding: 4px 8px; cursor: pointer; }
+.drop button:hover { background: var(--hover); }
+.drop button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); }
+.drop hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+.drop label { font-size: 13px; padding: 4px 8px; cursor: pointer; }
