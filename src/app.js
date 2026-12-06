@@ -614,16 +614,36 @@ function applyMarkerVisibility() {
   clusterLayer.setVisible(markersVisible && clusterEnabled);
   rawNamedLayer.setVisible(markersVisible && !clusterEnabled);
   unnamedLayer.setVisible(markersVisible && unnamedEnabled);
-  document.querySelectorAll("#marker-ctl button").forEach((b) =>
+  document.querySelectorAll("#marker-drop button[data-mv]").forEach((b) =>
     b.classList.toggle("on", b.dataset.mv === (markersVisible ? "show" : "hide"))
   );
+  // icon 按鈕：隱藏＝眼加斜線
+  document.getElementById("marker-btn").classList.toggle("off", !markersVisible);
 }
-document.querySelectorAll("#marker-ctl button").forEach((b) =>
+document.querySelectorAll("#marker-drop button[data-mv]").forEach((b) =>
   b.addEventListener("click", () => {
     markersVisible = b.dataset.mv === "show";
     applyMarkerVisibility();
   })
 );
+// 下拉開關：點按鈕Toggle、點外面／Esc 关（2026-12-06 使用者要求：icon 下拉）
+const markerBtn = document.getElementById("marker-btn");
+const markerDrop = document.getElementById("marker-drop");
+function closeMarkerDrop() {
+  markerDrop.hidden = true;
+  markerBtn.setAttribute("aria-expanded", "false");
+}
+markerBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  markerDrop.hidden = !markerDrop.hidden;
+  markerBtn.setAttribute("aria-expanded", String(!markerDrop.hidden));
+});
+document.addEventListener("click", (e) => {
+  if (!markerDrop.hidden && !markerDrop.contains(e.target)) closeMarkerDrop();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMarkerDrop();
+});
 applyMarkerVisibility();
 document.querySelectorAll("#theme-ctl button").forEach((b) => {
   b.addEventListener("click", () => setTheme(b.dataset.theme));
