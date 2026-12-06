@@ -18,6 +18,12 @@
     <label class="toggle"><input type="checkbox" id="cb-cluster"> 群聚泡泡（關＝顯示全部單點）</label>
     <label class="toggle"><input type="checkbox" id="cb-unnamed"> 顯示未命名點</label>
     <span id="regcount" class="hint"></span>
+    <div class="reg-exp">
+      <button id="btn-export">匯出登記代碼</button>
+      <textarea id="exp-out" readonly placeholder="按左鍵產生代碼（自動複製）"></textarea>
+      <textarea id="imp-in" placeholder="貼上代碼後按匯入"></textarea>
+      <button id="btn-import">匯入</button>
+    </div>
     <div id="info">點一個地標看卡片</div>
   </aside>
   <div id="map"></div>

@@ -249,6 +249,65 @@ function refreshRegUI() {
   clusterSource.refresh();
 }
 
+// ---- 匯出／匯入（階段 3 stage 2、3）----
+// 代碼＝base64(JSON 快照)；checksum＝djb2（防手誤，非cryptographic）。
+// 跨瀏覽器恢復：另一臺機器／另一份瀏覽器貼上代碼＝完全還原。
+function djb2(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return h.toString(16);
+}
+function encodeCode(obj) {
+  // btoa 吃 latin1；先 encodeURIComponent 再逐字轉 byte（unescape 雖 deprecated 但各環境一致）
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+}
+function decodeCode(code) {
+  return JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+}
+document.getElementById("btn-export").addEventListener("click", () => {
+  const snap = {
+    v: 1,
+    exportedAt: new Date().toISOString(),
+    records,
+  };
+  snap.checksum = djb2(JSON.stringify(snap.records));
+  const code = encodeCode(snap);
+  document.getElementById("exp-out").value = code;
+  if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+});
+document.getElementById("btn-import").addEventListener("click", () => {
+  const inp = document.getElementById("imp-in");
+  let snap;
+  try {
+    snap = decodeCode(inp.value);
+  } catch {
+    alert("匯入失敗：代碼格式不對（要base64快照）");
+    return;
+  }
+  if (!snap || !snap.records || snap.v !== 1) {
+    alert("匯入失敗：不是本站的登記快照");
+    return;
+  }
+  if (djb2(JSON.stringify(snap.records)) !== snap.checksum) {
+    alert("匯入失敗：checksum 不符（代碼被截斷或改過）");
+    return;
+  }
+  // 彙整而非覆蓋：同 id 取 updatedAt 較新者
+  let merged = 0;
+  for (const [id, r] of Object.entries(snap.records)) {
+    const cur = records[id];
+    if (!cur || (r.updatedAt || 0) > (cur.updatedAt || 0)) {
+      records[id] = r;
+      merged++;
+    }
+  }
+  localStorage.setItem(STORE_KEY, JSON.stringify(records));
+  refreshRegUI();
+  // 重開當前卡（核對狀態可能變）
+  if (selected) showInfo(selected.get("p"));
+  alert(`匯入完成：彙整 ${merged} 筆`);
+});
+
 function select(f) {
   if (selected) selected.setStyle(null);
   selected = f;
