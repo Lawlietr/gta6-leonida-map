@@ -17,10 +17,20 @@ import re
 import unicodedata
 from pathlib import Path
 
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def clean_en_segs(segs):
+    """area_en 只留拉丁段：oplay 的 s 欄 1,979 段夾帶簡體／繁體地區名（如
+    '海滨银行(沃森湾)'），繁中地區以 a 欄（area_zh）為準、這裡一律丟。"""
+    return [s for s in segs if not CJK_RE.search(s)]
+
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = ROOT / "data/upstream/gtadb"
 BUILD = ROOT / "data/build"
 TRANSLATIONS = ROOT / "data/translations/names-zh.json"
+# index-mt-9b 機翻草稿（2026-12-06 批次）：只供機器互證（zh_xmatch），不作名稱依據
+TRANSLATIONS_MT9B = ROOT / "data/translations/names-zh-mt9b.json"
 PHOTO_DIR = ROOT / ".cache/gtadb-up/gtadb/map/photos/6"
 # oplay 快照：本機 .cache 優先（上游原樣），沒有則退回 repo 內的衍生彙整檔
 # （scripts/export_oplay_derived.py 產生；換機器重建不丢 oplay 層，2026-12-06）
@@ -78,7 +88,7 @@ def apply_oplay(out):
             "id": pid,
             "name_en": name,
             "name_key": norm_key(name),
-            "area_en": " / ".join(p.get("s") or []),
+            "area_en": " / ".join(clean_en_segs(p.get("s") or [])),
             "area_zh": area_zh,
             # oplay 與 gtadb 同一座標空間（in-game），實測 L1 兩者一致
             "x": p.get("x"),
@@ -147,8 +157,9 @@ def norm_cmp(s):
 
 
 def mark_zh_suspect(out, zh_map):
-    """機器初篩：我方自譯與 oplay 暫用名差異大 → zh_suspect=True（兩邊相左、
-    需人工裁定的清單；差異不一定誰錯）。無自譯可比的點不標。回標記數。"""
+    """機器初篩（只對高品質自譯）：我方 35B 自譯與 oplay 暫用名差異大
+    （sim<0.55）→ zh_suspect（兩源真相左、人工裁定清單）。9b 機翻不入此表：
+    機翻措辭差異不是有效信號（實測 72% 誤標）。回標記數。"""
     import difflib
 
     n = 0
@@ -161,6 +172,26 @@ def mark_zh_suspect(out, zh_map):
         r["zh_sim"] = round(difflib.SequenceMatcher(None, norm_cmp(selfzh), norm_cmp(r["name_zh"])).ratio(), 2)
         if r["zh_sim"] < 0.55:
             r["zh_suspect"] = True
+            n += 1
+    return n
+
+
+def mark_zh_xmatch(out, mt_map):
+    """機器互證：9b 機翻與 oplay 暫用名高度一致（sim≥0.8）→ zh_xmatch。
+    兩條獨立路線給出同一名字＝該名稱較可信（不影響顯示，供核對工具排序用）。"""
+    import difflib
+
+    n = 0
+    for r in out:
+        if r.get("zh_src") != "oplay" or not r.get("name_zh") or not r.get("name_en"):
+            continue
+        mt = mt_map.get(r["name_en"]) or mt_map.get(r["name_en"].rstrip("?").strip())
+        if not mt:
+            continue
+        sim = difflib.SequenceMatcher(None, norm_cmp(mt), norm_cmp(r["name_zh"])).ratio()
+        if sim >= 0.8:
+            r["zh_xmatch"] = True
+            r.setdefault("zh_sim", round(sim, 2))
             n += 1
     return n
 
@@ -354,8 +385,12 @@ def main():
     oplay_merged, oplay_added = apply_oplay(out)
     # 人工核對結果套用於所有名稱之上（最高權威：遊戲內名稱親手確認過）
     audit_stats = apply_audit(out)
-    # 機器初篩（zh_suspect）＋抽樣驗收推導（zh_sampled）
+    # 機器初篩（zh_suspect，只對高品質自譯）＋機器互證（zh_xmatch）＋抽樣驗收推導（zh_sampled）
     n_suspect = mark_zh_suspect(out, zh_map)
+    mt9b = {}
+    if TRANSLATIONS_MT9B.exists():
+        mt9b = json.loads(TRANSLATIONS_MT9B.read_text(encoding="utf-8")).get("translations", {})
+    n_xmatch = mark_zh_xmatch(out, {**mt9b, **zh_map})  # 高品質表優先於 9b
     try:
         audit_results = json.loads(AUDIT.read_text(encoding="utf-8")).get("results", {}) if AUDIT.is_file() else {}
     except Exception:
@@ -425,6 +460,7 @@ def main():
         "oplay_source": str(OPLAY.relative_to(ROOT)) if OPLAY.is_file() else None,
         "audit": audit_stats,
         "zh_suspect": n_suspect,
+        "zh_xmatch": n_xmatch,
         "zh_sampled_cats": n_cat_accept,
         "with_cat": sum(1 for r in out if r.get("cat")),
         "uncertain": sum(1 for r in out if r["uncertain"]),

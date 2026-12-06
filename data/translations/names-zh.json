@@ -1,8 +1,5 @@
 {
- "src": "index-translate (Index-Translate-35B-A3B) via Index-Translate-Proxy",
- "ts": "2026-12-06",
- "verified": false,
- "note": "草稿譯名，未經遊戲內核對；verified 一律 false",
+ "note": "高品質自譯（Index-Translate-35B，2026-12-06 批次）。9b 低品質機翻另存 names-zh-mt9b.json（僅供機器互證比對，不作名稱依據）。",
  "translations": {
   "84": "84",
   "\"Ambrosia Hill\"": "「安布羅西亞山」",

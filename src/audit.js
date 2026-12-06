@@ -181,7 +181,8 @@ function rowHtml(p) {
     : p.zh_sampled
       ? '<span class="ab ab-todo" title="所屬分類已抽樣通過">抽樣通過</span>'
       : '<span class="ab ab-todo">待核對</span>' +
-        (p.zh_suspect ? '<span class="ab ab-no" title="我方自譯與暫用名差異大（不一定誰錯）">⚠ 機器疑點' + (p.zh_sim != null ? " " + p.zh_sim : "") + "</span>" : "");
+        (p.zh_suspect ? '<span class="ab ab-no" title="高品質自譯與暫用名差異大（不一定誰錯）">⚠ 機器疑點' + (p.zh_sim != null ? " " + p.zh_sim : "") + "</span>" : "") +
+        (p.zh_xmatch ? '<span class="ab ab-ok" title="機翻與暫用名高度一致：兩條獨立路線同名字，較可信">機互證' + (p.zh_sim != null ? " " + p.zh_sim : "") + "</span>" : "");
   const src = p.zh_src === "oplay" ? "暫用譯名" : p.zh_src === "self" ? "自建譯" : p.zh_src || "";
   const tags = (p.tags || []).slice(0, 6).map((t) => TAGS_ZH[t] || t).join("、");
   return (
