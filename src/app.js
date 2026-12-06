@@ -93,7 +93,12 @@ let selected = null;
 
 const pointSource = new ol.source.Vector();
 const unnamedSource = new ol.source.Vector();
-const clusterSource = new ol.source.Cluster({ distance: 30, source: pointSource });
+// 群聚距離隨縮放分級（2026-12-06 裁示：預設少標記、zoom in 慢慢全顯）：
+// 低縮放大半徑压泡泡數、zoom in 減半徑讓泡泡散開成單點；z5（tile 上限、街區尺度）
+// 小半徑＝看到獨立圖示。tile 只到 z5：z6 上游 23,182 檔放不下 Pages（doc/crs-and-tiles.md 六）。
+const CLUSTER_DIST = (z) => (z <= 2 ? 60 : z === 3 ? 90 : z === 4 ? 60 : 30);
+let clusterDist = CLUSTER_DIST(0);
+let clusterSource = new ol.source.Cluster({ distance: clusterDist, source: pointSource });
 
 const circleStyle = (color, radius) =>
   new ol.style.Style({
@@ -242,7 +247,9 @@ const rawNamedLayer = new ol.layer.Vector({
   style: (feat) => pointStyle(feat.get("p")),
   visible: false,
 });
-const clusterVisible = false; // 預設：不顯示群聚
+// 預設開群聚（2026-12-06 使用者裁示：預設全繪 11.5k 圖示太卡；
+// 低縮放＝少數泡泡、zoom in 泡泡逐步散開＝慢慢全部顯示，同主流地圖站群聚 pin）
+const clusterVisible = true;
 clusterLayer.setVisible(clusterVisible);
 rawNamedLayer.setVisible(!clusterVisible);
 const unnamedLayer = new ol.layer.Vector({
@@ -259,7 +266,7 @@ const map = new ol.Map({
     center: [0, 0],
     zoom: 1,
     minZoom: 0,
-    maxZoom: 5,
+    maxZoom: 6, // tile 有到 z6（day 層 4,004 檔）
     resolutions: RESOLUTIONS,
   }),
 });
@@ -557,7 +564,7 @@ map.on("singleclick", (evt) => {
           for (const f of members) {
             ol.extent.extendCoordinate(ext, f.getGeometry().getCoordinates());
           }
-          map.getView().fit(ext, { padding: [60, 60, 60, 60], maxZoom: 5 });
+          map.getView().fit(ext, { padding: [60, 60, 60, 60], maxZoom: 6 });
           return true;
         }
         const p1 = members[0].get("p");
@@ -612,10 +619,22 @@ document.getElementById("cb-unnamed").addEventListener("change", (e) => {
   applyMarkerVisibility();
 });
 
+// 縮放換檔時重建群聚 source（距離分級見 CLUSTER_DIST）
+map.on("moveend", () => {
+  const d = CLUSTER_DIST(Math.round(map.getView().getZoom()));
+  if (d !== clusterDist) {
+    clusterDist = d;
+    const old = clusterLayer.getSource();
+    clusterSource = new ol.source.Cluster({ distance: d, source: pointSource });
+    clusterLayer.setSource(clusterSource);
+    if (old && old !== clusterSource) old.dispose();
+  }
+});
+
 // ---- 顯示全部／隱藏全部地圖標記（2026-12-06 需求）----
 // 與登記核對無關：這裡只控制圖層可見性，不動 records。
 let markersVisible = true;
-let clusterEnabled = false;
+let clusterEnabled = true; // 預設群聚；Checkbox 可关（关＝全繪、低縮放會卡）
 let unnamedEnabled = false;
 function applyMarkerVisibility() {
   clusterLayer.setVisible(markersVisible && clusterEnabled);
