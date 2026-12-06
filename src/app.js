@@ -325,9 +325,11 @@ function showInfo(p) {
       ? ""
       : p.zh_mismatch
         ? "⚠ 名稱與遊戲內不符（待重譯）"
-        : p.zh_src === "oplay"
-          ? "⚠ 名稱未核對（暫用譯名）"
-          : "";
+        : p.zh_suspect
+          ? "⚠ 名稱待複核（兩處來源不一致）"
+          : p.zh_src === "oplay" && !p.zh_sampled
+            ? "⚠ 名稱未核對（暫用譯名）"
+            : "";
   fields.textContent =
     `${p.id}　${p.name_zh ? p.name_zh : "（無繁中譯名）"}${zhNote ? "　" + zhNote : ""}\n` +
     `${p.label_en || "（未命名）"}\n` +

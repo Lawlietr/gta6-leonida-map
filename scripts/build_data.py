@@ -138,6 +138,55 @@ def apply_audit(out):
     return stats
 
 
+def norm_cmp(s):
+    """比對用正規化：NFKC、去空白標點、只留英數與漢字。"""
+    import unicodedata
+
+    s = unicodedata.normalize("NFKC", s or "")
+    return "".join(ch for ch in s.lower() if ch.isalnum() or "一" <= ch <= "龥")
+
+
+def mark_zh_suspect(out, zh_map):
+    """機器初篩：我方自譯與 oplay 暫用名差異大 → zh_suspect=True（兩邊相左、
+    需人工裁定的清單；差異不一定誰錯）。無自譯可比的點不標。回標記數。"""
+    import difflib
+
+    n = 0
+    for r in out:
+        if r.get("zh_src") != "oplay" or not r.get("name_zh") or not r.get("name_en"):
+            continue
+        selfzh = zh_map.get(r["name_en"]) or zh_map.get(r["name_en"].rstrip("?").strip())
+        if not selfzh:
+            continue
+        r["zh_sim"] = round(difflib.SequenceMatcher(None, norm_cmp(selfzh), norm_cmp(r["name_zh"])).ratio(), 2)
+        if r["zh_sim"] < 0.55:
+            r["zh_suspect"] = True
+            n += 1
+    return n
+
+
+def apply_cat_accept(out, audit_results, min_n=10, min_match=0.95):
+    """抽樣驗收推導：某分類的 audit 記錄 ≥min_n 筆且 match 率 ≥min_match
+    → 該類其餘 oplay 名標 zh_sampled（視同抽樣通過，卡片不再逐筆標未核對）。
+    mismatch（改名或空白）計入失敗率。回通過分類數。"""
+    by_cat = {}
+    for r in out:
+        if r.get("zh_src") == "oplay" and r.get("name_zh") and r.get("cat"):
+            by_cat.setdefault(r["cat"], []).append(r)
+    passed = []
+    for cat, recs in by_cat.items():
+        judged = [r for r in recs if r["id"] in audit_results]
+        if len(judged) < min_n:
+            continue
+        good = sum(1 for r in judged if audit_results[r["id"]].get("v") == "match")
+        if good / len(judged) >= min_match:
+            passed.append(cat)
+            for r in recs:
+                if r["id"] not in audit_results:
+                    r["zh_sampled"] = True
+    return len(passed)
+
+
 def scan_photos():
     """掃 .cache 照片目錄決 photo_ig／photo_rl；目錄不存在則全 False。
 
@@ -305,6 +354,13 @@ def main():
     oplay_merged, oplay_added = apply_oplay(out)
     # 人工核對結果套用於所有名稱之上（最高權威：遊戲內名稱親手確認過）
     audit_stats = apply_audit(out)
+    # 機器初篩（zh_suspect）＋抽樣驗收推導（zh_sampled）
+    n_suspect = mark_zh_suspect(out, zh_map)
+    try:
+        audit_results = json.loads(AUDIT.read_text(encoding="utf-8")).get("results", {}) if AUDIT.is_file() else {}
+    except Exception:
+        audit_results = {}
+    n_cat_accept = apply_cat_accept(out, audit_results)
     out.sort(key=lambda r: r["id"])
 
     BUILD.mkdir(parents=True, exist_ok=True)
@@ -368,6 +424,8 @@ def main():
         "oplay_added": oplay_added,
         "oplay_source": str(OPLAY.relative_to(ROOT)) if OPLAY.is_file() else None,
         "audit": audit_stats,
+        "zh_suspect": n_suspect,
+        "zh_sampled_cats": n_cat_accept,
         "with_cat": sum(1 for r in out if r.get("cat")),
         "uncertain": sum(1 for r in out if r["uncertain"]),
         "label_collisions": len(label_collisions),

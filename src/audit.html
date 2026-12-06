@@ -25,8 +25,15 @@
     <button data-st="todo">待核對</button>
     <button data-st="done">已核對</button>
     <button data-st="mismatch">不一致</button>
+    <button data-st="suspect">⚠機器疑點</button>
     <button data-st="all">全部</button>
   </div>
+  <div class="seg" id="a-mode" role="group" aria-label="清單模式">
+    <button data-mode="all">全部清單</button>
+    <button data-mode="sample">抽樣每類</button>
+  </div>
+  <input id="a-samplename" type="number" min="1" value="10" title="每分類抽幾筆" style="width:58px">
+  <input id="a-seed" type="number" value="20261206" title="隨機 seed（同 seed 兩臺機器抽同一批）" style="width:110px">
   <div class="seg" id="a-scope" role="group" aria-label="名稱來源">
     <button data-scope="oplay">暫用 oplay 譯名</button>
     <button data-scope="all">全部名稱</button>

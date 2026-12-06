@@ -66,11 +66,57 @@ const $ = (sel) => document.querySelector(sel);
 
 // ---- 過濾狀態 ----
 let q = "";
-let statusF = "todo"; // todo|done|mismatch|all
+let statusF = "todo"; // todo|done|mismatch|suspect|all
 let scopeF = "oplay"; // oplay|all（名稱來源範圍）
+let modeF = "all"; // all=全部清單；sample=每分類抽 N（seed 隨機、兩臺可重現）
+let sampleN = 10;
+let seed = 20261206;
 let catsOn = new Set(); // 分類多選
 let page = 0;
 const PAGE_N = 50;
+
+// seed 隨機（mulberry32）：同一 seed 兩臺機器抽到同一批，匯入匯入代碼可湊齊每類 N 筆
+function mulberry32(a) {
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// 抽樣集：scope 內每分類用同 seed 洗牌取前 N；結果確定性（seed 相同→同批）
+function sampleSet() {
+  const groups = {};
+  for (const p of places.filter(passScope)) {
+    const k = L.catOf(p) || "(無分類)";
+    (groups[k] = groups[k] || []).push(p);
+  }
+  const ids = new Set();
+  for (const [k, arr] of Object.entries(groups)) {
+    const rnd = mulberry32(seed + hashStr(k));
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    for (const p of a.slice(0, sampleN)) ids.add(p.id);
+  }
+  return ids;
+}
+function hashStr(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
+  return h;
+}
+let sampleIds = null; // modeF=sample 時有效
+
+function passScope(p) {
+  if (p.unnamed || p.name_zh == null) return false;
+  if (scopeF === "oplay" && p.zh_src !== "oplay") return false;
+  return true;
+}
 
 function catCounts(list) {
   const c = {};
@@ -82,9 +128,9 @@ function catCounts(list) {
 }
 
 function passBase(p) {
-  // _scope／search 不含 status（進度與 chips 計數用 base 集）
-  if (p.unnamed || p.name_zh == null) return false;
-  if (scopeF === "oplay" && p.zh_src !== "oplay") return false;
+  // scope／search／sample 不含 status（進度與 chips 計數用 base 集）
+  if (!passScope(p)) return false;
+  if (sampleIds && !sampleIds.has(p.id)) return false;
   if (catsOn.size && !catsOn.has(L.catOf(p) || "(無分類)")) return false;
   if (q) {
     const hay = [p.name_zh, p.name_en, p.id, p.area_zh, p.area_en].join(" ").toLowerCase();
@@ -96,9 +142,10 @@ function passBase(p) {
 function passStatus(p) {
   if (statusF === "all") return true;
   const a = audit[p.id];
-  if (statusF === "todo") return !a;
+  if (statusF === "todo") return !a && !p.zh_sampled;
   if (statusF === "done") return a && a.v === "match";
   if (statusF === "mismatch") return a && a.v === "mismatch";
+  if (statusF === "suspect") return p.zh_suspect && !a;
   return true;
 }
 
@@ -129,7 +176,10 @@ function rowHtml(p) {
     ? a.v === "match"
       ? '<span class="ab ab-ok">✓ 已核對</span>'
       : '<span class="ab ab-no">✗ 不一致' + (a.n ? "→" + esc(a.n) : "（待重譯）") + "</span>"
-    : '<span class="ab ab-todo">待核對</span>';
+    : p.zh_sampled
+      ? '<span class="ab ab-todo" title="所屬分類已抽樣通過">抽樣通過</span>'
+      : '<span class="ab ab-todo">待核對</span>' +
+        (p.zh_suspect ? '<span class="ab ab-no" title="我方自譯與暫用名差異大（不一定誰錯）">⚠ 機器疑點' + (p.zh_sim != null ? " " + p.zh_sim : "") + "</span>" : "");
   const src = p.zh_src === "oplay" ? "暫用譯名" : p.zh_src === "self" ? "自建譯" : p.zh_src || "";
   const tags = (p.tags || []).slice(0, 6).map((t) => TAGS_ZH[t] || t).join("、");
   return (
@@ -161,12 +211,31 @@ function rowHtml(p) {
 }
 
 function render() {
+  if (modeF === "sample") sampleIds = sampleSet();
+  else sampleIds = null;
   // 進度（scope 全域）
-  const scopeList = places.filter((p) => !p.unnamed && p.name_zh != null && (scopeF === "oplay" ? p.zh_src === "oplay" : true));
+  const scopeList = places.filter(passScope);
   const done = scopeList.filter((p) => audit[p.id] && audit[p.id].v === "match").length;
   const mis = scopeList.filter((p) => audit[p.id] && audit[p.id].v === "mismatch").length;
+  const sampled = scopeList.filter((p) => p.zh_sampled).length;
+  // 抽樣預覽：每分類 judged／接受門檻（≥10 筆且 ≥95% match，同 build_data.apply_cat_accept）
+  let catLine = "";
+  if (modeF === "sample") {
+    const byCat = {};
+    for (const p of scopeList) {
+      const k = L.catOf(p) || "(無分類)";
+      const g = (byCat[k] = byCat[k] || { n: 0, good: 0 });
+      const a = audit[p.id];
+      if (a) {
+        g.n++;
+        if (a.v === "match") g.good++;
+      }
+    }
+    const acc = Object.values(byCat).filter((g) => g.n >= 10 && g.good / g.n >= 0.95).length;
+    catLine = `｜抽樣 ${scopeList.filter((p) => sampleIds.has(p.id)).length} 筆·類別接受 ${acc}／${Object.keys(byCat).length}`;
+  }
   $("#a-progress").textContent =
-    `核對 ${done}＋不一致 ${mis}／${scopeList.length} 筆（剩 ${scopeList.length - done - mis} 待核對）`;
+    `已核對 ${done}＋不一致 ${mis}·抽樣通過 ${sampled}／${scopeList.length} 筆${catLine}`;
 
   // 分類 chips（scope 內計數）
   const cnt = catCounts(scopeList);
@@ -231,6 +300,29 @@ $("#a-list").addEventListener("keydown", (e) => {
 
 $("#a-search").addEventListener("input", () => {
   q = $("#a-search").value.trim().toLowerCase();
+  page = 0;
+  render();
+});
+$("#a-mode").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-mode]");
+  if (!b) return;
+  modeF = b.dataset.mode;
+  page = 0;
+  for (const x of document.querySelectorAll("#a-mode button"))
+    x.classList.toggle("on", x.dataset.mode === modeF);
+  render();
+});
+$("#a-samplename").addEventListener("change", (e) => {
+  const v = parseInt(e.target.value, 10);
+  if (!isNaN(v) && v >= 1) sampleN = v;
+  e.target.value = sampleN;
+  page = 0;
+  render();
+});
+$("#a-seed").addEventListener("change", (e) => {
+  const v = parseInt(e.target.value, 10);
+  if (!isNaN(v)) seed = v;
+  e.target.value = seed;
   page = 0;
   render();
 });
@@ -330,6 +422,8 @@ Promise.all([
       x.classList.toggle("on", x.dataset.st === statusF);
     for (const x of document.querySelectorAll("#a-scope button"))
       x.classList.toggle("on", x.dataset.scope === scopeF);
+    for (const x of document.querySelectorAll("#a-mode button"))
+      x.classList.toggle("on", x.dataset.mode === modeF);
     render();
   })
   .catch((e) => {
