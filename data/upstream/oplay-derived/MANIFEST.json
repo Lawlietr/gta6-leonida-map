@@ -1,0 +1,21 @@
+{
+ "kind": "oplay-derived",
+ "v": 1,
+ "exported": "2026-12-06T10:08:54.532549+00:00",
+ "source_url": "https://oplay.cc/gta6/map",
+ "fetched": "2026-12-06（單執行緒、檔間 sleep 2s，見 .cache/oplay/FETCH-NOTES.md）",
+ "license_note": "上游無公開資料授權。依 2026-12-06 使用者裁定：座標／分類／遊戲內繁中短名稱可用（短名稱通常不受著作權保護；名稱须经 audit.html 抽查核对才算定稿）。此档是 build 实际使用的衍生栏位（非上游 raw snapshot）；snapshot 与 regions.json 只留 .cache、不 commit。",
+ "fields": {
+  "id": "点 id（与主站 ?p= 一致）",
+  "n": "英文名",
+  "x": "in-game X（gtadb 坐标空间）",
+  "y": "in-game Y",
+  "c": "分类 slug（build 经 CAT_OPLAY 映射）",
+  "t": "tags（# 前缀已去除）",
+  "z": "繁体中文名称（暂定对照值，未核对）",
+  "a": "地区繁中",
+  "s": "地区英文段（部分点没有）"
+ },
+ "count": 9990,
+ "sha256": "3dfbdcbb85ad440be0958bf3ca6fceab28ff9f17753247e2fe42dbb091398799"
+}

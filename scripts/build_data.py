@@ -22,7 +22,13 @@ UPSTREAM = ROOT / "data/upstream/gtadb"
 BUILD = ROOT / "data/build"
 TRANSLATIONS = ROOT / "data/translations/names-zh.json"
 PHOTO_DIR = ROOT / ".cache/gtadb-up/gtadb/map/photos/6"
-OPLAY = ROOT / ".cache/oplay/points.json"
+# oplay 快照：本機 .cache 優先（上游原樣），沒有則退回 repo 內的衍生彙整檔
+# （scripts/export_oplay_derived.py 產生；換機器重建不丢 oplay 層，2026-12-06）
+OPLAY_CANDIDATES = [
+    ROOT / ".cache/oplay/points.json",
+    ROOT / "data/upstream/oplay-derived/points.json",
+]
+OPLAY = next((p for p in OPLAY_CANDIDATES if p.is_file()), OPLAY_CANDIDATES[0])
 # 人工核對結果（audit.html 匯出 → scripts/audit_merge.py 併入；我們自己的記錄、入 repo）
 AUDIT = ROOT / "data/audit/results.json"
 
@@ -44,7 +50,9 @@ def apply_oplay(out):
     """
     if not OPLAY.is_file():
         return 0, 0
-    pts = json.loads(OPLAY.read_text(encoding="utf-8"))["points"]
+    raw = json.loads(OPLAY.read_text(encoding="utf-8"))
+    # 上游 raw snapshot 包一層 {"points": [...]}；衍生彙整檔直接是陣列
+    pts = raw["points"] if isinstance(raw, dict) else raw
     by_id = {r["id"]: r for r in out}
     merged = added = 0
     for p in pts:
@@ -358,6 +366,7 @@ def main():
         "name_zh_draft": with_zh,
         "oplay_merged": oplay_merged,
         "oplay_added": oplay_added,
+        "oplay_source": str(OPLAY.relative_to(ROOT)) if OPLAY.is_file() else None,
         "audit": audit_stats,
         "with_cat": sum(1 for r in out if r.get("cat")),
         "uncertain": sum(1 for r in out if r["uncertain"]),
