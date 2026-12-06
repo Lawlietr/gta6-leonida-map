@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTAVI-MAPS 座標核對頁（預覽）</title>
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<div id="hud">
+  <span id="hud-zoom">z=?</span>
+  <span id="hud-cursor">游標：—</span>
+  <span id="hud-tile">tile：—</span>
+</div>
+<div id="panel">
+  <input id="search" type="search" placeholder="搜尋英文名（例：Kalaga）" autocomplete="off">
+  <ul id="results"></ul>
+  <label><input type="checkbox" id="cb-markers" checked> 顯示地標</label>
+  <label><input type="checkbox" id="cb-grid"> tile 格線與編號</label>
+  <div id="info">點一個地標看資訊</div>
+</div>
+<canvas id="map"></canvas>
+<div id="tip" hidden></div>
+<footer>底圖與地標：GTA VI Landmarks Data / Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org">map.gtadb.org</a>。本頁僅供核對座標，非正式網站。</footer>
+<script src="preview.js"></script>
+</body>
+</html>

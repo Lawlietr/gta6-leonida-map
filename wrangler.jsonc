@@ -1,0 +1,10 @@
+// Cloudflare Workers（新版 Pages）靜態資產設定。
+// 部署目錄由 preview/build-deploy.sh 組出（.cache/deploy-preview/，gitignore）。
+// 注意：本 repo 的正式站（階段 5）會另建專案；這個是座標核對預覽站。
+{
+  "name": "gtavi-maps-preview",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./.cache/deploy-preview"
+  }
+}
