@@ -8,6 +8,39 @@ const CFG = window.GT_CONFIG;
 const TRANSP =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
+// ---- 日夜模式（階段 4）----
+// themePref：auto（跟隨系統）／light／dark；手動選定的值記在 localStorage。
+const THEME_KEY = "gtavi-maps-theme-v1";
+let themePref = "auto";
+try {
+  themePref = localStorage.getItem(THEME_KEY) || "auto";
+} catch {
+  themePref = "auto";
+}
+const darkMql = matchMedia("(prefers-color-scheme: dark)");
+function effectiveTheme() {
+  return themePref === "auto" ? (darkMql.matches ? "dark" : "light") : themePref;
+}
+function applyTheme() {
+  document.documentElement.dataset.theme = effectiveTheme();
+  for (const b of document.querySelectorAll("#theme-ctl button")) {
+    b.classList.toggle("on", b.dataset.theme === themePref);
+  }
+}
+function setTheme(t) {
+  themePref = t;
+  try {
+    localStorage.setItem(THEME_KEY, t);
+  } catch {
+    /* 存不了不中斷操作 */
+  }
+  applyTheme();
+}
+darkMql.addEventListener("change", () => {
+  if (themePref === "auto") applyTheme();
+});
+applyTheme();
+
 const EXTENT = [-16384, -16384, 16384, 16384];
 const RESOLUTIONS = [32, 16, 8, 4, 2, 1]; // z0…z5；一格 256px：z5 一格 256 m
 const GTADB = new ol.proj.Projection({ code: "GTADB", units: "m", extent: EXTENT });
@@ -266,11 +299,12 @@ function decodeCode(code) {
 }
 document.getElementById("btn-export").addEventListener("click", () => {
   const snap = {
-    v: 1,
+    v: 2,
     exportedAt: new Date().toISOString(),
     records,
+    settings: { theme: themePref },
   };
-  snap.checksum = djb2(JSON.stringify(snap.records));
+  snap.checksum = djb2(JSON.stringify({ records: snap.records, settings: snap.settings }));
   const code = encodeCode(snap);
   document.getElementById("exp-out").value = code;
   if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
@@ -284,11 +318,14 @@ document.getElementById("btn-import").addEventListener("click", () => {
     alert("匯入失敗：代碼格式不對（要base64快照）");
     return;
   }
-  if (!snap || !snap.records || snap.v !== 1) {
+  if (!snap || !snap.records || (snap.v !== 1 && snap.v !== 2)) {
     alert("匯入失敗：不是本站的登記快照");
     return;
   }
-  if (djb2(JSON.stringify(snap.records)) !== snap.checksum) {
+  // v1 的 checksum 只涵蓋 records；v2 涵蓋 records＋settings
+  const sumTarget =
+    snap.v === 2 ? JSON.stringify({ records: snap.records, settings: snap.settings }) : JSON.stringify(snap.records);
+  if (djb2(sumTarget) !== snap.checksum) {
     alert("匯入失敗：checksum 不符（代碼被截斷或改過）");
     return;
   }
@@ -320,6 +357,8 @@ document.getElementById("btn-import").addEventListener("click", () => {
     }
   }
   localStorage.setItem(STORE_KEY, JSON.stringify(records));
+  // 快照內的主題設置一併還原（v1 無 settings 則不動本地主題）
+  if (snap.v === 2 && snap.settings && snap.settings.theme) setTheme(snap.settings.theme);
   refreshRegUI();
   // 重開當前卡（核對狀態可能變）
   if (selected) showInfo(selected.get("p"));
@@ -393,6 +432,9 @@ function buildChips() {
 
 document.getElementById("cb-unnamed").addEventListener("change", (e) => {
   unnamedLayer.setVisible(e.target.checked);
+});
+document.querySelectorAll("#theme-ctl button").forEach((b) => {
+  b.addEventListener("click", () => setTheme(b.dataset.theme));
 });
 document.getElementById("cb-cluster").addEventListener("change", (e) => {
   clusterLayer.setVisible(e.target.checked);
