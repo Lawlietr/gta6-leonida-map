@@ -590,6 +590,10 @@ function buildChips() {
       if (selectedTags.has(t)) selectedTags.delete(t);
       else selectedTags.add(t);
       b.classList.toggle("on", selectedTags.has(t));
+      // 隱藏全部時點選分類＝要求看這些分類：master 自動回顯示，
+      // 過濾條件決定只顯這些（2026-12-06 使用者回饋）
+      if (selectedTags.size > 0) markersVisible = true;
+      applyMarkerVisibility();
       applyFilter();
     };
     tagchips.appendChild(b);
