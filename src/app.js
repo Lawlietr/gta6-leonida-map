@@ -49,7 +49,11 @@ darkMql.addEventListener("change", () => {
 applyTheme();
 
 const EXTENT = [-16384, -16384, 16384, 16384];
-const RESOLUTIONS = [32, 16, 8, 4, 2, 1]; // z0…z5；一格 256px：z5 一格 256 m
+// z0…z5 有真 tile；z6/z7/z8 是放大層（tile 不到，OpenLayers 用 z5 圖自動放大）。
+// 上游 day 有 z6（23,182 檔）但 z0…z6 共 31,022 超 Pages 25,000 檔上限 → 不收，
+// 用放大層換取「繼續放大、圖示散開」的體驗（見 doc/crs-and-tiles.md 二）。
+const TILE_RESOLUTIONS = [32, 16, 8, 4, 2, 1]; // z0…z5；一格 256px：z5 一格 256 m
+const RESOLUTIONS = [...TILE_RESOLUTIONS, 0.5, 0.25, 0.125]; // +z6/z7/z8（放大）
 const GTADB = new ol.proj.Projection({ code: "GTADB", units: "m", extent: EXTENT });
 ol.proj.addProjection(GTADB);
 
@@ -64,7 +68,7 @@ const tileGrid = new ol.tilegrid.TileGrid({
   projection: GTADB,
   extent: EXTENT,
   tileSize: 256,
-  resolutions: RESOLUTIONS,
+  resolutions: TILE_RESOLUTIONS, // tile 只到 z5；view 的 z6+ 由 OL 自動放大 z5 圖
 });
 
 const tileSource = new ol.source.XYZ({
@@ -124,23 +128,30 @@ const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, CAT_GLYPH, catOf, catIcon } =
   window.GT_LABELS;
 
 // 一個地點的基礎樣式：有分類＝圖示；無分類＝圓點。已核對加綠環。
-function pointStyle(p) {
+// z6–z8 是 z5 tile 的自動放大層：點距地圖線性變大，圖示也隨之放大（上限 2×），
+// 否則深放大時圖示相對地圖過小、且與主流地圖站體驗不一致。
+function iconScale(resolution) {
+  const extra = Math.max(0, Math.log2(32 / (resolution || 32)) - 5);
+  return Math.min(2, Math.pow(1.35, extra));
+}
+
+function pointStyle(p, scale = 1) {
   const v = !!(p && (p.verified || (records[p.id] && records[p.id].verified)));
   const cat = p && catOf(p);
   const styles = [];
-  if (v) styles.push(ringStyle("#2e7d32", 12, 2));
-  if (cat) styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: catIcon(cat), scale: 1 }) }));
-  else styles.push(circleStyle(v ? "#2e7d32" : "#cc2233", 4));
+  if (v) styles.push(ringStyle("#2e7d32", 12 * scale, 2));
+  if (cat) styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: catIcon(cat), scale }) }));
+  else styles.push(circleStyle(v ? "#2e7d32" : "#cc2233", 4 * scale));
   return styles;
 }
 
-const clusterStyle = (feat) => {
+const clusterStyle = (feat, resolution) => {
   // OL v9 的群聚特徵只有 "features" 屬性，沒有 "count"
   const members = feat.get("features");
   const n = members ? members.length : 1;
   if (n <= 1) {
     const p = members ? members[0].get("p") : feat.get("p");
-    return pointStyle(p); // 單點：跟單點圖層同一套樣式
+    return pointStyle(p, iconScale(resolution)); // 單點：跟單點圖層同一套樣式
   }
   const r = Math.min(22, 9 + Math.log2(n) * 2.5);
   return new ol.style.Style({
@@ -165,9 +176,9 @@ const rawNamedLayer = new ol.layer.Vector({
   // 关群聚时的图标上限（2026-12-06 裁示：取消勾选也不该卡死）：
   // 低缩放只绘优先级前 rawCap 个；zoom in 放宽上限、街区尺度全绘。
   // rank 排序见 load 处的 CAT_RANK。
-  style: (feat) => {
+  style: (feat, resolution) => {
     if (!clusterEnabled && feat.get("rank") >= rawCap) return null;
-    return pointStyle(feat.get("p"));
+    return pointStyle(feat.get("p"), iconScale(resolution));
   },
   visible: false,
 });
@@ -187,7 +198,7 @@ const unnamedLayer = new ol.layer.Vector({
 const selectedSource = new ol.source.Vector();
 const selectedLayer = new ol.layer.Vector({
   source: selectedSource,
-  style: (feat) => [ringStyle("#ffdd00", 13, 3), ...pointStyle(feat.get("p"))],
+  style: (feat, resolution) => [ringStyle("#ffdd00", 13 * iconScale(resolution), 3), ...pointStyle(feat.get("p"), iconScale(resolution))],
   zIndex: 10,
 });
 
@@ -199,10 +210,11 @@ const map = new ol.Map({
     center: [0, 0],
     zoom: 1,
     minZoom: 0,
-    maxZoom: 6, // tile 有到 z6（day 層 4,004 檔）
+    maxZoom: RESOLUTIONS.length - 1, // 8：z6–z8 為 z5 tile 的自動放大層
     resolutions: RESOLUTIONS,
   }),
 });
+window.__map = map; // 測試/除錯把手（正式站無害：僅供 console 與自動化檢查）
 
 function toFeature(p) {
   const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
