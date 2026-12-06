@@ -85,6 +85,16 @@ const clusterStyle = (feat) => {
 };
 
 const clusterLayer = new ol.layer.Vector({ source: clusterSource, style: clusterStyle });
+// 未分群的原點圖層：與 clusterLayer 讀同一個 pointSource，開關互斥。
+// 預設關群聚（使用者判定泡泡影響觀賞性、必要性未證）。
+const rawNamedLayer = new ol.layer.Vector({
+  source: pointSource,
+  style: circleStyle("#cc2233", 4),
+  visible: false,
+});
+const clusterVisible = false; // 預設：不顯示群聚
+clusterLayer.setVisible(clusterVisible);
+rawNamedLayer.setVisible(!clusterVisible);
 const unnamedLayer = new ol.layer.Vector({
   source: unnamedSource,
   style: circleStyle("#1e88e5", 3),
@@ -93,7 +103,7 @@ const unnamedLayer = new ol.layer.Vector({
 
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, unnamedLayer, clusterLayer],
+  layers: [tileLayer, unnamedLayer, rawNamedLayer, clusterLayer],
   view: new ol.View({
     projection: GTADB,
     center: [0, 0],
@@ -215,7 +225,7 @@ map.on("singleclick", (evt) => {
       }
       return false;
     },
-    { layerFilter: (l) => l === clusterLayer || l === unnamedLayer }
+    { layerFilter: (l) => l === clusterLayer || l === rawNamedLayer || l === unnamedLayer }
   );
 });
 
@@ -245,6 +255,10 @@ function buildChips() {
 
 document.getElementById("cb-unnamed").addEventListener("change", (e) => {
   unnamedLayer.setVisible(e.target.checked);
+});
+document.getElementById("cb-cluster").addEventListener("change", (e) => {
+  clusterLayer.setVisible(e.target.checked);
+  rawNamedLayer.setVisible(!e.target.checked);
 });
 
 // ---- 載入 ----
