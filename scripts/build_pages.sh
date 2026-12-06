@@ -1,0 +1,49 @@
+#!/bin/sh
+# 組出 Cloudflare Pages 部署目錄 dist/：
+#   index.html／app.js／style.css／config.js（生成、路徑改站內）／vendor／data／tiles／credits.html
+# 來源：src/（前端）、data/build/（正規化資料）、.cache/gtadb-up/（tile，gitignore、不入 repo）。
+# dist/ 已 gitignore；每次部署前重跑。
+set -e
+ROOT=$(git rev-parse --show-toplevel)
+OUT="$ROOT/dist"
+rm -rf "$OUT"
+mkdir -p "$OUT/vendor" "$OUT/data" "$OUT/tiles/day"
+
+# 版號：asset 引用帶 ?v=，避免瀏覽器快取舊 JS（preview 踩過）
+V=$(date +%Y%m%d%H%M%S)
+sed \
+  -e "s|href=\"style.css\"|href=\"style.css?v=$V\"|" \
+  -e "s|href=\"credits.html\"|href=\"credits.html?v=$V\"|" \
+  -e "s|src=\"config.js\"|src=\"config.js?v=$V\"|" \
+  -e "s|src=\"vendor/ol.js\"|src=\"vendor/ol.js?v=$V\"|" \
+  -e "s|src=\"app.js\"|src=\"app.js?v=$V\"|" \
+  "$ROOT/src/index.html" > "$OUT/index.html"
+cp "$ROOT/src/app.js" "$ROOT/src/style.css" "$OUT/"
+cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
+cp "$ROOT/src/credits.html" "$OUT/credits.html"
+# config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
+sed \
+  -e 's|../.cache/gtadb-up/gtadb/maps/tiles/6/day/|tiles/day/|' \
+  -e 's|{z}/{z},{y},{x}.jpg|{z}/{z}-{y}-{x}.jpg|' \
+  -e 's|../data/build/landmarks.json|data/landmarks.json|' \
+  "$ROOT/src/config.js" > "$OUT/config.js"
+cp "$ROOT/data/build/landmarks.json" "$OUT/data/landmarks.json"
+# tile 檔名上游用逗號（{z},{ty},{tx}.jpg）；Workers assets 會把逗號
+# percent-encode 成 307 redirect（每 tile 多一跳）。組包時改連字號。
+# .cache 裡的上游原件不動。
+python3 - "$ROOT" "$OUT" <<'PY'
+import os, shutil, sys
+root, out = sys.argv[1], sys.argv[2]
+src = os.path.join(root, ".cache/gtadb-up/gtadb/maps/tiles/6/day")
+dst = os.path.join(out, "tiles/day")
+n = 0
+for dirpath, _, files in os.walk(src):
+    rel = os.path.relpath(dirpath, src)
+    os.makedirs(os.path.join(dst, rel), exist_ok=True)
+    for fn in files:
+        shutil.copy2(os.path.join(dirpath, fn), os.path.join(dst, rel, fn.replace(",", "-")))
+        n += 1
+print(f"tiles renamed+copied: {n}")
+PY
+
+echo "files: $(find "$OUT" -type f | wc -l)  size: $(du -sh "$OUT" | cut -f1)"

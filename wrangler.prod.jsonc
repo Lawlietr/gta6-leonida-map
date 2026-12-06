@@ -1,0 +1,16 @@
+// 正式站（階段 5）：Cloudflare Pages-on-Workers 靜態資產。
+// 部署目錄由 scripts/build_pages.sh 組出（dist/，gitignore）。
+// 預覽站另用根目錄的 wrangler.jsonc（gtavi-maps-preview），兩者不混。
+{
+  "name": "gtavi-maps",
+  // 保留 workers.dev 備用網址（自訂域名掛掉時还能看）
+  "workers_dev": true,
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist"
+  },
+  // 自訂域名：wrangler 建 custom domain（自動 DNS＋憑證）
+  "routes": [
+    { "pattern": "maps-gtavi.lawatch.dpdns.org", "custom_domain": true }
+  ]
+}
