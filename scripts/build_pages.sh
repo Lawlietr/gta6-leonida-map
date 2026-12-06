@@ -26,6 +26,7 @@ sed \
   -e 's|../.cache/gtadb-up/gtadb/maps/tiles/6/day/|tiles/day/|' \
   -e 's|{z}/{z},{y},{x}.jpg|{z}/{z}-{y}-{x}.jpg|' \
   -e 's|../data/build/landmarks.json|data/landmarks.json|' \
+  -e 's|../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg|assets/img/gtadb/{id}-ig.jpg|' \
   "$ROOT/src/config.js" > "$OUT/config.js"
 cp "$ROOT/data/build/landmarks.json" "$OUT/data/landmarks.json"
 # tile 檔名上游用逗號（{z},{ty},{tx}.jpg）；Workers assets 會把逗號
@@ -45,5 +46,24 @@ for dirpath, _, files in os.walk(src):
         n += 1
 print(f"tiles renamed+copied: {n}")
 PY
+# 照片：gtadb ig 照片（CC BY 4.0）進包；檔名逗號改連字號（同 tile 的理由）。
+python3 - "$ROOT" "$OUT" <<'PY'
+import os, shutil, sys
+root, out = sys.argv[1], sys.argv[2]
+src = os.path.join(root, ".cache/gtadb-up/gtadb/map/photos/6")
+dst = os.path.join(out, "assets/img/gtadb")
+os.makedirs(dst, exist_ok=True)
+n = 0
+for fn in os.listdir(src):
+    if not fn.endswith(".jpg"):
+        continue
+    shutil.copy2(os.path.join(src, fn), os.path.join(dst, fn.replace(",", "-")))
+    n += 1
+print(f"photos copied: {n}")
+PY
+# 兩套目錄：gtadb（CC BY）附署名檔；gtabase 留空殼＋風險聲明（可整組移除）。
+{ echo "GTA VI in-game photos — GTA VI Landmarks Data (CC BY 4.0)"; echo "Source: https://github.com/rolux/gtadb.org (map/photos/6)"; echo "Upstream commit: ab8ea601dbdd5ff508eabf9d54e5f336aa244d00"; echo "License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"; } > "$OUT/assets/img/gtadb/CREDITS.txt"
+mkdir -p "$OUT/assets/img/gtabase"
+{ echo "gtabase 社群提交截圖目錄（v1 空）"; echo "授權風險接受、非商業；如商業化或要移除授權來源，整目錄可砍。"; echo "上游：https://gtabase.com（非官方授權）"; } > "$OUT/assets/img/gtabase/README.txt"
 
 echo "files: $(find "$OUT" -type f | wc -l)  size: $(du -sh "$OUT" | cut -f1)"

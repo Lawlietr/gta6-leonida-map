@@ -12,6 +12,7 @@
 上游每筆是陣列，欄位順序固定。欄位語意見 doc/gtadb-source-notes.md 三。
 """
 import json
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -20,6 +21,23 @@ ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = ROOT / "data/upstream/gtadb"
 BUILD = ROOT / "data/build"
 TRANSLATIONS = ROOT / "data/translations/names-zh.json"
+PHOTO_DIR = ROOT / ".cache/gtadb-up/gtadb/map/photos/6"
+
+
+def scan_photos():
+    """掃 .cache 照片目錄決 photo_ig／photo_rl；目錄不存在則全 False。
+
+    上游檔名 L<id>,ig.jpg／L<id>,rl.jpg。照片不入 repo（gitignore），
+    所以旗標在建置時掃本地副本決定；沒掃到就是無圖，卡片不嵌圖。
+    """
+    ig, rl = set(), set()
+    if PHOTO_DIR.is_dir():
+        for fn in os.listdir(PHOTO_DIR):
+            if fn.endswith(",ig.jpg"):
+                ig.add(fn[: -len(",ig.jpg")])
+            elif fn.endswith(",rl.jpg"):
+                rl.add(fn[: -len(",rl.jpg")])
+    return ig, rl
 
 # 上游陣列的欄位序。idx 2、5、7 用途未確認，這裡不用。
 F_TITLE = 0
@@ -70,6 +88,7 @@ def main():
     skipped_no_name = 0
     skipped_no_coords = 0
 
+    IG_IDS, RL_IDS = scan_photos()
     for lid, row in raw.items():
         for i in range(min(9, len(row))):
             v = row[i]
@@ -109,9 +128,9 @@ def main():
                 "y": coords[1] if is_pair(coords) else None,
                 "tags": tags,
                 "reallife": reallife,
-                # 圖檔由 self-host 的 gtadb 照片決定，建置照片時才填
-                "photo_ig": False,
-                "photo_rl": False,
+                # 圖檔由 self-host 的 gtadb 照片決定，建置時掃 .cache 照片目錄
+                "photo_ig": lid in IG_IDS,
+                "photo_rl": lid in RL_IDS,
                 "image_source": None,
                 # 譯名未經遊戲內核對前一律 false
                 "name_zh": None,

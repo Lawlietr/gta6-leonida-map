@@ -231,6 +231,18 @@ function showInfo(p) {
     `tags：${(p.tags || []).join(", ") || "—"}\n` +
     `照片：ig=${p.photo_ig ? "有" : "無"} rl=${p.photo_rl ? "有" : "無"}`;
   info.appendChild(fields);
+  // ig 照片（CC BY 4.0）：有檔才嵌；檔缺就 hide；點圖開原圖
+  if (p.photo_ig) {
+    const url = CFG.photoUrl.replaceAll("{id}", p.id);
+    const img = document.createElement("img");
+    img.className = "card-img";
+    img.src = url;
+    img.alt = `${p.id} in-game 照片（gtadb.org）`;
+    img.loading = "lazy";
+    img.addEventListener("error", () => img.remove());
+    img.addEventListener("click", () => window.open(url, "_blank"));
+    info.appendChild(img);
+  }
   // 登記控件：核對勾＋備註（存 localStorage，不存個人資料）
   const ctl = document.createElement("div");
   ctl.className = "reg-ctl";

@@ -3,6 +3,8 @@
 window.GT_CONFIG = {
   // 檔名含 z：{z},{ty},{tx}.jpg（與 tile 目錄下的實際檔名一致）
   tileUrl: "../.cache/gtadb-up/gtadb/maps/tiles/6/day/{z}/{z},{y},{x}.jpg",
+  // 照片路徑模板（上游檔名含逗號：{id},ig.jpg；組包時改連字號，見 build_pages.sh）
+  photoUrl: "../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg",
   dataUrl: "../data/build/landmarks.json",
   // day 的 tileSetRanges（上游 maps.js @ ab8ea60，與 doc/crs-and-tiles.md 六同源）。
   // 範圍外不發 tile 請求（否則一頁 hundreds 個 404）。
