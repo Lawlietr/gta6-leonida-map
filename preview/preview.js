@@ -116,8 +116,8 @@ function render() {
       if (sx < -8 || sy < -8 || sx > W + 8 || sy > H + 8) continue;
       const isSel = selected && selected.id === p.id;
       ctx.beginPath();
-      ctx.arc(sx, sy, isSel ? 6 : (p.unnamed ? 2 : 3), 0, Math.PI * 2);
-      ctx.fillStyle = isSel ? "#ffdd00" : (p.unnamed ? "#7fb2c9" : "#cc2233");
+      ctx.arc(sx, sy, isSel ? 6 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = isSel ? "#ffdd00" : (p.unnamed ? "#1e88e5" : "#cc2233");
       ctx.fill();
       ctx.lineWidth = 1; ctx.strokeStyle = "#fff"; ctx.stroke();
     }
