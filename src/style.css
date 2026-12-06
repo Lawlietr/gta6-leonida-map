@@ -114,3 +114,9 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   max-width: 100%; margin-top: 6px; border-radius: 4px; cursor: zoom-in; display: block;
   border: 1px solid var(--border);
 }
+
+/* 登記區收合：主流程是看地圖，登記是次要功能（2026-12-06 回饋） */
+#reg-details { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 6px; }
+#reg-details summary { cursor: pointer; font-size: 13px; }
+#reg-details[open] summary { margin-bottom: 6px; }
+.share-btn { margin-top: 6px; align-self: flex-start; }

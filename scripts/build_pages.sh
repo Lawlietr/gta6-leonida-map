@@ -27,8 +27,10 @@ sed \
   -e 's|{z}/{z},{y},{x}.jpg|{z}/{z}-{y}-{x}.jpg|' \
   -e 's|../data/build/landmarks.json|data/landmarks.json|' \
   -e 's|../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg|assets/img/gtadb/{id}-ig.jpg|' \
+  -e 's|../data/build/tags-zh.json|data/tags-zh.json|' \
   "$ROOT/src/config.js" > "$OUT/config.js"
 cp "$ROOT/data/build/landmarks.json" "$OUT/data/landmarks.json"
+cp "$ROOT/data/build/tags-zh.json" "$OUT/data/tags-zh.json"
 # tile 檔名上游用逗號（{z},{ty},{tx}.jpg）；Workers assets 會把逗號
 # percent-encode 成 307 redirect（每 tile 多一跳）。組包時改連字號。
 # .cache 裡的上游原件不動。

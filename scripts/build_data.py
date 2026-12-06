@@ -219,6 +219,12 @@ def main():
         encoding="utf-8",
     )
 
+    # 標籤繁中譯名（自建譯）原封不動複製；前端缺項退回英文原文
+    (BUILD / "tags-zh.json").write_text(
+        (ROOT / "data/translations/tags-zh.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
     dup = {}
     for r in out:
         if r["name_key"]:

@@ -215,6 +215,30 @@ function flyTo(p) {
 
 // ---- 地點卡 ----
 const info = document.getElementById("info");
+// ---- 標籤顯示：UI 只看語意 tag；maintenance 標記（// 註解、@人名、l1–l9 區域代碼）不進 UI ----
+let TAGS_ZH = {};
+function isVisTag(t) {
+  return !t.startsWith("//") && !t.startsWith("@") && !t.startsWith("/") && !/^l\d+$/.test(t);
+}
+function visTags(p) {
+  return (p.tags || []).filter(isVisTag);
+}
+function tagLabel(t) {
+  return TAGS_ZH[t] || t;
+}
+
+// 複製文字：secure context 用 clipboard API；http（dev 的 IP 位置）退回 execCommand
+function copyText(txt) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand("copy");
+  ta.remove();
+  return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+}
+
 function showInfo(p) {
   const z = Math.round(map.getView().getZoom()); // 動畫中 getZoom() 是小數，tile 索引無意義
   const tx = Math.floor(((p.x + 16384) * Math.pow(2, z)) / 8192);
@@ -228,9 +252,29 @@ function showInfo(p) {
     `地區：${p.area_en || "—"}\n` +
     `座標：X ${p.x.toFixed(0)}　Y ${p.y.toFixed(0)}\n` +
     `tile(z${z})：${z},${ty},${tx}\n` +
-    `tags：${(p.tags || []).join(", ") || "—"}\n` +
+    `標籤：${visTags(p).map(tagLabel).join("、") || "—"}\n` +
     `照片：ig=${p.photo_ig ? "有" : "無"} rl=${p.photo_rl ? "有" : "無"}`;
   info.appendChild(fields);
+  // 分享連結：?p=<id> 直開該點（其他網站的分享按鈕同款功能）
+  const share = document.createElement("button");
+  share.className = "share-btn";
+  share.textContent = "複製連結";
+  share.addEventListener("click", () => {
+    const u = new URL(location.href);
+    u.searchParams.set("p", p.id);
+    copyText(u.toString()).then(
+      () => {
+        share.textContent = "已複製";
+        setTimeout(() => (share.textContent = "複製連結"), 1500);
+      },
+      () => {
+        // 複製失敗：把網址顯示在按鈕上讓使用者手動選取
+        share.textContent = u.toString();
+        setTimeout(() => (share.textContent = "複製連結"), 4000);
+      }
+    );
+  });
+  info.appendChild(share);
   // ig 照片（CC BY 4.0）：有檔才嵌；檔缺就 hide；點圖開原圖
   if (p.photo_ig) {
     const url = CFG.photoUrl.replaceAll("{id}", p.id);
@@ -381,7 +425,12 @@ function select(f) {
   if (selected) selected.setStyle(null);
   selected = f;
   selected.setStyle(circleStyle("#ffdd00", 6));
-  showInfo(f.get("p"));
+  const p = f.get("p");
+  // 網址同步 ?p=<id>：重新整理／分頁內導覽都停在當前點
+  const u = new URL(location.href);
+  u.searchParams.set("p", p.id);
+  history.replaceState(null, "", u.toString());
+  showInfo(p);
 }
 
 map.on("singleclick", (evt) => {
@@ -424,14 +473,15 @@ function buildChips() {
   const count = {};
   for (const p of places) {
     if (p.unnamed) continue;
-    for (const t of p.tags || []) count[t] = (count[t] || 0) + 1;
+    for (const t of p.tags || []) if (isVisTag(t)) count[t] = (count[t] || 0) + 1;
   }
   const top = Object.entries(count)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 12);
   for (const [t, n] of top) {
     const b = document.createElement("button");
-    b.textContent = `${t} ${n}`;
+    b.textContent = `${tagLabel(t)} ${n}`;
+    b.title = t; // 原文留 title，核對時對得上 gtadb
     b.onclick = () => {
       if (selectedTags.has(t)) selectedTags.delete(t);
       else selectedTags.add(t);
@@ -462,4 +512,24 @@ fetch(CFG.dataUrl)
     loadUnnamed();
     buildChips();
     refreshRegUI(); // 側欄“已核對 N 筆”計數
+    // deep link：?p=<id> 直開該點（分享按鈕產生的網址）
+    const pid = new URLSearchParams(location.search).get("p");
+    if (pid) {
+      const f = pointSource.getFeatures().find((f) => f.get("p").id === pid);
+      if (f) {
+        select(f);
+        map.getView().fit(f.getGeometry(), { maxZoom: 6, duration: 0 });
+      }
+    }
   });
+
+fetch(CFG.tagsZhUrl)
+  .then((r) => r.json())
+  .then((j) => {
+    TAGS_ZH = j;
+    if (places.length) {
+      tagchips.textContent = "";
+      buildChips();
+    }
+  })
+  .catch(() => {}); // 譯名檔缺：chips 退回顯示英文原文
