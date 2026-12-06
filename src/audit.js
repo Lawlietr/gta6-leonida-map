@@ -72,6 +72,7 @@ let modeF = "all"; // all=全部清單；sample=每分類抽 N（seed 隨機、�
 let sampleN = 10;
 let seed = 20261206;
 let catsOn = new Set(); // 分類多選
+let areaF = ""; // 地區過濾（玩到哪核到哪）
 let page = 0;
 const PAGE_N = 50;
 
@@ -115,6 +116,7 @@ let sampleIds = null; // modeF=sample 時有效
 function passScope(p) {
   if (p.unnamed || p.name_zh == null) return false;
   if (scopeF === "oplay" && p.zh_src !== "oplay") return false;
+  if (areaF && (p.area_zh || "") !== areaF) return false;
   return true;
 }
 
@@ -417,6 +419,25 @@ Promise.all([
   .then(([d, tz]) => {
     places = (d.places || []).filter((p) => p.x != null);
     TAGS_ZH = tz || {};
+    // 地區下拉：依筆數降序（所有具名點，不分 scope）
+    const ac = {};
+    for (const p of places) {
+      if (p.unnamed || p.name_zh == null) continue;
+      const k = p.area_zh || "";
+      ac[k] = (ac[k] || 0) + 1;
+    }
+    const sel = document.getElementById("a-area");
+    sel.innerHTML =
+      `<option value="">全部地區（${Object.values(ac).reduce((a, b) => a + b, 0)}）</option>` +
+      Object.entries(ac)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, n]) => `<option value="${esc(k)}">${esc(k || "（無地區）")}（${n}）</option>`)
+        .join("");
+    sel.addEventListener("change", () => {
+      areaF = sel.value;
+      page = 0;
+      render();
+    });
     // 初始段控件 on 態
     for (const x of document.querySelectorAll("#a-status button"))
       x.classList.toggle("on", x.dataset.st === statusF);

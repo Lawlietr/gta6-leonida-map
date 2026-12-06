@@ -320,6 +320,8 @@ function showInfo(p) {
   const rec = records[p.id] || { verified: false, note: "" };
   info.textContent = "";
   const fields = document.createElement("div");
+  // 名稱警示只顯示「機器雙源相左」的實質信號；一般 oplay 譯名不逐點標未核對
+  // （2026-12-06 使用者裁定其與遊戲內繁中一致；實機核對為玩到哪核到哪的順手功能）
   const zhNote =
     p.verified || rec.verified
       ? ""
@@ -327,9 +329,7 @@ function showInfo(p) {
         ? "⚠ 名稱與遊戲內不符（待重譯）"
         : p.zh_suspect
           ? "⚠ 名稱待複核（兩處來源不一致）"
-          : p.zh_src === "oplay" && !p.zh_sampled
-            ? "⚠ 名稱未核對（暫用譯名）"
-            : "";
+          : "";
   fields.textContent =
     `${p.id}　${p.name_zh ? p.name_zh : "（無繁中譯名）"}${zhNote ? "　" + zhNote : ""}\n` +
     `${p.label_en || "（未命名）"}\n` +
