@@ -171,9 +171,10 @@ html[data-theme="dark"] .ctl-btn {
 html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightness(0.78) saturate(0.9); }
 /* 亮度／飽和修正（2026-12-09）：對照站（oplay／gta6map）底圖是 Rockstar
    官方地圖美術（自帶鮮艷）；我們用 gtadb 遊戲內日間地圖 tile（本色偏灰）。
-   官方美術是紅線不可用，改 CSS 修正拉近差距；夜模式維持暗化、不加成。 */
+   官方美術是紅線不可用，改 CSS 修正拉近差距；夜模式維持暗化、不加成。
+   2026-12-09 使用者微調：鮮艷稍退、亮度再拉（圖示不吃 filter、只tile）。 */
 html[data-theme="light"] #map .ol-viewport canvas:first-child {
-  filter: saturate(1.28) brightness(1.07);
+  filter: saturate(1.12) brightness(1.12);
 }
 #attrib {
   flex: none; padding: 4px 10px; font-size: 12px; color: var(--muted-2);
