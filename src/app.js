@@ -934,17 +934,16 @@ map.on("singleclick", (evt) => {
       if (p) {
         select(feat);
         hit = true;
-        // 拉最遠時點地標：zoom in 貼近＋置中走同一個平移动画（2026-12-09 裁示：
-        // 不瞬移）；zoom 已近（≥5）時不跳 zoom，只開卡。
+        // 點地標＝平滑置中該點（2026-12-09 裁示修正：每次都平移，
+        // 不再只限 zoom<5——否則第一次 flyTo 後點其他地標就不平移）；
+        // zoom 只在低於 5 時拉高，已近時保持現有 zoom。
         const view = map.getView();
-        if (view.getZoom() < 5) {
-          view.animate({
-            center: feat.getGeometry().getCoordinates(),
-            zoom: 5,
-            duration: 750,
-            easing: ol.easing.inAndOut,
-          });
-        }
+        view.animate({
+          center: feat.getGeometry().getCoordinates(),
+          zoom: Math.max(view.getZoom(), 5),
+          duration: 750,
+          easing: ol.easing.inAndOut,
+        });
         return true;
       }
       return false;
