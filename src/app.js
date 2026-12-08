@@ -485,6 +485,7 @@ function showInfo(p) {
   const rec = records[p.id] || { verified: false, note: "" };
   info.textContent = "";
   const fields = document.createElement("div");
+  fields.className = "pp";
   // 名稱警示只顯示「機器雙源相左」的實質信號；一般 oplay 譯名不逐點標未核對
   // （2026-12-06 使用者裁定其與遊戲內繁中一致；實機核對為玩到哪核到哪的順手功能）
   const zhNote =
@@ -495,15 +496,86 @@ function showInfo(p) {
         : p.zh_suspect
           ? "⚠ 名稱待複核（兩處來源不一致）"
           : "";
-  fields.textContent =
-    `${p.id}　${p.name_zh ? p.name_zh : "（無繁中譯名）"}${zhNote ? "　" + zhNote : ""}\n` +
-    `${p.label_en || "（未命名）"}\n` +
-    `地區：${p.area_zh ? p.area_zh + "／" : ""}${p.area_en || "—"}\n` +
-    `座標：X ${p.x.toFixed(0)}　Y ${p.y.toFixed(0)}\n` +
-    `tile(z${z})：${z},${ty},${tx}\n` +
-    `標籤：${visTags(p).map(tagLabel).join("、") || "—"}\n` +
-    `分類：${catOf(p) ? CAT_ZH[catOf(p)] : "—"}\n` +
-    `照片：ig=${p.photo_ig ? "有" : "無"} rl=${p.photo_rl ? "有" : "無"}`;
+  // 版面重組（2026-12-09 裁示）：標題列（繁中優先、英文副行）＋分類徽章＋
+  // meta 列（地區／座標）＋標籤 chips；id 與 tile 降為 monospace 附註；
+  // 無名稱不显「（未命名）」佔位行、無照片不显文字行（有照片時thumbnail 自己說話）。
+  const cat = catOf(p);
+  const catZh = cat ? CAT_ZH[cat] : "";
+  const zh = p.name_zh || "";
+  const en = p.label_en || "";
+  const head = document.createElement("div");
+  head.className = "pp-head";
+  const t = document.createElement("div");
+  t.className = "pp-title";
+  t.textContent = zh || en || catZh;
+  head.appendChild(t);
+  if (cat) {
+    const cb = document.createElement("span");
+    cb.className = "pp-cat";
+    const dot = document.createElement("span");
+    dot.className = "pp-dot";
+    dot.style.background = CAT_COLOR[cat] || "#64748b";
+    cb.appendChild(dot);
+    cb.appendChild(document.createTextNode(catZh));
+    head.appendChild(cb);
+  }
+  fields.appendChild(head);
+  if (zh && en && zh !== en) {
+    const sub = document.createElement("div");
+    sub.className = "pp-sub";
+    sub.textContent = en;
+    fields.appendChild(sub);
+  }
+  if (zhNote) {
+    const w = document.createElement("div");
+    w.className = "pp-warn";
+    w.textContent = zhNote;
+    fields.appendChild(w);
+  }
+  const meta = document.createElement("div");
+  meta.className = "pp-meta";
+  const mkRow = (dt) => {
+    const row = document.createElement("div");
+    row.className = "pp-row";
+    const d1 = document.createElement("span");
+    d1.className = "pp-dt";
+    d1.textContent = dt;
+    const d2 = document.createElement("span");
+    d2.className = "pp-dd";
+    row.append(d1, d2);
+    meta.appendChild(row);
+    return d2;
+  };
+  if (p.area_zh || p.area_en) {
+    const dd = mkRow("地區");
+    dd.textContent = p.area_zh || p.area_en;
+    if (p.area_zh && p.area_en && p.area_en !== p.area_zh) {
+      const m = document.createElement("span");
+      m.className = "pp-muted";
+      m.textContent = " " + p.area_en;
+      dd.appendChild(m);
+    }
+  }
+  const ddc = mkRow("座標");
+  ddc.textContent = `${p.x.toFixed(0)}, ${p.y.toFixed(0)}`;
+  ddc.classList.add("mono");
+  fields.appendChild(meta);
+  const tags = visTags(p).map(tagLabel);
+  if (tags.length) {
+    const tw = document.createElement("div");
+    tw.className = "pp-tags";
+    for (const g of tags) {
+      const s = document.createElement("span");
+      s.className = "pp-tag";
+      s.textContent = g;
+      tw.appendChild(s);
+    }
+    fields.appendChild(tw);
+  }
+  const foot = document.createElement("div");
+  foot.className = "pp-foot mono";
+  foot.textContent = `tile z${z} ${z},${ty},${tx} ・ ${p.id}`;
+  fields.appendChild(foot);
   info.appendChild(fields);
   // 分享連結：?p=<id> 直開該點（其他網站的分享按鈕同款功能）
   const share = document.createElement("button");
