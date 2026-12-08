@@ -306,6 +306,7 @@ lightbox.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+  else if (e.key === "Escape" && !popup.hidden) popup.hidden = true;
 });
 
 // ---- 搜尋（2026-12-09 MapGenie 佈局：X 清除＋輸入框＋搜尋鈕；
@@ -424,6 +425,9 @@ function flyTo(p) {
 
 // ---- 地點卡 ----
 const info = document.getElementById("info");
+// 地圖資訊卡（2026-12-09）：點地標浮出圓角卡取代側欄底卡片
+const popup = document.getElementById("map-popup");
+document.getElementById("btn-popup-close").addEventListener("click", () => { popup.hidden = true; });
 // ---- 標籤顯示：UI 只看語意 tag；maintenance 標記（// 註解、@人名、l1–l9 區域代碼）不進 UI ----
 let TAGS_ZH = {};
 function isVisTag(t) {
@@ -449,6 +453,7 @@ function copyText(txt) {
 }
 
 function showInfo(p) {
+  popup.hidden = false;
   const z = Math.round(map.getView().getZoom()); // 動畫中 getZoom() 是小數，tile 索引無意義
   const tx = Math.floor(((p.x + 16384) * Math.pow(2, z)) / 8192);
   const ty = Math.floor(((16384 - p.y) * Math.pow(2, z)) / 8192);
@@ -537,6 +542,7 @@ function showInfo(p) {
 
 // 自訂點卡片（編輯／刪除／複製連結）
 function showCustomInfo(rec) {
+  popup.hidden = false;
   info.textContent = "";
   const fields = document.createElement("div");
   const catZh = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "—";
@@ -839,9 +845,6 @@ document.getElementById("btn-import").addEventListener("click", () => {
 function isMobile() {
   return matchMedia("(max-width: 820px)").matches;
 }
-function openSideIfMobile() {
-  if (isMobile()) document.getElementById("side").classList.add("open");
-}
 // ---- 側欄收合（2026-12-09）：桌面＝面板邊緣钮收合＋浮動钮叫回；
 //      窄屏＝抽屜（頂欄钮叫出），收合钮關抽屜 ----
 const btnCloseSide = document.getElementById("btn-close-side");
@@ -852,8 +855,10 @@ function setSideClosed(closed) {
   btnSideOpen.hidden = !closed || isMobile();
 }
 btnCloseSide.addEventListener("click", () => {
-  if (isMobile()) sideEl.classList.remove("open");
-  else setSideClosed(true);
+  if (isMobile()) {
+    sideEl.classList.remove("open");
+    document.body.classList.remove("drawer-open");
+  } else setSideClosed(true);
 });
 btnSideOpen.addEventListener("click", () => setSideClosed(false));
 function select(f) {
@@ -871,7 +876,6 @@ function select(f) {
     history.replaceState(null, "", u.toString());
     showCustomInfo(f.get("custom"));
     markSel(f.get("custom").id);
-    openSideIfMobile();
     return;
   }
   const p = f.get("p");
@@ -881,7 +885,6 @@ function select(f) {
   history.replaceState(null, "", u.toString());
   showInfo(p);
   markSel(p.id); // 雙向同步：地圖點→結果卡選中態
-  openSideIfMobile();
 }
 
 map.on("singleclick", (evt) => {
@@ -1134,7 +1137,10 @@ document.addEventListener("click", (e) => {
 
 // ---- 手機抽屜（2026-12-07 手機相容）----
 const side = document.getElementById("side");
-document.getElementById("btn-menu").addEventListener("click", () => side.classList.add("open"));
+document.getElementById("btn-menu").addEventListener("click", () => {
+  side.classList.add("open");
+  document.body.classList.add("drawer-open");
+});
 document.getElementById("btn-close-side").addEventListener("click", () => side.classList.remove("open"));
 
 // ---- 地圖縮放钮（2026-12-08 控制欄：右中直向一欄）----

@@ -62,12 +62,17 @@ html[data-theme="dark"] {
 }
 
 html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg); }
-body { display: flex; flex-direction: column; }
-#layout { flex: 1; display: flex; min-height: 0; }
+/* 浮島式版面（2026-12-09，MapGenie）：地圖鋪滿視窗、側欄浮在地圖上；
+   頁尾出處改浮動膠囊（不佔版面、地圖高度＝視窗高度）。 */
+body { display: block; }
+#layout { position: fixed; inset: 0; }
 #side {
-  width: 320px; flex: none; display: flex; flex-direction: column; gap: 10px;
-  padding: 12px; border-right: 1px solid var(--border); background: var(--bg);
-  overflow-y: auto; position: relative;
+  position: absolute; left: 19px; top: 19px; bottom: 19px; width: 400px; z-index: 140;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 24px; border: 1px solid var(--border); border-radius: 24px;
+  background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+  transition: transform .22s ease;
 }
 /* 側欄子元素不可被 flex 压缩（2026-12-08 bug：内容超出侧栏高度时
    marker-ctl（overflow:hidden → min-height 0）被压成细条）；侧栏自己滚动。 */
@@ -149,11 +154,13 @@ body { display: flex; flex-direction: column; }
 
 /* 側欄收合（2026-12-09）：桌面＝邊緣钮收合、浮動钮叫回 */
 #btn-close-side.edge-btn {
-  position: absolute; right: 0; top: 45%; transform: translateY(-50%);
-  width: 22px; height: 46px; z-index: 5;
-  border: 1px solid var(--border); border-right: none;
-  border-radius: 8px 0 0 8px; background: var(--panel);
+  position: fixed; left: 421px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 46px; z-index: 140;
+  border: 1px solid var(--border);
+  border-radius: 8px; background: var(--panel);
 }
+body.side-closed #side { transform: translateX(calc(-100% - 40px)); pointer-events: none; }
+body.side-closed #btn-close-side { display: none; }
 #btn-side-open {
   position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 130;
   width: 26px; height: 52px; border-radius: 0 8px 8px 0;
@@ -162,9 +169,6 @@ body { display: flex; flex-direction: column; }
   display: flex; align-items: center; justify-content: center;
 }
 #btn-side-open:hover { background: var(--hover); }
-@media (min-width: 821px) {
-  body.side-closed #side { display: none; }
-}
 
 .toggle { display: flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 4px 2px; cursor: pointer; }
 .toggle input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
@@ -189,17 +193,27 @@ body { display: flex; flex-direction: column; }
 
 /* 地點卡 */
 #info {
-  margin-top: auto; padding: 12px; border: 1px solid var(--border); border-radius: 10px;
-  background: var(--panel); white-space: pre-wrap; font-size: 13px; min-height: 100px;
+  white-space: pre-wrap; font-size: 13px;
 }
+/* 地圖資訊卡（2026-12-09）：點地標浮出、右上圓角卡、內捲不裁切 */
+#map-popup {
+  position: absolute; top: 16px; right: 16px; z-index: 120;
+  width: min(340px, calc(100vw - 32px)); max-height: calc(100% - 32px);
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+#map-popup[hidden] { display: none; }
+#btn-popup-close { position: absolute; top: 8px; right: 8px; z-index: 1; }
+#map-popup #info { padding-top: 24px; }
 .cm-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 
-#map { flex: 1; min-width: 0; background: var(--ocean); position: relative; }
+#map { position: absolute; inset: 0; background: var(--ocean); }
 /* 地圖右上角悬浮钮（全螢幕）；OL 自己的控制項在左上／右下，不重叠 */
 /* 地圖控制欄（2026-12-08 裁示：統一放地圖中央最右邊、參考 Google 地圖）：
    放大／縮小／全螢幕直向一欄、浮動卡片樣式；夜模式加陰影。 */
 #map-ctl {
-  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  position: absolute; right: 14px; bottom: 14px;
   z-index: 40; display: flex; flex-direction: column; gap: 8px;
 }
 .ctl-btn {
@@ -224,8 +238,11 @@ html[data-theme="dark"] .ctl-btn {
    CSS filter 无法只作用底圖（圖示同 canvas）。 */
 html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightness(0.78) saturate(0.9); }
 #attrib {
-  flex: none; padding: 4px 10px; font-size: 12px; color: var(--muted-2);
-  border-top: 1px solid var(--border); background: var(--bg);
+  position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 110;
+  max-width: 92vw; text-align: center;
+  padding: 4px 14px; font-size: 11.5px; color: var(--muted-2);
+  border: 1px solid var(--border); border-radius: 999px; background: var(--panel);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .10);
 }
 #attrib a { color: var(--muted-2); }
 
@@ -338,14 +355,15 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   }
   #topbar-m > * { pointer-events: auto; }
   #side {
-    position: fixed; left: 0; top: 0; bottom: 0; z-index: 150;
-    width: min(330px, 86vw);
-    transform: translateX(-105%);
-    transition: transform .22s ease;
-    box-shadow: 6px 0 24px rgba(0, 0, 0, .18);
+    position: fixed; left: 12px; top: 12px; bottom: 12px; z-index: 150;
+    width: min(360px, 86vw); border-radius: 20px; padding: 20px;
+    transform: translateX(-115%);
   }
   #side.open { transform: none; }
-  #btn-close-side { display: flex; }
+  #btn-close-side { display: none; left: calc(min(360px, 86vw) + 12px); }
+  body.drawer-open #btn-close-side { display: flex; }
+  #map-popup { top: 64px; }
+  #map-ctl { bottom: 56px; }
   .btn, #marker-ctl button, .cat-item, .drop button { min-height: 40px; }
   .cat-item { padding: 8px 10px; }
   #search { padding: 10px 12px; font-size: 15px; }
