@@ -7,6 +7,9 @@
      原生品質、即時渲染、零成本）
    - 配色沿用 v1 Vice City 日落調色盤（符合 GTA6 風格，使用者核定沿用） */
 * { box-sizing: border-box; }
+/* hidden 屬性必須贏過元件自身的 display（.icon-btn／#btn-side-open 自带 flex）：
+   否則 X 清除钮、浮動開欄钮会在不該出现时出现（2026-12-09 bug）。 */
+[hidden] { display: none !important; }
 
 :root {
   /* 視覺調色盤：Vice City 日落。暖沙底＋深梅色字。 */
@@ -62,8 +65,9 @@ html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14
 body { display: flex; flex-direction: column; }
 #layout { flex: 1; display: flex; min-height: 0; }
 #side {
-  width: 300px; flex: none; display: flex; flex-direction: column; gap: 10px;
-  padding: 12px; border-right: 1px solid var(--border); background: var(--bg); overflow-y: auto;
+  width: 320px; flex: none; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px; border-right: 1px solid var(--border); background: var(--bg);
+  overflow-y: auto; position: relative;
 }
 /* 側欄子元素不可被 flex 压缩（2026-12-08 bug：内容超出侧栏高度时
    marker-ctl（overflow:hidden → min-height 0）被压成细条）；侧栏自己滚动。 */
@@ -96,25 +100,71 @@ body { display: flex; flex-direction: column; }
 #brand .word { font-size: 18px; font-weight: 800; letter-spacing: .5px; color: var(--fg); }
 #brand .sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
 
-#search {
-  width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 8px;
-  background: var(--panel); color: var(--fg); font: inherit; font-size: 14px;
-}
-#search:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+#search-row { display: flex; align-items: center; gap: 6px; }
+#search-row #search { flex: 1; min-width: 0; }
+#search-row #btn-search { flex: none; padding: 6px 12px; min-height: 36px; }
+#btn-search-clear { flex: none; width: 30px; height: 30px; border-radius: 8px; }
+
+/* 搜尋結果區（2026-12-09）：預設隱藏；計數＋卡片＋選中態 */
+#search-results[hidden] { display: none; }
 #results { list-style: none; margin: 0; padding: 0; }
-#results li { padding: 7px 8px; cursor: pointer; border-radius: 6px; font-size: 13.5px; }
-#results li:hover { background: var(--hover); }
-.hint { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
-#tagchips { display: flex; flex-wrap: wrap; gap: 6px; }
-#tagchips button {
-  font: inherit; font-size: 12.5px; padding: 6px 12px;
-  border: 1px solid var(--border-strong); border-radius: 999px;
-  background: var(--panel); color: var(--fg); cursor: pointer;
+.res-card {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 8px; border-radius: 8px; cursor: pointer;
 }
-#tagchips button:hover { background: var(--hover); }
-#tagchips button { display: inline-flex; align-items: center; gap: 6px; }
-.chip-ic { width: 10px; height: 14px; flex: none; }
-#tagchips button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); border-color: var(--chip-on-bg); }
+.res-card:hover { background: var(--hover); }
+.res-card.sel { background: var(--hover); box-shadow: inset 3px 0 0 var(--primary); }
+.res-ic { width: 12px; height: 16px; flex: none; }
+.res-txt { flex: 1; min-width: 0; }
+.res-nm { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res-br { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res-empty { padding: 8px; font-size: 13px; color: var(--muted); }
+.hint { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+
+/* 分類 section（2026-12-09 MapGenie 佈局）：標題可摺疊；項目＝圖示＋名＋數徽章 */
+#cat-secs { display: flex; flex-direction: column; gap: 2px; }
+.cat-sec-head {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  background: none; border: none; padding: 7px 4px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 700; color: var(--fg);
+}
+.cat-sec-head .chev { transition: transform .15s ease; flex: none; }
+.cat-sec.collapsed .chev { transform: rotate(-90deg); }
+.cat-sec.collapsed .cat-items { display: none; }
+.sec-n { margin-left: auto; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+.cat-items { display: flex; flex-direction: column; gap: 2px; }
+.cat-item {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 6px 8px; border: none; border-radius: 8px; cursor: pointer;
+  background: none; font: inherit; font-size: 13px; color: var(--fg); text-align: left;
+}
+.cat-item:hover { background: var(--hover); }
+.cat-item .cat-nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-badge {
+  flex: none; background: var(--code-bg); color: var(--muted);
+  border-radius: 999px; padding: 1px 8px; font-size: 11.5px;
+}
+.cat-item.on { background: var(--chip-on-bg); color: var(--chip-on-fg); }
+.cat-item.on .cat-badge { background: rgba(255, 255, 255, .22); color: inherit; }
+
+/* 側欄收合（2026-12-09）：桌面＝邊緣钮收合、浮動钮叫回 */
+#btn-close-side.edge-btn {
+  position: absolute; right: 0; top: 45%; transform: translateY(-50%);
+  width: 22px; height: 46px; z-index: 5;
+  border: 1px solid var(--border); border-right: none;
+  border-radius: 8px 0 0 8px; background: var(--panel);
+}
+#btn-side-open {
+  position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 130;
+  width: 26px; height: 52px; border-radius: 0 8px 8px 0;
+  border: 1px solid var(--border); border-left: none;
+  background: var(--panel); color: var(--fg); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+#btn-side-open:hover { background: var(--hover); }
+@media (min-width: 821px) {
+  body.side-closed #side { display: none; }
+}
 
 .toggle { display: flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 4px 2px; cursor: pointer; }
 .toggle input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
@@ -273,7 +323,13 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
 }
 
 /* ---- 手機（2026-12-07）：頂欄浮動、側欄抽屜、觸控目標 ≥40px ---- */
-#topbar-m, #btn-close-side { display: none; }
+#topbar-m { display: none; }
+#search {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--panel); color: var(--fg); font: inherit; font-size: 14px;
+}
+#search:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.chip-ic { width: 10px; height: 14px; flex: none; }
 @media (max-width: 820px) {
   #topbar-m {
     display: flex; justify-content: space-between; align-items: flex-start;
@@ -290,12 +346,12 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   }
   #side.open { transform: none; }
   #btn-close-side { display: flex; }
-  .btn, #marker-ctl button, #tagchips button, .drop button { min-height: 40px; }
-  #tagchips button { padding: 8px 12px; }
+  .btn, #marker-ctl button, .cat-item, .drop button { min-height: 40px; }
+  .cat-item { padding: 8px 10px; }
   #search { padding: 10px 12px; font-size: 15px; }
   .toggle { padding: 8px 2px; }
   .toggle input { width: 18px; height: 18px; }
-  #results li { padding: 9px 8px; }
+  .res-card { padding: 9px 8px; }
   #attrib { font-size: 10.5px; padding: 3px 8px; }
 }
 

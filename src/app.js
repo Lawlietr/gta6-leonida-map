@@ -308,44 +308,113 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
 });
 
-// ---- 搜尋 ----
+// ---- 搜尋（2026-12-09 MapGenie 佈局：X 清除＋輸入框＋搜尋鈕；
+//      結果區預設隱藏；計數＋卡片；點卡 flyTo＋開卡＋選中態）----
 const search = document.getElementById("search");
 const results = document.getElementById("results");
-search.addEventListener("input", () => {
+const searchResults = document.getElementById("search-results");
+const searchCount = document.getElementById("search-count");
+const btnSearchClear = document.getElementById("btn-search-clear");
+const btnSearch = document.getElementById("btn-search");
+
+// 簡述（E 資料契約）：資料無 desc 欄；用分類＋地區合成一行（不編造文字）。
+function briefOf(p) {
+  const c = catOf(p);
+  const cz = c ? CAT_ZH[c] || c : "其他";
+  const area = p.area_zh || p.area_en || "";
+  return area ? `${cz}・${area}` : cz;
+}
+function searchHay(p) {
+  return [
+    p.name_zh || "", p.name_en || "", p.label_en || "",
+    p.area_zh || "", p.area_en || "",
+    ...(p.tags || []).map((t) => tagLabel(t)),
+  ].join(" ").toLowerCase();
+}
+// 結果卡選中態：地圖／卡片同步時高亮對應卡（雙向同步之一半）
+function markSel(id) {
+  for (const li of results.querySelectorAll(".res-card.sel")) li.classList.remove("sel");
+  const li = results.querySelector(`.res-card[data-id="${CSS.escape(id)}"]`);
+  if (li) { li.classList.add("sel"); li.scrollIntoView({ block: "nearest" }); }
+}
+function runSearch() {
   const q = search.value.trim().toLowerCase();
+  btnSearchClear.hidden = !search.value;
+  if (!q) { searchResults.hidden = true; results.innerHTML = ""; searchCount.textContent = ""; return; }
+  // 搜尋與分類過濾為 AND：搜尋不重置分類勾選，但結果受目前勾選約束
+  const hitsAll = places.filter((p) => !p.unnamed && passFilter(p) && searchHay(p).includes(q));
+  const hits = hitsAll.slice(0, 40);
+  const cust = [];
+  if (customEnabled) {
+    for (const rec of Object.values(customRecords)) {
+      if (`${rec.name || ""} ${rec.note || ""}`.toLowerCase().includes(q)) cust.push(rec);
+    }
+  }
   results.innerHTML = "";
-  if (!q) return;
-  const hits = places
-    .filter(
-      (p) =>
-        !p.unnamed &&
-        ((p.label_en || "").toLowerCase().includes(q) ||
-          (p.name_zh || "").includes(q) ||
-          (p.area_en || "").toLowerCase().includes(q))
-    )
-    .slice(0, 25);
+  const n = hitsAll.length + cust.length;
+  searchResults.hidden = false;
+  searchCount.textContent = n ? `${n} 個結果` : "";
+  if (!n) {
+    const li = document.createElement("li");
+    li.className = "res-empty";
+    li.textContent = "找不到符合的地標";
+    results.appendChild(li);
+    return;
+  }
   for (const p of hits) {
     const li = document.createElement("li");
-    li.textContent = `${p.id} ${p.name_zh ? p.name_zh + "／" : ""}${p.label_en}（${p.area_en || "—"}）`;
-    li.onclick = () => flyTo(p);
+    li.className = "res-card";
+    li.dataset.id = p.id;
+    const ic = document.createElement("img");
+    ic.className = "res-ic";
+    ic.alt = "";
+    ic.src = chipIcon(visTags(p)[0]) || catIcon(catOf(p)) || NEUTRAL_CHIP_ICON;
+    const txt = document.createElement("div");
+    txt.className = "res-txt";
+    const nm = document.createElement("div");
+    nm.className = "res-nm";
+    nm.textContent = p.name_zh || p.name_en || p.label_en || p.id;
+    const br = document.createElement("div");
+    br.className = "res-br";
+    br.textContent = briefOf(p);
+    txt.append(nm, br);
+    li.append(ic, txt);
+    li.onclick = () => { flyTo(p); markSel(p.id); };
     results.appendChild(li);
   }
-  // 自訂景點也參與搜尋（名稱／備註）
-  for (const rec of Object.values(customRecords)) {
-    const hay = `${rec.name || ""} ${rec.note || ""}`.toLowerCase();
-    if (!hay.includes(q)) continue;
+  for (const rec of cust) {
     const li = document.createElement("li");
-    li.textContent = `［自訂］${rec.name}`;
+    li.className = "res-card";
+    li.dataset.id = rec.id;
+    const ic = document.createElement("img");
+    ic.className = "res-ic";
+    ic.alt = "";
+    ic.src = NEUTRAL_CHIP_ICON;
+    const txt = document.createElement("div");
+    txt.className = "res-txt";
+    const nm = document.createElement("div");
+    nm.className = "res-nm";
+    nm.textContent = `［自訂］${rec.name}`;
+    const br = document.createElement("div");
+    br.className = "res-br";
+    br.textContent = rec.note || "自訂景點";
+    txt.append(nm, br);
+    li.append(ic, txt);
     li.onclick = () => {
       const f = customSource.getFeatures().find((f) => f.get("custom").id === rec.id);
       if (!f) return;
       const view = map.getView();
       view.animate({ center: [rec.x, rec.y], zoom: Math.max(view.getZoom(), 5), duration: 300 });
       select(f);
+      markSel(rec.id);
     };
     results.appendChild(li);
   }
-});
+}
+search.addEventListener("input", runSearch);
+search.addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+btnSearch.addEventListener("click", runSearch);
+btnSearchClear.addEventListener("click", () => { search.value = ""; runSearch(); search.focus(); });
 
 function flyTo(p) {
   const view = map.getView();
@@ -773,6 +842,20 @@ function isMobile() {
 function openSideIfMobile() {
   if (isMobile()) document.getElementById("side").classList.add("open");
 }
+// ---- 側欄收合（2026-12-09）：桌面＝面板邊緣钮收合＋浮動钮叫回；
+//      窄屏＝抽屜（頂欄钮叫出），收合钮關抽屜 ----
+const btnCloseSide = document.getElementById("btn-close-side");
+const btnSideOpen = document.getElementById("btn-side-open");
+const sideEl = document.getElementById("side");
+function setSideClosed(closed) {
+  document.body.classList.toggle("side-closed", closed);
+  btnSideOpen.hidden = !closed || isMobile();
+}
+btnCloseSide.addEventListener("click", () => {
+  if (isMobile()) sideEl.classList.remove("open");
+  else setSideClosed(true);
+});
+btnSideOpen.addEventListener("click", () => setSideClosed(false));
 function select(f) {
   selected = f;
   // 高亮層重畫選取點（clone 一份幾何＋屬性，不與 pointSource 共享 feature 物件）
@@ -787,6 +870,7 @@ function select(f) {
     u.searchParams.set("c", f.get("custom").id);
     history.replaceState(null, "", u.toString());
     showCustomInfo(f.get("custom"));
+    markSel(f.get("custom").id);
     openSideIfMobile();
     return;
   }
@@ -796,6 +880,7 @@ function select(f) {
   u.searchParams.set("p", p.id);
   history.replaceState(null, "", u.toString());
   showInfo(p);
+  markSel(p.id); // 雙向同步：地圖點→結果卡選中態
   openSideIfMobile();
 }
 
@@ -825,42 +910,124 @@ map.on("singleclick", (evt) => {
   );
 });
 
-// ---- 標籤過濾 chips ----
-const tagchips = document.getElementById("tagchips");
+// ---- 分類過濾 section（2026-12-09 MapGenie：大分類可摺疊＋圖示／名／數徽章＋記住設定）----
+const catSecs = document.getElementById("cat-secs");
+const cbRemember = document.getElementById("cb-remember");
+const CATS_KEY = "gtavi.cats.v1";
+let collapsedSecs = new Set();
+const SECTIONS = [
+  ["places", "地點"], ["collectible", "收藏"], ["vehicle", "載具"],
+  ["crime", "犯罪"], ["activity", "活動"], ["weapon", "武器"],
+];
+const SEC_OF_CAT = {
+  collectible: "collectible", vehicle: "vehicle", robbery: "crime",
+  stunt: "activity", mission: "activity", weapon: "weapon",
+};
+function secOfTag(t) {
+  const c = TAGCAT_OVERRIDE[t] || TAG2CAT[t];
+  return (c && SEC_OF_CAT[c]) || "places";
+}
+// tag→section 用「該 tag 所属地點的主分類」推（資料驅動）：
+// 例：atm 的地點 cat=robbery→犯罪、random-event cat=mission→活動。
+// buildCats 时填 SEC_OF_DOM；推不到才回 places。
+let SEC_OF_DOM = {};
+function loadCats() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(CATS_KEY)); } catch (e) { s = null; }
+  if (!s || !s.remember) return;
+  selectedTags = new Set(s.tags || []);
+  collapsedSecs = new Set(s.collapsed || []);
+  cbRemember.checked = true;
+}
+function saveCats() {
+  if (!cbRemember.checked) return;
+  localStorage.setItem(CATS_KEY, JSON.stringify({
+    remember: true, tags: [...selectedTags], collapsed: [...collapsedSecs],
+  }));
+}
+cbRemember.addEventListener("change", () => {
+  if (cbRemember.checked) saveCats();
+  else localStorage.removeItem(CATS_KEY);
+});
 // chip 圖示：tag 對不到分類時的中性灰點
 const NEUTRAL_CHIP_ICON =
   "data:image/svg+xml;utf8," +
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="14"><circle cx="5" cy="7" r="4.5" fill="#8a7a66"/></svg>');
-function buildChips() {
+function buildCats() {
+  catSecs.textContent = "";
   const count = {};
+  const catCnt = {}; // tag → {cat: n}（主分類推 section 用）
   for (const p of places) {
     if (p.unnamed) continue;
-    for (const t of p.tags || []) if (isVisTag(t)) count[t] = (count[t] || 0) + 1;
+    const pc = p.cat && CAT_COLOR[p.cat] ? p.cat : catOf(p);
+    for (const t of p.tags || []) {
+      if (!isVisTag(t)) continue;
+      count[t] = (count[t] || 0) + 1;
+      if (!pc) continue;
+      catCnt[t] = catCnt[t] || {};
+      catCnt[t][pc] = (catCnt[t][pc] || 0) + 1;
+    }
   }
-  const top = Object.entries(count)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 12);
-  for (const [t, n] of top) {
-    const b = document.createElement("button");
-    b.textContent = `${tagLabel(t)} ${n}`;
-    // 側欄 chip 加圖示（2026-12-08：比照 gta6map.io 侧栏用法：圖示＋名＋數）
-    const ic = document.createElement("img");
-    ic.className = "chip-ic";
-    ic.alt = "";
-    ic.src = chipIcon(t) || NEUTRAL_CHIP_ICON;
-    b.prepend(ic);
-    b.title = t; // 原文留 title，核對時對得上 gtadb
-    b.onclick = () => {
-      if (selectedTags.has(t)) selectedTags.delete(t);
-      else selectedTags.add(t);
-      b.classList.toggle("on", selectedTags.has(t));
-      // 隱藏全部時點選分類＝要求看這些分類：master 自動回顯示，
-      // 過濾條件決定只顯這些（2026-12-06 使用者回饋）
-      if (selectedTags.size > 0) markersVisible = true;
-      applyMarkerVisibility();
-      applyFilter();
+  for (const [t, m] of Object.entries(catCnt)) {
+    let best = null, bn = -1;
+    for (const [c, n] of Object.entries(m)) if (n > bn) { bn = n; best = c; }
+    if (best && SEC_OF_CAT[best]) SEC_OF_DOM[t] = SEC_OF_CAT[best];
+  }
+  const bySec = new Map(SECTIONS.map(([id, zh]) => [id, { zh, tags: [] }]));
+  for (const [t, n] of Object.entries(count)) {
+    const sec = bySec.get(SEC_OF_DOM[t] || secOfTag(t));
+    if (sec) sec.tags.push([t, n]);
+  }
+  for (const [id, sec] of bySec) {
+    if (!sec.tags.length) continue;
+    sec.tags.sort((a, b) => b[1] - a[1]);
+    const box = document.createElement("div");
+    box.className = "cat-sec" + (collapsedSecs.has(id) ? " collapsed" : "");
+    const head = document.createElement("button");
+    head.className = "cat-sec-head";
+    head.type = "button";
+    head.innerHTML =
+      '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
+      `<span>${sec.zh}</span>` +
+      `<span class="sec-n">${sec.tags.reduce((a, [, n]) => a + n, 0)}</span>`;
+    head.onclick = () => {
+      if (collapsedSecs.has(id)) collapsedSecs.delete(id);
+      else collapsedSecs.add(id);
+      box.classList.toggle("collapsed");
+      saveCats();
     };
-    tagchips.appendChild(b);
+    const items = document.createElement("div");
+    items.className = "cat-items";
+    for (const [t, n] of sec.tags) {
+      const b = document.createElement("button");
+      b.className = "cat-item" + (selectedTags.has(t) ? " on" : "");
+      b.type = "button";
+      b.title = t; // 原文留 title，核對時對得上 gtadb
+      const ic = document.createElement("img");
+      ic.className = "chip-ic";
+      ic.alt = "";
+      ic.src = chipIcon(t) || NEUTRAL_CHIP_ICON;
+      const nm = document.createElement("span");
+      nm.className = "cat-nm";
+      nm.textContent = tagLabel(t);
+      const bg = document.createElement("span");
+      bg.className = "cat-badge";
+      bg.textContent = n;
+      b.append(ic, nm, bg);
+      b.onclick = () => {
+        if (selectedTags.has(t)) selectedTags.delete(t);
+        else selectedTags.add(t);
+        b.classList.toggle("on", selectedTags.has(t));
+        // 隱藏全部時點選分類＝要求看這些分類：master 自動回顯示
+        if (selectedTags.size > 0) markersVisible = true;
+        applyMarkerVisibility();
+        applyFilter();
+        saveCats();
+      };
+      items.appendChild(b);
+    }
+    box.append(head, items);
+    catSecs.appendChild(box);
   }
 }
 
@@ -1024,7 +1191,8 @@ fetch(CFG.dataUrl)
       });
     applyFilter();
     loadUnnamed();
-    buildChips();
+    loadCats();
+    buildCats();
     refreshRegUI(); // 側欄“已核對 N 筆”計數
     // deep link：?p=<id> 直開官方點、?c=<id> 直開自訂景點（分享按鈕產生的網址）
     const qs = new URLSearchParams(location.search);
@@ -1050,8 +1218,8 @@ fetch(CFG.tagsZhUrl)
   .then((j) => {
     TAGS_ZH = j;
     if (places.length) {
-      tagchips.textContent = "";
-      buildChips();
+      catSecs.textContent = "";
+      buildCats();
     }
   })
   .catch(() => {}); // 譯名檔缺：chips 退回顯示英文原文

@@ -29,19 +29,36 @@
           <button data-theme="dark">夜</button>
         </div>
       </div>
-      <button id="btn-close-side" class="icon-btn" aria-label="關閉側欄">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <button id="btn-close-side" class="icon-btn edge-btn" aria-label="收合側欄" title="收合側欄">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
     </div>
-    <input id="search" type="search" placeholder="搜尋：中文／英文／地區" autocomplete="off">
-    <ul id="results"></ul>
-    <div id="filters">
-      <div class="hint">標籤過濾（分類表完成前用 gtadb tag 代用）</div>
-      <div id="tagchips"></div>
-    </div>
+    <button id="btn-side-open" class="icon-btn edge-open" aria-label="開啟側欄" title="開啟側欄" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <!-- 工具列：全顯／全隱（MapGenie 順序：標題→工具列→搜尋→結果→分類） -->
     <div id="marker-ctl" role="group" aria-label="地圖標記開關">
       <button data-mv="show">顯示全部標記</button>
       <button data-mv="hide">隱藏全部標記</button>
+    </div>
+    <!-- 搜尋：X 清除＋輸入框＋搜尋鈕（2026-12-09 MapGenie 佈局） -->
+    <div id="search-row" class="search-row">
+      <button id="btn-search-clear" class="icon-btn" aria-label="清除搜尋" hidden>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <input id="search" type="search" placeholder="搜尋：中文／英文／地區" autocomplete="off">
+      <button id="btn-search" class="btn" aria-label="搜尋">搜尋</button>
+    </div>
+    <!-- 搜尋結果區：預設隱藏；有查詢才顯示計數＋卡片 -->
+    <div id="search-results" hidden>
+      <div id="search-count" class="hint"></div>
+      <ul id="results"></ul>
+    </div>
+    <!-- 分類過濾：大分類 section 可摺疊；項目＝圖示＋名＋數徽章 -->
+    <div id="filters">
+      <div class="hint">分類過濾（點擊項目toggle顯示／隱藏）</div>
+      <div id="cat-secs"></div>
+      <label class="toggle"><input type="checkbox" id="cb-remember"> 記住我的分類設定</label>
     </div>
     <button id="btn-add-custom" class="btn primary block">＋ 新增自訂景點</button>
     <label class="toggle"><input type="checkbox" id="cb-unnamed"> 顯示未命名點</label>
