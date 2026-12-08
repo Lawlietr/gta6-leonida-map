@@ -1,8 +1,15 @@
-/* 樣式：顏色全部走 CSS 自訂屬性；light／dark 兩組調色盤（日夜模式，階段 4）。 */
+/* 樣式：顏色全部走 CSS 自訂屬性；light／dark 兩組調色盤（日夜模式）。
+   2026-12-07 UI 大修（使用者裁示）：
+   - 移除過度裝飾（漸層文字、裝飾規則線、漸層按鈕、卡片漸層左緣）
+   - 按鈕系統化（.btn：primary／danger／block／on＋focus-visible）
+   - 手機相容（≤820px 側欄變抽屜、頂欄浮動按鈕、觸控目標 ≥40px）
+   - 字體定案：系統繁中堆疊（TC web font 每重量的檔案是數 MB，系统字體
+     原生品質、即時渲染、零成本）
+   - 配色沿用 v1 Vice City 日落調色盤（符合 GTA6 風格，使用者核定沿用） */
 * { box-sizing: border-box; }
 
 :root {
-  /* 視覺 v1：Vice City 日落。暖沙底＋深梅色字。 */
+  /* 視覺調色盤：Vice City 日落。暖沙底＋深梅色字。 */
   --bg: #fdf4e7;
   --fg: #2b1b2e;
   --panel: #fffaf2;
@@ -18,7 +25,13 @@
   --accent: #ff5a36;
   --accent-2: #e8437a;
   --accent-3: #ffb020;
+  --primary: #e8437a; /* 主動作色（primary 按鈕、致動態）；GTA6 Vice City 粉 */
+  --danger: #c62828;
   --grad-sunset: linear-gradient(100deg, #ffb020, #ff5a36 45%, #e8437a 80%, #8a2eff);
+  /* 字體：系統繁中堆疊（2026-12-07 定案）。西文 fallback 在前、繁中在後，
+     中英混排各自用系統最佳字形。 */
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 /* 注意選擇器要 html 前綴：主題按鈕自帶 data-theme 屬性，
@@ -40,33 +53,78 @@ html[data-theme="dark"] {
   --accent: #ff7a45;
   --accent-2: #ff2e88;
   --accent-3: #ffc24b;
+  --primary: #ff2e88;
+  --danger: #ef5350;
   --grad-sunset: linear-gradient(100deg, #ffc24b, #ff7a45 45%, #ff2e88 80%, #8a2eff);
 }
 
-html, body { margin: 0; height: 100%; font-family: system-ui, "Noto Sans TC", sans-serif; font-size: 14px; color: var(--fg); background: var(--bg); }
+html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg); }
 body { display: flex; flex-direction: column; }
 #layout { flex: 1; display: flex; min-height: 0; }
 #side {
-  width: 300px; flex: none; display: flex; flex-direction: column; gap: 8px;
-  padding: 10px; border-right: 1px solid var(--border); background: var(--bg); overflow-y: auto;
+  width: 300px; flex: none; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px; border-right: 1px solid var(--border); background: var(--bg); overflow-y: auto;
 }
-#search {
-  width: 100%; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+
+/* ---- 按鈕系統（2026-12-07 可用性大修）---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 6px 14px;
+  border: 1px solid var(--border-strong); border-radius: 8px;
   background: var(--panel); color: var(--fg);
+  font: inherit; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; user-select: none;
+  transition: background .15s, border-color .15s, filter .15s;
 }
+.btn:hover { background: var(--hover); }
+.btn:active { filter: brightness(.95); }
+.btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { filter: brightness(1.12); }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover { background: rgba(198, 40, 40, .1); }
+.btn.block { width: 100%; }
+.btn.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* ---- 側欄元件 ---- */
+#side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#brand { flex: 1; min-width: 0; }
+#brand .word { font-size: 18px; font-weight: 800; letter-spacing: .5px; color: var(--fg); }
+#brand .sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
+
+#search {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--panel); color: var(--fg); font: inherit; font-size: 14px;
+}
+#search:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
 #results { list-style: none; margin: 0; padding: 0; }
-#results li { padding: 4px 6px; cursor: pointer; border-radius: 4px; }
+#results li { padding: 7px 8px; cursor: pointer; border-radius: 6px; font-size: 13.5px; }
 #results li:hover { background: var(--hover); }
 .hint { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
-#tagchips { display: flex; flex-wrap: wrap; gap: 4px; }
+#tagchips { display: flex; flex-wrap: wrap; gap: 6px; }
 #tagchips button {
-  font-size: 12px; padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: 10px;
+  font: inherit; font-size: 12.5px; padding: 6px 12px;
+  border: 1px solid var(--border-strong); border-radius: 999px;
   background: var(--panel); color: var(--fg); cursor: pointer;
 }
+#tagchips button:hover { background: var(--hover); }
 #tagchips button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); border-color: var(--chip-on-bg); }
-.toggle { font-size: 13px; }
 
-/* 日夜模式三態切換 */
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 4px 2px; cursor: pointer; }
+.toggle input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+/* 顯示全部／隱藏全部：區段控制（segmented） */
+#marker-ctl { display: flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+#marker-ctl button {
+  flex: 1; border: none; background: var(--panel); color: var(--fg);
+  font: inherit; font-size: 13px; font-weight: 600; padding: 9px 6px; cursor: pointer;
+}
+#marker-ctl button + button { border-left: 1px solid var(--border-strong); }
+#marker-ctl button:hover { background: var(--hover); }
+#marker-ctl button.on { background: var(--primary); color: #fff; }
+
+/* 日夜模式三態切換（audit.html 也用這個 class） */
 .theme-ctl { display: flex; gap: 4px; }
 .theme-ctl button {
   flex: 1; font-size: 12px; padding: 3px 6px; border: 1px solid var(--border-strong); border-radius: 4px;
@@ -74,10 +132,13 @@ body { display: flex; flex-direction: column; }
 }
 .theme-ctl button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); border-color: var(--chip-on-bg); }
 
+/* 地點卡 */
 #info {
-  margin-top: auto; padding: 8px; border: 1px solid var(--border); border-radius: 4px;
-  background: var(--panel); white-space: pre-wrap; font-size: 13px; min-height: 120px;
+  margin-top: auto; padding: 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--panel); white-space: pre-wrap; font-size: 13px; min-height: 100px;
 }
+.cm-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
 #map { flex: 1; min-width: 0; background: var(--ocean); }
 /* 夜模式：tile 是日間圖，只暗化 tile canvas（OL 的 canvas 依圖層順序排，tile 是第一張）；
    向量圖層 canvas 在其後，不受影響＝標記維持鮮明。 */
@@ -88,109 +149,86 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
 }
 #attrib a { color: var(--muted-2); }
 
-/* credits.html：單欄文頁 */
-.credits { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.7; }
-.credits h1 { font-size: 22px; }
-.credits h2 { font-size: 16px; margin-top: 24px; }
-.credits code { background: var(--code-bg); padding: 0 4px; border-radius: 3px; word-break: break-all; }
-.credits a { color: var(--fg); }
-
-/* 登記控件（地點卡內） */
-.reg-ctl { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
-.reg-ctl label { font-size: 13px; cursor: pointer; }
-.reg-ctl textarea {
-  width: 100%; box-sizing: border-box; min-height: 64px; resize: vertical;
-  font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px;
-  background: var(--panel); color: var(--fg);
-}
-
-/* 匯出／匯入區 */
-.reg-exp { display: flex; flex-direction: column; gap: 4px; margin: 4px 0; }
-.reg-exp button {
-  font-size: 13px; padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
-  background: var(--panel); color: var(--fg); cursor: pointer;
-}
-.reg-exp button:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-.reg-exp textarea {
-  width: 100%; box-sizing: border-box; min-height: 56px; resize: vertical;
-  font-family: monospace; font-size: 11px; padding: 4px 6px;
-  border: 1px solid var(--border); border-radius: 4px;
-  background: var(--panel); color: var(--fg);
-}
-/* 地點卡嵌圖 */
-.card-img {
-  max-width: 100%; margin-top: 6px; border-radius: 4px; cursor: zoom-in; display: block;
-  border: 1px solid var(--border);
-}
-
-/* 登記區收合：主流程是看地圖，登記是次要功能（2026-12-06 回饋） */
-#reg-details { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 6px; }
-#reg-details summary { cursor: pointer; font-size: 13px; }
-#reg-details[open] summary { margin-bottom: 6px; }
-.share-btn { margin-top: 6px; align-self: flex-start; }
-
-/* ---- 視覺 v1：Vice City 日落（2026-12-06 設計提案 v1，待使用者審）----
-   方向：暖沙／深梅底＋霓虹日落漸層（琥珀→橙→玫→紫）。
-   標記紅／綠是語意色、選取點黃在 tile 上能見度最高，皆不動。 */
-#brand { padding: 2px 2px 8px; border-bottom: 1px solid var(--border); }
-#brand .word {
-  font-size: 20px; font-weight: 800; letter-spacing: 1px;
-  background: var(--grad-sunset); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-#brand .sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
-#brand .rule { height: 3px; margin-top: 8px; border-radius: 2px; background: var(--grad-sunset); }
-
-#search { border-radius: 6px; }
-#tagchips button { border-radius: 999px; padding: 3px 10px; }
-.theme-ctl button { border-radius: 999px; }
-
-#info {
-  position: relative; overflow: hidden; padding: 10px 10px 10px 14px; border-radius: 8px;
-}
-#info::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-  background: var(--grad-sunset);
-}
-
-.reg-exp button, .share-btn {
-  background: var(--grad-sunset); color: #fff; border: none; font-weight: 600; border-radius: 6px;
-}
-.reg-exp button:hover, .share-btn:hover { filter: brightness(1.1); color: #fff; }
-
-/* 側欄頭：brand＋右上角 icon 下拉（2026-12-06 使用者裁定：icon＝日夜切換） */
-#side-head {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
-  border-bottom: 1px solid var(--border);
-}
-#brand { padding: 2px 0 8px; flex: 1; min-width: 0; }
-#theme-menu { position: relative; flex: none; padding-top: 2px; }
+/* ---- 圖示按鈕（日夜切換等）---- */
+.theme-menu { position: relative; flex: none; }
 .icon-btn {
-  width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
-  border: 1px solid var(--border-strong); border-radius: 6px;
-  background: var(--panel); color: var(--fg); cursor: pointer;
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--panel); color: var(--fg); cursor: pointer; flex: none;
 }
 .icon-btn:hover { background: var(--hover); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .icon-btn .ic-sun, .icon-btn .ic-moon, .icon-btn .ic-auto { display: none; }
 .icon-btn.eff-auto .ic-auto { display: inline; }
 .icon-btn.eff-light .ic-sun { display: inline; }
 .icon-btn.eff-dark .ic-moon { display: inline; }
 .drop {
-  position: absolute; right: 0; top: 34px; z-index: 60; min-width: 170px;
+  position: absolute; right: 0; top: 40px; z-index: 60; min-width: 170px;
   display: flex; flex-direction: column; gap: 2px; padding: 4px;
   background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 .drop[hidden] { display: none; } /* author 的 display:flex 會蓋掉 hidden 屬性，要明確補 */
 .drop button {
-  text-align: left; font-size: 13px; padding: 6px 8px; border: none; border-radius: 6px;
+  text-align: left; font: inherit; font-size: 13px; padding: 8px; border: none; border-radius: 6px;
   background: transparent; color: var(--fg); cursor: pointer;
 }
 .drop button:hover { background: var(--hover); }
 .drop button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); }
-.drop hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
-.drop label { font-size: 13px; padding: 4px 8px; cursor: pointer; }
 
-/* 截圖 lightbox（2026-12-06 裁示：不另開視窗、地圖上開畫框、點框外 fade out） */
+/* ---- 登記控件（地點卡內）---- */
+.reg-ctl { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.reg-ctl label { font-size: 13px; cursor: pointer; }
+.reg-ctl textarea {
+  width: 100%; box-sizing: border-box; min-height: 64px; resize: vertical;
+  font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); color: var(--fg);
+}
+/* 匯出／匯入區 */
+#reg-details { border-top: 1px solid var(--border); padding-top: 8px; }
+#reg-details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+#reg-details[open] summary { margin-bottom: 6px; }
+.reg-exp { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.reg-exp textarea {
+  width: 100%; box-sizing: border-box; min-height: 56px; resize: vertical;
+  font-family: var(--font-mono); font-size: 11px; padding: 6px 8px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); color: var(--fg);
+}
+/* 地點卡嵌圖 */
+.card-img {
+  max-width: 100%; margin-top: 6px; border-radius: 6px; cursor: zoom-in; display: block;
+  border: 1px solid var(--border);
+}
+
+/* ---- 自訂景點表單 modal ---- */
+#custom-modal {
+  position: fixed; inset: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .45);
+}
+#custom-modal[hidden] { display: none; }
+.cm-box {
+  width: min(360px, 92vw); padding: 16px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.cm-title { font-size: 15px; font-weight: 700; }
+.cm-box label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.cm-box input, .cm-box select, .cm-box textarea {
+  font: inherit; font-size: 14px; padding: 8px 10px;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--bg); color: var(--fg);
+}
+.cm-box input:focus-visible, .cm-box select:focus-visible, .cm-box textarea:focus-visible {
+  outline: 2px solid var(--accent-2); outline-offset: 1px;
+}
+.cm-box input.err { border-color: var(--danger); }
+.cm-coord { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.cm-btns { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ---- 截圖 lightbox（2026-12-06 裁示：不另開視窗、地圖上開畫框、點框外 fade out） ---- */
 #lightbox {
   position: fixed; inset: 0; z-index: 200;
   display: flex; align-items: center; justify-content: center;
@@ -203,6 +241,40 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   max-width: 92vw; max-height: 92vh; object-fit: contain;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); border-radius: 4px; background: #000;
 }
+
+/* ---- 手機（2026-12-07）：頂欄浮動、側欄抽屜、觸控目標 ≥40px ---- */
+#topbar-m, #btn-close-side { display: none; }
+@media (max-width: 820px) {
+  #topbar-m {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    position: fixed; top: 10px; left: 10px; right: 10px; z-index: 120;
+    pointer-events: none;
+  }
+  #topbar-m > * { pointer-events: auto; }
+  #side {
+    position: fixed; left: 0; top: 0; bottom: 0; z-index: 150;
+    width: min(330px, 86vw);
+    transform: translateX(-105%);
+    transition: transform .22s ease;
+    box-shadow: 6px 0 24px rgba(0, 0, 0, .18);
+  }
+  #side.open { transform: none; }
+  #btn-close-side { display: flex; }
+  .btn, #marker-ctl button, #tagchips button, .drop button { min-height: 40px; }
+  #tagchips button { padding: 8px 12px; }
+  #search { padding: 10px 12px; font-size: 15px; }
+  .toggle { padding: 8px 2px; }
+  .toggle input { width: 18px; height: 18px; }
+  #results li { padding: 9px 8px; }
+  #attrib { font-size: 10.5px; padding: 3px 8px; }
+}
+
+/* credits.html：單欄文頁 */
+.credits { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.7; }
+.credits h1 { font-size: 22px; }
+.credits h2 { font-size: 16px; margin-top: 24px; }
+.credits code { background: var(--code-bg); padding: 0 4px; border-radius: 3px; word-break: break-all; }
+.credits a { color: var(--fg); }
 
 /* ---- 名稱核對工具（audit.html，2026-12-06）---- */
 .audit-body { max-width: 1060px; margin: 0 auto; padding: 10px 14px 60px; }

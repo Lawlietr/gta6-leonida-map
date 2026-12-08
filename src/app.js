@@ -23,12 +23,12 @@ function effectiveTheme() {
 }
 function applyTheme() {
   document.documentElement.dataset.theme = effectiveTheme();
-  for (const b of document.querySelectorAll("#theme-drop button")) {
+  for (const b of document.querySelectorAll(".theme-menu .drop button")) {
     b.classList.toggle("on", b.dataset.theme === themePref);
   }
   // icon 跟 themePref：跟隨系統＝半日半月、日＝太陽、夜＝月亮
-  const tb = document.getElementById("theme-btn");
-  if (tb) {
+  //（桌面側欄與手機頂欄兩個实例一起更新）
+  for (const tb of document.querySelectorAll(".theme-menu .icon-btn")) {
     tb.classList.toggle("eff-auto", themePref === "auto");
     tb.classList.toggle("eff-light", themePref === "light");
     tb.classList.toggle("eff-dark", themePref === "dark");
@@ -198,13 +198,60 @@ const unnamedLayer = new ol.layer.Vector({
 const selectedSource = new ol.source.Vector();
 const selectedLayer = new ol.layer.Vector({
   source: selectedSource,
-  style: (feat, resolution) => [ringStyle("#ffdd00", 13 * iconScale(resolution), 3), ...pointStyle(feat.get("p"), iconScale(resolution))],
+  style: (feat, resolution) => {
+    const s = iconScale(resolution);
+    if (feat.get("custom")) {
+      return [ringStyle("#ffdd00", 15 * s, 3), new ol.style.Style({ image: new ol.style.Icon({ src: CUSTOM_ICON, scale: s }) })];
+    }
+    return [ringStyle("#ffdd00", 13 * s, 3), ...pointStyle(feat.get("p"), s)];
+  },
   zIndex: 10,
 });
 
+// ---- 自訂景點（2026-12-07 需求）----
+// 獨立圖層（紫色 pin）、使用者自建；隨 master 開關＋自己的 checkbox 顯示；
+// 併進同一份匯出匯入快照（v3，總共只做一個匯出匯入）。
+const CUSTOM_KEY = "gtavi-maps-custom-v1";
+let customRecords = {};
+try {
+  customRecords = JSON.parse(localStorage.getItem(CUSTOM_KEY)) || {};
+} catch {
+  customRecords = {};
+}
+function saveCustomStore() {
+  try {
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(customRecords));
+  } catch {
+    /* 存不了（容量／隱私模式）不中斷操作 */
+  }
+}
+// 紫色地圖圖釘：與 19 個分類圖示區隔，一眼看出是使用者自己的點
+const CUSTOM_ICON =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">' +
+      '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#8a2eff" stroke="#fff" stroke-width="1.6"/>' +
+      '<circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>'
+  );
+const customSource = new ol.source.Vector();
+const customLayer = new ol.layer.Vector({
+  source: customSource,
+  style: (feat, resolution) => [new ol.style.Style({ image: new ol.style.Icon({ src: CUSTOM_ICON, scale: iconScale(resolution) }) })],
+  zIndex: 5, // 壓在群聚上面、選取高亮層下面
+});
+function renderCustom() {
+  customSource.clear();
+  for (const rec of Object.values(customRecords)) {
+    const f = new ol.Feature({ geometry: new ol.geom.Point([rec.x, rec.y]) });
+    f.set("custom", rec);
+    customSource.addFeature(f);
+  }
+}
+renderCustom(); // 啟動時從 localStorage 還原
+
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, unnamedLayer, rawNamedLayer, clusterLayer, selectedLayer],
+  layers: [tileLayer, unnamedLayer, rawNamedLayer, clusterLayer, customLayer, selectedLayer],
   view: new ol.View({
     projection: GTADB,
     center: [0, 0],
@@ -291,6 +338,21 @@ search.addEventListener("input", () => {
     li.onclick = () => flyTo(p);
     results.appendChild(li);
   }
+  // 自訂景點也參與搜尋（名稱／備註）
+  for (const rec of Object.values(customRecords)) {
+    const hay = `${rec.name || ""} ${rec.note || ""}`.toLowerCase();
+    if (!hay.includes(q)) continue;
+    const li = document.createElement("li");
+    li.textContent = `［自訂］${rec.name}`;
+    li.onclick = () => {
+      const f = customSource.getFeatures().find((f) => f.get("custom").id === rec.id);
+      if (!f) return;
+      const view = map.getView();
+      view.animate({ center: [rec.x, rec.y], zoom: Math.max(view.getZoom(), 5), duration: 300 });
+      select(f);
+    };
+    results.appendChild(li);
+  }
 });
 
 function flyTo(p) {
@@ -354,7 +416,7 @@ function showInfo(p) {
   info.appendChild(fields);
   // 分享連結：?p=<id> 直開該點（其他網站的分享按鈕同款功能）
   const share = document.createElement("button");
-  share.className = "share-btn";
+  share.className = "btn";
   share.textContent = "複製連結";
   share.addEventListener("click", () => {
     const u = new URL(location.href);
@@ -412,6 +474,165 @@ function showInfo(p) {
   info.appendChild(ctl);
 }
 
+// 自訂點卡片（編輯／刪除／複製連結）
+function showCustomInfo(rec) {
+  info.textContent = "";
+  const fields = document.createElement("div");
+  const catZh = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "—";
+  fields.textContent =
+    `我的自訂景點\n` +
+    `${rec.name}\n` +
+    `分類：${catZh}\n` +
+    `座標：X ${Math.round(rec.x)}　Y ${Math.round(rec.y)}\n` +
+    `備註：${rec.note || "—"}\n` +
+    `更新：${new Date(rec.updatedAt || rec.createdAt).toLocaleString("zh-TW")}`;
+  info.appendChild(fields);
+  const row = document.createElement("div");
+  row.className = "cm-actions";
+  const edit = document.createElement("button");
+  edit.className = "btn";
+  edit.textContent = "編輯";
+  edit.addEventListener("click", () => openCustomModal(rec, null));
+  const del = document.createElement("button");
+  del.className = "btn danger";
+  del.textContent = "刪除";
+  del.addEventListener("click", () => {
+    if (!confirm(`確定刪除「${rec.name}」？無法復原。`)) return;
+    delete customRecords[rec.id];
+    saveCustomStore();
+    renderCustom();
+    refreshRegUI();
+    selected = null;
+    selectedSource.clear();
+    info.textContent = "點一個地標看卡片";
+    const u = new URL(location.href);
+    u.searchParams.delete("c");
+    history.replaceState(null, "", u.toString());
+  });
+  const share = document.createElement("button");
+  share.className = "btn";
+  share.textContent = "複製連結";
+  share.addEventListener("click", () => {
+    const u = new URL(location.href);
+    u.searchParams.set("c", rec.id);
+    copyText(u.toString()).then(
+      () => {
+        share.textContent = "已複製";
+        setTimeout(() => (share.textContent = "複製連結"), 1500);
+      },
+      () => {
+        share.textContent = u.toString();
+        setTimeout(() => (share.textContent = "複製連結"), 4000);
+      }
+    );
+  });
+  row.appendChild(edit);
+  row.appendChild(del);
+  row.appendChild(share);
+  info.appendChild(row);
+}
+
+// ---- 自訂景點：放點模式與表單（新增／編輯共用 modal）----
+let placingMode = false;
+let pendingCoord = null; // 放點模式點到的座標（存新點時用）
+const addCustomBtn = document.getElementById("btn-add-custom");
+const customModal = document.getElementById("custom-modal");
+const cmName = document.getElementById("cm-name");
+const cmCat = document.getElementById("cm-cat");
+const cmNote = document.getElementById("cm-note");
+const cmCoord = document.getElementById("cm-coord");
+const cmTitle = document.getElementById("cm-title");
+let cmEditing = null; // 正在編輯的 record；null＝新增
+// 分類下拉：沿用官方點同一套 19 類
+{
+  const opt0 = document.createElement("option");
+  opt0.value = "";
+  opt0.textContent = "未分類";
+  cmCat.appendChild(opt0);
+  for (const [k, zh] of Object.entries(CAT_ZH)) {
+    const o = document.createElement("option");
+    o.value = k;
+    o.textContent = zh;
+    cmCat.appendChild(o);
+  }
+}
+function setPlacing(on) {
+  placingMode = on;
+  addCustomBtn.classList.toggle("on", on);
+  addCustomBtn.textContent = on ? "✕ 取消放點（點地圖放置）" : "＋ 新增自訂景點";
+  map.getTargetElement().style.cursor = on ? "crosshair" : "";
+}
+function exitPlacing() {
+  setPlacing(false);
+}
+addCustomBtn.addEventListener("click", () => {
+  if (placingMode) {
+    exitPlacing();
+    return;
+  }
+  setPlacing(true);
+  if (isMobile()) document.getElementById("side").classList.remove("open"); // 收合抽屜讓使用者點地圖
+});
+function openCustomModal(rec, coord) {
+  cmEditing = rec;
+  cmTitle.textContent = rec ? "編輯自訂景點" : "新增自訂景點";
+  cmName.value = rec ? rec.name : "";
+  cmCat.value = rec && rec.cat ? rec.cat : "";
+  cmNote.value = rec ? rec.note || "" : "";
+  const x = rec ? rec.x : coord[0];
+  const y = rec ? rec.y : coord[1];
+  cmCoord.textContent = `座標：X ${Math.round(x)}　Y ${Math.round(y)}`;
+  cmName.classList.remove("err");
+  customModal.hidden = false;
+  cmName.focus();
+}
+function closeCustomModal() {
+  customModal.hidden = true;
+  cmEditing = null;
+}
+cmName.addEventListener("input", () => cmName.classList.remove("err"));
+customModal.addEventListener("click", (e) => {
+  if (e.target === customModal) closeCustomModal(); // 點背板关闭
+});
+document.getElementById("cm-cancel").addEventListener("click", closeCustomModal);
+document.getElementById("cm-save").addEventListener("click", () => {
+  const name = cmName.value.trim();
+  if (!name) {
+    cmName.classList.add("err");
+    cmName.focus();
+    return;
+  }
+  const now = Date.now();
+  let saved;
+  if (cmEditing) {
+    cmEditing.name = name;
+    cmEditing.cat = cmCat.value || null;
+    cmEditing.note = cmNote.value.trim();
+    cmEditing.updatedAt = now;
+    saved = cmEditing;
+  } else {
+    const id = "c" + now.toString(36) + Math.random().toString(36).slice(2, 6);
+    saved = {
+      id,
+      name,
+      cat: cmCat.value || null,
+      x: pendingCoord[0],
+      y: pendingCoord[1],
+      note: cmNote.value.trim(),
+      createdAt: now,
+      updatedAt: now,
+    };
+    customRecords[id] = saved;
+  }
+  saveCustomStore();
+  renderCustom();
+  refreshRegUI();
+  closeCustomModal();
+  // 存完開卡（手機版會自動拉開抽屜）
+  const f = customSource.getFeatures().find((f) => f.get("custom").id === saved.id);
+  if (f) select(f);
+});
+
 // ---- 用戶登記（階段 3）----
 // 記錄模型：{ [id]: { verified, note, updatedAt } }；不存任何個人資料（免登入前提）。
 const STORE_KEY = "gtavi-maps-records-v1";
@@ -434,8 +655,14 @@ function saveRecord(id, patch) {
 }
 function refreshRegUI() {
   const n = Object.values(records).filter((r) => r.verified).length;
+  const nc = Object.keys(customRecords).length;
   const el = document.getElementById("regcount");
-  if (el) el.textContent = n ? `已核對 ${n} 筆` : "";
+  if (el) {
+    const parts = [];
+    if (n) parts.push(`已核對 ${n} 筆`);
+    if (nc) parts.push(`自訂 ${nc} 個`);
+    el.textContent = parts.join(" · ");
+  }
   pointSource.changed();
   clusterSource.refresh();
 }
@@ -457,12 +684,13 @@ function decodeCode(code) {
 }
 document.getElementById("btn-export").addEventListener("click", () => {
   const snap = {
-    v: 2,
+    v: 3,
     exportedAt: new Date().toISOString(),
     records,
     settings: { theme: themePref },
+    custom: customRecords, // 自訂景點同一份快照（2026-12-07 裁定：只做一個匯出匯入）
   };
-  snap.checksum = djb2(JSON.stringify({ records: snap.records, settings: snap.settings }));
+  snap.checksum = djb2(JSON.stringify({ records: snap.records, settings: snap.settings, custom: snap.custom }));
   const code = encodeCode(snap);
   document.getElementById("exp-out").value = code;
   if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
@@ -476,13 +704,17 @@ document.getElementById("btn-import").addEventListener("click", () => {
     alert("匯入失敗：代碼格式不對（要base64快照）");
     return;
   }
-  if (!snap || !snap.records || (snap.v !== 1 && snap.v !== 2)) {
+  if (!snap || !snap.records || !(snap.v === 1 || snap.v === 2 || snap.v === 3)) {
     alert("匯入失敗：不是本站的登記快照");
     return;
   }
-  // v1 的 checksum 只涵蓋 records；v2 涵蓋 records＋settings
+  // v1 checksum 只涵蓋 records；v2 涵蓋 records＋settings；v3 再涵蓋 custom
   const sumTarget =
-    snap.v === 2 ? JSON.stringify({ records: snap.records, settings: snap.settings }) : JSON.stringify(snap.records);
+    snap.v === 3
+      ? JSON.stringify({ records: snap.records, settings: snap.settings, custom: snap.custom || {} })
+      : snap.v === 2
+        ? JSON.stringify({ records: snap.records, settings: snap.settings })
+        : JSON.stringify(snap.records);
   if (djb2(sumTarget) !== snap.checksum) {
     alert("匯入失敗：checksum 不符（代碼被截斷或改過）");
     return;
@@ -515,31 +747,79 @@ document.getElementById("btn-import").addEventListener("click", () => {
     }
   }
   localStorage.setItem(STORE_KEY, JSON.stringify(records));
+  // 自訂景點：同 id 取 updatedAt 較新者；新 id 直接加入
+  let cMerged = 0;
+  for (const [id, r] of Object.entries(snap.custom || {})) {
+    const cur = customRecords[id];
+    if (!cur) {
+      customRecords[id] = r;
+      cMerged++;
+    } else if ((r.updatedAt || 0) > (cur.updatedAt || 0)) {
+      customRecords[id] = r;
+      cMerged++;
+    }
+  }
+  saveCustomStore();
+  renderCustom();
   // 快照內的主題設置一併還原（v1 無 settings 則不動本地主題）
-  if (snap.v === 2 && snap.settings && snap.settings.theme) setTheme(snap.settings.theme);
+  if (snap.v >= 2 && snap.settings && snap.settings.theme) setTheme(snap.settings.theme);
   refreshRegUI();
   // 重開當前卡（核對狀態可能變）
-  if (selected) showInfo(selected.get("p"));
-  alert(merged ? `匯入完成：彙整 ${merged} 筆` : "匯入完成：與本機登記相同，無變更");
+  if (selected) {
+    if (selected.get("custom")) showCustomInfo(selected.get("custom"));
+    else showInfo(selected.get("p"));
+  }
+  const parts = [];
+  if (merged) parts.push(`登記 ${merged} 筆`);
+  if (cMerged) parts.push(`自訂景點 ${cMerged} 個`);
+  alert(parts.length ? `匯入完成：彙整 ${parts.join("、")}` : "匯入完成：與本機相同，無變更");
 });
 
+function isMobile() {
+  return matchMedia("(max-width: 820px)").matches;
+}
+function openSideIfMobile() {
+  if (isMobile()) document.getElementById("side").classList.add("open");
+}
 function select(f) {
   selected = f;
   // 高亮層重畫選取點（clone 一份幾何＋屬性，不與 pointSource 共享 feature 物件）
   selectedSource.clear();
   selectedSource.addFeature(f.clone());
+  const u = new URL(location.href);
+  if (f.get("custom")) {
+    // 自訂點：?c=<id>、卡片走自訂版
+    u.searchParams.delete("p");
+    u.searchParams.set("c", f.get("custom").id);
+    history.replaceState(null, "", u.toString());
+    showCustomInfo(f.get("custom"));
+    openSideIfMobile();
+    return;
+  }
   const p = f.get("p");
   // 網址同步 ?p=<id>：重新整理／分頁內導覽都停在當前點
-  const u = new URL(location.href);
+  u.searchParams.delete("c");
   u.searchParams.set("p", p.id);
   history.replaceState(null, "", u.toString());
   showInfo(p);
+  openSideIfMobile();
 }
 
 map.on("singleclick", (evt) => {
+  // 放點模式：點地圖＝放自訂點（優先於點既有點）
+  if (placingMode) {
+    pendingCoord = evt.coordinate;
+    openCustomModal(null, evt.coordinate);
+    exitPlacing();
+    return;
+  }
   map.forEachFeatureAtPixel(
     evt.pixel,
     (feat) => {
+      if (feat.get("custom")) {
+        select(feat); // 自訂點：開自訂卡片
+        return true;
+      }
       // 关群聚且超出上限的 raw 点不响应点击（style 回 null 但几何仍在）
       if (!clusterEnabled && feat.get("rank") >= rawCap) return false;
       // 群聚特徵只有 "features"（沒有 "count"）；多成員＝飛到成員範圍放大，
@@ -568,7 +848,7 @@ map.on("singleclick", (evt) => {
       }
       return false;
     },
-    { layerFilter: (l) => l === clusterLayer || l === rawNamedLayer || l === unnamedLayer }
+    { layerFilter: (l) => l === clusterLayer || l === rawNamedLayer || l === unnamedLayer || l === customLayer }
   );
 });
 
@@ -605,6 +885,10 @@ document.getElementById("cb-unnamed").addEventListener("change", (e) => {
   unnamedEnabled = e.target.checked;
   applyMarkerVisibility();
 });
+document.getElementById("cb-custom").addEventListener("change", (e) => {
+  customEnabled = e.target.checked;
+  applyMarkerVisibility();
+});
 
 // 关群聚时的图标数量上限分級：z<=1 600、z2 1500、z3 3000、z4 6000、z5+ 全绘。
 const RAW_CAP = (z) => (z <= 1 ? 600 : z === 2 ? 1500 : z === 3 ? 3000 : z === 4 ? 6000 : Infinity);
@@ -633,10 +917,12 @@ map.on("moveend", () => {
 let markersVisible = true;
 let clusterEnabled = true; // 預設群聚；Checkbox 可关（关＝全繪、低縮放會卡）
 let unnamedEnabled = false;
+let customEnabled = true; // 自訂景點：獨立圖層、隨 master 開關一起顯示（2026-12-07 裁定）
 function applyMarkerVisibility() {
   clusterLayer.setVisible(markersVisible && clusterEnabled);
   rawNamedLayer.setVisible(markersVisible && !clusterEnabled);
   unnamedLayer.setVisible(markersVisible && unnamedEnabled);
+  customLayer.setVisible(markersVisible && customEnabled);
   document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
     b.classList.toggle("on", b.dataset.mv === (markersVisible ? "show" : "hide"))
   );
@@ -648,27 +934,50 @@ document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
   })
 );
 // 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
-// 點按鈕 toggle、點外面／Esc 收合
-const themeBtn = document.getElementById("theme-btn");
-const themeDrop = document.getElementById("theme-drop");
-function closeThemeDrop() {
-  themeDrop.hidden = true;
-  themeBtn.setAttribute("aria-expanded", "false");
+// 點按鈕 toggle、點外面／Esc 收合。
+// 桌面側欄與手機頂欄兩個实例共用同一套邏輯（2026-12-07 手機相容）。
+function closeAllThemeDrops() {
+  for (const m of document.querySelectorAll(".theme-menu")) {
+    const d = m.querySelector(".drop");
+    const b = m.querySelector(".icon-btn");
+    if (d) d.hidden = true;
+    if (b) b.setAttribute("aria-expanded", "false");
+  }
 }
-themeBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  themeDrop.hidden = !themeDrop.hidden;
-  themeBtn.setAttribute("aria-expanded", String(!themeDrop.hidden));
-});
+for (const menu of document.querySelectorAll(".theme-menu")) {
+  const btn = menu.querySelector(".icon-btn");
+  const drop = menu.querySelector(".drop");
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = drop.hidden;
+    closeAllThemeDrops();
+    if (willOpen) {
+      drop.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+    }
+  });
+  for (const b of drop.querySelectorAll("button")) {
+    b.addEventListener("click", () => {
+      setTheme(b.dataset.theme);
+      closeAllThemeDrops();
+    });
+  }
+}
 document.addEventListener("click", (e) => {
-  if (!themeDrop.hidden && !themeDrop.contains(e.target)) closeThemeDrop();
+  if (!e.target.closest(".theme-menu")) closeAllThemeDrops();
 });
+
+// ---- 手機抽屜（2026-12-07 手機相容）----
+const side = document.getElementById("side");
+document.getElementById("btn-menu").addEventListener("click", () => side.classList.add("open"));
+document.getElementById("btn-close-side").addEventListener("click", () => side.classList.remove("open"));
+
+// Esc：先关自訂表單、再取消放點（日夜下拉的 Esc 在上面）
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeThemeDrop();
+  if (e.key !== "Escape") return;
+  if (!customModal.hidden) closeCustomModal();
+  else if (placingMode) exitPlacing();
 });
-document.querySelectorAll("#theme-drop button").forEach((b) =>
-  b.addEventListener("click", () => setTheme(b.dataset.theme))
-);
 applyMarkerVisibility();
 document.getElementById("cb-cluster").addEventListener("change", (e) => {
   clusterEnabled = e.target.checked;
@@ -699,9 +1008,17 @@ fetch(CFG.dataUrl)
     loadUnnamed();
     buildChips();
     refreshRegUI(); // 側欄“已核對 N 筆”計數
-    // deep link：?p=<id> 直開該點（分享按鈕產生的網址）
-    const pid = new URLSearchParams(location.search).get("p");
-    if (pid) {
+    // deep link：?p=<id> 直開官方點、?c=<id> 直開自訂景點（分享按鈕產生的網址）
+    const qs = new URLSearchParams(location.search);
+    const cid = qs.get("c");
+    const pid = qs.get("p");
+    if (cid) {
+      const fc = customSource.getFeatures().find((f) => f.get("custom").id === cid);
+      if (fc) {
+        select(fc);
+        map.getView().fit(fc.getGeometry(), { maxZoom: 6, duration: 0 });
+      }
+    } else if (pid) {
       const f = pointSource.getFeatures().find((f) => f.get("p").id === pid);
       if (f) {
         select(f);
