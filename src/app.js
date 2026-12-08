@@ -1110,7 +1110,15 @@ function applyMarkerVisibility() {
 document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
   b.addEventListener("click", () => {
     markersVisible = b.dataset.mv === "show";
+    // 顯示全部＝同時清除分類勾選（2026-12-09 bug：只開 master 没清 filter，
+    // 地图会依旧只显示刚勾的几类、按了没动作）
+    if (b.dataset.mv === "show") {
+      selectedTags.clear();
+      document.querySelectorAll(".cat-item.on").forEach((el) => el.classList.remove("on"));
+      saveCats();
+    }
     applyMarkerVisibility();
+    applyFilter();
   })
 );
 // 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
