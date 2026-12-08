@@ -141,6 +141,21 @@ function pointStyle(p, scale = 1) {
   const v = !!(p && (p.verified || (records[p.id] && records[p.id].verified)));
   const cat = p && catOf(p);
   const styles = [];
+  // 選取高亮（2026-12-08 bug 修）：光暈畫在「原點」的樣式裡（先光暈後圖示＝
+  // 光暈垫底）＋圖示微放大；選取層只畫尖端環、不重畫圖示——
+  // 否則 pin 錨點在尖端、1.1× 的選取圖示會從原圖示旁露出＝「多一個地標」。
+  const isSel = !!(selected && selected.get("p") && p && selected.get("p").id === p.id);
+  if (isSel) {
+    scale *= 1.12;
+    styles.push(
+      new ol.style.Style({
+        image: new ol.style.Circle({
+          radius: 19 * scale,
+          fill: new ol.style.Fill({ color: "rgba(255,255,255,0.35)" }),
+        }),
+      })
+    );
+  }
   if (v) styles.push(ringStyle("#2e7d32", 12 * scale, 2));
   if (cat) styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: catIcon(cat), scale, anchor: [0.5, 0.95] }) }));
   else styles.push(circleStyle(v ? "#2e7d32" : "#6b5a47", 4 * scale)); // 未命名未核對＝啞棕灰（2026-12-08：紅點太刺）
@@ -169,26 +184,10 @@ const selectedSource = new ol.source.Vector();
 const selectedLayer = new ol.layer.Vector({
   source: selectedSource,
   style: (feat, resolution) => {
-    const s = iconScale(resolution) * 1.1;
-    // 选取视觉（2026-12-08 定案）：柔白光晕＋贴边霓虹粉环＋图示。
-    // 旧版黄环与调色盘格格不入（使用者退件）；粉环内半被图示盖住＝只露外缘、
-    // 看起来是贴着图示的一圈粉，不占空间。
-    const styles = [
-      new ol.style.Style({ image: new ol.style.Circle({ radius: 19 * s, fill: new ol.style.Fill({ color: "rgba(255,255,255,0.32)" }) }) }),
-      ringStyle(SEL_RING, 15 * s, 4),
-    ];
-    if (feat.get("custom")) {
-      styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: CUSTOM_ICON, scale: s }) }));
-    } else {
-      const p = feat.get("p");
-      const cat = catOf(p);
-      styles.push(
-        cat
-          ? new ol.style.Style({ image: new ol.style.Icon({ src: catIcon(cat), scale: s }) })
-          : circleStyle("#6b5a47", 4 * s)
-      );
-    }
-    return styles;
+    // 只畫尖端霓虹粉環（2026-12-08 bug 修）：圖示由原圖層畫（含選取光暈），
+    // 這裡重畫圖示會與原圖示重疊＝視覺上「多一個地標」。
+    const s = iconScale(resolution);
+    return [ringStyle(SEL_RING, 15 * s, 4)];
   },
   zIndex: 10,
 });
@@ -273,6 +272,9 @@ function applyFilter() {
   }
   pointSource.clear();
   pointSource.addFeatures(named);
+  // 重填獨立圖示層：pointSource 不是渲染源、變更不會触发 postrender；
+  // 不在這裡填，載入後地圖会全空（2026-12-08 bug）。
+  updateRawView(Math.round(map.getView().getZoom()));
 }
 
 function loadUnnamed() {
@@ -494,6 +496,7 @@ function showCustomInfo(rec) {
     refreshRegUI();
     selected = null;
     selectedSource.clear();
+    rawViewSource.changed();
     info.textContent = "點一個地標看卡片";
     const u = new URL(location.href);
     u.searchParams.delete("c");
@@ -775,6 +778,8 @@ function select(f) {
   // 高亮層重畫選取點（clone 一份幾何＋屬性，不與 pointSource 共享 feature 物件）
   selectedSource.clear();
   selectedSource.addFeature(f.clone());
+  // 原圖層重畫（點取光暈／放大）
+  rawViewSource.changed();
   const u = new URL(location.href);
   if (f.get("custom")) {
     // 自訂點：?c=<id>、卡片走自訂版
