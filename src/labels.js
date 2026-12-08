@@ -53,6 +53,7 @@ const TAG_ICON = {
   "bus-stop": "bus", "street-food": "hamburger", enterable: "door",
   "under-bridge": "bridge", atm: "bank", "scoop-container": "trash",
   "vehicle-spawn": "car", "standout-vehicle": "car", bar: "wine",
+  race: "checkered-flag", racetrack: "checkered-flag",
 };
 // chip 圖示：tag 圖示名＋分類色（無分類＝深石板灰）；無圖示名回 null
 // catHint：tag 不在 TAG2CAT 时的主分类（来自资料实计，2026-12-09）：

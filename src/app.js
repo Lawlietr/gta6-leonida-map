@@ -133,8 +133,10 @@ const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIco
 // z6–z8 是 z5 tile 的自動放大層：點距地圖線性變大，圖示也隨之放大（上限 2×），
 // 否則深放大時圖示相對地圖過小、且與主流地圖站體驗不一致。
 function iconScale(resolution) {
+  // zoom-in 後的成長曲線（2026-12-09 裁示：圖示再大一點）：
+  // 上限 2→2.4、底數 1.35→1.45；淺 zoom 不變。
   const extra = Math.max(0, Math.log2(32 / (resolution || 32)) - 5);
-  return Math.min(2, Math.pow(1.35, extra));
+  return Math.min(2.4, Math.pow(1.45, extra));
 }
 
 function pointStyle(p, scale = 1) {
@@ -425,6 +427,7 @@ btnSearchClear.addEventListener("click", () => { search.value = ""; runSearch();
 function flyTo(p) {
   const view = map.getView();
   // 平移＋縮放同一個動畫（不瞬移，2026-12-09）
+  panPending = true;
   view.animate({ center: [p.x, p.y], zoom: Math.max(view.getZoom(), 4), duration: 650, easing: ol.easing.inAndOut });
   select(toFeature(p));
 }
@@ -436,11 +439,15 @@ const popup = document.getElementById("map-popup");
 document.getElementById("btn-popup-close").addEventListener("click", () => { clearSelection(); });
 // 錨定位置（2026-12-09 裁示）：資訊卡顯示在點擊點上方、隨地圖平移縮放跟隨；
 // 上方空間不够翻到點下方；邊界 clamp 不超出地圖。
+// 置中動畫進行中錨定動畫終點（地圖中心），避免卡先翻下方再跳回（2026-12-09 bug 修）
+let panPending = false;
 let popupAnchor = null;
 function placePopup() {
   if (!popupAnchor || popup.hidden) return;
-  const px = map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
   const size = map.getSize();
+  const px = panPending
+    ? [size[0] / 2, size[1] / 2]
+    : map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
   const pw = popup.offsetWidth, ph = popup.offsetHeight;
   // 左界避开浮島側欄（2026-12-09 bug：卡被面板盖住一半）：
   // 面板可见时左界＝面板右缘＋8；否则 8。
@@ -448,7 +455,9 @@ function placePopup() {
   const sideVisible = getComputedStyle(sideEl).display !== "none" && sideRect.right > 0 && sideRect.left < size[0];
   const bound = sideVisible ? Math.min(sideRect.right + 8, size[0] - 8) : 8;
   const left = Math.max(bound, Math.min(px[0] - pw / 2, size[0] - pw - 8));
-  let top = px[1] - ph - 46; // pin 高約 40px＋間距
+  // 間距隨圖示 scale 長（2026-12-09 bug 修：zoom-in 圖示變高、尾巴穿進圖示）
+  const gap = Math.round(28.5 * iconScale(map.getView().getResolution())) + 14;
+  let top = px[1] - ph - gap;
   let flipped = false;
   if (top < 8) { top = px[1] + 14; flipped = true; } // 翻到點下方
   popup.classList.toggle("flip", flipped);
@@ -1065,6 +1074,7 @@ map.on("singleclick", (evt) => {
         // 不再只限 zoom<5——否則第一次 flyTo 後點其他地標就不平移）；
         // zoom 只在低於 5 時拉高，已近時保持現有 zoom。
         const view = map.getView();
+        panPending = true;
         view.animate({
           center: feat.getGeometry().getCoordinates(),
           zoom: Math.max(view.getZoom(), 5),
@@ -1237,6 +1247,7 @@ function updateRawView(z) {
   }
 }
 map.on("moveend", () => {
+  panPending = false;
   applyMarkerVisibility();
 });
 // 獨立圖示層的觸發：postrender＋防跳 150ms。
