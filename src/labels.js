@@ -16,17 +16,25 @@ const CAT_ZH = {
   service: "公共服務", vehicle: "載具", weapon: "武器", collectible: "收集品",
   stunt: "特技挑戰", robbery: "犯罪與搶劫", mission: "任務",
 };
-// 圖示：Phosphor Icons regular（MIT，src/icons-data.js；2026-12-08 換，比照 gta6map.io）。
-// 白暈層（加粗）垫底＋分類色層；256 viewBox、stroke-based currentColor。
+// 圖示：pin 徽章（2026-12-08 v2，使用者裁示參考 oplay／gta6map.io 視覺語言）：
+// 分類色泪滴 pin＋白色 Phosphor 圖示（MIT，src/icons-data.js）。
+// pin 形體自建；不複製那兩站的圖示資產（自有美術、無授權）。
+// 錨點＝pin 尖端（app.js pointStyle 的 anchor）。
 const svgCache = {};
 function catIcon(cat) {
   if (!svgCache[cat]) {
     const g = window.PHOSPHOR_GLYPH[cat];
-    const halo = g.inner.replaceAll('stroke-width="16"', 'stroke-width="36"');
+    const color = CAT_COLOR[cat] || "#64748b";
+    // 256 空間圖示缩到 17px、置中於 pin 頭 (15,12)
+    const icon =
+      `<g color="#fff" stroke-width="20" transform="translate(6.5 3.5) scale(0.0664)">${g.inner}</g>`;
+    const pin =
+      "M15 0.5A11.5 11.5 0 0 1 26.5 12c0 6.4-5.5 11.9-11.5 25.5C9.5 23.9 4 18.4 4 12"
+      + "A11.5 11.5 0 0 1 15 0.5Z";
     const svg =
-      `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 256 256" fill="currentColor">` +
-      `<g color="#fff" opacity="0.95">${halo}</g>` +
-      `<g color="${CAT_COLOR[cat]}">${g.inner}</g></svg>`;
+      `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="40" viewBox="0 0 30 40">` +
+      `<path d="${pin}" fill="${color}" stroke="#ffffff" stroke-width="2.2"/>` +
+      icon + `</svg>`;
     svgCache[cat] = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
   return svgCache[cat];
