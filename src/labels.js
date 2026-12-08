@@ -21,23 +21,44 @@ const CAT_ZH = {
 // pin 形體自建；不複製那兩站的圖示資產（自有美術、無授權）。
 // 錨點＝pin 尖端（app.js pointStyle 的 anchor）。
 const svgCache = {};
+const NAME2INNER = {};
+for (const g of Object.values(window.PHOSPHOR_GLYPH || {})) NAME2INNER[g.name] = g.inner;
+for (const [n, inner] of Object.entries(window.PHOSPHOR_EXTRA || {})) NAME2INNER[n] = inner;
+function makePin(name, color) {
+  const key = name + "|" + color;
+  if (svgCache[key]) return svgCache[key];
+  const inner = NAME2INNER[name];
+  if (!inner) return null;
+  // 256 空間圖示缩到 17px、置中於 pin 頭 (15,12)
+  const icon =
+    `<g color="#fff" stroke-width="20" transform="translate(6.5 3.5) scale(0.0664)">${inner}</g>`;
+  const pin =
+    "M15 0.5A11.5 11.5 0 0 1 26.5 12c0 6.4-5.5 11.9-11.5 25.5C9.5 23.9 4 18.4 4 12"
+    + "A11.5 11.5 0 0 1 15 0.5Z";
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="40" viewBox="0 0 30 40">` +
+    `<path d="${pin}" fill="${color}" stroke="#ffffff" stroke-width="2.2"/>` +
+    icon + `</svg>`;
+  svgCache[key] = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  return svgCache[key];
+}
 function catIcon(cat) {
-  if (!svgCache[cat]) {
-    const g = window.PHOSPHOR_GLYPH[cat];
-    const color = CAT_COLOR[cat] || "#64748b";
-    // 256 空間圖示缩到 17px、置中於 pin 頭 (15,12)
-    const icon =
-      `<g color="#fff" stroke-width="20" transform="translate(6.5 3.5) scale(0.0664)">${g.inner}</g>`;
-    const pin =
-      "M15 0.5A11.5 11.5 0 0 1 26.5 12c0 6.4-5.5 11.9-11.5 25.5C9.5 23.9 4 18.4 4 12"
-      + "A11.5 11.5 0 0 1 15 0.5Z";
-    const svg =
-      `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="40" viewBox="0 0 30 40">` +
-      `<path d="${pin}" fill="${color}" stroke="#ffffff" stroke-width="2.2"/>` +
-      icon + `</svg>`;
-    svgCache[cat] = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-  }
-  return svgCache[cat];
+  const g = window.PHOSPHOR_GLYPH[cat];
+  return g ? makePin(g.name, CAT_COLOR[cat] || "#64748b") : null;
+}
+// tag 級圖示（2026-12-08）：側欄 chip 用；tag 直接對應圖示名，
+// 不繞分類（分類圖示可能語意不合，如提款機≠扳手）。
+const TAG_ICON = {
+  "loot-box": "treasure-chest", "random-event": "sparkle", card: "cards",
+  "bus-stop": "bus", "street-food": "hamburger", enterable: "door",
+  "under-bridge": "bridge", atm: "bank", "scoop-container": "trash",
+  "vehicle-spawn": "car", "standout-vehicle": "car", bar: "wine",
+};
+// chip 圖示：tag 圖示名＋分類色（無分類＝深石板灰）；無圖示名回 null
+function chipIcon(tag) {
+  const cat = TAGCAT_OVERRIDE[tag] || TAG2CAT[tag];
+  const name = TAG_ICON[tag] || (cat && window.PHOSPHOR_GLYPH[cat] ? window.PHOSPHOR_GLYPH[cat].name : null);
+  return makePin(name, cat ? CAT_COLOR[cat] : "#475569");
 }
 
 // tag → 分類（語意 tag 才映射；maintenance 標記與狀態 tag 不映射）
@@ -66,12 +87,17 @@ const CAT_PRIORITY = [
   "lodging", "medical", "gov", "transit", "fuel", "food", "nightlife", "shop",
   "leisure", "nature", "landmark", "building", "service",
 ];
+// tag 級分類覆蓋（2026-12-08）：gtadb 把 standout-vehicle（特殊載具）
+// 歸 collectible；使用者畫面載具要像載具（星星圖示被退件「完全看不懂」）。
+// 覆蓋只影響顯示分類（圖示／配色／卡片），不改資料。
+const TAGCAT_OVERRIDE = { "standout-vehicle": "vehicle", "vehicle-spawn": "vehicle" };
 function catOf(p) {
+  for (const t of p.tags || []) if (TAGCAT_OVERRIDE[t]) return TAGCAT_OVERRIDE[t];
   // oplay 分類 slug 映射後進 base 的 cat 欄位優先；沒有才從 tag 推
   if (p.cat && CAT_COLOR[p.cat]) return p.cat;
   const tags = p.tags || [];
   for (const c of CAT_PRIORITY) if (tags.some((t) => TAG2CAT[t] === c)) return c;
   return null;
 }
-  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, catOf, catIcon };
+  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon };
 })();

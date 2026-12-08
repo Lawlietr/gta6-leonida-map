@@ -126,7 +126,7 @@ const ringStyle = (color, radius, width) =>
     }),
   });
 
-const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, catOf, catIcon } =
+const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon } =
   window.GT_LABELS;
 
 // 一個地點的基礎樣式：有分類＝圖示；無分類＝圓點。已核對加綠環。
@@ -822,6 +822,10 @@ map.on("singleclick", (evt) => {
 
 // ---- 標籤過濾 chips ----
 const tagchips = document.getElementById("tagchips");
+// chip 圖示：tag 對不到分類時的中性灰點
+const NEUTRAL_CHIP_ICON =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="14"><circle cx="5" cy="7" r="4.5" fill="#8a7a66"/></svg>');
 function buildChips() {
   const count = {};
   for (const p of places) {
@@ -834,6 +838,12 @@ function buildChips() {
   for (const [t, n] of top) {
     const b = document.createElement("button");
     b.textContent = `${tagLabel(t)} ${n}`;
+    // 側欄 chip 加圖示（2026-12-08：比照 gta6map.io 侧栏用法：圖示＋名＋數）
+    const ic = document.createElement("img");
+    ic.className = "chip-ic";
+    ic.alt = "";
+    ic.src = chipIcon(t) || NEUTRAL_CHIP_ICON;
+    b.prepend(ic);
     b.title = t; // 原文留 title，核對時對得上 gtadb
     b.onclick = () => {
       if (selectedTags.has(t)) selectedTags.delete(t);
