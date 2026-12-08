@@ -126,7 +126,7 @@ const ringStyle = (color, radius, width) =>
     }),
   });
 
-const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon } =
+const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin } =
   window.GT_LABELS;
 
 // 一個地點的基礎樣式：有分類＝圖示；無分類＝圓點。已核對加綠環。
@@ -217,10 +217,25 @@ const CUSTOM_ICON =
       '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#8a2eff" stroke="#fff" stroke-width="1.6"/>' +
       '<circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>'
   );
+// 自訂點圖示可選（2026-12-09 裁示）：19 個 Phosphor 圖示＋純 pin＝20 種；
+// 紫色 pin＝自訂點識別色、圖示區分用途（例如刷車點用 car）。
+const CUSTOM_ICON_OPTS = [
+  ["car", "載具"], ["bus", "公車"], ["gas-pump", "加油站"], ["bed", "住宿"],
+  ["city", "政府"], ["first-aid-kit", "醫療"], ["storefront", "商店"], ["fork-knife", "餐飲"],
+  ["wine", "夜生活"], ["sneaker", "購物"], ["tree", "自然"], ["camera", "地標"],
+  ["buildings", "住宅"], ["wrench", "服務"], ["sword", "武裝"], ["star", "收集"],
+  ["trophy", "特技挑戰"], ["bank", "銀行"], ["flag", "任務"], ["", "自訂點"],
+];
+let cmIconSel = "";
 const customSource = new ol.source.Vector();
 const customLayer = new ol.layer.Vector({
   source: customSource,
-  style: (feat, resolution) => [new ol.style.Style({ image: new ol.style.Icon({ src: CUSTOM_ICON, scale: iconScale(resolution) }) })],
+  style: (feat, resolution) => {
+    // 自訂點逐點圖示（2026-12-09）：rec.icon 圖示、預設純 pin
+    const rec = feat.get("custom") || {};
+    const src = rec.icon ? makePin(rec.icon, "#8a2eff") || CUSTOM_ICON : CUSTOM_ICON;
+    return [new ol.style.Style({ image: new ol.style.Icon({ src, scale: iconScale(resolution) }) })];
+  },
   zIndex: 5, // 壓在群聚上面、選取高亮層下面
 });
 function renderCustom() {
@@ -747,6 +762,27 @@ function openCustomModal(rec, coord) {
   const x = rec ? rec.x : coord[0];
   const y = rec ? rec.y : coord[1];
   cmCoord.textContent = `座標：X ${Math.round(x)}　Y ${Math.round(y)}`;
+  // 圖示picker（2026-12-09 裁示）：20 種可選、選取＝橘框
+  cmIconSel = rec && rec.icon ? rec.icon : "";
+  const ibox = document.getElementById("cm-icons");
+  ibox.textContent = "";
+  for (const [g, zh] of CUSTOM_ICON_OPTS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "cm-icon" + (cmIconSel === g ? " on" : "");
+    b.title = zh;
+    b.setAttribute("aria-label", zh);
+    const img = document.createElement("img");
+    img.src = g ? makePin(g, "#8a2eff") || CUSTOM_ICON : CUSTOM_ICON;
+    img.alt = "";
+    b.appendChild(img);
+    b.addEventListener("click", () => {
+      cmIconSel = g;
+      ibox.querySelectorAll(".cm-icon").forEach((x) => x.classList.remove("on"));
+      b.classList.add("on");
+    });
+    ibox.appendChild(b);
+  }
   cmName.classList.remove("err");
   customModal.hidden = false;
   cmName.focus();
@@ -773,6 +809,7 @@ document.getElementById("cm-save").addEventListener("click", () => {
     cmEditing.name = name;
     cmEditing.cat = cmCat.value || null;
     cmEditing.note = cmNote.value.trim();
+    cmEditing.icon = cmIconSel || null;
     cmEditing.updatedAt = now;
     saved = cmEditing;
   } else {
@@ -784,6 +821,7 @@ document.getElementById("cm-save").addEventListener("click", () => {
       x: pendingCoord[0],
       y: pendingCoord[1],
       note: cmNote.value.trim(),
+      icon: cmIconSel || null,
       createdAt: now,
       updatedAt: now,
     };

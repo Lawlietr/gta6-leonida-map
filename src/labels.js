@@ -101,5 +101,5 @@ function catOf(p) {
   for (const c of CAT_PRIORITY) if (tags.some((t) => TAG2CAT[t] === c)) return c;
   return null;
 }
-  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon };
+  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon, makePin };
 })();
