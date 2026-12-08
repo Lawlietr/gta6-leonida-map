@@ -90,6 +90,27 @@ const tileSource = new ol.source.XYZ({
 
 const tileLayer = new ol.layer.Tile({ source: tileSource });
 
+// ---- yanis,18 社群底圖（2026-12-09 裁示：切換層）----
+// 同格線重合（對齊已驗證）；yanis 缺檔处透明＝透出 day 底圖。
+const yanisSource = new ol.source.XYZ({
+  projection: GTADB,
+  tileGrid,
+  url: CFG.yanisUrl,
+  tileLoadFunction: (tile) => {
+    const [z, tx, ty] = tile.getTileCoord();
+    if ((CFG.yanisSkipZ || []).includes(z)) { tile.getImage().src = TRANSP; return; }
+    const r = CFG.yanisRanges[z];
+    const inR = !!r && tx >= r[0][0] && tx <= r[1][0] && ty >= r[0][1] && ty <= r[1][1];
+    tile.getImage().src = inR
+      ? CFG.yanisUrl
+          .replaceAll("{z}", String(z))
+          .replaceAll("{y}", String(ty))
+          .replaceAll("{x}", String(tx))
+      : TRANSP;
+  },
+});
+const yanisLayer = new ol.layer.Tile({ source: yanisSource });
+
 // ---- 資料與圖層 ----
 let places = [];
 let selectedTags = new Set();
@@ -239,7 +260,7 @@ renderCustom(); // 啟動時從 localStorage 還原
 
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, unnamedLayer, rawNamedLayer, customLayer],
+  layers: [tileLayer, yanisLayer, unnamedLayer, rawNamedLayer, customLayer],
   // rotate 控制項移除（2026-12-08）：本 CRS 無旋轉、預設控制項的
   // 「Reset rotation」箭頭钮是死钮（按了没反应，使用者回報）。
   // 手組 Zoom＋Attribution（vendored bundle 的 ol.control.defaults 是
@@ -1057,6 +1078,14 @@ map.on("singleclick", (evt) => {
       if (feat.get("custom")) {
         select(feat); // 自訂點：開自訂卡片
         hit = true;
+        // 自訂點也平移置中（2026-12-09 bug 修：原本只開卡不平移）
+        const view = map.getView();
+        view.animate({
+          center: feat.getGeometry().getCoordinates(),
+          zoom: Math.max(view.getZoom(), 5),
+          duration: 750,
+          easing: ol.easing.inAndOut,
+        });
         return true;
       }
       const p = feat.get("p");
@@ -1331,6 +1360,18 @@ const stepZoom = (d) => {
 };
 document.getElementById("btn-zin").addEventListener("click", () => stepZoom(1));
 document.getElementById("btn-zout").addEventListener("click", () => stepZoom(-1));
+
+// ---- yanis 切換按鈕（2026-12-09 裁示：地圖右上角）----
+const btnYanis = document.getElementById("btn-yanis");
+const YANIS_KEY = "gtavi-maps-yanis";
+function setYanis(on) {
+  yanisLayer.setVisible(on);
+  btnYanis.classList.toggle("on", on);
+  btnYanis.setAttribute("aria-pressed", on ? "true" : "false");
+  localStorage.setItem(YANIS_KEY, on ? "1" : "0");
+}
+btnYanis.addEventListener("click", () => setYanis(!yanisLayer.getVisible()));
+setYanis(localStorage.getItem(YANIS_KEY) === "1");
 
 // ---- 滑鼠座標读出（2026-12-09 裁示）----
 // in-game X／Y（與地點卡座標同單位）；游標離地图即 hide。

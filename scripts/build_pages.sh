@@ -35,6 +35,7 @@ cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png
 # config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
 sed \
   -e 's|../.cache/gtadb-up/gtadb/maps/tiles/6/day/|tiles/day/|' \
+  -e 's|../.cache/gtadb-up/gtadb/maps/tiles/6/yanis,18/|tiles/yanis18/|' \
   -e 's|{z}/{z},{y},{x}.jpg|{z}/{z}-{y}-{x}.jpg|' \
   -e 's|{z}-{y}-{x}.jpg"|{z}-{y}-{x}.jpg?v=e1"|' \
   -e 's|../data/build/landmarks.json|data/landmarks.json|' \
@@ -51,6 +52,32 @@ cp "$ROOT/data/build/tags-zh.json" "$OUT/data/tags-zh.json"
 python3 "$ROOT/scripts/enhance_tiles.py" \
   "$ROOT/.cache/gtadb-up/gtadb/maps/tiles/6/day" \
   "$ROOT/.cache/tiles-enhanced/day"
+# yanis,18 不做亮度修正（社群圖本身鮮艷）；只改檔名逗號→連字號進包。
+# Pages 免費方案上限 20,000 檔：yanis 取 z0–z3＋z5（跳 z4，該層透出 day）
+# ＝7,150 檔；全收 8,830 會爆上限（12,495＋8,830＝21,325）。
+python3 - "$ROOT" "$OUT" <<'PY'
+import os, shutil, sys
+root, out = sys.argv[1], sys.argv[2]
+src = os.path.join(root, ".cache/gtadb-up/gtadb/maps/tiles/6/yanis,18")
+dst = os.path.join(out, "tiles/yanis18")
+SKIP = {"4"}
+n = 0
+if os.path.isdir(src):
+    for dirpath, dirs, files in os.walk(src):
+        dirs[:] = [d for d in dirs if d not in SKIP]
+        if os.path.basename(dirpath) in SKIP:
+            continue
+        rel = os.path.relpath(dirpath, src)
+        for f in files:
+            if not f.endswith(".jpg"):
+                continue
+            sub = os.path.join(dst, rel) if rel != "." else dst
+            os.makedirs(sub, exist_ok=True)
+            shutil.copyfile(os.path.join(dirpath, f),
+                            os.path.join(sub, f.replace(",", "-")))
+            n += 1
+print(f"yanis tiles copied: {n}")
+PY
 python3 - "$ROOT" "$OUT" <<'PY'
 import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]

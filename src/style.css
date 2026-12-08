@@ -288,6 +288,12 @@ body.side-closed #btn-close-side { display: none; }
   position: absolute; right: 14px; bottom: 14px;
   z-index: 40; display: flex; flex-direction: column; gap: 8px;
 }
+/* 圖層切換（2026-12-09 裁示：右上角）： yanis 社群底圖開關 */
+#map-ctl-tr { position: absolute; right: 14px; top: 14px; z-index: 40; }
+#btn-yanis.on {
+  border-color: var(--orange); background: var(--orange-soft);
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
 /* 滑鼠座標读出（2026-12-09 裁示）：縮放／全螢幕欄左側、跟隨游標的 in-game X／Y */
 #coord-readout {
   position: absolute; right: 64px; bottom: 14px; z-index: 40;
