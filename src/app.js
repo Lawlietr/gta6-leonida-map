@@ -1001,6 +1001,7 @@ function buildCats() {
   catSecs.textContent = "";
   const count = {};
   const catCnt = {}; // tag → {cat: n}（主分類推 section 用）
+  const domCat = {}; // tag → 主分類（侧栏图标 fallback 用，2026-12-09）
   for (const p of places) {
     if (p.unnamed) continue;
     const pc = p.cat && CAT_COLOR[p.cat] ? p.cat : catOf(p);
@@ -1016,6 +1017,7 @@ function buildCats() {
     let best = null, bn = -1;
     for (const [c, n] of Object.entries(m)) if (n > bn) { bn = n; best = c; }
     if (best && SEC_OF_CAT[best]) SEC_OF_DOM[t] = SEC_OF_CAT[best];
+    if (best) domCat[t] = best;
   }
   const bySec = new Map(SECTIONS.map(([id, zh]) => [id, { zh, tags: [] }]));
   for (const [t, n] of Object.entries(count)) {
@@ -1050,7 +1052,7 @@ function buildCats() {
       const ic = document.createElement("img");
       ic.className = "chip-ic";
       ic.alt = "";
-      ic.src = chipIcon(t) || NEUTRAL_CHIP_ICON;
+      ic.src = chipIcon(t, domCat[t]) || NEUTRAL_CHIP_ICON;
       const nm = document.createElement("span");
       nm.className = "cat-nm";
       nm.textContent = tagLabel(t);

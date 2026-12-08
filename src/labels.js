@@ -55,8 +55,10 @@ const TAG_ICON = {
   "vehicle-spawn": "car", "standout-vehicle": "car", bar: "wine",
 };
 // chip 圖示：tag 圖示名＋分類色（無分類＝深石板灰）；無圖示名回 null
-function chipIcon(tag) {
-  const cat = TAGCAT_OVERRIDE[tag] || TAG2CAT[tag];
+// catHint：tag 不在 TAG2CAT 时的主分类（来自资料实计，2026-12-09）：
+// 侧栏图标与地图 pin 一致（pin 用 catOf(p) 含 p.cat）。
+function chipIcon(tag, catHint) {
+  const cat = TAGCAT_OVERRIDE[tag] || TAG2CAT[tag] || catHint || null;
   const name = TAG_ICON[tag] || (cat && window.PHOSPHOR_GLYPH[cat] ? window.PHOSPHOR_GLYPH[cat].name : null);
   return makePin(name, cat ? CAT_COLOR[cat] : "#475569");
 }
