@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- favicon：深梅圆角底＋日落渐层 G（与 favicon-*.png 同设计，
+       PNG 由 scripts/make_favicon.py 产出） -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb020"/>
+      <stop offset=".45" stop-color="#ff5a36"/>
+      <stop offset=".8" stop-color="#e8437a"/>
+      <stop offset="1" stop-color="#8a2eff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#140f1d"/>
+  <text x="32" y="47" text-anchor="middle"
+        font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif"
+        font-weight="800" font-size="46" fill="url(#g)">G</text>
+</svg>

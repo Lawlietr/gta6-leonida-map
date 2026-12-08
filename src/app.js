@@ -97,10 +97,13 @@ let selected = null;
 
 const pointSource = new ol.source.Vector();
 const unnamedSource = new ol.source.Vector();
-// 群聚距離隨縮放分級（2026-12-06 裁示：預設少標記、zoom in 慢慢全顯）：
-// 低縮放大半徑压泡泡數、zoom in 減半徑讓泡泡散開成單點；z5（tile 上限、街區尺度）
-// 小半徑＝看到獨立圖示。tile 只到 z5：z6 上游 23,182 檔放不下 Pages（doc/crs-and-tiles.md 六）。
-const CLUSTER_DIST = (z) => (z <= 2 ? 60 : z === 3 ? 90 : z === 4 ? 60 : 30);
+// 縮放驅動自動模式（2026-12-08 大修，取消手動開關）：
+// z < Z_FULL＝群聚泡泡（距離分級压泡泡數）；z >= Z_FULL＝獨立圖示。
+// Z_FULL=7 實測依據（2026-12-08，980×774 viewport 最近鄰 <24px 重疊率）：
+// z4 79.5%／z5 59.7%／z6 37.2%／z7 16.3%／z8 5.6%；
+// 且 z7 viewport 在城區僅數百點、郊區數十點，切獨立圖示不會卡。
+const Z_FULL = 7;
+const CLUSTER_DIST = (z) => (z <= 2 ? 60 : z === 3 ? 90 : z === 4 ? 60 : z === 5 ? 30 : 22);
 let clusterDist = CLUSTER_DIST(0);
 let clusterSource = new ol.source.Cluster({ distance: clusterDist, source: pointSource });
 
@@ -141,7 +144,7 @@ function pointStyle(p, scale = 1) {
   const styles = [];
   if (v) styles.push(ringStyle("#2e7d32", 12 * scale, 2));
   if (cat) styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: catIcon(cat), scale }) }));
-  else styles.push(circleStyle(v ? "#2e7d32" : "#cc2233", 4 * scale));
+  else styles.push(circleStyle(v ? "#2e7d32" : "#6b5a47", 4 * scale)); // 未命名未核對＝啞棕灰（2026-12-08：紅點太刺）
   return styles;
 }
 
@@ -169,41 +172,48 @@ const clusterStyle = (feat, resolution) => {
 };
 
 const clusterLayer = new ol.layer.Vector({ source: clusterSource, style: clusterStyle });
-// 未分群的原點圖層：與 clusterLayer 讀同一個 pointSource，開關互斥。
-// 預設關群聚（使用者判定泡泡影響觀賞性、必要性未證）。
+// z >= Z_FULL 的獨立圖示層（2026-12-08 群聚大修）：source 只装 viewport 內的點
+// （moveend 時填，見 updateRawView）——特徵數恒在數百內，不會重演「全繪卡死」。
+const rawViewSource = new ol.source.Vector();
 const rawNamedLayer = new ol.layer.Vector({
-  source: pointSource,
-  // 关群聚时的图标上限（2026-12-06 裁示：取消勾选也不该卡死）：
-  // 低缩放只绘优先级前 rawCap 个；zoom in 放宽上限、街区尺度全绘。
-  // rank 排序见 load 处的 CAT_RANK。
-  style: (feat, resolution) => {
-    if (!clusterEnabled && feat.get("rank") >= rawCap) return null;
-    return pointStyle(feat.get("p"), iconScale(resolution));
-  },
+  source: rawViewSource,
+  style: (feat, resolution) => pointStyle(feat.get("p"), iconScale(resolution)),
   visible: false,
 });
-// 預設開群聚（2026-12-06 使用者裁示：預設全繪 11.5k 圖示太卡；
-// 低縮放＝少數泡泡、zoom in 泡泡逐步散開＝慢慢全部顯示，同主流地圖站群聚 pin）
-const clusterVisible = true;
-clusterLayer.setVisible(clusterVisible);
-rawNamedLayer.setVisible(!clusterVisible);
 const unnamedLayer = new ol.layer.Vector({
   source: unnamedSource,
   style: circleStyle("#1e88e5", 3),
   visible: false,
 });
 
-// 選取點高亮層（2026-12-06）：群聚開時 raw 層隐藏、select() 改樣式看不見，
-// 所以選取點另外畫一個獨立圖層（黃環＋圖示）壓在泡泡上面，永遠individually可見。
+// 選取點高亮層（2026-12-06；2026-12-08 改樣式）：
+// 白晕＋霓虹粉双环＋圖示放大 1.1×——GTA6 Vice City 配色；
+// 旧版黃环與调色盘格格不入（使用者退件）。獨立圖層壓在泡泡上面，永遠可見。
+const SEL_RING = "#ff2e88";
 const selectedSource = new ol.source.Vector();
 const selectedLayer = new ol.layer.Vector({
   source: selectedSource,
   style: (feat, resolution) => {
-    const s = iconScale(resolution);
+    const s = iconScale(resolution) * 1.1;
+    // 选取视觉（2026-12-08 定案）：柔白光晕＋贴边霓虹粉环＋图示。
+    // 旧版黄环与调色盘格格不入（使用者退件）；粉环内半被图示盖住＝只露外缘、
+    // 看起来是贴着图示的一圈粉，不占空间。
+    const styles = [
+      new ol.style.Style({ image: new ol.style.Circle({ radius: 19 * s, fill: new ol.style.Fill({ color: "rgba(255,255,255,0.32)" }) }) }),
+      ringStyle(SEL_RING, 15 * s, 4),
+    ];
     if (feat.get("custom")) {
-      return [ringStyle("#ffdd00", 15 * s, 3), new ol.style.Style({ image: new ol.style.Icon({ src: CUSTOM_ICON, scale: s }) })];
+      styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: CUSTOM_ICON, scale: s }) }));
+    } else {
+      const p = feat.get("p");
+      const cat = catOf(p);
+      styles.push(
+        cat
+          ? new ol.style.Style({ image: new ol.style.Icon({ src: catIcon(cat), scale: s }) })
+          : circleStyle("#6b5a47", 4 * s)
+      );
     }
-    return [ringStyle("#ffdd00", 13 * s, 3), ...pointStyle(feat.get("p"), s)];
+    return styles;
   },
   zIndex: 10,
 });
@@ -820,8 +830,6 @@ map.on("singleclick", (evt) => {
         select(feat); // 自訂點：開自訂卡片
         return true;
       }
-      // 关群聚且超出上限的 raw 点不响应点击（style 回 null 但几何仍在）
-      if (!clusterEnabled && feat.get("rank") >= rawCap) return false;
       // 群聚特徵只有 "features"（沒有 "count"）；多成員＝飛到成員範圍放大，
       // 單成員＝直接開卡
       const members = feat.get("features");
@@ -889,12 +897,23 @@ document.getElementById("cb-custom").addEventListener("change", (e) => {
   customEnabled = e.target.checked;
   applyMarkerVisibility();
 });
-
-// 关群聚时的图标数量上限分級：z<=1 600、z2 1500、z3 3000、z4 6000、z5+ 全绘。
-const RAW_CAP = (z) => (z <= 1 ? 600 : z === 2 ? 1500 : z === 3 ? 3000 : z === 4 ? 6000 : Infinity);
-let rawCap = RAW_CAP(1);
-
-// 縮放換檔時重建群聚 source（距離分級見 CLUSTER_DIST）＋更新 raw 上限
+// 縮放換檔：群聚距離分級重建＋z >= Z_FULL 时填 viewport 獨立圖示層
+function updateRawView(z) {
+  rawViewSource.clear();
+  if (z < Z_FULL) return;
+  const view = map.getView();
+  const ext = view.calculateExtent(map.getSize()).slice();
+  const m = (view.getResolution() || 1) * 120; // 边缘外 120px 缓冲
+  ext[0] -= m; ext[1] -= m; ext[2] += m; ext[3] += m;
+  for (const f of pointSource.getFeatures()) {
+    const c = f.getGeometry().getCoordinates();
+    if (c[0] >= ext[0] && c[0] <= ext[2] && c[1] >= ext[1] && c[1] <= ext[3]) {
+      rawViewSource.addFeature(
+        new ol.Feature({ geometry: f.getGeometry().clone(), p: f.get("p") })
+      );
+    }
+  }
+}
 map.on("moveend", () => {
   const z = Math.round(map.getView().getZoom());
   const d = CLUSTER_DIST(z);
@@ -905,22 +924,31 @@ map.on("moveend", () => {
     clusterLayer.setSource(clusterSource);
     if (old && old !== clusterSource) old.dispose();
   }
-  const c = RAW_CAP(z);
-  if (c !== rawCap) {
-    rawCap = c;
-    rawNamedLayer.changed(); // 重跑 style、让上限生效
-  }
+  applyMarkerVisibility();
+});
+// 獨立圖示層的觸發：postrender＋防跳 150ms。
+// （2026-12-08 實測：OL 的 moveend／view change 事件對程式式 setCenter／setZoom
+// 觸發 unreliable——pan 不发 moveend、setCenter+setZoom 連發也不发；
+// postrender 每次渲染必發、covers 拖曳／滾輪／按鈕所有变更源。）
+let rawKey = "", rawTimer = 0;
+map.on("postrender", () => {
+  const v = map.getView();
+  const key = v.getCenter().join(",") + "|" + v.getResolution();
+  if (key === rawKey) return;
+  rawKey = key;
+  clearTimeout(rawTimer);
+  rawTimer = setTimeout(() => updateRawView(Math.round(map.getView().getZoom())), 150);
 });
 
 // ---- 顯示全部／隱藏全部地圖標記（2026-12-06 需求）----
 // 與登記核對無關：這裡只控制圖層可見性，不動 records。
 let markersVisible = true;
-let clusterEnabled = true; // 預設群聚；Checkbox 可关（关＝全繪、低縮放會卡）
 let unnamedEnabled = false;
 let customEnabled = true; // 自訂景點：獨立圖層、隨 master 開關一起顯示（2026-12-07 裁定）
 function applyMarkerVisibility() {
-  clusterLayer.setVisible(markersVisible && clusterEnabled);
-  rawNamedLayer.setVisible(markersVisible && !clusterEnabled);
+  const zoomed = Math.round(map.getView().getZoom()) >= Z_FULL;
+  clusterLayer.setVisible(markersVisible && !zoomed);
+  rawNamedLayer.setVisible(markersVisible && zoomed);
   unnamedLayer.setVisible(markersVisible && unnamedEnabled);
   customLayer.setVisible(markersVisible && customEnabled);
   document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
@@ -979,10 +1007,6 @@ document.addEventListener("keydown", (e) => {
   else if (placingMode) exitPlacing();
 });
 applyMarkerVisibility();
-document.getElementById("cb-cluster").addEventListener("change", (e) => {
-  clusterEnabled = e.target.checked;
-  applyMarkerVisibility();
-});
 
 // ---- 載入 ----
 fetch(CFG.dataUrl)

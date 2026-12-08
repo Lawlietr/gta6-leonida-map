@@ -65,6 +65,9 @@ body { display: flex; flex-direction: column; }
   width: 300px; flex: none; display: flex; flex-direction: column; gap: 10px;
   padding: 12px; border-right: 1px solid var(--border); background: var(--bg); overflow-y: auto;
 }
+/* 側欄子元素不可被 flex 压缩（2026-12-08 bug：内容超出侧栏高度时
+   marker-ctl（overflow:hidden → min-height 0）被压成细条）；侧栏自己滚动。 */
+#side > * { flex: none; }
 
 /* ---- 按鈕系統（2026-12-07 可用性大修）---- */
 .btn {
