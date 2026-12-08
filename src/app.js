@@ -251,6 +251,7 @@ const map = new ol.Map({
   }),
 });
 window.__map = map; // 測試/除錯把手（正式站無害：僅供 console 與自動化檢查）
+window.__select = select; // 同上：自動化驗證資訊卡錨定用
 
 function toFeature(p) {
   const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
@@ -429,6 +430,27 @@ const info = document.getElementById("info");
 // 地圖資訊卡（2026-12-09）：點地標浮出圓角卡取代側欄底卡片
 const popup = document.getElementById("map-popup");
 document.getElementById("btn-popup-close").addEventListener("click", () => { popup.hidden = true; });
+// 錨定位置（2026-12-09 裁示）：資訊卡顯示在點擊點上方、隨地圖平移縮放跟隨；
+// 上方空間不够翻到點下方；邊界 clamp 不超出地圖。
+let popupAnchor = null;
+function placePopup() {
+  if (!popupAnchor || popup.hidden) return;
+  const px = map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
+  const size = map.getSize();
+  const pw = popup.offsetWidth, ph = popup.offsetHeight;
+  // 左界避开浮島側欄（2026-12-09 bug：卡被面板盖住一半）：
+  // 面板可见时左界＝面板右缘＋8；否则 8。
+  const sideRect = sideEl.getBoundingClientRect();
+  const sideVisible = getComputedStyle(sideEl).display !== "none" && sideRect.right > 0 && sideRect.left < size[0];
+  const bound = sideVisible ? Math.min(sideRect.right + 8, size[0] - 8) : 8;
+  const left = Math.max(bound, Math.min(px[0] - pw / 2, size[0] - pw - 8));
+  let top = px[1] - ph - 46; // pin 高約 40px＋間距
+  if (top < 8) top = px[1] + 14; // 翻到點下方
+  popup.style.left = left + "px";
+  popup.style.top = top + "px";
+}
+map.on("postrender", placePopup);
+window.addEventListener("resize", placePopup);
 // ---- 標籤顯示：UI 只看語意 tag；maintenance 標記（// 註解、@人名、l1–l9 區域代碼）不進 UI ----
 let TAGS_ZH = {};
 function isVisTag(t) {
@@ -864,6 +886,7 @@ btnCloseSide.addEventListener("click", () => {
 btnSideOpen.addEventListener("click", () => setSideClosed(false));
 function select(f) {
   selected = f;
+  popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
   // 高亮層重畫選取點（clone 一份幾何＋屬性，不與 pointSource 共享 feature 物件）
   selectedSource.clear();
   selectedSource.addFeature(f.clone());
@@ -877,6 +900,7 @@ function select(f) {
     history.replaceState(null, "", u.toString());
     showCustomInfo(f.get("custom"));
     markSel(f.get("custom").id);
+    placePopup();
     return;
   }
   const p = f.get("p");
@@ -886,6 +910,7 @@ function select(f) {
   history.replaceState(null, "", u.toString());
   showInfo(p);
   markSel(p.id); // 雙向同步：地圖點→結果卡選中態
+  placePopup(); // 立即錨定（不等下一次 postrender）
 }
 
 map.on("singleclick", (evt) => {
@@ -896,16 +921,19 @@ map.on("singleclick", (evt) => {
     exitPlacing();
     return;
   }
+  let hit = false;
   map.forEachFeatureAtPixel(
     evt.pixel,
     (feat) => {
       if (feat.get("custom")) {
         select(feat); // 自訂點：開自訂卡片
+        hit = true;
         return true;
       }
       const p = feat.get("p");
       if (p) {
         select(feat);
+        hit = true;
         // 拉最遠時點地標：zoom in 貼近＋置中走同一個平移动画（2026-12-09 裁示：
         // 不瞬移）；zoom 已近（≥5）時不跳 zoom，只開卡。
         const view = map.getView();
@@ -923,6 +951,8 @@ map.on("singleclick", (evt) => {
     },
     { layerFilter: (l) => l === rawNamedLayer || l === unnamedLayer || l === customLayer }
   );
+  // 點空白＝收起資訊卡（2026-12-09 裁示：比照其他 GTA6 地圖站）
+  if (!hit) popup.hidden = true;
 });
 
 // ---- 分類過濾 section（2026-12-09 MapGenie：大分類可摺疊＋圖示／名／數徽章＋記住設定）----

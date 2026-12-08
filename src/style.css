@@ -218,11 +218,12 @@ body.side-closed #btn-close-side { display: none; }
 }
 /* 地圖資訊卡（2026-12-09）：點地標浮出、右上圓角卡、內捲不裁切 */
 #map-popup {
-  position: absolute; top: 16px; right: 16px; z-index: 120;
+  position: absolute; z-index: 120;
   width: min(340px, calc(100vw - 32px)); max-height: calc(100% - 32px);
   background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
   padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
   overflow: hidden; display: flex; flex-direction: column; /* 同側欄：外壳裁圆角、內层捲动 */
+  /* left／top 由 JS 錨定在點擊點上方（2026-12-09）；不再固定右上 */
 }
 #map-popup[hidden] { display: none; }
 /* 捲軸主題適配（2026-12-09）：細圓軸、跟主題變色、track 透明；
@@ -396,7 +397,6 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   #side.open { transform: none; }
   #btn-close-side { display: none; left: calc(min(360px, 86vw) + 12px); }
   body.drawer-open #btn-close-side { display: flex; }
-  #map-popup { top: 64px; }
   #map-ctl { bottom: 56px; }
   .btn, #marker-ctl button, .cat-item, .drop button { min-height: 40px; }
   .cat-item { padding: 8px 10px; }
