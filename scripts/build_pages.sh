@@ -36,6 +36,7 @@ cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png
 sed \
   -e 's|../.cache/gtadb-up/gtadb/maps/tiles/6/day/|tiles/day/|' \
   -e 's|{z}/{z},{y},{x}.jpg|{z}/{z}-{y}-{x}.jpg|' \
+  -e 's|{z}-{y}-{x}.jpg"|{z}-{y}-{x}.jpg?v=e1"|' \
   -e 's|../data/build/landmarks.json|data/landmarks.json|' \
   -e 's|../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg|assets/img/gtadb/{id}-ig.jpg|' \
   -e 's|../data/build/tags-zh.json|data/tags-zh.json|' \
@@ -45,17 +46,22 @@ cp "$ROOT/data/build/tags-zh.json" "$OUT/data/tags-zh.json"
 # tile 檔名上游用逗號（{z},{ty},{tx}.jpg）；Workers assets 會把逗號
 # percent-encode 成 307 redirect（每 tile 多一跳）。組包時改連字號。
 # .cache 裡的上游原件不動。
+# 亮度／飽和修正（2026-12-09）：build 期处理 tile（scripts/enhance_tiles.py）；
+# CSS filter 做不到只影響底圖（OL 單 canvas、圖示同畫）。
+python3 "$ROOT/scripts/enhance_tiles.py" \
+  "$ROOT/.cache/gtadb-up/gtadb/maps/tiles/6/day" \
+  "$ROOT/.cache/tiles-enhanced/day"
 python3 - "$ROOT" "$OUT" <<'PY'
 import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]
-src = os.path.join(root, ".cache/gtadb-up/gtadb/maps/tiles/6/day")
+src = os.path.join(root, ".cache/tiles-enhanced/day")
 dst = os.path.join(out, "tiles/day")
 n = 0
 for dirpath, _, files in os.walk(src):
     rel = os.path.relpath(dirpath, src)
     os.makedirs(os.path.join(dst, rel), exist_ok=True)
     for fn in files:
-        shutil.copy2(os.path.join(dirpath, fn), os.path.join(dst, rel, fn.replace(",", "-")))
+        shutil.copy2(os.path.join(dirpath, fn), os.path.join(dst, rel, fn))
         n += 1
 print(f"tiles renamed+copied: {n}")
 PY

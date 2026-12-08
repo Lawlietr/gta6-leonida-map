@@ -168,14 +168,11 @@ html[data-theme="dark"] .ctl-btn {
 }
 /* 夜模式：tile 是日間圖，只暗化 tile canvas（OL 的 canvas 依圖層順序排，tile 是第一張）；
    向量圖層 canvas 在其後，不受影響＝標記維持鮮明。 */
+/* 夜模式 tile 暗化（2026-12-09 注意：OL 單 canvas、圖示同畫，
+   此 filter 夜間也會微暗圖示——夜間美学可接受、未退件）。
+   亮度／飽和修正改在 build 期处理 tile（scripts/enhance_tiles.py）：
+   CSS filter 无法只作用底圖（圖示同 canvas）。 */
 html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightness(0.78) saturate(0.9); }
-/* 亮度／飽和修正（2026-12-09）：對照站（oplay／gta6map）底圖是 Rockstar
-   官方地圖美術（自帶鮮艷）；我們用 gtadb 遊戲內日間地圖 tile（本色偏灰）。
-   官方美術是紅線不可用，改 CSS 修正拉近差距；夜模式維持暗化、不加成。
-   2026-12-09 使用者微調：鮮艷稍退、亮度再拉（圖示不吃 filter、只tile）。 */
-html[data-theme="light"] #map .ol-viewport canvas:first-child {
-  filter: saturate(1.12) brightness(1.12);
-}
 #attrib {
   flex: none; padding: 4px 10px; font-size: 12px; color: var(--muted-2);
   border-top: 1px solid var(--border); background: var(--bg);
