@@ -1339,7 +1339,9 @@ map.on("pointermove", (evt) => {
   coordReadout.hidden = false;
   coordReadout.textContent = `X ${Math.round(evt.coordinate[0])}  Y ${Math.round(evt.coordinate[1])}`;
 });
-map.getTarget().addEventListener("pointerleave", () => { coordReadout.hidden = true; });
+// target 是字串 id（OL getTarget() 回傳字串、沒有 addEventListener）——
+// 2026-12-09 bug 修：這行抛错會炸掉後續初始化（側欄分類／地標全消失）。
+document.getElementById("map").addEventListener("pointerleave", () => { coordReadout.hidden = true; });
 
 // ---- 地圖全螢幕（2026-12-08 需求）----
 // 全屏整个 document（侧栏／modal／lightbox 都在 body 层，
