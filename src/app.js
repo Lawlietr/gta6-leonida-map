@@ -210,13 +210,25 @@ function saveCustomStore() {
   }
 }
 // 紫色地圖圖釘：與 19 個分類圖示區隔，一眼看出是使用者自己的點
-const CUSTOM_ICON =
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">' +
-      '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#8a2eff" stroke="#fff" stroke-width="1.6"/>' +
-      '<circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>'
+// 純 pin（自訂點預設圖示）：顏色可選（2026-12-09 裁示：加調色盤）
+function plainPin(color) {
+  return (
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">' +
+        `<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="${color}" stroke="#fff" stroke-width="1.6"/>` +
+        '<circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>'
+    )
   );
+}
+const CUSTOM_ICON = plainPin("#8a2eff");
+// 自訂點顏色可選（2026-12-09）：10 色；預設紫＝識別色
+const CUSTOM_COLORS = [
+  ["#8a2eff", "紫"], ["#ff2e88", "粉"], ["#ff954c", "橘"], ["#ffc24b", "琥珀"],
+  ["#43a047", "綠"], ["#00897b", "青"], ["#1e88e5", "藍"], ["#5c6bc0", "靛"],
+  ["#ef5350", "紅"], ["#8d6e63", "棕"],
+];
+let cmColorSel = "";
 // 自訂點圖示可選（2026-12-09 裁示）：19 個 Phosphor 圖示＋純 pin＝20 種；
 // 紫色 pin＝自訂點識別色、圖示區分用途（例如刷車點用 car）。
 const CUSTOM_ICON_OPTS = [
@@ -233,7 +245,8 @@ const customLayer = new ol.layer.Vector({
   style: (feat, resolution) => {
     // 自訂點逐點圖示（2026-12-09）：rec.icon 圖示、預設純 pin
     const rec = feat.get("custom") || {};
-    const src = rec.icon ? makePin(rec.icon, "#8a2eff") || CUSTOM_ICON : CUSTOM_ICON;
+    const color = rec.color || "#8a2eff";
+    const src = rec.icon ? makePin(rec.icon, color) || plainPin(color) : plainPin(color);
     return [new ol.style.Style({ image: new ol.style.Icon({ src, scale: iconScale(resolution) }) })];
   },
   zIndex: 5, // 壓在群聚上面、選取高亮層下面
@@ -322,7 +335,7 @@ lightbox.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-  else if (e.key === "Escape" && !popup.hidden) popup.hidden = true;
+  else if (e.key === "Escape" && !popup.hidden) clearSelection();
 });
 
 // ---- 搜尋（2026-12-09 MapGenie 佈局：X 清除＋輸入框＋搜尋鈕；
@@ -446,7 +459,7 @@ function flyTo(p) {
 const info = document.getElementById("info");
 // 地圖資訊卡（2026-12-09）：點地標浮出圓角卡取代側欄底卡片
 const popup = document.getElementById("map-popup");
-document.getElementById("btn-popup-close").addEventListener("click", () => { popup.hidden = true; });
+document.getElementById("btn-popup-close").addEventListener("click", () => { clearSelection(); });
 // 錨定位置（2026-12-09 裁示）：資訊卡顯示在點擊點上方、隨地圖平移縮放跟隨；
 // 上方空間不够翻到點下方；邊界 clamp 不超出地圖。
 let popupAnchor = null;
@@ -783,6 +796,24 @@ function openCustomModal(rec, coord) {
     });
     ibox.appendChild(b);
   }
+  // 調色盤（2026-12-09 裁示）：10 色圓點、選取＝橘框
+  cmColorSel = rec && rec.color ? rec.color : "";
+  const cbox = document.getElementById("cm-colors");
+  cbox.textContent = "";
+  for (const [hex, zh] of CUSTOM_COLORS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "cm-color" + (cmColorSel === hex ? " on" : "");
+    b.title = zh;
+    b.setAttribute("aria-label", zh);
+    b.style.background = hex;
+    b.addEventListener("click", () => {
+      cmColorSel = hex;
+      cbox.querySelectorAll(".cm-color").forEach((x) => x.classList.remove("on"));
+      b.classList.add("on");
+    });
+    cbox.appendChild(b);
+  }
   cmName.classList.remove("err");
   customModal.hidden = false;
   cmName.focus();
@@ -810,6 +841,7 @@ document.getElementById("cm-save").addEventListener("click", () => {
     cmEditing.cat = cmCat.value || null;
     cmEditing.note = cmNote.value.trim();
     cmEditing.icon = cmIconSel || null;
+    cmEditing.color = cmColorSel || null;
     cmEditing.updatedAt = now;
     saved = cmEditing;
   } else {
@@ -822,6 +854,7 @@ document.getElementById("cm-save").addEventListener("click", () => {
       y: pendingCoord[1],
       note: cmNote.value.trim(),
       icon: cmIconSel || null,
+      color: cmColorSel || null,
       createdAt: now,
       updatedAt: now,
     };
@@ -1025,6 +1058,19 @@ function select(f) {
   placePopup(); // 立即錨定（不等下一次 postrender）
 }
 
+// 點空白／關卡／Esc＝關卡＋移除選取環＋清網址（2026-12-09 bug 修：環會殘留）
+function clearSelection() {
+  selected = null;
+  popupAnchor = null;
+  selectedSource.clear();
+  popup.hidden = true;
+  rawViewSource.changed();
+  const u = new URL(location.href);
+  u.searchParams.delete("p");
+  u.searchParams.delete("c");
+  history.replaceState(null, "", u.toString());
+}
+
 map.on("singleclick", (evt) => {
   // 放點模式：點地圖＝放自訂點（優先於點既有點）
   if (placingMode) {
@@ -1062,8 +1108,8 @@ map.on("singleclick", (evt) => {
     },
     { layerFilter: (l) => l === rawNamedLayer || l === unnamedLayer || l === customLayer }
   );
-  // 點空白＝收起資訊卡（2026-12-09 裁示：比照其他 GTA6 地圖站）
-  if (!hit) popup.hidden = true;
+  // 點空白＝收起卡＋移除選取環＋清網址（2026-12-09 裁示＋bug 修）
+  if (!hit) clearSelection();
 });
 
 // ---- 分類過濾 section（2026-12-09 MapGenie：大分類可摺疊＋圖示／名／數徽章＋記住設定）----
