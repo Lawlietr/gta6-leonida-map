@@ -923,10 +923,14 @@ function decodeCode(code) {
 }
 document.getElementById("btn-export").addEventListener("click", () => {
   const snap = {
-    v: 3,
+    v: 4,
     exportedAt: new Date().toISOString(),
     records,
-    settings: { theme: themePref },
+    settings: {
+      theme: themePref,
+      cats: (() => { try { return JSON.parse(localStorage.getItem(CATS_KEY)); } catch { return null; } })(),
+      yanis: yanisLayer.getVisible(),
+    },
     custom: customRecords, // 自訂景點同一份快照（2026-12-07 裁定：只做一個匯出匯入）
   };
   snap.checksum = djb2(JSON.stringify({ records: snap.records, settings: snap.settings, custom: snap.custom }));
@@ -943,13 +947,16 @@ document.getElementById("btn-import").addEventListener("click", () => {
     alert("匯入失敗：代碼格式不對（要base64快照）");
     return;
   }
-  if (!snap || !snap.records || !(snap.v === 1 || snap.v === 2 || snap.v === 3)) {
+  runImport(snap);
+});
+function runImport(snap) {
+  if (!snap || !snap.records || !(snap.v >= 1 && snap.v <= 4)) {
     alert("匯入失敗：不是本站的登記快照");
     return;
   }
   // v1 checksum 只涵蓋 records；v2 涵蓋 records＋settings；v3 再涵蓋 custom
   const sumTarget =
-    snap.v === 3
+    snap.v >= 3
       ? JSON.stringify({ records: snap.records, settings: snap.settings, custom: snap.custom || {} })
       : snap.v === 2
         ? JSON.stringify({ records: snap.records, settings: snap.settings })
@@ -1000,8 +1007,20 @@ document.getElementById("btn-import").addEventListener("click", () => {
   }
   saveCustomStore();
   renderCustom();
-  // 快照內的主題設置一併還原（v1 無 settings 則不動本地主題）
+  // 快照內的設置還原：主題（v2+）；分類顯示狀態與 yanis 圖層（v4+，cats 直接取代本機）
   if (snap.v >= 2 && snap.settings && snap.settings.theme) setTheme(snap.settings.theme);
+  if (snap.v >= 4 && snap.settings) {
+    const c = snap.settings.cats;
+    if (c && c.remember) {
+      selectedTags = new Set(c.tags || []);
+      collapsedSecs = new Set(c.collapsed || []);
+      cbRemember.checked = true;
+      saveCats();
+      buildCats();
+      applyFilter();
+    }
+    if (typeof snap.settings.yanis === "boolean") setYanis(snap.settings.yanis);
+  }
   refreshRegUI();
   // 重開當前卡（核對狀態可能變）
   if (selected) {
@@ -1012,7 +1031,8 @@ document.getElementById("btn-import").addEventListener("click", () => {
   if (merged) parts.push(`登記 ${merged} 筆`);
   if (cMerged) parts.push(`自訂景點 ${cMerged} 個`);
   alert(parts.length ? `匯入完成：彙整 ${parts.join("、")}` : "匯入完成：與本機相同，無變更");
-});
+}
+
 
 function isMobile() {
   return matchMedia("(max-width: 820px)").matches;
@@ -1466,3 +1486,18 @@ fetch(CFG.tagsZhUrl)
     }
   })
   .catch(() => {}); // 譯名檔缺：chips 退回顯示英文原文
+
+// 連結／QR 匯入入口（2026-12-09）：#i=<code> → 自動匯入、清地址列（重新整理不重複匯）。
+// 放檔案尾：runImport 用到的 cbRemember 等 const 在後段宣告，IIFE 必須等全檔評估完。
+(function hashImport() {
+  const m = location.hash.match(/^#i=(.+)$/);
+  if (!m) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  let snap;
+  try {
+    snap = decodeCode(decodeURIComponent(m[1]));
+  } catch {
+    return;
+  }
+  runImport(snap);
+})();
