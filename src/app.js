@@ -419,7 +419,8 @@ btnSearchClear.addEventListener("click", () => { search.value = ""; runSearch();
 
 function flyTo(p) {
   const view = map.getView();
-  view.animate({ center: [p.x, p.y], zoom: Math.max(view.getZoom(), 4), duration: 300 });
+  // 平移＋縮放同一個動畫（不瞬移，2026-12-09）
+  view.animate({ center: [p.x, p.y], zoom: Math.max(view.getZoom(), 4), duration: 650, easing: ol.easing.inAndOut });
   select(toFeature(p));
 }
 
@@ -905,6 +906,17 @@ map.on("singleclick", (evt) => {
       const p = feat.get("p");
       if (p) {
         select(feat);
+        // 拉最遠時點地標：zoom in 貼近＋置中走同一個平移动画（2026-12-09 裁示：
+        // 不瞬移）；zoom 已近（≥5）時不跳 zoom，只開卡。
+        const view = map.getView();
+        if (view.getZoom() < 5) {
+          view.animate({
+            center: feat.getGeometry().getCoordinates(),
+            zoom: 5,
+            duration: 750,
+            easing: ol.easing.inAndOut,
+          });
+        }
         return true;
       }
       return false;

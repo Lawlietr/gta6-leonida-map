@@ -204,6 +204,20 @@ body.side-closed #btn-close-side { display: none; }
   padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
 }
 #map-popup[hidden] { display: none; }
+/* 捲軸主題適配（2026-12-09）：細圓軸、跟主題變色、track 透明 */
+#side, #map-popup {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+#side::-webkit-scrollbar, #map-popup::-webkit-scrollbar { width: 8px; }
+#side::-webkit-scrollbar-track, #map-popup::-webkit-scrollbar-track { background: transparent; }
+#side::-webkit-scrollbar-thumb, #map-popup::-webkit-scrollbar-thumb {
+  background: var(--border-strong); border-radius: 8px;
+  border: 2px solid transparent; background-clip: padding-box;
+}
+#side::-webkit-scrollbar-thumb:hover, #map-popup::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-2); border: 2px solid transparent; background-clip: padding-box;
+}
 #btn-popup-close { position: absolute; top: 8px; right: 8px; z-index: 1; }
 #map-popup #info { padding-top: 24px; }
 .cm-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
