@@ -396,6 +396,14 @@ def main():
     except Exception:
         audit_results = {}
     n_cat_accept = apply_cat_accept(out, audit_results)
+    # tag 衛生（2026-12-09）：oplay 把部分機場標 train-station（其資料瑕疵），
+    # chip 取首 tag 會讓機場顯示「火車站」——共存時移掉 train-station。
+    n_tagfix = 0
+    for r in out:
+        tags = r.get("tags") or []
+        if "airport" in tags and "train-station" in tags:
+            r["tags"] = [t for t in tags if t != "train-station"]
+            n_tagfix += 1
     out.sort(key=lambda r: r["id"])
 
     BUILD.mkdir(parents=True, exist_ok=True)

@@ -242,7 +242,8 @@ body.side-closed #btn-close-side { display: none; }
   width: min(340px, calc(100vw - 32px)); max-height: calc(100% - 32px);
   background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
   padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
-  overflow: hidden; display: flex; flex-direction: column; /* 同側欄：外壳裁圆角、內层捲动 */
+  /* overflow visible：尾巴（::after）要露在卡外；圆角裁切改由 ::before 承担 */
+  display: flex; flex-direction: column; /* 同側欄：內层捲动 */
   /* left／top 由 JS 錨定在點擊點上方（2026-12-09）；不再固定右上 */
 }
 #map-popup[hidden] { display: none; }
@@ -250,6 +251,23 @@ body.side-closed #btn-close-side { display: none; }
 #map-popup::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
   background: linear-gradient(90deg, var(--accent-3), var(--orange) 45%, var(--primary));
+  border-radius: 15px 15px 0 0;
+}
+/* 指向尾巴（2026-12-09 裁示）：卡在地標正上方、尾巴指該地標；
+   水平位置＝--ax（JS 設定、跟地標 x）；翻到下方時尾巴改指上 */
+#map-popup::after {
+  content: ""; position: absolute; left: var(--ax, 50%); bottom: -8px;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 8px solid transparent; border-right: 8px solid transparent;
+  border-top: 8px solid var(--panel);
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .18));
+}
+#map-popup.flip::after {
+  bottom: auto; top: -8px;
+  border-top: none;
+  border-bottom: 8px solid var(--panel);
+  filter: drop-shadow(0 -3px 2px rgba(0, 0, 0, .18));
 }
 #map-popup #info::-webkit-scrollbar-thumb:hover { background: var(--orange); }
 /* 捲軸主題適配（2026-12-09）：細圓軸、跟主題變色、track 透明；

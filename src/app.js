@@ -141,21 +141,7 @@ function pointStyle(p, scale = 1) {
   const v = !!(p && (p.verified || (records[p.id] && records[p.id].verified)));
   const cat = p && catOf(p);
   const styles = [];
-  // 選取高亮（2026-12-08 bug 修）：光暈畫在「原點」的樣式裡（先光暈後圖示＝
-  // 光暈垫底）＋圖示微放大；選取層只畫尖端環、不重畫圖示——
-  // 否則 pin 錨點在尖端、1.1× 的選取圖示會從原圖示旁露出＝「多一個地標」。
-  const isSel = !!(selected && selected.get("p") && p && selected.get("p").id === p.id);
-  if (isSel) {
-    scale *= 1.12;
-    styles.push(
-      new ol.style.Style({
-        image: new ol.style.Circle({
-          radius: 19 * scale,
-          fill: new ol.style.Fill({ color: "rgba(255,255,255,0.35)" }),
-        }),
-      })
-    );
-  }
+  // 選取不再畫環／光暈（2026-12-09 裁示：圈圈多餘）；選取態只供卡片錨定與 URL。
   if (v) styles.push(ringStyle("#2e7d32", 12 * scale, 2));
   if (cat) styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: catIcon(cat), scale, anchor: [0.5, 0.95] }) }));
   else styles.push(circleStyle(v ? "#2e7d32" : "#6b5a47", 4 * scale)); // 未命名未核對＝啞棕灰（2026-12-08：紅點太刺）
@@ -179,18 +165,6 @@ const unnamedLayer = new ol.layer.Vector({
 // 選取點高亮層（2026-12-06；2026-12-08 改樣式）：
 // 白晕＋霓虹粉双环＋圖示放大 1.1×——GTA6 Vice City 配色；
 // 旧版黃环與调色盘格格不入（使用者退件）。獨立圖層壓在泡泡上面，永遠可見。
-const SEL_RING = "#ff2e88";
-const selectedSource = new ol.source.Vector();
-const selectedLayer = new ol.layer.Vector({
-  source: selectedSource,
-  style: (feat, resolution) => {
-    // 只畫尖端霓虹粉環（2026-12-08 bug 修）：圖示由原圖層畫（含選取光暈），
-    // 這裡重畫圖示會與原圖示重疊＝視覺上「多一個地標」。
-    const s = iconScale(resolution);
-    return [ringStyle(SEL_RING, 15 * s, 4)];
-  },
-  zIndex: 10,
-});
 
 // ---- 自訂景點（2026-12-07 需求）----
 // 獨立圖層（紫色 pin）、使用者自建；隨 master 開關＋自己的 checkbox 顯示；
@@ -263,7 +237,7 @@ renderCustom(); // 啟動時從 localStorage 還原
 
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, unnamedLayer, rawNamedLayer, customLayer, selectedLayer],
+  layers: [tileLayer, unnamedLayer, rawNamedLayer, customLayer],
   // rotate 控制項移除（2026-12-08）：本 CRS 無旋轉、預設控制項的
   // 「Reset rotation」箭頭钮是死钮（按了没反应，使用者回報）。
   // 手組 Zoom＋Attribution（vendored bundle 的 ol.control.defaults 是
@@ -475,7 +449,11 @@ function placePopup() {
   const bound = sideVisible ? Math.min(sideRect.right + 8, size[0] - 8) : 8;
   const left = Math.max(bound, Math.min(px[0] - pw / 2, size[0] - pw - 8));
   let top = px[1] - ph - 46; // pin 高約 40px＋間距
-  if (top < 8) top = px[1] + 14; // 翻到點下方
+  let flipped = false;
+  if (top < 8) { top = px[1] + 14; flipped = true; } // 翻到點下方
+  popup.classList.toggle("flip", flipped);
+  // 尾巴水平對準地標 x、夾在卡面內（2026-12-09 裁示）
+  popup.style.setProperty("--ax", Math.max(14, Math.min(px[0] - left, pw - 14)) + "px");
   popup.style.left = left + "px";
   popup.style.top = top + "px";
 }
@@ -695,8 +673,6 @@ function showCustomInfo(rec) {
     renderCustom();
     refreshRegUI();
     selected = null;
-    selectedSource.clear();
-    rawViewSource.changed();
     info.textContent = "點一個地標看卡片";
     const u = new URL(location.href);
     u.searchParams.delete("c");
@@ -1032,11 +1008,6 @@ btnSideOpen.addEventListener("click", () => setSideClosed(false));
 function select(f) {
   selected = f;
   popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
-  // 高亮層重畫選取點（clone 一份幾何＋屬性，不與 pointSource 共享 feature 物件）
-  selectedSource.clear();
-  selectedSource.addFeature(f.clone());
-  // 原圖層重畫（點取光暈／放大）
-  rawViewSource.changed();
   const u = new URL(location.href);
   if (f.get("custom")) {
     // 自訂點：?c=<id>、卡片走自訂版
@@ -1062,9 +1033,7 @@ function select(f) {
 function clearSelection() {
   selected = null;
   popupAnchor = null;
-  selectedSource.clear();
   popup.hidden = true;
-  rawViewSource.changed();
   const u = new URL(location.href);
   u.searchParams.delete("p");
   u.searchParams.delete("c");
