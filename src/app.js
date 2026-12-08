@@ -343,6 +343,8 @@ function runSearch() {
   const q = search.value.trim().toLowerCase();
   btnSearchClear.hidden = !search.value;
   if (!q) { searchResults.hidden = true; results.innerHTML = ""; searchCount.textContent = ""; return; }
+  // 搜尋後捲回頂：結果區在捲動層頂端，否則從底部搜尋會看不到（2026-12-09）
+  document.getElementById("side-scroll").scrollTop = 0;
   // 搜尋與分類過濾為 AND：搜尋不重置分類勾選，但結果受目前勾選約束
   const hitsAll = places.filter((p) => !p.unnamed && passFilter(p) && searchHay(p).includes(q));
   const hits = hitsAll.slice(0, 40);

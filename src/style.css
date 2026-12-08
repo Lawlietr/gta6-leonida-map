@@ -79,12 +79,20 @@ body { display: block; }
   overflow: hidden; /* 外壳只负责圆角裁切；捲动在内层（顶／底不穿模，2026-12-09） */
   box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
   transition: transform .22s ease;
+  display: flex; flex-direction: column;
+}
+/* 固定頂欄（2026-12-09 裁示）：標題＋全顯／全隱＋搜尋不隨捲动消失；
+   捲动只发生在下方 #side-scroll。 */
+#side-top {
+  flex: none; padding: 24px 24px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
 }
 /* 内层捲动：圆角裁切由外壳 overflow:hidden 承担，捲轴／内容到极值时
    被圆角曲线自然修掉，不会穿模到角落。 */
 #side-scroll {
-  height: 100%; overflow-y: auto; overscroll-behavior: contain;
-  padding: 24px; display: flex; flex-direction: column; gap: 10px;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px 24px 24px; display: flex; flex-direction: column; gap: 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
@@ -415,6 +423,7 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
     transform: translateX(-115%);
   }
   #side-scroll { padding: 20px; }
+  #side-top { padding: 16px 20px 10px; }
   #side.open { transform: none; }
   #btn-close-side { display: none; left: calc(min(360px, 86vw) + 12px); }
   body.drawer-open #btn-close-side { display: flex; }
