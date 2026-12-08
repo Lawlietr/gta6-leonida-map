@@ -1332,6 +1332,15 @@ const stepZoom = (d) => {
 document.getElementById("btn-zin").addEventListener("click", () => stepZoom(1));
 document.getElementById("btn-zout").addEventListener("click", () => stepZoom(-1));
 
+// ---- 滑鼠座標读出（2026-12-09 裁示）----
+// in-game X／Y（與地點卡座標同單位）；游標離地图即 hide。
+const coordReadout = document.getElementById("coord-readout");
+map.on("pointermove", (evt) => {
+  coordReadout.hidden = false;
+  coordReadout.textContent = `X ${Math.round(evt.coordinate[0])}  Y ${Math.round(evt.coordinate[1])}`;
+});
+map.getTarget().addEventListener("pointerleave", () => { coordReadout.hidden = true; });
+
 // ---- 地圖全螢幕（2026-12-08 需求）----
 // 全屏整个 document（侧栏／modal／lightbox 都在 body 层，
 // 只全屏 #map 会把这些 overlay 遮掉）；Esc 原生离开。
