@@ -263,12 +263,6 @@ body.side-closed #btn-close-side { display: none; }
   border-top: 8px solid var(--panel);
   filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .18));
 }
-#map-popup.flip::after {
-  bottom: auto; top: -8px;
-  border-top: none;
-  border-bottom: 8px solid var(--panel);
-  filter: drop-shadow(0 -3px 2px rgba(0, 0, 0, .18));
-}
 #map-popup #info::-webkit-scrollbar-thumb:hover { background: var(--orange); }
 /* 捲軸主題適配（2026-12-09）：細圓軸、跟主題變色、track 透明；
    捲动在内层 #info，圆角裁切由外壳承担（顶／底不穿模）。 */

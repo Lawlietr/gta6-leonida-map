@@ -427,7 +427,6 @@ btnSearchClear.addEventListener("click", () => { search.value = ""; runSearch();
 function flyTo(p) {
   const view = map.getView();
   // 平移＋縮放同一個動畫（不瞬移，2026-12-09）
-  panPending = true;
   view.animate({ center: [p.x, p.y], zoom: Math.max(view.getZoom(), 4), duration: 650, easing: ol.easing.inAndOut });
   select(toFeature(p));
 }
@@ -439,15 +438,11 @@ const popup = document.getElementById("map-popup");
 document.getElementById("btn-popup-close").addEventListener("click", () => { clearSelection(); });
 // 錨定位置（2026-12-09 裁示）：資訊卡顯示在點擊點上方、隨地圖平移縮放跟隨；
 // 上方空間不够翻到點下方；邊界 clamp 不超出地圖。
-// 置中動畫進行中錨定動畫終點（地圖中心），避免卡先翻下方再跳回（2026-12-09 bug 修）
-let panPending = false;
 let popupAnchor = null;
 function placePopup() {
   if (!popupAnchor || popup.hidden) return;
+  const px = map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
   const size = map.getSize();
-  const px = panPending
-    ? [size[0] / 2, size[1] / 2]
-    : map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
   const pw = popup.offsetWidth, ph = popup.offsetHeight;
   // 左界避开浮島側欄（2026-12-09 bug：卡被面板盖住一半）：
   // 面板可见时左界＝面板右缘＋8；否则 8。
@@ -455,12 +450,10 @@ function placePopup() {
   const sideVisible = getComputedStyle(sideEl).display !== "none" && sideRect.right > 0 && sideRect.left < size[0];
   const bound = sideVisible ? Math.min(sideRect.right + 8, size[0] - 8) : 8;
   const left = Math.max(bound, Math.min(px[0] - pw / 2, size[0] - pw - 8));
-  // 間距隨圖示 scale 長（2026-12-09 bug 修：zoom-in 圖示變高、尾巴穿進圖示）
+  // 固定在地標上方（2026-12-09 裁示）：地標靠頂緣時允許卡超出頂界（被裁接受），
+  // 不翻到下方——翻轉會遮擋使用者真正想看的地方。
   const gap = Math.round(28.5 * iconScale(map.getView().getResolution())) + 14;
-  let top = px[1] - ph - gap;
-  let flipped = false;
-  if (top < 8) { top = px[1] + 14; flipped = true; } // 翻到點下方
-  popup.classList.toggle("flip", flipped);
+  const top = px[1] - ph - gap;
   // 尾巴水平對準地標 x、夾在卡面內（2026-12-09 裁示）
   popup.style.setProperty("--ax", Math.max(14, Math.min(px[0] - left, pw - 14)) + "px");
   popup.style.left = left + "px";
@@ -1074,7 +1067,6 @@ map.on("singleclick", (evt) => {
         // 不再只限 zoom<5——否則第一次 flyTo 後點其他地標就不平移）；
         // zoom 只在低於 5 時拉高，已近時保持現有 zoom。
         const view = map.getView();
-        panPending = true;
         view.animate({
           center: feat.getGeometry().getCoordinates(),
           zoom: Math.max(view.getZoom(), 5),
@@ -1247,7 +1239,6 @@ function updateRawView(z) {
   }
 }
 map.on("moveend", () => {
-  panPending = false;
   applyMarkerVisibility();
 });
 // 獨立圖示層的觸發：postrender＋防跳 150ms。
