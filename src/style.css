@@ -154,17 +154,21 @@ body { display: block; }
 .cat-sec.collapsed .chev { transform: rotate(-90deg); }
 .cat-sec.collapsed .cat-items { display: none; }
 .sec-n { margin-left: auto; color: var(--muted); font-size: 11.5px; font-weight: 400; }
-.cat-items { display: flex; flex-direction: column; gap: 2px; }
+/* 分類項目：兩列格線（2026-12-09 比照 MapGenie：同 y 兩欄、單列高度縮半，
+   捲軸距離減半）；名稱過長 ellipsis、徽章靠右。 */
+.cat-items {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+}
 .cat-item {
-  display: flex; align-items: center; gap: 8px; width: 100%;
+  display: flex; align-items: center; gap: 6px; min-width: 0;
   padding: 6px 8px; border: none; border-radius: 8px; cursor: pointer;
-  background: none; font: inherit; font-size: 13px; color: var(--fg); text-align: left;
+  background: none; font: inherit; font-size: 12.5px; color: var(--fg); text-align: left;
 }
 .cat-item:hover { background: var(--hover); }
 .cat-item .cat-nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-badge {
   flex: none; background: var(--code-bg); color: var(--muted);
-  border-radius: 999px; padding: 1px 8px; font-size: 11.5px;
+  border-radius: 999px; padding: 1px 6px; font-size: 11px;
 }
 .cat-item.on { background: var(--chip-on-bg); color: var(--chip-on-fg); }
 .cat-item.on .cat-badge { background: rgba(255, 255, 255, .22); color: inherit; }
