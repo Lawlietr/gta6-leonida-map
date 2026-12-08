@@ -28,6 +28,9 @@
   --accent: #ff5a36;
   --accent-2: #e8437a;
   --accent-3: #ffb020;
+  --orange: #f2762c; /* GTA6 日落橘（logo 漸層中間色） */
+  --orange-soft: rgba(242, 118, 44, .15);
+  --grad-orange: linear-gradient(100deg, #ff8a3d, #e8437a);
   --primary: #e8437a; /* 主動作色（primary 按鈕、致動態）；GTA6 Vice City 粉 */
   --danger: #c62828;
   --grad-sunset: linear-gradient(100deg, #ffb020, #ff5a36 45%, #e8437a 80%, #8a2eff);
@@ -56,6 +59,9 @@ html[data-theme="dark"] {
   --accent: #ff7a45;
   --accent-2: #ff2e88;
   --accent-3: #ffc24b;
+  --orange: #ff954c; /* GTA6 官方日落橘（logo 漸層中間色 #FF954C） */
+  --orange-soft: rgba(255, 149, 76, .16);
+  --grad-orange: linear-gradient(100deg, #ff954c, #ff2e88);
   --primary: #ff2e88;
   --danger: #ef5350;
   --grad-sunset: linear-gradient(100deg, #ffc24b, #ff7a45 45%, #ff2e88 80%, #8a2eff);
@@ -89,7 +95,7 @@ body { display: block; }
   border: 2px solid transparent; background-clip: padding-box;
 }
 #side-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--muted-2); border: 2px solid transparent; background-clip: padding-box;
+  background: var(--orange); border: 2px solid transparent; background-clip: padding-box;
 }
 /* 側欄子元素不可被 flex 压缩（2026-12-08 bug：内容超出侧栏高度时
    marker-ctl（overflow:hidden → min-height 0）被压成细条）；內層自己捲动。 */
@@ -107,13 +113,13 @@ body { display: block; }
 }
 .btn:hover { background: var(--hover); }
 .btn:active { filter: brightness(.95); }
-.btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.btn.primary { background: var(--grad-orange); border-color: transparent; color: #fff; }
 .btn.primary:hover { filter: brightness(1.12); }
 .btn.danger { color: var(--danger); }
 .btn.danger:hover { background: rgba(198, 40, 40, .1); }
 .btn.block { width: 100%; }
-.btn.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.on { background: var(--grad-orange); border-color: transparent; color: #fff; }
 .btn:disabled { opacity: .5; cursor: default; }
 
 /* ---- 側欄元件 ---- */
@@ -135,7 +141,7 @@ body { display: block; }
   padding: 7px 8px; border-radius: 8px; cursor: pointer;
 }
 .res-card:hover { background: var(--hover); }
-.res-card.sel { background: var(--hover); box-shadow: inset 3px 0 0 var(--primary); }
+.res-card.sel { background: var(--hover); box-shadow: inset 3px 0 0 var(--orange); }
 .res-ic { width: 12px; height: 16px; flex: none; }
 .res-txt { flex: 1; min-width: 0; }
 .res-nm { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -170,8 +176,11 @@ body { display: block; }
   flex: none; background: var(--code-bg); color: var(--muted);
   border-radius: 999px; padding: 1px 6px; font-size: 11px;
 }
-.cat-item.on { background: var(--chip-on-bg); color: var(--chip-on-fg); }
-.cat-item.on .cat-badge { background: rgba(255, 255, 255, .22); color: inherit; }
+.cat-item.on {
+  background: var(--orange-soft); color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+.cat-item.on .cat-badge { background: var(--orange); color: #fff; }
 
 /* 側欄收合（2026-12-09）：桌面＝邊緣钮收合、浮動钮叫回 */
 #btn-close-side.edge-btn {
@@ -192,7 +201,7 @@ body.side-closed #btn-close-side { display: none; }
 #btn-side-open:hover { background: var(--hover); }
 
 .toggle { display: flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 4px 2px; cursor: pointer; }
-.toggle input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+.toggle input { width: 16px; height: 16px; accent-color: var(--orange); cursor: pointer; }
 
 /* 顯示全部／隱藏全部：區段控制（segmented） */
 #marker-ctl { display: flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
@@ -202,7 +211,7 @@ body.side-closed #btn-close-side { display: none; }
 }
 #marker-ctl button + button { border-left: 1px solid var(--border-strong); }
 #marker-ctl button:hover { background: var(--hover); }
-#marker-ctl button.on { background: var(--primary); color: #fff; }
+#marker-ctl button.on { background: var(--grad-orange); color: #fff; }
 
 /* 日夜模式三態切換（audit.html 也用這個 class） */
 .theme-ctl { display: flex; gap: 4px; }
@@ -210,7 +219,10 @@ body.side-closed #btn-close-side { display: none; }
   flex: 1; font-size: 12px; padding: 3px 6px; border: 1px solid var(--border-strong); border-radius: 4px;
   background: var(--panel); color: var(--fg); cursor: pointer;
 }
-.theme-ctl button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); border-color: var(--chip-on-bg); }
+.theme-ctl button.on {
+  background: var(--orange-soft); color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--orange); border-color: var(--orange);
+}
 
 /* 地點卡 */
 #info {
@@ -226,6 +238,12 @@ body.side-closed #btn-close-side { display: none; }
   /* left／top 由 JS 錨定在點擊點上方（2026-12-09）；不再固定右上 */
 }
 #map-popup[hidden] { display: none; }
+/* 日落漸層頂欄（2026-12-09 橘色元素）：橘→粉品牌條 */
+#map-popup::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent-3), var(--orange) 45%, var(--primary));
+}
+#map-popup #info::-webkit-scrollbar-thumb:hover { background: var(--orange); }
 /* 捲軸主題適配（2026-12-09）：細圓軸、跟主題變色、track 透明；
    捲动在内层 #info，圆角裁切由外壳承担（顶／底不穿模）。 */
 #map-popup #info {
@@ -259,7 +277,7 @@ body.side-closed #btn-close-side { display: none; }
 }
 .ctl-btn:hover { background: var(--hover); }
 .ctl-btn:active { transform: scale(0.94); }
-.ctl-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.ctl-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 html[data-theme="dark"] .ctl-btn {
   border-color: rgba(255, 255, 255, 0.16);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
@@ -288,7 +306,7 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   background: var(--panel); color: var(--fg); cursor: pointer; flex: none;
 }
 .icon-btn:hover { background: var(--hover); }
-.icon-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.icon-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .icon-btn .ic-sun, .icon-btn .ic-moon, .icon-btn .ic-auto { display: none; }
 .icon-btn.eff-auto .ic-auto { display: inline; }
 .icon-btn.eff-light .ic-sun { display: inline; }
@@ -305,7 +323,10 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   background: transparent; color: var(--fg); cursor: pointer;
 }
 .drop button:hover { background: var(--hover); }
-.drop button.on { background: var(--chip-on-bg); color: var(--chip-on-fg); }
+.drop button.on {
+  background: var(--orange-soft); color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
 
 /* ---- 登記控件（地點卡內）---- */
 .reg-ctl { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
@@ -353,7 +374,7 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   background: var(--bg); color: var(--fg);
 }
 .cm-box input:focus-visible, .cm-box select:focus-visible, .cm-box textarea:focus-visible {
-  outline: 2px solid var(--accent-2); outline-offset: 1px;
+  outline: 2px solid var(--orange); outline-offset: 1px;
 }
 .cm-box input.err { border-color: var(--danger); }
 .cm-coord { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
@@ -379,7 +400,7 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 8px;
   background: var(--panel); color: var(--fg); font: inherit; font-size: 14px;
 }
-#search:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+#search:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
 .chip-ic { width: 10px; height: 14px; flex: none; }
 @media (max-width: 820px) {
   #topbar-m {
