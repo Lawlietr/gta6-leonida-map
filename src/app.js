@@ -464,7 +464,7 @@ function placePopup() {
   if (!popupAnchor || popup.hidden) return;
   const px = map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
   const size = map.getSize();
-  const pw = popup.offsetWidth, ph = popup.offsetHeight;
+  const pw = popup.offsetWidth; let ph = popup.offsetHeight;
   // 左界避开浮島側欄（2026-12-09 bug：卡被面板盖住一半）：
   // 面板可见时左界＝面板右缘＋8；否则 8。
   const sideRect = sideEl.getBoundingClientRect();
@@ -474,6 +474,11 @@ function placePopup() {
   // 固定在地標上方（2026-12-09 裁示）：地標靠頂緣時允許卡超出頂界（被裁接受），
   // 不翻到下方——翻轉會遮擋使用者真正想看的地方。
   const gap = Math.round(28.5 * iconScale(map.getView().getResolution())) + 14;
+  // 卡高受地標上方空間約束（2026-12-09 bug 修：卡太長會超出頂緣遮文字）：
+  // 壓縮後內层 #info 捲动、尾巴仍指地標
+  const avail = px[1] - gap - 8;
+  popup.style.maxHeight = Math.max(140, Math.min(avail, size[1] - 32)) + "px";
+  ph = popup.offsetHeight;
   const top = px[1] - ph - gap;
   // 尾巴水平對準地標 x、夾在卡面內（2026-12-09 裁示）
   popup.style.setProperty("--ax", Math.max(14, Math.min(px[0] - left, pw - 14)) + "px");

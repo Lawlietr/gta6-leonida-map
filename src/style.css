@@ -388,6 +388,7 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
 .card-img {
   max-width: 100%; margin-top: 6px; border-radius: 6px; cursor: zoom-in; display: block;
   border: 1px solid var(--border);
+  max-height: 240px; object-fit: cover; /* 限高：避免長圖把卡撑到超出頂緣（2026-12-09） */
 }
 
 /* 地標資訊卡版面（2026-12-09 裁示）：標題＋分類徽章＋meta 列＋標籤 chips＋monospace 附註；
