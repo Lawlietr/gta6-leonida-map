@@ -16,38 +16,17 @@ const CAT_ZH = {
   service: "公共服務", vehicle: "載具", weapon: "武器", collectible: "收集品",
   stunt: "特技挑戰", robbery: "犯罪與搶劫", mission: "任務",
 };
-const CAT_GLYPH = {
-  transit: '<rect x="4" y="6" width="16" height="10" rx="2"/><line x1="4" y1="11" x2="20" y2="11"/><circle cx="8" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/>',
-  fuel: '<rect x="5" y="4" width="9" height="16" rx="1"/><rect x="7" y="6.5" width="5" height="4"/><path d="M14 9h3v6a2 2 0 0 0 2 2"/><line x1="4" y1="20" x2="16" y2="20"/>',
-  lodging: '<path d="M3 18V6"/><path d="M3 13h12a4 4 0 0 1 4 4v1"/><path d="M3 18h18"/><circle cx="6.5" cy="10" r="1.6"/>',
-  gov: '<path d="M4 9l8-4 8 4"/><line x1="5.5" y1="9" x2="5.5" y2="17"/><line x1="10" y1="9" x2="10" y2="17"/><line x1="14" y1="9" x2="14" y2="17"/><line x1="18.5" y1="9" x2="18.5" y2="17"/><line x1="3.5" y1="19" x2="20.5" y2="19"/>',
-  medical: '<path d="M12 5v14"/><path d="M5 12h14"/>',
-  shop: '<path d="M6.5 8h11l-1 12h-9l-1-12z"/><path d="M9.5 8a2.5 2.5 0 0 1 5 0"/>',
-  food: '<path d="M7 4v5a2.5 2.5 0 0 0 5 0V4"/><line x1="9.5" y1="11" x2="9.5" y2="20"/><path d="M16 4c2 2.5 2 6 0 8v8"/>',
-  nightlife: '<path d="M5 5h14l-7 8z"/><line x1="12" y1="13" x2="12" y2="19"/><line x1="9" y1="19" x2="15" y2="19"/>',
-  leisure: '<line x1="7" y1="4" x2="7" y2="20"/><path d="M7 4h9l-2.5 3.5L16 11H7"/><line x1="4" y1="20" x2="10" y2="20"/>',
-  nature: '<path d="M3 18L9 8l4 6 3-4 5 8z"/>',
-  landmark: '<path d="M12 3l3 5v12H9V8l3-5z"/><line x1="7" y1="20" x2="17" y2="20"/>',
-  building: '<path d="M4 11l8-6 8 6"/><path d="M6.5 10v10h11V10"/><path d="M10.5 20v-5h3v5"/>',
-  service: '<rect x="4" y="10" width="16" height="9" rx="1"/><path d="M9 10V8a3 3 0 0 1 6 0v2"/><line x1="4" y1="14" x2="20" y2="14"/>',
-  vehicle: '<path d="M4.5 16.5v-2l1.7-4A2 2 0 0 1 8 9.5h8a2 2 0 0 1 1.8 1l1.7 4v2"/><line x1="4.5" y1="16.5" x2="19.5" y2="16.5"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/>',
-  weapon: '<path d="M4 10h11v3h-2.5L11 16H8l1.5-3H4z"/>',
-  collectible: '<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
-  stunt: '<line x1="12" y1="3" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="3" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="21" y2="12"/><line x1="6" y1="6" x2="9.5" y2="9.5"/><line x1="14.5" y1="14.5" x2="18" y2="18"/><line x1="18" y1="6" x2="14.5" y2="9.5"/><line x1="9.5" y1="14.5" x2="6" y2="18"/>',
-  robbery: '<path d="M10 4.5h4l-1 3h-2l-1-3z"/><path d="M8.5 7.5h7l2.6 3.6a6.5 6.5 0 1 1-12.2 0L8.5 7.5z"/>',
-  mission: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2.5" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21.5" y2="12"/>',
-};
-const CAT_WIDTH = { medical: 3 }; // 十字加粗否則太細
-
+// 圖示：Phosphor Icons regular（MIT，src/icons-data.js；2026-12-08 換，比照 gta6map.io）。
+// 白暈層（加粗）垫底＋分類色層；256 viewBox、stroke-based currentColor。
 const svgCache = {};
 function catIcon(cat) {
   if (!svgCache[cat]) {
-    const g = CAT_GLYPH[cat];
-    const w = CAT_WIDTH[cat] || 2.2;
+    const g = window.PHOSPHOR_GLYPH[cat];
+    const halo = g.inner.replaceAll('stroke-width="16"', 'stroke-width="36"');
     const svg =
-      `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">` +
-      `<g stroke="#fff" stroke-width="4.2" opacity="0.95">${g}</g>` +
-      `<g stroke="${CAT_COLOR[cat]}" stroke-width="${w}">${g}</g></svg>`;
+      `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 256 256" fill="currentColor">` +
+      `<g color="#fff" opacity="0.95">${halo}</g>` +
+      `<g color="${CAT_COLOR[cat]}">${g.inner}</g></svg>`;
     svgCache[cat] = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
   return svgCache[cat];
@@ -86,5 +65,5 @@ function catOf(p) {
   for (const c of CAT_PRIORITY) if (tags.some((t) => TAG2CAT[t] === c)) return c;
   return null;
 }
-  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, CAT_GLYPH, catOf, catIcon };
+  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, catOf, catIcon };
 })();

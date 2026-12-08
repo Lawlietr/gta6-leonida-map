@@ -47,7 +47,9 @@ def main():
     base.save("src/favicon-512.png")
     base.resize((32, 32), Image.LANCZOS).save("src/favicon-32.png")
     base.resize((180, 180), Image.LANCZOS).save("src/favicon-180.png")
-    print("favicon png ok: 512/180/32")
+    # .ico：瀏覽器會自動請求 /favicon.ico（沒有就 404 一筆）
+    base.save("src/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    print("favicon ok: 512/180/32 png + ico")
 
 
 if __name__ == "__main__":

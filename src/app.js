@@ -105,7 +105,13 @@ const unnamedSource = new ol.source.Vector();
 const Z_FULL = 7;
 const CLUSTER_DIST = (z) => (z <= 2 ? 60 : z === 3 ? 90 : z === 4 ? 60 : z === 5 ? 30 : 22);
 let clusterDist = CLUSTER_DIST(0);
-let clusterSource = new ol.source.Cluster({ distance: clusterDist, source: pointSource });
+// 群聚來源＝clusterableSource（可被「點擊展開」抽走成員）；
+// 展開的成員住在 expandedSource（獨立圖層畫圖示）；pointSource 仍是全量真相
+// （raw view 過濾、搜尋、select 都讀它）。
+const clusterableSource = new ol.source.Vector();
+const expandedSource = new ol.source.Vector();
+let prevZoom = null; // 上一個 postrender 的 zoom（偵測 zoom out 還原展開用）
+let clusterSource = new ol.source.Cluster({ distance: clusterDist, source: clusterableSource });
 
 const circleStyle = (color, radius) =>
   new ol.style.Style({
@@ -127,7 +133,7 @@ const ringStyle = (color, radius, width) =>
     }),
   });
 
-const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, CAT_GLYPH, catOf, catIcon } =
+const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, catOf, catIcon } =
   window.GT_LABELS;
 
 // 一個地點的基礎樣式：有分類＝圖示；無分類＝圓點。已核對加綠環。
@@ -172,6 +178,11 @@ const clusterStyle = (feat, resolution) => {
 };
 
 const clusterLayer = new ol.layer.Vector({ source: clusterSource, style: clusterStyle });
+// 點擊泡泡展開後的成員圖示層（2026-12-08 需求：點泡泡就地显示合併的景點）
+const expandedLayer = new ol.layer.Vector({
+  source: expandedSource,
+  style: (feat, resolution) => pointStyle(feat.get("p"), iconScale(resolution)),
+});
 // z >= Z_FULL 的獨立圖示層（2026-12-08 群聚大修）：source 只装 viewport 內的點
 // （moveend 時填，見 updateRawView）——特徵數恒在數百內，不會重演「全繪卡死」。
 const rawViewSource = new ol.source.Vector();
@@ -261,7 +272,12 @@ renderCustom(); // 啟動時從 localStorage 還原
 
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, unnamedLayer, rawNamedLayer, clusterLayer, customLayer, selectedLayer],
+  layers: [tileLayer, unnamedLayer, rawNamedLayer, clusterLayer, expandedLayer, customLayer, selectedLayer],
+  // rotate 控制項移除（2026-12-08）：本 CRS 無旋轉、預設控制項的
+  // 「Reset rotation」箭頭钮是死钮（按了没反应，使用者回報）。
+  // 手組 Zoom＋Attribution（vendored bundle 的 ol.control.defaults 是
+  // 命名空間物件、函數在 .defaults.defaults，不用它）。
+  controls: [new ol.control.Zoom(), new ol.control.Attribution()],
   view: new ol.View({
     projection: GTADB,
     center: [0, 0],
@@ -293,6 +309,10 @@ function applyFilter() {
   }
   pointSource.clear();
   pointSource.addFeatures(named);
+  // 群聚源同步＋过滤变更时还原展开（成员集合已变，展开状态无意义）
+  clusterableSource.clear();
+  clusterableSource.addFeatures(named);
+  expandedSource.clear();
 }
 
 function loadUnnamed() {
@@ -835,11 +855,12 @@ map.on("singleclick", (evt) => {
       const members = feat.get("features");
       if (members) {
         if (members.length > 1) {
-          const ext = ol.extent.createEmpty();
-          for (const f of members) {
-            ol.extent.extendCoordinate(ext, f.getGeometry().getCoordinates());
+          // 點泡泡＝就地展开（2026-12-08 裁示）：成員抽到 expandedSource
+          // 畫圖示、不 changing zoom；zoom out 還原泡泡、zoom in 保持。
+          for (const m of members) {
+            clusterableSource.removeFeature(m);
+            expandedSource.addFeature(m);
           }
-          map.getView().fit(ext, { padding: [60, 60, 60, 60], maxZoom: 6 });
           return true;
         }
         const p1 = members[0].get("p");
@@ -856,7 +877,7 @@ map.on("singleclick", (evt) => {
       }
       return false;
     },
-    { layerFilter: (l) => l === clusterLayer || l === rawNamedLayer || l === unnamedLayer || l === customLayer }
+    { layerFilter: (l) => l === clusterLayer || l === expandedLayer || l === rawNamedLayer || l === unnamedLayer || l === customLayer }
   );
 });
 
@@ -933,6 +954,17 @@ map.on("moveend", () => {
 let rawKey = "", rawTimer = 0;
 map.on("postrender", () => {
   const v = map.getView();
+  // 展開還原规则（2026-12-08 裁示原話）：zoom out 就還原泡泡、持續 zoom in 保持；
+  // 进 Z_FULL（全独立图示）＝展开无意义、清掉。
+  const z = Math.round(v.getZoom());
+  if (
+    expandedSource.getFeatures().length &&
+    ((prevZoom != null && z < prevZoom) || z >= Z_FULL)
+  ) {
+    for (const f of expandedSource.getFeatures()) clusterableSource.addFeature(f);
+    expandedSource.clear();
+  }
+  prevZoom = z;
   const key = v.getCenter().join(",") + "|" + v.getResolution();
   if (key === rawKey) return;
   rawKey = key;
@@ -999,6 +1031,21 @@ document.addEventListener("click", (e) => {
 const side = document.getElementById("side");
 document.getElementById("btn-menu").addEventListener("click", () => side.classList.add("open"));
 document.getElementById("btn-close-side").addEventListener("click", () => side.classList.remove("open"));
+
+// ---- 地圖全螢幕（2026-12-08 需求）----
+// 全屏整个 document（侧栏／modal／lightbox 都在 body 层，
+// 只全屏 #map 会把这些 overlay 遮掉）；Esc 原生离开。
+const btnFs = document.getElementById("btn-fullscreen");
+btnFs.addEventListener("click", () => {
+  const p = document.fullscreenElement
+    ? document.exitFullscreen()
+    : document.documentElement.requestFullscreen();
+  if (p && p.catch) p.catch(() => {});
+});
+document.addEventListener("fullscreenchange", () => {
+  btnFs.classList.toggle("on", !!document.fullscreenElement);
+  map.updateSize();
+});
 
 // Esc：先关自訂表單、再取消放點（日夜下拉的 Esc 在上面）
 document.addEventListener("keydown", (e) => {

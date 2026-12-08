@@ -16,6 +16,7 @@ sed \
   -e "s|href=\"credits.html\"|href=\"credits.html?v=$V\"|" \
   -e "s|href=\"audit.html\"|href=\"audit.html?v=$V\"|" \
   -e "s|src=\"config.js\"|src=\"config.js?v=$V\"|" \
+  -e "s|src=\"icons-data.js\"|src=\"icons-data.js?v=$V\"|" \
   -e "s|src=\"labels.js\"|src=\"labels.js?v=$V\"|" \
   -e "s|src=\"vendor/ol.js\"|src=\"vendor/ol.js?v=$V\"|" \
   -e "s|src=\"app.js\"|src=\"app.js?v=$V\"|" \
@@ -23,13 +24,14 @@ sed \
 sed \
   -e "s|href=\"style.css\"|href=\"style.css?v=$V\"|" \
   -e "s|src=\"config.js\"|src=\"config.js?v=$V\"|" \
+  -e "s|src=\"icons-data.js\"|src=\"icons-data.js?v=$V\"|" \
   -e "s|src=\"labels.js\"|src=\"labels.js?v=$V\"|" \
   -e "s|src=\"audit.js\"|src=\"audit.js?v=$V\"|" \
   "$ROOT/src/audit.html" > "$OUT/audit.html"
-cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/style.css" "$OUT/"
+cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/style.css" "$ROOT/src/icons-data.js" "$OUT/"
 cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
 cp "$ROOT/src/credits.html" "$OUT/credits.html"
-cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png" "$ROOT/src/favicon-512.png" "$OUT/"
+cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png" "$ROOT/src/favicon-512.png" "$ROOT/src/favicon.ico" "$OUT/"
 # config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
 sed \
   -e 's|../.cache/gtadb-up/gtadb/maps/tiles/6/day/|tiles/day/|' \
