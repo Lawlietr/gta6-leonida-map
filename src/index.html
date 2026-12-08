@@ -34,9 +34,6 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
     </div>
-    <button id="btn-side-open" class="icon-btn edge-open" aria-label="開啟側欄" title="開啟側欄" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
     <!-- 工具列：全顯／全隱（MapGenie 順序：標題→工具列→搜尋→結果→分類） -->
     <div id="marker-ctl" role="group" aria-label="地圖標記開關">
       <button data-mv="show">顯示全部標記</button>
@@ -76,6 +73,11 @@
     </details>
     </div>
   </aside>
+  <!-- 浮動開欄钮：必须在 #side 外（2026-12-09 bug：收合时 #side 加 transform，
+       祖先 transform 会让内部 fixed 失效、钮跟着面板移出画面） -->
+  <button id="btn-side-open" class="icon-btn edge-open" aria-label="開啟側欄" title="開啟側欄" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
   <div id="map">
     <div id="map-ctl" role="group" aria-label="地圖控制">
       <button id="btn-zin" class="ctl-btn" aria-label="放大" title="放大">
