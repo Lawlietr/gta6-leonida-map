@@ -368,6 +368,8 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   box-shadow: 0 4px 14px rgba(0, 0, 0, .10);
 }
 #attrib a { color: var(--muted-2); }
+#ghLink { display: inline-flex; align-items: center; vertical-align: -3px; margin-left: 7px; opacity: .8; }
+#ghLink:hover { opacity: 1; color: var(--text); }
 
 /* ---- 圖示按鈕（日夜切換等）---- */
 .theme-menu { position: relative; flex: none; }
