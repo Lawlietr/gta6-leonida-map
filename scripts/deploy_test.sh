@@ -5,8 +5,7 @@
 #   ./scripts/build_pages.sh && npx wrangler deploy -c wrangler.prod.jsonc
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-# 2026-12-09：R2 接入——yanis 不进测试包，由 R2 桶供给（含 z4 补齐）。
-export BUILD_SKIP_YANIS=1
+# R2 接入暂缓（2026-12-09 裁示：先不开）：yanis 照旧进包；启用 R2 时 export BUILD_SKIP_YANIS=1 再部署。
 "$ROOT/scripts/build_pages.sh"
 cd "$ROOT"
 npx wrangler deploy -c wrangler.test.jsonc
