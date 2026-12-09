@@ -774,7 +774,48 @@ const cmCat = document.getElementById("cm-cat");
 const cmNote = document.getElementById("cm-note");
 const cmCoord = document.getElementById("cm-coord");
 const cmTitle = document.getElementById("cm-title");
+const cmNameCount = document.getElementById("cm-name-count");
+const cmNoteCount = document.getElementById("cm-note-count");
+const cmWarn = document.getElementById("cm-warn");
+// 輸入上限（2026-12-09 裁示）：名稱／備註字數＋自訂點上限；超出＝紅字警告＋擋儲存
+const NAME_MAX = 60;
+const NOTE_MAX = 200;
+const CUSTOM_MAX = 500;
 let cmEditing = null; // 正在編輯的 record；null＝新增
+
+// 字數計數／超限警告／閃紅框／圖示預覽換色（2026-12-09）
+function updateCmCounts() {
+  const n = cmName.value.length;
+  const t = cmNote.value.length;
+  cmNameCount.textContent = `${n}/${NAME_MAX}`;
+  cmNoteCount.textContent = `${t}/${NOTE_MAX}`;
+  cmNameCount.classList.toggle("over", n > NAME_MAX);
+  cmNoteCount.classList.toggle("over", t > NOTE_MAX);
+  const msgs = [];
+  if (n > NAME_MAX) msgs.push(`名稱超過 ${NAME_MAX} 字，無法儲存`);
+  if (t > NOTE_MAX) msgs.push(`備註超過 ${NOTE_MAX} 字，無法儲存`);
+  if (!cmEditing && Object.keys(customRecords).length >= CUSTOM_MAX) {
+    msgs.push(`自訂景點已達上限 ${CUSTOM_MAX} 個，無法新增`);
+  }
+  cmWarn.textContent = msgs.join("；");
+  cmWarn.hidden = !msgs.length;
+  return msgs.length === 0;
+}
+function flashSaveErr() {
+  const btn = document.getElementById("cm-save");
+  btn.classList.remove("flash-err");
+  void btn.offsetWidth; // 重启动画
+  btn.classList.add("flash-err");
+  setTimeout(() => btn.classList.remove("flash-err"), 900);
+}
+// 選顏色＝圖示預覽馬上換色（2026-12-09 優化 a）
+function refreshIconPreviews() {
+  document.querySelectorAll("#cm-icons .cm-icon").forEach((b) => {
+    const g = b.dataset.g || "";
+    const img = b.querySelector("img");
+    if (img) img.src = g ? makePin(g, cmColorSel || "#8a2eff") || CUSTOM_ICON : CUSTOM_ICON;
+  });
+}
 // 分類下拉：沿用官方點同一套 19 類
 {
   const opt0 = document.createElement("option");
@@ -813,9 +854,11 @@ function openCustomModal(rec, coord) {
   cmNote.value = rec ? rec.note || "" : "";
   const x = rec ? rec.x : coord[0];
   const y = rec ? rec.y : coord[1];
+  if (!rec && coord) pendingCoord = coord; // 新增座標單一來源（2026-12-09 修：直接呼叫不設會 null 炸 save）
   cmCoord.textContent = `座標：X ${Math.round(x)}　Y ${Math.round(y)}`;
   // 圖示picker（2026-12-09 裁示）：20 種可選、選取＝橘框
   cmIconSel = rec && rec.icon ? rec.icon : "";
+  cmColorSel = rec && rec.color ? rec.color : ""; // 預覽用選取色（2026-12-09）
   const ibox = document.getElementById("cm-icons");
   ibox.textContent = "";
   for (const [g, zh] of CUSTOM_ICON_OPTS) {
@@ -824,8 +867,9 @@ function openCustomModal(rec, coord) {
     b.className = "cm-icon" + (cmIconSel === g ? " on" : "");
     b.title = zh;
     b.setAttribute("aria-label", zh);
+    b.dataset.g = g;
     const img = document.createElement("img");
-    img.src = g ? makePin(g, "#8a2eff") || CUSTOM_ICON : CUSTOM_ICON;
+    img.src = g ? makePin(g, cmColorSel || "#8a2eff") || CUSTOM_ICON : CUSTOM_ICON;
     img.alt = "";
     b.appendChild(img);
     b.addEventListener("click", () => {
@@ -836,7 +880,6 @@ function openCustomModal(rec, coord) {
     ibox.appendChild(b);
   }
   // 調色盤（2026-12-09 裁示）：10 色圓點、選取＝橘框
-  cmColorSel = rec && rec.color ? rec.color : "";
   const cbox = document.getElementById("cm-colors");
   cbox.textContent = "";
   for (const [hex, zh] of CUSTOM_COLORS) {
@@ -850,10 +893,12 @@ function openCustomModal(rec, coord) {
       cmColorSel = hex;
       cbox.querySelectorAll(".cm-color").forEach((x) => x.classList.remove("on"));
       b.classList.add("on");
+      refreshIconPreviews(); // 預覽圖示馬上換色（2026-12-09 優化 a）
     });
     cbox.appendChild(b);
   }
   cmName.classList.remove("err");
+  updateCmCounts();
   customModal.hidden = false;
   cmName.focus();
 }
@@ -862,6 +907,8 @@ function closeCustomModal() {
   cmEditing = null;
 }
 cmName.addEventListener("input", () => cmName.classList.remove("err"));
+cmName.addEventListener("input", updateCmCounts);
+cmNote.addEventListener("input", updateCmCounts);
 customModal.addEventListener("click", (e) => {
   if (e.target === customModal) closeCustomModal(); // 點背板关闭
 });
@@ -871,6 +918,11 @@ document.getElementById("cm-save").addEventListener("click", () => {
   if (!name) {
     cmName.classList.add("err");
     cmName.focus();
+    return;
+  }
+  if (!updateCmCounts()) {
+    // 超字數／達 500 上限：紅字警告＋閃紅框、不儲存（2026-12-09 裁示）
+    flashSaveErr();
     return;
   }
   const now = Date.now();

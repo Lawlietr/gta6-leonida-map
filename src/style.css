@@ -179,6 +179,15 @@ body { display: block; }
   cursor: pointer; font: inherit; font-size: 13px; color: var(--fg); border-radius: 6px;
 }
 #map-ctx button:hover { background: var(--hover, rgba(0, 0, 0, .06)); }
+/* 自訂 modal 字數計數／警告／閃紅框（2026-12-09） */
+.cm-count { font-size: 11px; opacity: .7; margin-left: 6px; }
+.cm-count.over { color: #e5484d; opacity: 1; font-weight: 700; }
+.cm-warn { color: #e5484d; font-size: 12px; margin-top: 6px; }
+#cm-save.flash-err { animation: cm-flash-err .9s; }
+@keyframes cm-flash-err {
+  0%, 100% { box-shadow: none; border-color: inherit; }
+  20%, 60% { box-shadow: 0 0 0 3px rgba(229, 72, 77, .55); border-color: #e5484d; }
+}
 /* 附近地標清單（2026-12-09） */
 .near-wrap { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 6px; }
 .near-head { font-size: 12px; opacity: .8; margin-bottom: 4px; }

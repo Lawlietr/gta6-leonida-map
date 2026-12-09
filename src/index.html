@@ -140,14 +140,15 @@
 <div id="custom-modal" hidden>
   <div class="cm-box" role="dialog" aria-modal="true" aria-labelledby="cm-title">
     <div id="cm-title" class="cm-title">新增自訂景點</div>
-    <label>名稱<input id="cm-name" type="text" maxlength="60" autocomplete="off" placeholder="例：我的秘密基地"></label>
+    <label>名稱<input id="cm-name" type="text" autocomplete="off" placeholder="例：我的秘密基地"><span id="cm-name-count" class="cm-count"></span></label>
     <label>分類<select id="cm-cat"></select></label>
     <div class="cm-icon-lb">圖示</div>
     <div id="cm-icons" class="cm-icons"></div>
     <div class="cm-icon-lb">顏色</div>
     <div id="cm-colors" class="cm-colors"></div>
-    <label>備註<textarea id="cm-note" rows="2" maxlength="200" placeholder="記幾筆（存本瀏覽器）"></textarea></label>
+    <label>備註<textarea id="cm-note" rows="2" placeholder="記幾筆（存本瀏覽器）"></textarea><span id="cm-note-count" class="cm-count"></span></label>
     <div id="cm-coord" class="cm-coord"></div>
+    <div id="cm-warn" class="cm-warn" hidden></div>
     <div class="cm-btns">
       <button id="cm-cancel" class="btn">取消</button>
       <button id="cm-save" class="btn primary">儲存</button>
