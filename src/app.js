@@ -1819,6 +1819,7 @@ function buildCats() {
     box.append(head);
     catSecs.appendChild(box);
   }
+  updateMarkCount(); // buildCats 重建後重填計數（fetch 可能先於首次 buildCats）
 }
 
 document.getElementById("cb-unnamed").addEventListener("change", (e) => {
