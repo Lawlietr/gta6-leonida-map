@@ -420,10 +420,10 @@ function buildAreaLabels() {
     f.set("major", g.n >= 100);
     areaLabelSource.addFeature(f);
   }
-  // 關鍵 POI：地標類＋名稱含機場；未命名點不进（名称是佔位型、标了没意義）
+  // 關鍵 POI：地標類＋名稱含機場；未命名／佔位型名稱（未命名*）與過長名稱不进
   for (const p of places) {
     const nm = p.name_zh || "";
-    if (!nm || p.unnamed) continue;
+    if (!nm || p.unnamed || nm.startsWith("未命名") || nm.length > 14) continue;
     if (p.cat === "landmark" || nm.includes("機場")) {
       const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
       f.set("tier", "poi");
@@ -711,7 +711,7 @@ function showInfo(p) {
   // 無名稱不显「（未命名）」佔位行、無照片不显文字行（有照片時thumbnail 自己說話）。
   const cat = catOf(p);
   const catZh = cat ? CAT_ZH[cat] : "";
-  const zh = p.name_zh || "";
+  const zh = p.unnamed ? "" : p.name_zh || ""; // 佔位譯名不進標題（2026-12-09）
   const en = p.label_en || "";
   const head = document.createElement("div");
   head.className = "pp-head";
