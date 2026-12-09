@@ -2289,8 +2289,16 @@ function buildCats() {
           // 從「全隱藏」态点单一项目＝只显该项（2026-12-09 逻辑修）
           selectedTags = new Set([t]);
           markersVisible = true;
-        } else if (selectedTags.has(t)) selectedTags.delete(t);
-        else selectedTags.add(t);
+        } else if (selectedTags.has(t)) {
+          selectedTags.delete(t);
+          // 2026-12-10 使用者回報：取消勾选最后一个分类时，selectedTags 变空，
+          // 而 passFilter 把空集合当成「全部显示」→ 原本隐藏的地点了全部冒出来。
+          // 取消到空＝隐藏全部（与群組 checkbox 的 markersVisible=cur.size>0 一致）；
+          // 要重新全显按「顯示全部」按钮。
+          if (selectedTags.size === 0) markersVisible = false;
+        } else {
+          selectedTags.add(t);
+        }
         b.classList.toggle("on", selectedTags.has(t));
         // 隱藏全部時點選分類＝要求看這些分類：master 自動回顯示
         if (selectedTags.size > 0) markersVisible = true;
