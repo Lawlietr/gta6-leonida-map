@@ -348,9 +348,91 @@ const peekLayer = new ol.layer.Vector({
   zIndex: 5,
 });
 
+// ---- 地區標籤層（2026-12-09 新功能、測試站驗證中）----
+// 参考 gta6map.io 的 zoom 分層中文地區標籤，但用我們自己的 CRS／調色盤／
+// 樣式渲染；名稱來自我們自己的資料（gtadb CC BY，署名已有）。
+// 層級：z0–2 州名；z3–5 area_zh centroids；z6+ 關鍵 POI 名稱（小字）。
+// 州名＝手動表（ground truth＝遊戲內繁中，待 audit 實機核對）。
+const areaLabelSource = new ol.source.Vector();
+function zoomOfRes(resolution) {
+  return 5 + Math.log2(32 / (resolution || 32));
+}
+function labelStyleFor(feat, resolution) {
+  const z = zoomOfRes(resolution);
+  const tier = feat.get("tier");
+  let min = 0;
+  let max = 99;
+  let px = 12;
+  if (tier === "state") {
+    max = 6;
+    px = z < 3 ? 20 : 15;
+  } else if (tier === "area") {
+    min = 3;
+    px = z < 6 ? 13 : 11;
+  } else {
+    min = 6;
+    px = 11;
+  }
+  if (z < min || z >= max) return [];
+  return [
+    new ol.style.Style({
+      text: new ol.style.Text({
+        text: feat.get("label"),
+        font: `600 ${px}px "Noto Sans TC", sans-serif`,
+        fill: new ol.style.Fill({ color: "#ffffff" }),
+        stroke: new ol.style.Stroke({ color: "rgba(24,12,36,0.78)", width: 3 }),
+        offsetY: -6,
+      }),
+    }),
+  ];
+}
+const areaLabelLayer = new ol.layer.Vector({
+  source: areaLabelSource,
+  style: (feat, resolution) => labelStyleFor(feat, resolution),
+});
+function buildAreaLabels() {
+  areaLabelSource.clear();
+  if (!places.length) return;
+  // 州名：全點質心（手動名稱）
+  const cx = places.reduce((s, p) => s + p.x, 0) / places.length;
+  const cy = places.reduce((s, p) => s + p.y, 0) / places.length;
+  const sf = new ol.Feature(new ol.Point([cx, cy]));
+  sf.set("tier", "state");
+  sf.set("label", "雷歐納達州");
+  areaLabelSource.addFeature(sf);
+  // area_zh centroids
+  const groups = new Map();
+  for (const p of places) {
+    const a = p.area_zh;
+    if (!a) continue;
+    const g = groups.get(a) || { sx: 0, sy: 0, n: 0 };
+    g.sx += p.x;
+    g.sy += p.y;
+    g.n += 1;
+    groups.set(a, g);
+  }
+  for (const [name, g] of groups) {
+    const f = new ol.Feature(new ol.Point([g.sx / g.n, g.sy / g.n]));
+    f.set("tier", "area");
+    f.set("label", name);
+    areaLabelSource.addFeature(f);
+  }
+  // 關鍵 POI：地標類＋名稱含機場
+  for (const p of places) {
+    const nm = p.name_zh || "";
+    if (!nm) continue;
+    if (p.cat === "landmark" || nm.includes("機場")) {
+      const f = new ol.Feature(new ol.Point([p.x, p.y]));
+      f.set("tier", "poi");
+      f.set("label", nm);
+      areaLabelSource.addFeature(f);
+    }
+  }
+}
+
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, yanisLayer, unnamedLayer, rawNamedLayer, peekLayer, customLayer, nearLayer, sharedLayer],
+  layers: [tileLayer, yanisLayer, areaLabelLayer, unnamedLayer, rawNamedLayer, peekLayer, customLayer, nearLayer, sharedLayer],
   // rotate 控制項移除（2026-12-08）：本 CRS 無旋轉、預設控制項的
   // 「Reset rotation」箭頭钮是死钮（按了没反应，使用者回報）。
   // 手組 Zoom＋Attribution（vendored bundle 的 ol.control.defaults 是
@@ -2176,6 +2258,7 @@ fetch(CFG.dataUrl)
   .then((r) => r.json())
   .then(async (d) => {
     places = (d.places || []).filter((p) => p.x != null && p.y != null);
+    buildAreaLabels();
     updateMarkCount();
     // 优先级排序（关群聚时 raw 上限用）：gtadb 具名地点最前、
     // 再 mission→crime→stunt→vehicle→weapon→activity、其余最后。rank 小者先绘。
