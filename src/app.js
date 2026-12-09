@@ -1257,13 +1257,37 @@ function buildCats() {
     sec.tags.sort((a, b) => b[1] - a[1]);
     const box = document.createElement("div");
     box.className = "cat-sec" + (collapsedSecs.has(id) ? " collapsed" : "");
-    const head = document.createElement("button");
+    const head = document.createElement("div");
     head.className = "cat-sec-head";
-    head.type = "button";
     head.innerHTML =
       '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
       `<span>${sec.zh}</span>` +
       `<span class="sec-n">${sec.tags.reduce((a, [, n]) => a + n, 0)}</span>`;
+    // 群組開關（2026-12-09 需求）：標題列 checkbox＝一次開／關該組全部圖示；
+    // 三態：全開 checked／全關 unchecked／混合 indeterminate。
+    const gcb = document.createElement("input");
+    gcb.type = "checkbox";
+    gcb.className = "sec-check";
+    gcb.title = `顯示／隱藏「${sec.zh}」整組`;
+    const visOf = (t) => (selectedTags.size === 0 ? true : selectedTags.has(t));
+    const allVis = sec.tags.every(([t]) => visOf(t));
+    const anyVis = sec.tags.some(([t]) => visOf(t));
+    gcb.checked = allVis;
+    gcb.indeterminate = !allVis && anyVis;
+    gcb.addEventListener("click", (e) => e.stopPropagation());
+    gcb.addEventListener("change", (e) => {
+      e.stopPropagation();
+      const cur = selectedTags.size === 0 ? new Set(Object.keys(count)) : new Set(selectedTags);
+      if (allVis) for (const [t] of sec.tags) cur.delete(t);
+      else for (const [t] of sec.tags) cur.add(t);
+      selectedTags = cur;
+      if (selectedTags.size > 0) markersVisible = true;
+      applyMarkerVisibility();
+      applyFilter();
+      saveCats();
+      buildCats();
+    });
+    head.appendChild(gcb);
     head.onclick = () => {
       if (collapsedSecs.has(id)) collapsedSecs.delete(id);
       else collapsedSecs.add(id);
@@ -1297,6 +1321,7 @@ function buildCats() {
         applyMarkerVisibility();
         applyFilter();
         saveCats();
+        buildCats(); // 重建以更新群組 checkbox 三態（2026-12-09）
       };
       items.appendChild(b);
     }

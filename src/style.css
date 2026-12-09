@@ -165,6 +165,8 @@ body { display: block; }
   font: inherit; font-size: 13px; font-weight: 700; color: var(--fg);
 }
 .cat-sec-head .chev { transition: transform .15s ease; flex: none; }
+/* 群組開關（2026-12-09）：標題列右側 checkbox（三態） */
+.cat-sec-head .sec-check { margin-left: 8px; flex: none; cursor: pointer; }
 .cat-sec.collapsed .chev { transform: rotate(-90deg); }
 .cat-sec.collapsed .cat-items { display: none; }
 .sec-n { margin-left: auto; color: var(--muted); font-size: 11.5px; font-weight: 400; }
