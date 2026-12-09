@@ -1227,6 +1227,9 @@ const NEUTRAL_CHIP_ICON =
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="14"><circle cx="5" cy="7" r="4.5" fill="#8a7a66"/></svg>');
 function buildCats() {
   catSecs.textContent = "";
+  // 可見態單一來源（2026-12-09 邏輯修）：master 隱藏＝全不可見；
+  // 否則 selectedTags 空＝全顯、非空＝只顯勾選的。
+  const visOf = (t) => (markersVisible ? (selectedTags.size === 0 ? true : selectedTags.has(t)) : false);
   const count = {};
   const catCnt = {}; // tag → {cat: n}（主分類推 section 用）
   const domCat = {}; // tag → 主分類（侧栏图标 fallback 用，2026-12-09）
@@ -1269,7 +1272,6 @@ function buildCats() {
     gcb.type = "checkbox";
     gcb.className = "sec-check";
     gcb.title = `顯示／隱藏「${sec.zh}」整組`;
-    const visOf = (t) => (selectedTags.size === 0 ? true : selectedTags.has(t));
     const allVis = sec.tags.every(([t]) => visOf(t));
     const anyVis = sec.tags.some(([t]) => visOf(t));
     gcb.checked = allVis;
@@ -1277,11 +1279,22 @@ function buildCats() {
     gcb.addEventListener("click", (e) => e.stopPropagation());
     gcb.addEventListener("change", (e) => {
       e.stopPropagation();
-      const cur = selectedTags.size === 0 ? new Set(Object.keys(count)) : new Set(selectedTags);
-      if (allVis) for (const [t] of sec.tags) cur.delete(t);
-      else for (const [t] of sec.tags) cur.add(t);
-      selectedTags = cur;
-      if (selectedTags.size > 0) markersVisible = true;
+      const intentShow = gcb.checked;
+      if (intentShow && !markersVisible) {
+        // 從「全隱藏」态开一组＝只显该组（isolated，2026-12-09 需求）
+        selectedTags = new Set(sec.tags.map(([t]) => t));
+        markersVisible = true;
+      } else if (intentShow) {
+        const cur = selectedTags.size === 0 ? new Set(Object.keys(count)) : new Set(selectedTags);
+        for (const [t] of sec.tags) cur.add(t);
+        selectedTags = cur;
+        markersVisible = true;
+      } else {
+        const cur = selectedTags.size === 0 ? new Set(Object.keys(count)) : new Set(selectedTags);
+        for (const [t] of sec.tags) cur.delete(t);
+        selectedTags = cur;
+        markersVisible = cur.size > 0;
+      }
       applyMarkerVisibility();
       applyFilter();
       saveCats();
@@ -1298,7 +1311,7 @@ function buildCats() {
     items.className = "cat-items";
     for (const [t, n] of sec.tags) {
       const b = document.createElement("button");
-      b.className = "cat-item" + (selectedTags.has(t) ? " on" : "");
+      b.className = "cat-item" + (visOf(t) ? " on" : "");
       b.type = "button";
       b.title = t; // 原文留 title，核對時對得上 gtadb
       const ic = document.createElement("img");
@@ -1313,7 +1326,11 @@ function buildCats() {
       bg.textContent = n;
       b.append(ic, nm, bg);
       b.onclick = () => {
-        if (selectedTags.has(t)) selectedTags.delete(t);
+        if (!markersVisible) {
+          // 從「全隱藏」态点单一项目＝只显该项（2026-12-09 逻辑修）
+          selectedTags = new Set([t]);
+          markersVisible = true;
+        } else if (selectedTags.has(t)) selectedTags.delete(t);
         else selectedTags.add(t);
         b.classList.toggle("on", selectedTags.has(t));
         // 隱藏全部時點選分類＝要求看這些分類：master 自動回顯示
@@ -1403,6 +1420,7 @@ document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
     }
     applyMarkerVisibility();
     applyFilter();
+    buildCats(); // master 切換後重側欄三態（2026-12-09 邏輯修：舊 checked 殘留會反轉第一次點擊）
   })
 );
 // 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
