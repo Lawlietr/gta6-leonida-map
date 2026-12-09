@@ -231,6 +231,9 @@ const CUSTOM_COLORS = [
   ["#fdd835", "亮黃"], ["#c0ca33", "莱姆"], ["#26c6da", "亮青"], ["#3949ab", "深靨"],
   ["#d81b60", "深粉"], ["#7e57c2", "深紫"], ["#fb8c00", "深橘"], ["#546e7a", "蓝灰"],
   ["#eceff1", "白"], ["#37474f", "深灰"],
+  // 2026-12-09 裁示：20→27 色（末排不单调）
+  ["#4db6ac", "茶青"], ["#e040fb", "磁紫"], ["#689f38", "橄榄绿"], ["#4fc3f7", "天蓝"],
+  ["#f06292", "玫瑰粉"], ["#455a64", "蓝灰深"], ["#00e5ff", "电光青"],
 ];
 let cmColorSel = "";
 // 自訂點圖示可選（2026-12-09 裁示）：19 個 Phosphor 圖示＋純 pin＝20 種；
@@ -820,7 +823,7 @@ function refreshIconPreviews() {
   document.querySelectorAll("#cm-icons .cm-icon").forEach((b) => {
     const g = b.dataset.g || "";
     const img = b.querySelector("img");
-    if (img) img.src = g ? makePin(g, cmColorSel || "#8a2eff") || CUSTOM_ICON : CUSTOM_ICON;
+    if (img) img.src = g ? makePin(g, cmColorSel || "#8a2eff") || plainPin(cmColorSel || "#8a2eff") : plainPin(cmColorSel || "#8a2eff");
   });
 }
 // 分類下拉：沿用官方點同一套 19 類
@@ -876,7 +879,7 @@ function openCustomModal(rec, coord) {
     b.setAttribute("aria-label", zh);
     b.dataset.g = g;
     const img = document.createElement("img");
-    img.src = g ? makePin(g, cmColorSel || "#8a2eff") || CUSTOM_ICON : CUSTOM_ICON;
+    img.src = g ? makePin(g, cmColorSel || "#8a2eff") || plainPin(cmColorSel || "#8a2eff") : plainPin(cmColorSel || "#8a2eff");
     img.alt = "";
     b.appendChild(img);
     b.addEventListener("click", () => {
