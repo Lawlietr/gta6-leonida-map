@@ -817,6 +817,26 @@ function showCustomInfo(rec) {
   row.appendChild(edit);
   row.appendChild(del);
   row.appendChild(share);
+  // 加入標記草稿（2026-12-09）：自訂點复制进草稿供提交／共享
+  const toMark = document.createElement("button");
+  toMark.className = "btn";
+  toMark.textContent = "加入標記草稿";
+  toMark.title = "把這個景點复制进標記草稿（供提交 PR／共享）";
+  toMark.addEventListener("click", () => {
+    markDraft.push({
+      id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      x: rec.x,
+      y: rec.y,
+      name_zh: rec.name,
+      cat: rec.cat || "custom",
+      note: rec.note || "",
+      img_b64: null,
+      img_name: null,
+    });
+    saveMarkDraft();
+    alert(`已加入標記草稿（共 ${markDraft.length} 筆）。`);
+  });
+  row.appendChild(toMark);
   info.appendChild(row);
   appendNearList([rec.x, rec.y], info, rec.id); // 2026-12-09：自訂卡也列附近 100 公尺（與地標卡同款）
 }
@@ -831,6 +851,7 @@ let markDraft = (() => {
   try { return JSON.parse(localStorage.getItem(MARK_DRAFT_KEY)) || []; } catch { return []; }
 })();
 let markPendingImg = null; // modal 目前的截圖 data url
+let markPendingImgName = null; // 截圖原始檔名（提交块 img: 行用，玩家上傳免改名）
 const btnMark = document.getElementById("btn-mark");
 const btnUser = document.getElementById("btn-user");
 const markModal = document.getElementById("mark-modal");
@@ -919,6 +940,7 @@ mmFile.addEventListener("change", () => {
   const rd = new FileReader();
   rd.onload = () => {
     markPendingImg = rd.result;
+    markPendingImgName = f.name;
     mmPreview.src = rd.result;
     mmPreview.hidden = false;
   };
@@ -927,6 +949,7 @@ mmFile.addEventListener("change", () => {
 function openMarkModal(coord) {
   const cm = document.getElementById("custom-modal");
   if (cm) cm.hidden = true; // 重疊時以標記 dialog 優先
+  markPendingImgName = null;
   mmName.value = "";
   mmNote.value = "";
   mmFile.value = "";
@@ -958,6 +981,7 @@ document.getElementById("mm-add").addEventListener("click", () => {
     cat: mmCat.value,
     note: mmNote.value.trim().slice(0, 200),
     img_b64: markPendingImg || null,
+    img_name: markPendingImgName,
   });
   saveMarkDraft();
   markModal.hidden = true;
@@ -993,7 +1017,7 @@ function buildMarkSubmission() {
     lines.push(`note: ${rec.note || ""}`);
     if (rec.img_b64) {
       n += 1;
-      lines.push(`img: pt-${n}.jpg`);
+      lines.push(`img: ${rec.img_name || `pt-${n}.jpg`}`);
     }
     lines.push("---");
   }
