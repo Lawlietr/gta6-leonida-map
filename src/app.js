@@ -830,9 +830,9 @@ let markDraft = (() => {
 })();
 let markPendingImg = null; // modal 目前的截圖 data url
 const btnMark = document.getElementById("btn-mark");
-const btnMarkList = document.getElementById("btn-mark-list");
+const btnUser = document.getElementById("btn-user");
 const markModal = document.getElementById("mark-modal");
-const markPanel = document.getElementById("mark-panel");
+const userPanel = document.getElementById("user-panel");
 const mmName = document.getElementById("mm-name");
 const mmCat = document.getElementById("mm-cat");
 const mmNote = document.getElementById("mm-note");
@@ -850,20 +850,29 @@ function saveMarkDraft() {
   } catch {
     alert("草稿太大（截圖 base64 超過 localStorage 上限）：請先匯出再清除草稿");
   }
-  refreshMarkBadge();
+  refreshUserBadge();
 }
-function refreshMarkBadge() {
-  btnMarkList.textContent = String(markDraft.length);
-  btnMarkList.hidden = markDraft.length === 0;
+function refreshUserBadge() {
+  const nc = Object.keys(customRecords).length;
+  const total = nc + markDraft.length;
+  btnUser.textContent = String(total);
+  btnUser.hidden = total === 0;
+  const a = document.getElementById("up-n-custom");
+  if (a) a.textContent = String(nc);
+  const m = document.getElementById("up-n-mark");
+  if (m) m.textContent = String(markDraft.length);
 }
 btnMark.addEventListener("click", () => {
   markMode = !markMode;
   btnMark.setAttribute("aria-pressed", String(markMode));
   document.getElementById("map").style.cursor = markMode ? "crosshair" : "";
 });
-btnMarkList.addEventListener("click", () => {
-  renderMarkPanel();
-  markPanel.hidden = !markPanel.hidden;
+btnUser.addEventListener("click", () => {
+  userPanel.hidden = !userPanel.hidden;
+  if (!userPanel.hidden) {
+    renderCustomList();
+    renderMarkPanel();
+  }
 });
 function renderMarkPanel() {
   const list = document.getElementById("mark-list");
@@ -891,6 +900,7 @@ function renderMarkPanel() {
     row.appendChild(del);
     list.appendChild(row);
   }
+  refreshUserBadge();
 }
 mmFile.addEventListener("change", () => {
   const f = mmFile.files[0];
@@ -975,7 +985,33 @@ function updateMarkCount() {
   const el = document.getElementById("mark-count");
   if (el) el.textContent = String(places.filter((p) => p.src === "mark").length);
 }
-refreshMarkBadge();
+refreshUserBadge();
+// 統一面板頁籤（2026-12-09 B 案）：自訂景點／標記草稿
+const upTabCustom = document.getElementById("up-tab-custom");
+const upTabMark = document.getElementById("up-tab-mark");
+function upTab(which) {
+  const c = which === "custom";
+  upTabCustom.classList.toggle("on", c);
+  upTabMark.classList.toggle("on", !c);
+  document.getElementById("up-body-custom").hidden = !c;
+  document.getElementById("up-body-mark").hidden = c;
+}
+upTabCustom.addEventListener("click", () => upTab("custom"));
+upTabMark.addEventListener("click", () => upTab("mark"));
+upTab("custom");
+document.getElementById("up-add-custom").addEventListener("click", () => {
+  userPanel.hidden = true;
+  setPlacing(true);
+});
+// 雙向交叉連結：custom modal→標記模式；mark modal→自訂放點
+document.getElementById("cm-mark-link").addEventListener("click", () => {
+  document.getElementById("custom-modal").hidden = true;
+  if (!markMode) btnMark.click();
+});
+document.getElementById("mm-custom-link").addEventListener("click", () => {
+  markModal.hidden = true;
+  setPlacing(true);
+});
 
 // ---- 自訂景點：放點模式與表單（新增／編輯共用 modal）----
 let placingMode = false;
@@ -1664,10 +1700,7 @@ function buildCats() {
       box.classList.toggle("collapsed");
       saveCats();
     };
-    const items = document.createElement("div");
-    items.className = "cat-items";
-    items.id = "custom-list";
-    box.append(head, items);
+    box.append(head);
     catSecs.appendChild(box);
     renderCustomList();
   }

@@ -93,7 +93,7 @@
       <button id="btn-mark" class="ctl-btn" aria-label="切換標記模式（點地圖加玩法點）" title="標記模式（點地圖加玩法點）" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       </button>
-      <button id="btn-mark-list" class="ctl-btn" aria-label="標記草稿清單" title="標記草稿" hidden>0</button>
+      <button id="btn-user" class="ctl-btn" aria-label="使用者地點（自訂／標記）" title="使用者地點（自訂景點／標記草稿）" hidden>0</button>
     </div>
     <div id="map-ctl" role="group" aria-label="地圖控制">
       <button id="btn-zin" class="ctl-btn" aria-label="放大" title="放大">
@@ -157,6 +157,8 @@
     <label>備註<textarea id="cm-note" rows="2" placeholder="記幾筆（存本瀏覽器）"></textarea><span id="cm-note-count" class="cm-count"></span></label>
     <div id="cm-coord" class="cm-coord"></div>
     <div id="cm-warn" class="cm-warn" hidden></div>
+    <p class="mk-help">玩法點（任務／收集品等）＋截圖請用標記模式。</p>
+    <div class="cm-btns"><button id="cm-mark-link" class="btn">用標記模式</button></div>
     <div class="cm-btns">
       <button id="cm-cancel" class="btn">取消</button>
       <button id="cm-save" class="btn primary">儲存</button>
@@ -176,19 +178,30 @@
     <img id="mm-preview" class="mark-preview" hidden alt="截圖預覽" />
     <label class="mm-license"><input id="mm-license" type="checkbox" /> 我確認截圖與紀錄為我自行創作，並授權站方以 CC BY 4.0 使用</label>
     <div class="cm-btns">
-      <button id="mm-cancel" class="btn">取消</button>
       <button id="mm-add" class="btn primary">加入草稿</button>
+      <button id="mm-custom-link" class="btn">建立自訂景點</button>
+      <button id="mm-cancel" class="btn">取消</button>
     </div>
   </div>
 </div>
-<div id="mark-panel" hidden>
-  <div class="cm-title">標記草稿</div>
-  <p class="mk-help">草稿只存本瀏覽器。匯出檔案＝給部署機併入；提交到 repo＝共享給所有玩家（需 GitHub 帳號）。</p>
-  <div id="mark-list"></div>
-  <div class="cm-btns">
-    <button id="mm-export" class="btn primary">匯出檔案</button>
-    <button id="mm-submit" class="btn">提交到 repo（PR）</button>
-    <button id="mm-clear" class="btn danger">清除草稿</button>
+<div id="user-panel" hidden>
+  <div class="up-tabs" role="tablist">
+    <button id="up-tab-custom" class="up-tab" role="tab">自訂景點 <span id="up-n-custom" class="up-n"></span></button>
+    <button id="up-tab-mark" class="up-tab" role="tab">標記草稿 <span id="up-n-mark" class="up-n"></span></button>
+  </div>
+  <div id="up-body-custom">
+    <p class="mk-help">私有景點：存本瀏覽器、隨快照匯出匯入。点列跳到該點。</p>
+    <div id="custom-list"></div>
+    <div class="cm-btns"><button id="up-add-custom" class="btn primary">＋ 新增自訂景點</button></div>
+  </div>
+  <div id="up-body-mark" hidden>
+    <p class="mk-help">草稿只存本瀏覽器。匯出檔案＝給部署機併入；提交到 repo＝共享給所有玩家（需 GitHub 帳號）。</p>
+    <div id="mark-list"></div>
+    <div class="cm-btns">
+      <button id="mm-export" class="btn primary">匯出檔案</button>
+      <button id="mm-submit" class="btn">提交到 repo（PR）</button>
+      <button id="mm-clear" class="btn danger">清除草稿</button>
+    </div>
   </div>
 </div>
 
