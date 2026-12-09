@@ -3,12 +3,6 @@
 
 A fan-made interactive map site for GTA 6 (set in Leonida): includes all items/locations, Traditional Chinese names, an interactive map, and search functionality. Static site, non-commercial, no login required.
 
-## Preview
-
-![Map home](assets/readme/home.png)
-![Landmark info card](assets/readme/card.png)
-![Night mode](assets/readme/night.png)
-
 ## Online Locations
 
 | Role | URL |
@@ -27,6 +21,12 @@ The map version is displayed below the sidebar header in the format `0.1.0+mmdds
 - Custom Points of Interest: create your own points (purple pins, 20 icon types × 27 colors, name limit of 60 characters / note limit of 200 characters, up to 500 total); group list in the sidebar; shareable links with `?cs=` that include the full card content.
 - Right-click menu: share these coordinates (blue temporary pin + card with `?at=`), create a custom point of interest here, or find nearby landmarks within 100 meters (circle + list, with jump-to-list-item functionality).
 - Map: OpenLayers; daytime tiles from z0–z5, with overzooming to z8; day/night toggle; mission list (checkable progress for main/side quests).
+
+## Preview
+
+![Map home](assets/readme/home.png)
+![Landmark info card](assets/readme/card.png)
+![Night mode](assets/readme/night.png)
 
 ## Tech Stack
 

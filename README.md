@@ -2,12 +2,6 @@
 
 GTA 6（舞台：雷歐納州 Leonida）粉絲製作互動地圖站：收錄全部物品／地點、繁體中文名稱、互動地圖與搜尋。靜態站、非商業、免登入。
 
-## 預覽
-
-![地圖首頁](assets/readme/home.png)
-![地標資訊卡](assets/readme/card.png)
-![夜模式](assets/readme/night.png)
-
 ## 線上位置
 
 | 角色 | 網址 |
@@ -26,6 +20,12 @@ GTA 6（舞台：雷歐納州 Leonida）粉絲製作互動地圖站：收錄全�
 - 自訂景點：自建點（紫色 pin、20 種圖示×27 種顏色、名稱 60 字／備註 200 字上限、上限 500 個）；側欄群組清單；`?cs=` 分享連結帶完整卡片內容。
 - 右鍵選單：分享此座標（`?at=` 藍色臨時 pin＋卡片）、在此建立自訂景點、附近地標 100 公尺（圓圈＋清單、點列跳轉）。
 - 地圖：OpenLayers；日間 tile z0–z5、放大到 z8 用 overzoom；日夜切換；任務清單（主線／支線進度勾選）。
+
+## 預覽
+
+![地圖首頁](assets/readme/home.png)
+![地標資訊卡](assets/readme/card.png)
+![夜模式](assets/readme/night.png)
 
 ## 技術棧
 
