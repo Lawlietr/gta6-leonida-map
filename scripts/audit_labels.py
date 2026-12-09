@@ -74,11 +74,22 @@ def english(names):
     return [r for r in names if LATIN.search(r["zh"])]
 
 
-def grid(places, names, cell=1200, min_pts=25, mz=4):
+def grid(places, names, cell=1200, min_pts=25, mz=4, use_anchors=False):
     cells = collections.defaultdict(list)
     for p in places:
         cells[(int(p["x"] // cell), int(p["y"] // cell))].append(p)
     sel = [r for r in names if r["min_zoom"] <= mz]
+    # 錨點算不算：地圖上 z4+ 確實会在錨點位置再标一次同名（azoom 已考），
+    # 所以 use_anchors 那一組就是前端實際看到的覆盤。
+    if use_anchors:
+        exp = []
+        for r in sel:
+            az = r.get("azoom", 99)
+            exp.append(r)
+            for ax, ay in (r.get("anchors") or []):
+                if az <= mz:
+                    exp.append({"x": ax, "y": ay, "min_zoom": az})
+        sel = exp
     bad = []
     for (gx, gy), pts in cells.items():
         if len(pts) < min_pts:
@@ -87,6 +98,14 @@ def grid(places, names, cell=1200, min_pts=25, mz=4):
         if not any(abs(r["x"] - cx) < cell and abs(r["y"] - cy) < cell for r in sel):
             bad.append((len(pts), cx, cy, collections.Counter(p.get("cat") for p in pts).most_common(2)))
     return bad
+
+
+def anchor_stats(names):
+    """沿岸／沿路重複與旋轉的覆蓋面，以及「無法重複」的筆數（單點撐起來的名字）。"""
+    byk = collections.Counter(r["kind"] for r in names if r.get("anchors"))
+    tot = sum(len(r["anchors"]) for r in names if r.get("anchors"))
+    spanless = sum(1 for r in names if r["kind"] == "water" and r["n"] <= 2)
+    return byk, tot, sum(1 for r in names if r.get("rot")), spanless
 
 
 def poi_quality(names, places):
@@ -139,7 +158,7 @@ def main():
     print("\n[5] 具名場所（poi）%d 筆，來源類別：%s" % (len(poi), dict(cats)))
     print("     mission/robbery（任務與搶劫名，不是地名）：%d 筆"
           % (cats.get("mission", 0) + cats.get("robbery", 0)))
-    print("     同名出現在 >=3 個不同格子（通用設施名，去重後只剩隨機一筆）例：%s"
+    print("     資料裡同名 >=3 格的名字（連鎖／通用設施，已被 mine_pois 的連鎖判定踢掉，不進表）：%s"
           % ", ".join("%s×%d" % g for g in generic[:6]))
 
     print("\n[6] 核對狀態：%s" % dict(collections.Counter((r["zh_src"], r["verified"]) for r in names)))
@@ -147,6 +166,15 @@ def main():
     print("     min_zoom<=4：%d 筆，未核對 %d，機翻草稿 %d"
           % (len(sh), sum(1 for r in sh if not r["verified"]),
              sum(1 for r in sh if r["zh_src"] == "mt")))
+    byk, nanchor, nrot, spanless = anchor_stats(names)
+    print("\n[7] 沿岸／沿路重複：%d 個地名共 %d 個额外錨點 %s｜旋轉標籤 %d 個"
+          % (sum(byk.values()), nanchor, dict(byk), nrot))
+    print("     撑不起重複的水域名（支撐點 <=2、没有 polygon 可用）：%d / %d 個"
+          % (spanless, sum(1 for r in names if r["kind"] == "water")))
+    for mz in (4, 5):
+        a = grid(places, names, mz=mz)
+        b = grid(places, names, mz=mz, use_anchors=True)
+        print("     z%d 細格沒有標籤：主標籤 %d 格 → 算上錨點 %d 格" % (mz, len(a), len(b)))
     return 0
 
 

@@ -373,11 +373,21 @@ function labelStyleFor(feat, resolution) {
   const minZ = feat.get("min_zoom");
   if (z < minZ) return [];
   const kind = feat.get("kind");
+  // 分類過濾要連同 POI 文字標籤一起生效（2026-12-30 修正）：之前勾了「火車站」
+  // 其他分類的 pin 不见了但它们的文字標籤還在，地图上看起來就是 filter 没作用。
+  // 只管 POI 級標籤（带 tags 的）；地區／水域／郡名是底圖級地名，不受分類影響。
+  // 注意：不能改 feature 的 visible——vendor 裡的 OL bundle 没有 Feature.setVisible
+  // （實測 typeof undefined），在这里直接回傳空樣式。
+  if (kind === "poi" && selectedTags.size) {
+    const tg = feat.get("tags");
+    if (tg && !tg.some((t) => selectedTags.has(t))) return [];
+  }
   let px = LABEL_KIND_PX[kind] || LABEL_PX[lvl] || 11;
   if (kind === "state") px = z < 3 ? 20 : 15;
   if (z >= 6 && px < 16) px += 1;
   if (z >= 7 && px < 17) px += 1;
   const halo = Math.max(3, Math.round(px * 0.30));
+  const rot = feat.get("rot") || 0; // 狹長水域／道路：沿主軸旋（建表時算好）
   return [
     new ol.style.Style({
       text: new ol.style.Text({
@@ -385,6 +395,7 @@ function labelStyleFor(feat, resolution) {
         font: `700 ${px}px "Noto Sans TC", sans-serif`,
         fill: new ol.style.Fill({ color: "#ffffff" }),
         stroke: new ol.style.Stroke({ color: "rgba(20,10,32,0.92)", width: halo }),
+        rotation: rot,
         // 具名場所的標籤點＝该點的 pin 座標，pin 主體在點上方 → 文字放到點下面，
         // 不然必然盖在自己的 pin icon 上（使用者回報「名字看不到」的成因之一）。
         offsetY: kind === "poi" ? Math.round(px * 1.15) : -Math.round(px * 0.45),
@@ -406,14 +417,27 @@ function buildAreaLabels() {
   if (!mapNames.length) return;
   // record 已按（層級、點數）排序：重要名先进 source → declutter 服盾時重要名保留
   for (const r of mapNames) {
-    const f = new ol.Feature({ geometry: new ol.geom.Point([r.x, r.y]) });
-    f.set("label", r.zh);
-    f.set("level", r.level);
-    f.set("kind", r.kind);
-    f.set("min_zoom", r.min_zoom);
-    f.set("pri", r.pri || 0);
-    areaLabelSource.addFeature(f);
+    const rot = r.rot || 0;
+    addNameFeature(r, r.x, r.y, r.min_zoom, r.pri || 0, rot);
+    // 大範圍地名（灣、礁島群、郡、城）沿岸重複：一個點撑不住一個視窗，
+    // 拖一下名字就不見了（使用者回報「海灣都沒有名字」的主因）。
+    // 錨點只從該地名的真實支撐點裡挑（不會把「灣」放到陸地上），
+    // 且在 min_zoom+2 才出现——淺 zoom 仍只出現一次，不會一片重複。
+    for (const [ax, ay] of r.anchors || []) addNameFeature(r, ax, ay, r.azoom, r.pri || 0, rot);
   }
+}
+function addNameFeature(r, x, y, minZoom, pri, rot) {
+  const f = new ol.Feature({ geometry: new ol.geom.Point([x, y]) });
+  f.set("label", r.zh);
+  f.set("level", r.level);
+  f.set("kind", r.kind);
+  f.set("min_zoom", minZoom);
+  f.set("pri", pri);
+  f.set("rot", rot);
+  f.set("cat", r.cat);
+  f.set("tags", r.tags || null);
+  areaLabelSource.addFeature(f);
+  return f;
 }
 const map = new ol.Map({
   target: "map",
@@ -456,6 +480,7 @@ function applyFilter() {
   }
   pointSource.clear();
   pointSource.addFeatures(named);
+  areaLabelSource.changed(); // 標籤样式中会讀 selectedTags → 重畫一次才跟著 filter 變
   // 重填獨立圖示層：pointSource 不是渲染源、變更不會触发 postrender；
   // 不在這裡填，載入後地圖会全空（2026-12-08 bug）。
   updateRawView(Math.round(map.getView().getZoom()));

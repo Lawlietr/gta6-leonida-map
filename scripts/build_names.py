@@ -316,7 +316,7 @@ def mine_pois(places):
         if key in out:
             continue
         out[key] = {"zh": b, "en": p.get("name_en"), "pts": [(p["x"], p["y"])],
-                    "n": 1, "cat": p.get("cat")}
+                    "n": 1, "cat": p.get("cat"), "tags": list(p.get("tags") or [])}
     return out
 
 
@@ -398,6 +398,108 @@ def extent_min_zoom(bbox, target_px=200):
 
 MIN_N = 3  # 沒有明確層級的地區名：點數少於此不進表（避免上千個街名）
 
+# 大範圍地名（灣、礁島群、大地區、道路）沿岸／沿路重複：一個點撐不住一個視窗。
+# 参考站與上游燒入樣式都是同一個名字出現多次。
+# GAP_BY_KIND = 同一名字兩個標籤之间的最小距離（m）。
+# 我們的 res(z5)=1 m/px，1280 px 視窗＝1.28 km：gap 設 1.1 km 時 z5 拖曳
+# 會看到名字出现 1–2 次（不會一片重複）。道路要更疏，否则一条街满屏名字。
+GAP_BY_KIND = {"water": 900, "state": 3000, "county": 2600, "district": 1100,
+               "park": 1500, "ground": 1800, "neighborhood": 1100, "street": 2200}
+ANCHOR_MAX = 4
+VIEW_W_PX = 1280  # 桌面視窗寬（px）。res(z)=32/2^z → 視窗寬 = 1280*32/2^z 公尺
+
+
+def _axis(pts):
+    """支撐點的主軸：回傳 (角度 rad, 單位向量 ux/uy, 軸上的跨度, 長寬比)。
+    用協方差主軸，不用 bbox 對角線（bbox 對角線会被離群點拉歪）。"""
+    n = len(pts)
+    mx = sum(p[0] for p in pts) / n
+    my = sum(p[1] for p in pts) / n
+    sxx = sum((p[0] - mx) ** 2 for p in pts) / n
+    syy = sum((p[1] - my) ** 2 for p in pts) / n
+    sxy = sum((p[0] - mx) * (p[1] - my) for p in pts) / n
+    th = 0.5 * math.atan2(2 * sxy, sxx - syy)
+    ux, uy = math.cos(th), math.sin(th)
+    ts = [(p[0] - mx) * ux + (p[1] - my) * uy for p in pts]
+    d = math.sqrt(((sxx - syy) / 2) ** 2 + sxy * sxy)
+    lam1 = (sxx + syy) / 2 + d
+    lam2 = max((sxx + syy) / 2 - d, 1e-6)
+    return th, ux, uy, (max(ts) - min(ts)), math.sqrt(lam1 / lam2)
+
+
+def area_anchors(pts, primary, kind):
+    """大範圍地名的額外錨點（同一個名字沿岸／沿路重複）。
+    做法：把支撐點投到主軸上，在主軸上等距设幾個目標位置，每個位置選「離該位置
+    最近的真實支撐點」當錨點。為什麼不用 bbox 幾何位置：那会把「灣」的名字放到
+    陸地上、把路名放到路外。為什麼不直接挑最遠的點：主標籤在外框中心，最遠的支撐點
+    只有半徑距離（半徑 < 跳度），用「離已選點 >= gap」的條件大地區永遠拿不到錨點
+    （實測踩過：哈姆雷特跳度 1.5 km、341 個支撐點，錨點 0 個）。
+    回傳 (錨點座標清單, 主軸跳度)；錨點不含主標籤點。"""
+    gap = GAP_BY_KIND.get(kind)
+    if gap is None or len(pts) < 6 or kind == "poi":
+        return [], 0.0
+    th, ux, uy, span_along, ratio = _axis(pts)
+    if span_along < gap * 0.9:
+        return [], 0.0
+    # 一個名字每 gap 公尺一個標籤：跳度 1.5 km、gap 1.2 km → 额外 1 個;
+    # 跳度 3.5 km → 额外 3 個。主標籤在中心，所以额外數就是 allow。
+    allow = min(ANCHOR_MAX - 1, max(1, int(round(span_along / gap))))
+    mx = sum(p[0] for p in pts) / len(pts)
+    my = sum(p[1] for p in pts) / len(pts)
+    proj = [((p[0] - mx) * ux + (p[1] - my) * uy, p) for p in pts]
+    tmin = min(t for t, _ in proj)
+    tmax = max(t for t, _ in proj)
+
+    def snap(tgt):
+        """主軸上 tgt 位置附近最近的真實支撐點（離主軸線太远的不要：路名要在路上）。"""
+        best, bd = None, None
+        for t, p in proj:
+            if abs(t - tgt) > gap * 0.6 or abs((p[0] - mx) * -uy + (p[1] - my) * ux) > max(gap * 0.6, 500):
+                continue
+            d = abs(t - tgt)
+            if bd is None or d < bd:
+                best, bd = p, d
+        return best
+
+    # 候選順序：先内側的四分點（這樣新標籤會插在「主標籤與兩端之间」，而不是
+    # 把整個跳度切成雨大塊）。實測對比：華森灣跳度 2.5 km，先取兩端 → 3 個標籤
+    # 间距 1.25 km，z5 一屏常常只有 1 個；先取四分點 → 间距 600–1250 m，一屏 2–3 個。
+    cands = [snap(tmin + (tmax - tmin) * f) for f in (0.25, 0.75, 0.5, 0.0, 1.0)]
+    cands = [p for p in cands if p]
+    # 候選之间保持距離（太近等於同一個名字重復两次），也離主標籤有一段距離。
+    # 不按距離排序：上面的列表顺序就是取用顺序（内側先入围）。
+    sel = []
+    near2 = (gap * 0.40) ** 2
+    for p in cands:
+        if (p[0] - primary[0]) ** 2 + (p[1] - primary[1]) ** 2 < near2:
+            continue
+        if any((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 < near2 for q in sel):
+            continue
+        sel.append(p)
+        if len(sel) >= allow:
+            break
+    return sel, span_along
+
+
+def principal_rotation(pts, max_deg=35):
+    """狹長區域（礁島群、海峽、長條灣）與道路的標籤旋轉角（rad，OL canvas 座標系）。
+    只在兩條件都成立時才旋：長寬比 >= 2、與水平夹角 <= max_deg（文字近垂直很难讀）。
+    道路放寬到 60°：我们的路網转了 ≒45°（SW 4th St 的主軸 46°），不旋就和路斜交。
+    我们的 CRS y 軸朝上、canvas y 軸朝下 → 取負號。回傳 0 表示不旋。"""
+    if len(pts) < 8:
+        return 0.0
+    th, _ux, _uy, span_along, ratio = _axis(pts)
+    if ratio < 2.0 or span_along < 600:
+        return 0.0
+    deg = math.degrees(th)
+    while deg > 90:
+        deg -= 180
+    while deg < -90:
+        deg += 180
+    if abs(deg) > max_deg:
+        return 0.0
+    return -math.radians(deg)
+
 
 def main():
     d = json.loads(IN.read_text(encoding="utf-8"))
@@ -452,6 +554,7 @@ def main():
         if x is None:
             dropped["無座標"] += 1
             continue
+        apts, aspan = area_anchors(c["pts"], (x, y), kind)
         zh_src = "mt" if kind in ("neighborhood", "district") and not srcs.get("oplay") else (
             "landmark" if srcs.get("landmark") and not srcs.get("oplay")
             else "oplay")
@@ -469,6 +572,9 @@ def main():
             "n": c["n"],
             "bbox": [round(min(bx)), round(min(by)), round(max(bx)), round(max(by))],
             "zh_src": zh_src,
+            "anchorPts": apts,
+            "aspan": round(aspan),
+            "rot": principal_rotation(c["pts"], 60 if kind == "street" else 35),
             "verified": zh in COUNTY_ZH or zh == STATE_ZH,
         }
 
@@ -487,6 +593,7 @@ def main():
         recs.append({
             "id": key, "zh": c["zh"], "en": c["en"], "kind": "poi_point", "level": 5,
             "x": round(x), "y": round(y), "n": c["n"], "cat": c["cat"],
+            "tags": c["tags"],
             "bbox": [round(min(bx)), round(min(by)), round(max(bx)), round(max(by))],
             "zh_src": "oplay", "verified": False,
         })
@@ -513,6 +620,24 @@ def main():
         r["max_zoom"] = 9
         r["pri"] = (POI_CAT_PRI.get(r.get("cat"), KIND_PRI["poi"]) if r["kind"] == "poi"
                     else KIND_PRI.get(r["kind"], 50))
+        # 未譯（上游中文名就是英文）：降低優先序，讓同屏的中文標籤贏過它。
+        # 不踢掉：這些确实是上游给的名字，踢了那個地方就完全沒標籤。
+        if any(ch.isascii() and ch.isalpha() for ch in r["zh"]):
+            r["zh_pending"] = True
+            r["pri"] = max(20, r["pri"] - 15)
+        if r.get("anchorPts"):
+            # 錨點何時开始出现：視窗寬比這個地方的範圍还窄時（浅 zoom 一个主標籤就
+            # 够了，拖到細節才需要重複）。用主軸跳度算：z >= log2(VIEW_W_PX*32/span)。
+            # 之前用「min_zoom + 3」：大地區 min_zoom 3 → 錨點要 z6 才出现，等於沒用
+            # （實測踩過：哈姆雷特 z4/z5 视窗一個地區名都没有）。
+            r["anchors"] = r.pop("anchorPts")
+            span = max(r.pop("aspan"), 1)
+            r["azoom"] = max(r["min_zoom"], 3, int(math.ceil(math.log2(VIEW_W_PX * 32.0 / span))))
+        else:
+            r.pop("anchorPts", None)
+            r.pop("aspan", None)
+        if not r.get("rot"):
+            r.pop("rot", None)
     out = {
         "attribution": d["attribution"],
         "license": d["license"],
@@ -534,6 +659,11 @@ def main():
     print("具名場所筆數:", sum(1 for r in recs if r["kind"] == "poi"), "| 場域級 ground:",
           sum(1 for r in recs if r["kind"] == "ground"), "| 次建築丢:", n_sub)
     print("機翻草稿筆數:", sum(1 for r in recs if r["zh_src"] == "mt"))
+    na = sum(len(r["anchors"]) for r in recs if r.get("anchors"))
+    print(f"沿岸重複錨點: {sum(1 for r in recs if r.get('anchors'))} 個地名、共 {na} 個额外錨點"
+          f"| 旋轉標籤: {sum(1 for r in recs if r.get('rot'))} 個")
+    print("未譯（上游中文名就是英文）:", sum(1 for r in recs if r.get("zh_pending")),
+          "→ 優先序已降 15")
 
 
 if __name__ == "__main__":
