@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """產出 favicon PNG（32／180）：深梅底＋日落漸層 G。
 svg 版手写（src/favicon.svg）；PNG 用 DejaVu Sans Bold Raster，
-兩者同一設計（粗 sans G＋日落漸層＋深梅圓角底）。重跑：python3 scripts/make_favicon.py
+兩者同一設計（粗 sans VI＋日落漸層＋深梅圓角底）。2026-12-09 裁示 VI 不用 G）。
+重跑：python3 scripts/make_favicon.py
 """
 from PIL import Image, ImageDraw, ImageFont
 
@@ -33,13 +34,13 @@ def main():
     base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(base)
     d.rounded_rectangle([0, 0, S - 1, S - 1], radius=112, fill=BG)
-    # G 遮罩（DejaVu Sans Bold）
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 372)
+    # VI 遮罩（DejaVu Sans Bold）：两字符、字号略小于单字 G 以维持同视觉重量
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 340)
     mask = Image.new("L", (S, S), 0)
     md = ImageDraw.Draw(mask)
-    bbox = md.textbbox((0, 0), "G", font=font)
+    bbox = md.textbbox((0, 0), "VI", font=font)
     w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    md.text(((S - w) / 2 - bbox[0], (S - h) / 2 - bbox[1]), "G", font=font, fill=255)
+    md.text(((S - w) / 2 - bbox[0], (S - h) / 2 - bbox[1]), "VI", font=font, fill=255)
     grad = gradient((S, S))
     g = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     g.paste(grad, (0, 0), mask)
