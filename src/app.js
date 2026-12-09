@@ -360,25 +360,33 @@ function zoomOfRes(resolution) {
   return Math.log2(32 / (resolution || 32));
 }
 // 層級 → 字級（px）。min_zoom 由 record 带，不再用點數推斷重要性。
-const LABEL_PX = { 0: 20, 1: 15, 2: 13, 3: 12, 4: 11, 5: 10 };
+// 字級由 kind 決定（不是由 level）：之前 ground（監獄、機場、賽道）只有 11px，
+// 在一片 pin 裡根本讀不出来（使用者回報「監獄還是沒看到」）。地图站的地域名
+// 通常 13–16px，我們向它靠。halo 寬随字級走，小字才不會被底圖吃掉。
+const LABEL_KIND_PX = { state: 20, county: 17, water: 14, district: 14, park: 13,
+                        ground: 14, neighborhood: 12, poi: 11, street: 11 };
+const LABEL_PX = { 0: 20, 1: 15, 2: 13, 3: 12, 4: 11, 5: 10 }; // 旧口径：僅供回退
 function labelStyleFor(feat, resolution) {
   const z = zoomOfRes(resolution);
   const lvl = feat.get("level");
   const minZ = feat.get("min_zoom");
   if (z < minZ) return [];
-  let px = LABEL_PX[lvl] || 11;
-  if (lvl === 0) px = z < 3 ? 20 : 15;
-  else if (z >= 7 && px > 10) px += 1;
+  const kind = feat.get("kind");
+  let px = LABEL_KIND_PX[kind] || LABEL_PX[lvl] || 11;
+  if (kind === "state") px = z < 3 ? 20 : 15;
+  if (z >= 6 && px < 16) px += 1;
+  if (z >= 7 && px < 17) px += 1;
+  const halo = Math.max(3, Math.round(px * 0.30));
   return [
     new ol.style.Style({
       text: new ol.style.Text({
         text: feat.get("label"),
-        font: `600 ${px}px "Noto Sans TC", sans-serif`,
+        font: `700 ${px}px "Noto Sans TC", sans-serif`,
         fill: new ol.style.Fill({ color: "#ffffff" }),
-        stroke: new ol.style.Stroke({ color: "rgba(24,12,36,0.82)", width: 3 }),
+        stroke: new ol.style.Stroke({ color: "rgba(20,10,32,0.92)", width: halo }),
         // 具名場所的標籤點＝该點的 pin 座標，pin 主體在點上方 → 文字放到點下面，
         // 不然必然盖在自己的 pin icon 上（使用者回報「名字看不到」的成因之一）。
-        offsetY: feat.get("kind") === "poi" ? 13 : -6,
+        offsetY: kind === "poi" ? Math.round(px * 1.15) : -Math.round(px * 0.45),
         overflow: false,
       }),
       // declutter 按画序取捨：重要名先画，才不会被隨機小店顶掉。
