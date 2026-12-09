@@ -451,12 +451,6 @@ function buildAreaLabels() {
     }
   }
   const waterNames = new Set(waterGroups.keys());
-  for (const [name, g] of waterGroups) {
-    const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
-    f.set("tier", "water");
-    f.set("label", name);
-    areaLabelSource.addFeature(f);
-  }
   for (const [name, g] of groups) {
     if (waterNames.has(name)) continue; // 水域名归 water 层
     const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
@@ -519,6 +513,13 @@ function buildAreaLabels() {
     const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
     f.set("tier", "poi");
     f.set("label", nm);
+    areaLabelSource.addFeature(f);
+  }
+  // water 层 feature 在 fine/POI 提名之后才建（否则提名名没 feature）
+  for (const [name, g] of waterGroups) {
+    const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
+    f.set("tier", "water");
+    f.set("label", name);
     areaLabelSource.addFeature(f);
   }
 }
