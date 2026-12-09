@@ -14,8 +14,8 @@ window.GT_CONFIG = {
     4: [[10, 10], [51, 49]],
     5: [[21, 21], [103, 99]],
   },
-  // z4 不進包（Pages 20,000 檔上限）：該層 yanis 跳過請求、透出 day
-  yanisSkipZ: [4],
+  // yanis 跳過的層：目箭全空（z4 已在 2026-12-30 改回進包）。
+  yanisSkipZ: [],
   // 照片路徑模板（上游檔名含逗號：{id},ig.jpg；組包時改連字號，見 build_pages.sh）
   photoUrl: "../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg",
   // 標記層截圖（2026-12-09 v1）：build 期從 .cache/mark/img 拷進 dist

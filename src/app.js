@@ -2189,7 +2189,7 @@ const updZoomReadout = () => {
   zoomReadout.title = `縮放階級 z${z}（${ZNOTE[z] || ""}）`;
 };
 const ZNOTE = {
-  0: "全州", 1: "全州", 2: "半島", 3: "區域", 4: "區域（yanis z4 未進包＝回到 day 樣式）",
+  0: "全州", 1: "全州", 2: "半島", 3: "區域", 4: "區域",
   5: "街道级", 6: "z5 圖格自動放大", 7: "z5 圖格自動放大", 8: "z5 圖格自動放大",
 };
 map.on("moveend", updZoomReadout);

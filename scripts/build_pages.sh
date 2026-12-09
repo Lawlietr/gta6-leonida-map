@@ -76,8 +76,8 @@ python3 "$ROOT/scripts/enhance_tiles.py" \
   "$ROOT/.cache/gtadb-up/gtadb/maps/tiles/6/day" \
   "$ROOT/.cache/tiles-enhanced/day"
 # yanis,18 不做亮度修正（社群圖本身鮮艷）；只改檔名逗號→連字號進包。
-# Pages 免費方案上限 20,000 檔：yanis 取 z0–z3＋z5（跳 z4，該層透出 day）
-# ＝7,150 檔；全收 8,830 會爆上限（12,495＋8,830＝21,325）。
+# 2026-12-30（A+B 裁定）：yanis 全收 z0–z5＝8,830 檔，z4 不再跳（跳 z4 會讓該層
+# 掉回 day 樣式，盾牌與燒入名稱不見）。檔案額度由 day 吸收（見下面「缺口補底」）。
 # BUILD_SKIP_YANIS=1（測試站 R2 接入）：yanis 完全不進包，改由 R2 桶供給（含 z4）。
 if [ "${BUILD_SKIP_YANIS:-0}" = "1" ]; then
   echo "yanis tiles skipped (R2 bucket serves them)"
@@ -87,7 +87,7 @@ import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]
 src = os.path.join(root, ".cache/gtadb-up/gtadb/maps/tiles/6/yanis,18")
 dst = os.path.join(out, "tiles/yanis18")
-SKIP = {"4"}
+SKIP = set()
 n = 0
 if os.path.isdir(src):
     for dirpath, dirs, files in os.walk(src):
@@ -115,16 +115,30 @@ fi
 python3 - "$ROOT" "$OUT" <<'PY'
 import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]
+# day = 缺口補底（2026-12-30）：yanis 蓋住的格子不再進包。
+# 實測 yanis 覆蓋 day 的 85%，重疊的 6,676 檔在包内永远看不见（yanis 压在上面）。
+# z0／z1 例外：雨層都留完整（只有 42 檔），保证全州视图不会因缺檔留白。
+# 副作用：把 yanis 关掉后，被删掉的格子会是空白——要 day 全圖可切换只能改用 R2。
 src = os.path.join(root, ".cache/tiles-enhanced/day")
 dst = os.path.join(out, "tiles/day")
-n = 0
+yan = os.path.join(out, "tiles/yanis18")
+have = set()
+if os.path.isdir(yan):
+    for z in os.listdir(yan):
+        for f in os.listdir(os.path.join(yan, z)):
+            have.add(f"{z}/{f}")
+n = skip = 0
 for dirpath, _, files in os.walk(src):
     rel = os.path.relpath(dirpath, src)
-    os.makedirs(os.path.join(dst, rel), exist_ok=True)
+    z = rel.split(os.sep)[0]
     for fn in files:
+        if z not in ("0", "1") and f"{rel}/{fn}" in have:
+            skip += 1
+            continue
+        os.makedirs(os.path.join(dst, rel), exist_ok=True)
         shutil.copy2(os.path.join(dirpath, fn), os.path.join(dst, rel, fn))
         n += 1
-print(f"tiles renamed+copied: {n}")
+print(f"day tiles copied: {n}（跳過被 yanis 蓋住的 {skip} 檔）")
 PY
 # 照片：gtadb ig 照片（CC BY 4.0）進包；檔名逗號改連字號（同 tile 的理由）。
 python3 - "$ROOT" "$OUT" <<'PY'
