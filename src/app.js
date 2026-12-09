@@ -438,10 +438,13 @@ function buildAreaLabels() {
     }
   }
   // 細地区层（area_zh_fine、机翻草稿）：z4+ centroids
+  // 去重（2026-12-09 bug 修）：与 area 层同名者跳过——两层在 z4–5 同时显，
+  // 同名会双影（如 蓋爾霍恩港 area 625 點＋fine 93 點）。
+  const areaNames = new Set(groups.keys());
   const fineGroups = new Map();
   for (const p of places) {
     const a = p.area_zh_fine;
-    if (!a) continue;
+    if (!a || areaNames.has(a)) continue;
     const g = fineGroups.get(a) || { sx: 0, sy: 0, n: 0 };
     g.sx += p.x;
     g.sy += p.y;
@@ -455,9 +458,14 @@ function buildAreaLabels() {
     areaLabelSource.addFeature(f);
   }
   // 關鍵 POI：地標類＋名稱含機場；未命名／佔位型名稱（未命名*）與過長名稱不进
+  // 去重（2026-12-09 bug 修）：同名 POI 只标一次（如 9 個地標叫「河」，
+  // z6+ 同屏重复显）。
+  const seenPoi = new Set();
   for (const p of places) {
     const nm = p.name_zh || "";
     if (!nm || p.unnamed || nm.startsWith("未命名") || nm.length > 14) continue;
+    if (seenPoi.has(nm)) continue;
+    seenPoi.add(nm);
     if (p.cat === "landmark" || nm.includes("機場")) {
       const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
       f.set("tier", "poi");
