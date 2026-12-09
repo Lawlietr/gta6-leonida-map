@@ -396,7 +396,7 @@ function buildAreaLabels() {
   // 州名：全點質心（手動名稱）
   const cx = places.reduce((s, p) => s + p.x, 0) / places.length;
   const cy = places.reduce((s, p) => s + p.y, 0) / places.length;
-  const sf = new ol.Feature(new ol.Point([cx, cy]));
+  const sf = new ol.Feature({ geometry: new ol.geom.Point([cx, cy]) });
   sf.set("tier", "state");
   sf.set("label", "雷歐納達州");
   areaLabelSource.addFeature(sf);
@@ -412,7 +412,7 @@ function buildAreaLabels() {
     groups.set(a, g);
   }
   for (const [name, g] of groups) {
-    const f = new ol.Feature(new ol.Point([g.sx / g.n, g.sy / g.n]));
+    const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
     f.set("tier", "area");
     f.set("label", name);
     areaLabelSource.addFeature(f);
@@ -422,7 +422,7 @@ function buildAreaLabels() {
     const nm = p.name_zh || "";
     if (!nm) continue;
     if (p.cat === "landmark" || nm.includes("機場")) {
-      const f = new ol.Feature(new ol.Point([p.x, p.y]));
+      const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
       f.set("tier", "poi");
       f.set("label", nm);
       areaLabelSource.addFeature(f);
