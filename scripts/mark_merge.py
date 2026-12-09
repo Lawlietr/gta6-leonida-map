@@ -18,6 +18,7 @@ if d.get("checksum") != checksum:
 imgdir = pathlib.Path(".cache/mark/img")
 imgdir.mkdir(parents=True, exist_ok=True)
 res_path = pathlib.Path("data/mark/results.json")
+res_path.parent.mkdir(parents=True, exist_ok=True)
 res = json.loads(res_path.read_text(encoding="utf-8")) if res_path.is_file() else {"version": 1, "points": []}
 byid = {p["id"]: p for p in res["points"]}
 added = upd = 0

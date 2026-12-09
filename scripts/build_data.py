@@ -178,6 +178,7 @@ def apply_mark(out):
             "verified": True,
             "src": "mark",
             "cat": p.get("cat"),
+            "uncertain": False,
             "ts": None,
         })
         n += 1
