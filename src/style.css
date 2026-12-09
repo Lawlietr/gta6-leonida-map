@@ -23,7 +23,7 @@
   --hover: #f4e7d0;
   --chip-on-bg: #e8437a;
   --chip-on-fg: #fff;
-  --ocean: #7fb0c4;
+  --ocean: #2caad2; /* 海域 tile 的深水色；#map 背景＝此色，tile 之外才與 tile 海域同色、無縫延伸（否則海域看得出盡頭、世界顯得小） */
   --code-bg: #f1e6d4;
   --accent: #ff5a36;
   --accent-2: #e8437a;
@@ -54,7 +54,7 @@ html[data-theme="dark"] {
   --hover: #292038;
   --chip-on-bg: #ff2e88;
   --chip-on-fg: #140f1d;
-  --ocean: #17394a;
+  --ocean: #2a839f; /* 夜主題：tile 海經 canvas 濾鏡 brightness(.78) saturate(.9) 暗化，背景用暗化後的同色才無縫（計算值，若深主題有細縫再核） */
   --code-bg: #292038;
   --accent: #ff7a45;
   --accent-2: #ff2e88;
