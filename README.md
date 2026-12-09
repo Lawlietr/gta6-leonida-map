@@ -9,7 +9,6 @@ GTA 6（舞台：雷歐納州 Leonida）粉絲製作互動地圖站：收錄全�
 | 正式站 | https://maps-gtavi.lawatch.dpdns.org |
 | 正式站（第二域名） | https://maps-gtavi.avpclub.uk |
 | 測試站 | https://dev-maps-gtavi.lawatch.dpdns.org |
-| GitHub Pages 鏡像 | https://lawlietr.github.io/GTAVI-MAPS/ |
 
 地圖版本顯示在側欄標題下方：格式 `0.1.0+mmddssyy`（semver＋編譯日期）。
 
@@ -25,7 +24,7 @@ GTA 6（舞台：雷歐納州 Leonida）粉絲製作互動地圖站：收錄全�
 ## 技術棧
 
 - 純 HTML／JS＋OpenLayers（vendor/ol.js），無框架、無建置步驟前端。
-- 靜態站；部署目標 Cloudflare Workers 靜態資產（Pages-on-Workers）與 GitHub Pages 鏡像。
+- 靜態站；部署目標 Cloudflare Workers 靜態資產（Pages-on-Workers）。
 - 資料管線在 `scripts/`：上游快照、tile／照片抓取、正規化、核對結果併入、favicon 產出。
 
 ## 資料來源與授權

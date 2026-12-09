@@ -10,7 +10,6 @@ A fan-made interactive map site for GTA 6 (set in Leonida): includes all items/l
 | Official Site | https://maps-gtavi.lawatch.dpdns.org |
 | Official Site (Second Domain) | https://maps-gtavi.avpclub.uk |
 | Test Site | https://dev-maps-gtavi.lawatch.dpdns.org |
-| GitHub Pages Mirror | https://lawlietr.github.io/GTAVI-MAPS/ |
 
 The map version is displayed below the sidebar header in the format `0.1.0+mmddssyy` (Semver + build date).
 
@@ -26,7 +25,7 @@ The map version is displayed below the sidebar header in the format `0.1.0+mmdds
 ## Tech Stack
 
 - Pure HTML/JS + OpenLayers (vendor/ol.js), a front-end with no frameworks and no build process.
-- Static site; deployment targets include Cloudflare Workers static assets (Pages-on-Workers) and a GitHub Pages mirror.
+- Static site; deployment target is Cloudflare Workers static assets (Pages-on-Workers).
 - Data pipeline located in `scripts/`: upstream snapshots, tile/photo scraping, normalization, merging verification results, and favicon generation.
 
 ## Data Sources and Licenses
