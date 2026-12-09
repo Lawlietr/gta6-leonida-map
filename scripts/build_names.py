@@ -18,6 +18,7 @@ landmarks.json 的 area_zh / area_zh_fine / name_zh 三個欄位各自分組取�
 輸出 data/build/names.json（前端唯一的地名來源）。
 """
 import json
+import math
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -78,6 +79,8 @@ EN_OF_ZH = {
 POI_ZH = {"罪惡市國際機場", "港口", "火車站"}
 # 通用名詞（不是地名）：单独出現時不進表（landmark 點名會帶來這類）
 GENERIC_DENY = {"游泳池", "監獄", "燈塔", "賭場", "公園", "廣場", "碼頭", "機場", "車站", "海灘"}
+# 即使上游區域欄位有這個段也不配当地名的通用词
+GENERIC_AREA_DENY = {"游泳池", "廣場", "海灘", "碼頭", "車站", "機場"}
 # 同一地點的不同譯名變體 → 正規名（把筆數與點彙併到正規名，避免同屏雙名）。
 # 根據 bbox 重疊判定為同一區（實測：凱利縣⊂凱利郡、盧莫克斯縣⊂路莫斯郡 等）。
 ALIAS_ZH = {
@@ -217,6 +220,140 @@ def label_point(pts):
     return best
 
 
+def expand_footprints(cand, places):
+    """用「點名稱裡提到這個地方」扩大外框。
+    例：州立監獄的建築、瞭望塔、警長辦公室在區域欄位上常被標成周達的地區
+    （哈姆雷特／凱利郡），只用區域欄位会让外框只剩一小塊 → 範圍規則把它推到
+    很深 zoom，看上去就是「一整片區域没地名」。
+    只接受：名字来自區域欄位的候选（上游 area_en 有這個段）、長度>=2、
+    且新點在既有外框放大 800 m 内（避免拉到同名的遠處）。"""
+    from_area = {n: bool(c["srcs"].get("oplay") or c["srcs"].get("area") or c["srcs"].get("mt"))
+                 for n, c in cand.items()}
+    keys = [n for n, ok in from_area.items() if ok and len(n) >= 2]
+    grew = 0
+    for p in places:
+        x, y = p.get("x"), p.get("y")
+        if x is None or y is None:
+            continue
+        nm = p.get("name_zh") or ""
+        if not nm:
+            continue
+        for n in keys:
+            if n not in nm:
+                continue
+            c = cand[n]
+            pts = c["pts"]
+            if pts:
+                bx = [q[0] for q in pts]
+                by = [q[1] for q in pts]
+                if not (min(bx) - 800 <= x <= max(bx) + 800 and min(by) - 800 <= y <= max(by) + 800):
+                    continue
+            pts.append((x, y))
+            c["n"] += 1
+            c["srcs"]["mention"] += 1
+            grew += 1
+    return grew
+
+
+def mine_pois(places, taken):
+    """具名場所（商店／設施／地標／車站）進地名表，填補 z5+ 的空白。
+    為什麼要這層：區域名只有 149 個（上游區域欄位能挖出的極限），全州平均每
+    幾公里才一個名字 → z4/z5 大片区域没標籤（實測 z4 13/36 格、z5 24/36 格為空）。
+    参考站在這層級標的就是具名場所。
+    排除：未命名、收集品／特技（玩法項目不是場所）、名字太長或含分隔符
+    （那是「物品・地區」形）、已在地名表的名字（不重複標）。"""
+    keep = {"landmark", "building", "service", "shop", "food", "leisure",
+            "mission", "robbery", "transit"}
+    out = {}
+    for p in places:
+        if p.get("unnamed") or p.get("cat") not in keep:
+            continue
+        nm = (p.get("name_zh") or "").strip()
+        if not (2 <= len(nm) <= 16) or SEP.search(nm) or "（" in nm or nm.startswith("未命名"):
+            continue
+        key = nk(nm)
+        if key in taken or key in out:
+            continue
+        out[key] = {"zh": nm, "en": p.get("name_en"), "pts": [(p["x"], p["y"])], "n": 1}
+    return out
+
+
+# 部分名（場域内的次級構造）：這些名字不该单独進標籤，用場域名盖住它們
+PART_WORD = re.compile(r"(建築|主樓|塔|正門|大門|入口|圍牆|崗|哨|瞭望|辦公室|倉庫|車庫|停車場|入口處)")
+
+
+def suppress_sub_buildings(pois, regions):
+    """同一場域内的次建築不单独標（作圖常規：監獄不會標出「監獄塔 1」、
+    「監獄建築」這種部分名）。两条都成立才丢：
+      1. 點落在某個較大記錄的外框（放 300 m）内；
+      2. 名字是部分名（含 PART_WORD）且词干（前三/前兩字）出現在該記錄名裡，
+         或一方包含另一方。
+    只在同塊地上判，所以不會误删另一塊地上的同名词，也不会砍掉獨立的重要場所。"""
+    dropped = 0
+    for key in list(pois.keys()):
+        c = pois[key]
+        x, y = c["pts"][0]
+        nm = c["zh"]
+        is_part = bool(PART_WORD.search(nm))
+        for rz, rx0, ry0, rx1, ry1 in regions:
+            if not (rx0 - 300 <= x <= rx1 + 300 and ry0 - 300 <= y <= ry1 + 300):
+                continue
+            hit = nm in rz or rz in nm
+            if not hit and is_part:
+                # 共享一個 2 字词干（例：州立監獄主樓 / 雷歐奈達監獄 → 「監獄」）
+                grams = {nm[i:i + 2] for i in range(len(nm) - 1)}
+                hit = any(g in rz for g in grams)
+            if hit:
+                dropped += 1
+                del pois[key]
+                break
+    return dropped
+
+
+def merge_short_variants(cand):
+    """區域欄位裡的短通用名（例：監獄）彙併到同一塊地上較長的官方名
+    （例：雷歐奈達監獄，name_en Leonida Penitentiary）。
+    兩邊指同一個地方：上游 area_en 就叫 "Prison, Hamlet"，遊戲內標題是長名。
+    不彙併的结果：短名被當通用词踢掉後，整個場域没標籤。"""
+    lm = {n: c for n, c in cand.items() if c["srcs"].get("landmark") and len(n) >= 3}
+    merged = 0
+    for name in list(cand):
+        if name not in GENERIC_DENY or len(cand[name]["pts"]) < 3:
+            continue
+        c = cand[name]
+        bx = [p[0] for p in c["pts"]]
+        by = [p[1] for p in c["pts"]]
+        pad = 400
+        best = None
+        for ln, lc in lm.items():
+            if ln == name or name not in ln:
+                continue
+            if any(min(bx) - pad <= x <= max(bx) + pad and min(by) - pad <= y <= max(by) + pad
+                   for x, y in lc["pts"]):
+                best = ln
+                break
+        if not best:
+            continue
+        t = cand[best]
+        t["n"] += c["n"]
+        t["pts"].extend(c["pts"])
+        for k, v in c["srcs"].items():
+            t["srcs"][k] += v
+        del cand[name]
+        merged += 1
+    return merged
+
+
+def extent_min_zoom(bbox, target_px=200):
+    """外框範圍 → 開始该显的 zoom（標準作圖規：一個地方要大到螢幕上约占
+    target_px 像素才配得上地區標籤）。我們 res(z) = 32/2^z m/px，
+    所以 z >= log2(target_px*32/W)。"""
+    w = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+    if w <= 0:
+        return 9
+    return int(math.ceil(math.log2(max(target_px * 32.0 / w, 1.0))))
+
+
 MIN_N = 3  # 沒有明確層級的地區名：點數少於此不進表（避免上千個街名）
 
 
@@ -228,6 +365,9 @@ def main():
         mt_en2zh = json.loads(MT_AREAS.read_text(encoding="utf-8")).get("translations", {})
 
     cand = mine(places)
+    n_grew = expand_footprints(cand, places)
+    n_merged = merge_short_variants(cand)
+    area_keys = {nk(n) for n in cand}
     by_key = {}  # 正規化鍵 → record（建表階段就去重）
     dropped = Counter()
     for zh, c in cand.items():
@@ -237,8 +377,12 @@ def main():
         from_area = bool(srcs.get("oplay") or srcs.get("area") or srcs.get("mt"))
         lvl, kind = classify(zh)
         if kind == "deny":
-            dropped["通用名詞與設施名"] += 1
-            continue
+            # 區域欄位真的把它當成一個區塊（上游 area_en 有這個段）時不踢：
+            # 踢掉的結果是整個場域（例：州立監獄）在中間 zoom 完全没標籤。
+            if not (from_area and c["n"] >= MIN_N) or zh in GENERIC_AREA_DENY:
+                dropped["通用名詞與設施名"] += 1
+                continue
+            lvl, kind = (3, "district") if c["n"] >= 40 else (4, "ground")
         # 兩字名：只有「不是從區域欄位來」的才當通用名挡掉
         # （實測踩過：无条件挡兩字會误删 珍珠、岩脊、灣濱、索頓 這些真地區名）
         if len(zh) <= 2 and not from_area:
@@ -286,11 +430,44 @@ def main():
             "verified": zh in COUNTY_ZH or zh == STATE_ZH,
         }
 
-    recs = sorted(by_key.values(), key=lambda r: (r["level"], -r["n"]))
-    # min_zoom 由層級決定（不是由點數）；rank 供同層級内的優先序
-    MINZ = {0: 0, 1: 0, 2: 1, 3: 3, 4: 5, 5: 6}
+    # 具名場所（z5+）：填中間 zoom 的空白；同屏只留放得下的交給前端 declutter
+    recs = list(by_key.values())
+    regions = [(r["zh"], r["bbox"][0], r["bbox"][1], r["bbox"][2], r["bbox"][3])
+               for r in by_key.values()]
+    pois = mine_pois(places, area_keys | set(by_key.keys()))
+    n_sub = suppress_sub_buildings(pois, regions)
+    for key, c in pois.items():
+        x, y = label_point(c["pts"])
+        if x is None:
+            continue
+        bx = [q[0] for q in c["pts"]]
+        by = [q[1] for q in c["pts"]]
+        recs.append({
+            "id": key, "zh": c["zh"], "en": c["en"], "kind": "poi_point", "level": 5,
+            "x": round(x), "y": round(y), "n": c["n"],
+            "bbox": [round(min(bx)), round(min(by)), round(max(bx)), round(max(by))],
+            "zh_src": "oplay", "verified": False,
+        })
+    recs.sort(key=lambda r: (r["level"], -r["n"]))
+    # min_zoom 由 kind 決定（不是由點數）；kind 預設可被外框範圍提前
+    KIND_MINZ = {"state": 0, "county": 0, "water": 1, "district": 3, "park": 3,
+                 "ground": 4, "neighborhood": 5, "poi": 5, "street": 6}
     for r in recs:
-        r["min_zoom"] = MINZ[r["level"]]
+        # 由點名進表的具名場所＝單點 POI；由區域欄位進表的 POI 級名字
+        # （上游 area_en 有這個段，例："Prison, Hamlet"）＝大地域，用 ground 層。
+        if r["kind"] == "poi_point":
+            r["kind"] = "poi"
+        elif r["kind"] == "poi":
+            r["kind"] = "ground"
+            r["level"] = 4
+        kind_min = KIND_MINZ.get(r["kind"], 5)
+        # 單點的具名場所外框為 0 → extent_min_zoom 给 9 → 结果就是 kind 預設值；
+        # 大的場域（機場、賽道、監獄）则会被外框提前。
+        # 外框大的地方可以比 kind 預設更早出现（但不会更晚）：修正
+        # 「佔地 1–2 km 的場域被當成小 POI、要 z6 才看得到」。
+        ez = 9 if r["kind"] == "street" else extent_min_zoom(r["bbox"])
+        floor_z = 0 if r["level"] <= 2 else 1
+        r["min_zoom"] = max(floor_z, min(kind_min, ez))
         r["max_zoom"] = 9
     out = {
         "attribution": d["attribution"],
@@ -309,6 +486,9 @@ def main():
     print("層級分佈:", {k: lv[k] for k in sorted(lv)})
     print("種類分佈:", dict(kd))
     print("丟棄:", dict(dropped))
+    print("短名彙併到官方長名:", n_merged, "| 外框擴展點數:", n_grew)
+    print("具名場所筆數:", sum(1 for r in recs if r["kind"] == "poi"), "| 場域級 ground:",
+          sum(1 for r in recs if r["kind"] == "ground"), "| 次建築丢:", n_sub)
     print("機翻草稿筆數:", sum(1 for r in recs if r["zh_src"] == "mt"))
 
 
