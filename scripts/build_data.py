@@ -443,6 +443,19 @@ def main():
         if (r.get("name_zh") or "").startswith("未命名") and not r["unnamed"]:
             r["unnamed"] = True
             n_zhph += 1
+    # 細地区繁中草稿（2026-12-09）：只填 area_zh 缺的點（避免与既有 141 地区冲突）；
+    # 草稿档＝data/translations/area-zh.json（机翻＋Normalization、未核対）。
+    AREA_ZH_DRAFT = ROOT / "data/translations/area-zh.json"
+    if AREA_ZH_DRAFT.exists():
+        amap = json.loads(AREA_ZH_DRAFT.read_text(encoding="utf-8")).get("translations", {})
+        n_fine = 0
+        for r in out:
+            if r.get("area_zh") or not r.get("area_en"):
+                continue
+            z = amap.get(r["area_en"])
+            if z:
+                r["area_zh_fine"] = z
+                n_fine += 1
     # tag 衛生（2026-12-09）：oplay 把部分機場標 train-station（其資料瑕疵），
     # chip 取首 tag 會讓機場顯示「火車站」——共存時移掉 train-station。
     n_tagfix = 0
