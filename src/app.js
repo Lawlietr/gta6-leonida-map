@@ -384,8 +384,24 @@ function zoomOfRes(resolution) {
 // 在一片 pin 裡根本讀不出来（使用者回報「監獄還是沒看到」）。地图站的地域名
 // 通常 13–16px，我們向它靠。halo 寬随字級走，小字才不會被底圖吃掉。
 const LABEL_KIND_PX = { state: 20, county: 17, water: 14, district: 14, park: 13,
-                        ground: 14, neighborhood: 12, poi: 11, street: 11 };
+                        ground: 14, neighborhood: 12, poi: 11, street: 11, road: 12 };
 const LABEL_PX = { 0: 20, 1: 15, 2: 13, 3: 12, 4: 11, 5: 10 }; // 旧口径：僅供回退
+// 編號道路的盾牌：白底圓角方塊＋數字（一般道路標記的形狀，不是遊戲或官方商標圖形）。
+const SHIELD_CACHE = new Map();
+function shieldIcon(num) {
+  const key = String(num);
+  if (SHIELD_CACHE.has(key)) return SHIELD_CACHE.get(key);
+  const w = 18 + 8 * key.length;
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + w * 2 + '" height="36" viewBox="0 0 ' + w + ' 18">' +
+    '<rect x="1.2" y="1.2" width="' + (w - 2.4) + '" height="15.6" rx="3.6" fill="#fffdf7" ' +
+    'stroke="#241a2e" stroke-width="1.8"/>' +
+    '<text x="' + w / 2 + '" y="12.8" font-family="Noto Sans TC, sans-serif" font-size="11.5" ' +
+    'font-weight="700" text-anchor="middle" fill="#241a2e">' + key + "</text></svg>";
+  const url = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  SHIELD_CACHE.set(key, url);
+  return url;
+}
 function labelStyleFor(feat, resolution) {
   const z = zoomOfRes(resolution);
   const lvl = feat.get("level");
@@ -407,7 +423,8 @@ function labelStyleFor(feat, resolution) {
   if (z >= 7 && px < 17) px += 1;
   const halo = Math.max(3, Math.round(px * 0.30));
   const rot = feat.get("rot") || 0; // 狹長水域／道路：沿主軸旋（建表時算好）
-  return [
+  const sh = feat.get("shield");
+  const out = [
     new ol.style.Style({
       text: new ol.style.Text({
         text: feat.get("label"),
@@ -424,6 +441,15 @@ function labelStyleFor(feat, resolution) {
       zIndex: feat.get("pri") || 0,
     }),
   ];
+  if (sh && sh.num) {
+    // 盾牌畫在點上、路名挪到下面，兩者不互疊（同一個 style 裡 text 與 image 會重疊）
+    out[0].getText().setOffsetY(Math.round(px * 1.7));
+    out.push(new ol.style.Style({
+      image: new ol.style.Icon({ src: shieldIcon(sh.num), scale: iconScale(resolution) * 0.85 }),
+      zIndex: (feat.get("pri") || 0) + 1,
+    }));
+  }
+  return out;
 }
 const areaLabelLayer = new ol.layer.Vector({
   source: areaLabelSource,
@@ -442,7 +468,10 @@ function buildAreaLabels() {
     // 拖一下名字就不見了（使用者回報「海灣都沒有名字」的主因）。
     // 錨點只從該地名的真實支撐點裡挑（不會把「灣」放到陸地上），
     // 且在 min_zoom+2 才出现——淺 zoom 仍只出現一次，不會一片重複。
-    for (const [ax, ay] of r.anchors || []) addNameFeature(r, ax, ay, r.azoom, r.pri || 0, rot);
+    // 每個錨點有自己的開始層級（azooms）：半距那層 z+1、1/4 距那層 z+2，
+    // 所以拖到街口層級時同一個名字會排得更密，淺 zoom 仍是一個名字一次。
+    const azs = r.azooms || [];
+    (r.anchors || []).forEach(([ax, ay], i) => addNameFeature(r, ax, ay, azs[i] || r.azoom, r.pri || 0, rot));
   }
 }
 function addNameFeature(r, x, y, minZoom, pri, rot) {
@@ -453,6 +482,7 @@ function addNameFeature(r, x, y, minZoom, pri, rot) {
   f.set("min_zoom", minZoom);
   f.set("pri", pri);
   f.set("rot", rot);
+  f.set("shield", r.shield || null);
   f.set("cat", r.cat);
   f.set("tags", r.tags || null);
   areaLabelSource.addFeature(f);

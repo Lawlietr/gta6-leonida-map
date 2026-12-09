@@ -84,9 +84,10 @@ def grid(places, names, cell=1200, min_pts=25, mz=4, use_anchors=False):
     if use_anchors:
         exp = []
         for r in sel:
-            az = r.get("azoom", 99)
             exp.append(r)
-            for ax, ay in (r.get("anchors") or []):
+            azs = r.get("azooms") or [r.get("azoom", 99)] * len(r.get("anchors") or [])
+            for i, (ax, ay) in enumerate(r.get("anchors") or []):
+                az = azs[i] if i < len(azs) else 99
                 if az <= mz:
                     exp.append({"x": ax, "y": ay, "min_zoom": az})
         sel = exp
@@ -171,7 +172,7 @@ def main():
           % (sum(byk.values()), nanchor, dict(byk), nrot))
     print("     撑不起重複的水域名（支撐點 <=2、没有 polygon 可用）：%d / %d 個"
           % (spanless, sum(1 for r in names if r["kind"] == "water")))
-    for mz in (4, 5):
+    for mz in (3, 4, 5):
         a = grid(places, names, mz=mz)
         b = grid(places, names, mz=mz, use_anchors=True)
         print("     z%d 細格沒有標籤：主標籤 %d 格 → 算上錨點 %d 格" % (mz, len(a), len(b)))

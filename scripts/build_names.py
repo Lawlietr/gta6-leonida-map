@@ -19,6 +19,7 @@ landmarks.json 的 area_zh / area_zh_fine / name_zh 三個欄位各自分組取�
 """
 import json
 import math
+import difflib
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -258,8 +259,10 @@ def expand_footprints(cand, places):
 KEEP_POI_CATS = {"landmark", "building", "service", "shop", "food", "leisure", "transit"}
 # 標籤優先序：OL 的 declutter 按画序取捨，画序由 style zIndex 决定。
 # 没這個時同屏取捨就是插入序 → 隨機小店可能把重要地標顶掉。
+# 優先序＝標籤互相閃避（declutter）時誰留下。路名比小型店名重要：
+# 實測 street 34 低於 poi 40–58，z6 的「SW 4th St」被一圈店名挤掉、屏上完全看不到路名。
 KIND_PRI = {"state": 100, "county": 95, "water": 90, "district": 80, "park": 78,
-            "ground": 70, "neighborhood": 60, "poi": 40, "street": 30}
+            "ground": 74, "road": 72, "street": 66, "neighborhood": 60, "poi": 40}
 POI_CAT_PRI = {"landmark": 58, "building": 50, "transit": 46, "leisure": 44,
                "shop": 42, "food": 40, "service": 38}
 CHAIN_CELL = 1456  # 連鎖判定格子邊（m）
@@ -396,6 +399,12 @@ def extent_min_zoom(bbox, target_px=200):
     return int(math.ceil(math.log2(max(target_px * 32.0 / w, 1.0))))
 
 
+# 地形／場域級詞尾（中文）：這些名字是「一塊地」，不是一間店。
+# 之前它們被當成 poi → 要 z5 才出现，結果鄉野在 z4 一整片沒名字（audit [4] 那幾格）。
+TERRAIN_ZH = re.compile(r"(山|嶺|峰|谷|峽谷|沼澤|平原|草原|森林|丘陵|高原|濕地|崖|瀑布|岬|"
+                        r"莊園|海灘|沙洲|湖|池|河|島|礁|角|灣|港)$")
+TERRAIN_CATS = {None, "landmark", "building", "nature", "leisure", "agriculture", "service"}
+
 MIN_N = 3  # 沒有明確層級的地區名：點數少於此不進表（避免上千個街名）
 
 # 大範圍地名（灣、礁島群、大地區、道路）沿岸／沿路重複：一個點撐不住一個視窗。
@@ -403,9 +412,19 @@ MIN_N = 3  # 沒有明確層級的地區名：點數少於此不進表（避免�
 # GAP_BY_KIND = 同一名字兩個標籤之间的最小距離（m）。
 # 我們的 res(z5)=1 m/px，1280 px 視窗＝1.28 km：gap 設 1.1 km 時 z5 拖曳
 # 會看到名字出现 1–2 次（不會一片重複）。道路要更疏，否则一条街满屏名字。
-GAP_BY_KIND = {"water": 900, "state": 3000, "county": 2600, "district": 1100,
-               "park": 1500, "ground": 1800, "neighborhood": 1100, "street": 2200}
-ANCHOR_MAX = 4
+# 同一個名字兩個標籤之間的最小間距（m）。實測定的：1.2 km 的格子內要保證有一個名字，
+# 所以基礎間距不能超過 1.2 km；再靠 ANCHOR_TIERS 的深度分層在 z6/z7 排得更密。
+GAP_BY_KIND = {"water": 1000, "state": 1800, "county": 1500, "district": 1100,
+               "park": 1200, "ground": 1100, "neighborhood": 1000, "street": 900, "road": 1200}
+ANCHOR_MAX = 6
+# 重複分層：同一個名字在更深的 zoom 排得更密（其他地圖站也是這樣：z5 一屏一個名字，
+# z7 每隔兩三百公尺再看得到同一個名字）。tier0 用 GAP_BY_KIND 的間距，
+# tier1 是半距、tier2 是 1/4 距，每層各自帶自己的開始層級（azooms）。
+ANCHOR_TIERS = 3
+# 每個名字最多幾個錨點：道路要能一路重複（一条 3 km 的路在 z7 每隔兩三百公尺
+# 就要再看一次路名），地區／水域不需要那麼密。
+ANCHOR_CAP = {"road": 16, "street": 14}
+ANCHOR_CAP_DEFAULT = 10
 VIEW_W_PX = 1280  # 桌面視窗寬（px）。res(z)=32/2^z → 視窗寬 = 1280*32/2^z 公尺
 
 
@@ -436,60 +455,185 @@ def area_anchors(pts, primary, kind):
     （實測踩過：哈姆雷特跳度 1.5 km、341 個支撐點，錨點 0 個）。
     回傳 (錨點座標清單, 主軸跳度)；錨點不含主標籤點。"""
     gap = GAP_BY_KIND.get(kind)
-    if gap is None or len(pts) < 6 or kind == "poi":
+    if gap is None or kind == "poi":
+        return [], 0.0
+    if len(pts) < (3 if kind in ("street", "road") else 6):
         return [], 0.0
     th, ux, uy, span_along, ratio = _axis(pts)
     if span_along < gap * 0.9:
         return [], 0.0
-    # 一個名字每 gap 公尺一個標籤：跳度 1.5 km、gap 1.2 km → 额外 1 個;
+    # 一個名字每 gap 公尺一個標籤：跳度 1.5 km、gap 1.2 km → 额外 1 個；
     # 跳度 3.5 km → 额外 3 個。主標籤在中心，所以额外數就是 allow。
-    allow = min(ANCHOR_MAX - 1, max(1, int(round(span_along / gap))))
+    # 分層：tier t 的間距是 gap/2^t。這一層只有在「跳度裝得下兩段」時才生，
+    # 否則同一個地方會被同一個名字蓋两次。
+    cap = ANCHOR_CAP.get(kind, ANCHOR_CAP_DEFAULT)
+    tier_allow = []
+    for t in range(ANCHOR_TIERS):
+        g = gap / (2 ** t)
+        tier_allow.append(min(cap, max(1, int(round(span_along / g))))
+                          if span_along >= g * 1.6 else 0)
     mx = sum(p[0] for p in pts) / len(pts)
     my = sum(p[1] for p in pts) / len(pts)
     proj = [((p[0] - mx) * ux + (p[1] - my) * uy, p) for p in pts]
     tmin = min(t for t, _ in proj)
     tmax = max(t for t, _ in proj)
 
-    def snap(tgt):
-        """主軸上 tgt 位置附近最近的真實支撐點（離主軸線太远的不要：路名要在路上）。"""
-        best, bd = None, None
-        for t, p in proj:
-            if abs(t - tgt) > gap * 0.6 or abs((p[0] - mx) * -uy + (p[1] - my) * ux) > max(gap * 0.6, 500):
-                continue
-            d = abs(t - tgt)
-            if bd is None or d < bd:
-                best, bd = p, d
-        return best
+    # 哪些 kind 可以沿主軸插點（沒有真實支撐點時）。道路／地區的主軸就是那塊地的
+    # 延伸方向，插點不會跑偏；水域／行政區不行（主軸可能跨過陸地，把「灣」放到山上）。
+    interp_ok = kind not in ("water", "state")
+    bx0 = min(p[0] for p in pts) - 120
+    bx1 = max(p[0] for p in pts) + 120
+    by0 = min(p[1] for p in pts) - 120
+    by1 = max(p[1] for p in pts) + 120
 
-    # 候選順序：先内側的四分點（這樣新標籤會插在「主標籤與兩端之间」，而不是
-    # 把整個跳度切成雨大塊）。實測對比：華森灣跳度 2.5 km，先取兩端 → 3 個標籤
-    # 间距 1.25 km，z5 一屏常常只有 1 個；先取四分點 → 间距 600–1250 m，一屏 2–3 個。
-    cands = [snap(tmin + (tmax - tmin) * f) for f in (0.25, 0.75, 0.5, 0.0, 1.0)]
-    cands = [p for p in cands if p]
-    # 候選之间保持距離（太近等於同一個名字重復两次），也離主標籤有一段距離。
-    # 不按距離排序：上面的列表顺序就是取用顺序（内側先入围）。
+    if kind in ("road", "street"):
+        # 道路：直接沿主軸等距放點。為什麼不贴真實支撐點：三層都會贴到同一個點，
+        # 第二、三層就被「兩個標籤要隔開」的條件丢掉 → 一條路一屏只出现一次名字
+        # （實測踩過）。道路的主軸就是那條路的方向，插點不會跑到路外。
+        def snap(tgt, g):
+            px, py = mx + ux * tgt, my + uy * tgt
+            if not (bx0 <= px <= bx1 and by0 <= py <= by1):
+                return None
+            return (px, py)
+    else:
+        def snap(tgt, g):
+            """主軸上 tgt 位置的標籤點：先取最近的真實支撐點（灣名要在水中、
+            地區名要在地上）；真的離太远時才退到主軸上的插值點。"""
+            best, bd = None, None
+            for t, p in proj:
+                if abs(t - tgt) > g * 0.6 or abs((p[0] - mx) * -uy + (p[1] - my) * ux) > max(g * 0.6, 500):
+                    continue
+                d = abs(t - tgt)
+                if bd is None or d < bd:
+                    best, bd = p, d
+            if best is not None:
+                return best
+            if not interp_ok or abs(tgt) > abs(tmax) + g:
+                return None
+            px, py = mx + ux * tgt, my + uy * tgt
+            if not (bx0 <= px <= bx1 and by0 <= py <= by1):
+                return None
+            return (px, py)
+
+    # 候選順序：先内側的分點（這樣新標籤會插在「主標籤與兩端之间」，而不是把整個
+    # 跳度切成兩大塊）。實測對比：華森灣跳度 2.5 km，先取兩端 → 3 個標籤間距 1.25 km，
+    # z5 一屏常常只有 1 個；先取四分點 → 間距 600–1250 m，一屏 2–3 個。
+    # 回傳 [(點, tier)]：tier 決定這個錨點從第幾層 zoom 開始出现（見 azooms）。
     sel = []
-    near2 = (gap * 0.40) ** 2
-    for p in cands:
-        if (p[0] - primary[0]) ** 2 + (p[1] - primary[1]) ** 2 < near2:
+    for t in range(ANCHOR_TIERS):
+        if tier_allow[t] <= 0:
             continue
-        if any((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 < near2 for q in sel):
-            continue
-        sel.append(p)
-        if len(sel) >= allow:
+        g = gap / (2 ** t)
+        near2 = (g * 0.40) ** 2
+        # 這一層要幾個位置：跳度除以間距。取用順序＝離中心最近的先（新標籤插在
+        # 已選點之间，而不是把跳度切成兩大塊）。
+        nslot = max(1, min(cap * 2, int(round(span_along / g))))
+        fracs = sorted([(i + 1.0) / (nslot + 1) for i in range(nslot)], key=lambda f: abs(f - 0.5))
+        cands = [snap(tmin + (tmax - tmin) * f, g) for f in fracs]
+        cands = [p for p in cands if p]
+        taken = 0
+        for p in cands:
+            if (p[0] - primary[0]) ** 2 + (p[1] - primary[1]) ** 2 < near2:
+                continue
+            if any((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 < near2 for q, _tt in sel):
+                continue
+            sel.append((p, t))
+            taken += 1
+            if taken >= tier_allow[t] or len(sel) >= cap:
+                break
+        if len(sel) >= cap:
             break
     return sel, span_along
 
 
-def principal_rotation(pts, max_deg=35):
+# ---- 道路層（2026-12-30）----
+# 路名只在「地區路徑」裡出現：上游 area_en 與 oplay 的 area_zh（例：
+# "Westbrook Dr・索頓・罪惡市"）。遊戲內路牌是英文，所以路名保留英文、
+# 不標 zh_pending（那是老實寫法，不是未譯）。
+ROAD_TOKEN = re.compile(r"(^|\s)(St|Ave|Blvd|Dr|Rd|Hwy|Pkwy|Way|Ter|Ln|Ct|Cir|Expy|Sq)\b"
+                        r"|\b(Route|Interstate|Hwy|US|SR|Historic)\s?\d", re.I)
+ROAD_NUM = re.compile(r"\b(Route|Interstate|Hwy|US|SR)\s?(\d+[A-Za-z]?)", re.I)
+# 上游也有中文路名（"404 號州際公路"）：數字就是盾牌上的編號
+ROAD_NUM_ZH = re.compile(r"(\d+)\s*號(州際公路|公路|大道|街|路)")
+ROAD_KIND_PRI = {"road": 55, "street": 34}
+
+
+def mine_roads(places):
+    """道路名 → 記錄。支撐點＝所有「地址在這條路上」的點，
+    所以標籤點與沿路重複的錨點都落在路上，不會把路名放到路外。"""
+    pts = defaultdict(list)
+    for p in places:
+        seen = set()
+        for fld in ("area_en", "area_zh"):
+            for seg in SEP.split(p.get(fld) or ""):
+                seg = seg.strip()
+                if not seg or not ROAD_TOKEN.search(seg):
+                    continue
+                k = nk(seg)
+                if k in seen:
+                    continue
+                seen.add(k)
+                pts[seg].append((p["x"], p["y"]))
+    out = {}
+    for name, pl in pts.items():
+        if len(pl) < 2:      # 只出現一次＝單點地址，撐不起一條路的名字
+            continue
+        xs = [q[0] for q in pl]
+        ys = [q[1] for q in pl]
+        span = max(max(xs) - min(xs), max(ys) - min(ys))
+        if span < 120:
+            continue
+        num = ROAD_NUM.search(name)
+        kind = "road" if num else "street"
+        out[nk(name)] = {"zh": name, "en": name, "pts": pl, "n": len(pl), "kind": kind,
+                         "shield": ({"num": num.group(2), "type": num.group(1).lower()} if num else None)}
+    return out
+
+
+def dedupe_street_variants(recs):
+    """同一條路的兩種拼法（上游有錯字）：留點數多者。
+    條件：都是道路、中心距 < 200 m、名字相似度 >= 0.86。"""
+    roads = [r for r in recs if r["kind"] in ("street", "road")]
+    drop = set()
+    for i, a in enumerate(roads):
+        for b in roads[i + 1:]:
+            if id(b) in drop:
+                continue
+            ca = ((a["bbox"][0] + a["bbox"][2]) / 2, (a["bbox"][1] + a["bbox"][3]) / 2)
+            cb = ((b["bbox"][0] + b["bbox"][2]) / 2, (b["bbox"][1] + b["bbox"][3]) / 2)
+            if math.hypot(ca[0] - cb[0], ca[1] - cb[1]) >= 200:
+                continue
+            if difflib.SequenceMatcher(None, nk(a["zh"]), nk(b["zh"])).ratio() < 0.86:
+                continue
+            loser, keeper = (a, b) if a["n"] < b["n"] else (b, a)
+            drop.add(id(loser))
+            keeper["bbox"] = [min(keeper["bbox"][0], loser["bbox"][0]), min(keeper["bbox"][1], loser["bbox"][1]),
+                              max(keeper["bbox"][2], loser["bbox"][2]), max(keeper["bbox"][3], loser["bbox"][3])]
+    return [r for r in recs if id(r) not in drop], len(drop)
+
+
+def mark_short_streets(recs):
+    """只有少數點落在短短一段上的路：不丟，但延後到 z7 才出现。
+    丢掉的後果是「放大到街口卻完全沒有路名」（使用者要的正是這一層）；
+    留著但延後＝z5／z6 不擠，z7 街口讀得到。"""
+    n = 0
+    for r in recs:
+        span = max(r["bbox"][2] - r["bbox"][0], r["bbox"][3] - r["bbox"][1])
+        if r["kind"] == "street" and span < 150:
+            r["short"] = True
+            n += 1
+    return recs, n
+
+
+def principal_rotation(pts, max_deg=35, min_pts=8, min_span=600):
     """狹長區域（礁島群、海峽、長條灣）與道路的標籤旋轉角（rad，OL canvas 座標系）。
     只在兩條件都成立時才旋：長寬比 >= 2、與水平夹角 <= max_deg（文字近垂直很难讀）。
     道路放寬到 60°：我们的路網转了 ≒45°（SW 4th St 的主軸 46°），不旋就和路斜交。
     我们的 CRS y 軸朝上、canvas y 軸朝下 → 取負號。回傳 0 表示不旋。"""
-    if len(pts) < 8:
+    if len(pts) < min_pts:
         return 0.0
     th, _ux, _uy, span_along, ratio = _axis(pts)
-    if ratio < 2.0 or span_along < 600:
+    if ratio < 2.0 or span_along < min_span:
         return 0.0
     deg = math.degrees(th)
     while deg > 90:
@@ -555,6 +699,8 @@ def main():
             dropped["無座標"] += 1
             continue
         apts, aspan = area_anchors(c["pts"], (x, y), kind)
+        atiers = [t for _p, t in apts]
+        apts = [p for p, _t in apts]
         zh_src = "mt" if kind in ("neighborhood", "district") and not srcs.get("oplay") else (
             "landmark" if srcs.get("landmark") and not srcs.get("oplay")
             else "oplay")
@@ -573,13 +719,53 @@ def main():
             "bbox": [round(min(bx)), round(min(by)), round(max(bx)), round(max(by))],
             "zh_src": zh_src,
             "anchorPts": apts,
+            "anchorTiers": atiers,
             "aspan": round(aspan),
             "rot": principal_rotation(c["pts"], 60 if kind == "street" else 35),
             "verified": zh in COUNTY_ZH or zh == STATE_ZH,
         }
 
-    # 具名場所（z5+）：填中間 zoom 的空白；同屏只留放得下的交給前端 declutter
     recs = list(by_key.values())
+    # 道路名：地區那輪已收過的名字不重複收。之前 street 只有 31 筆（只有 classify()
+    # 认得的幾條），這一輪補齊，並沿路重複（一條路在深 zoom 要出现多次才讀得到）。
+    n_road_dup = 0
+    for key, c in mine_roads(places).items():
+        if key in by_key:
+            n_road_dup += 1
+            r0 = by_key[key]
+            if c["shield"] and not r0.get("shield"):
+                r0["shield"] = c["shield"]
+                r0["kind"] = "road"
+                r0["level"] = 5
+            continue
+        x, y = label_point(c["pts"])
+        if x is None:
+            continue
+        bx = [q[0] for q in c["pts"]]
+        by = [q[1] for q in c["pts"]]
+        apts, aspan = area_anchors(c["pts"], (x, y), c["kind"])
+        atiers = [t for _p, t in apts]
+        apts = [p for p, _t in apts]
+        recs.append({
+            "id": "road@" + key, "zh": c["zh"], "en": c["en"], "kind": c["kind"], "level": 5,
+            "x": round(x), "y": round(y), "n": c["n"], "shield": c["shield"],
+            "bbox": [round(min(bx)), round(min(by)), round(max(bx)), round(max(by))],
+            "zh_src": "road", "verified": False,
+            "anchorPts": apts, "anchorTiers": atiers, "aspan": round(aspan),
+            "rot": principal_rotation(c["pts"], 60, min_pts=3, min_span=250),
+        })
+
+    # 中文編號路名補盾牌；拼寫變體（Mirimar Dr / Miramar Dr 同一條路）合到點數多者；
+    # 跨不到 150 m 又只有幾個點的小巷不進表（那種路名在螢幕上只是一個點）。
+    for r in recs:
+        if r["kind"] in ("street", "road") and not r.get("shield"):
+            mz = ROAD_NUM_ZH.search(r["zh"])
+            if mz:
+                r["shield"] = {"num": mz.group(1), "type": "interstate" if mz.group(2) == "州際公路" else "route"}
+                r["kind"] = "road"
+    recs, n_street_var = dedupe_street_variants(recs)
+    recs, n_street_short = mark_short_streets(recs)
+
     regions = [(r["zh"], r["bbox"][0], r["bbox"][1], r["bbox"][2], r["bbox"][3])
                for r in by_key.values()]
     pois = mine_pois(places)
@@ -600,7 +786,7 @@ def main():
     recs.sort(key=lambda r: (r["level"], -r["n"]))
     # min_zoom 由 kind 決定（不是由點數）；kind 預設可被外框範圍提前
     KIND_MINZ = {"state": 0, "county": 0, "water": 1, "district": 3, "park": 3,
-                 "ground": 4, "neighborhood": 5, "poi": 5, "street": 6}
+                 "ground": 4, "neighborhood": 5, "poi": 5, "road": 4, "street": 6}
     for r in recs:
         # 由點名進表的具名場所＝單點 POI；由區域欄位進表的 POI 級名字
         # （上游 area_en 有這個段，例："Prison, Hamlet"）＝大地域，用 ground 層。
@@ -609,20 +795,33 @@ def main():
         elif r["kind"] == "poi":
             r["kind"] = "ground"
             r["level"] = 4
+        # 地形名（楓糖山、鹿皮沼澤、佩利肯谷）：升成場域級，z4 就要看得到。
+        if r["kind"] == "poi" and r.get("cat") in TERRAIN_CATS and TERRAIN_ZH.search(r["zh"]):
+            r["kind"] = "ground"
+            r["level"] = 4
+            r["terrain"] = True
         kind_min = KIND_MINZ.get(r["kind"], 5)
         # 單點的具名場所外框為 0 → extent_min_zoom 给 9 → 结果就是 kind 預設值；
         # 大的場域（機場、賽道、監獄）则会被外框提前。
         # 外框大的地方可以比 kind 預設更早出现（但不会更晚）：修正
         # 「佔地 1–2 km 的場域被當成小 POI、要 z6 才看得到」。
-        ez = 9 if r["kind"] == "street" else extent_min_zoom(r["bbox"])
-        floor_z = 0 if r["level"] <= 2 else 1
+        if r["kind"] in ("street", "road"):
+            # 路名的顯示層級＝這條路在螢幕上估多少像素，但有条地板：
+            # 小巷不该在 z3 就出現（整屏只剩幾條路名）。編號道路是區域級設施，
+            # 地板放到 z3。
+            ez = extent_min_zoom(r["bbox"], 200)
+            floor_z = 5 if r["kind"] == "street" else 3
+        else:
+            ez = extent_min_zoom(r["bbox"])
+            floor_z = 0 if r["level"] <= 2 else 1
         r["min_zoom"] = max(floor_z, min(kind_min, ez))
         r["max_zoom"] = 9
         r["pri"] = (POI_CAT_PRI.get(r.get("cat"), KIND_PRI["poi"]) if r["kind"] == "poi"
                     else KIND_PRI.get(r["kind"], 50))
         # 未譯（上游中文名就是英文）：降低優先序，讓同屏的中文標籤贏過它。
         # 不踢掉：這些确实是上游给的名字，踢了那個地方就完全沒標籤。
-        if any(ch.isascii() and ch.isalpha() for ch in r["zh"]):
+        # 路名在遊戲内就是英文（路牌没有中文版）→ 不算「未譯」，不扣優先序。
+        if any(ch.isascii() and ch.isalpha() for ch in r["zh"]) and r.get("zh_src") != "road" and r["kind"] not in ("street", "road"):
             r["zh_pending"] = True
             r["pri"] = max(20, r["pri"] - 15)
         if r.get("anchorPts"):
@@ -631,13 +830,23 @@ def main():
             # 之前用「min_zoom + 3」：大地區 min_zoom 3 → 錨點要 z6 才出现，等於沒用
             # （實測踩過：哈姆雷特 z4/z5 视窗一個地區名都没有）。
             r["anchors"] = r.pop("anchorPts")
+            tiers = r.pop("anchorTiers", [0] * len(r["anchors"]))
             span = max(r.pop("aspan"), 1)
-            r["azoom"] = max(r["min_zoom"], 3, int(math.ceil(math.log2(VIEW_W_PX * 32.0 / span))))
+            base = max(r["min_zoom"], 3, int(math.ceil(math.log2(VIEW_W_PX * 32.0 / span))))
+            r["azoom"] = base
+            # 每個錨點自己的開始層級：半距那一層要 base+1、1/4 距要 base+2。
+            # 不分層的話淺 zoom 就會看到 1/4 距的重複（整片同名）。
+            r["azooms"] = [base + t for t in tiers]
         else:
             r.pop("anchorPts", None)
+            r.pop("anchorTiers", None)
             r.pop("aspan", None)
         if not r.get("rot"):
             r.pop("rot", None)
+        if r.get("short"):
+            # 只有幾個點落在短短一段上的路：等視窗小到街口層級（z7）再出现
+            r["min_zoom"] = max(r["min_zoom"], 7)
+            r.pop("short", None)
     out = {
         "attribution": d["attribution"],
         "license": d["license"],
@@ -660,7 +869,13 @@ def main():
           sum(1 for r in recs if r["kind"] == "ground"), "| 次建築丢:", n_sub)
     print("機翻草稿筆數:", sum(1 for r in recs if r["zh_src"] == "mt"))
     na = sum(len(r["anchors"]) for r in recs if r.get("anchors"))
-    print(f"沿岸重複錨點: {sum(1 for r in recs if r.get('anchors'))} 個地名、共 {na} 個额外錨點"
+    ndeep = sum(1 for r in recs if r.get("anchors") for z in r.get("azooms", []) if z >= 6)
+    print("道路名:", sum(1 for r in recs if r["kind"] in ("street", "road")),
+          "筆（其中編號道路", sum(1 for r in recs if r.get("shield")), "條）; 與地區層同名而未收:", n_road_dup,
+          "| 拼寫變體合掉:", n_street_var, "| 短路延後到 z7:", n_street_short)
+    print("地形名升成場域級（z4 可見）:", sum(1 for r in recs if r.get("terrain")),
+          "筆｜場域級 ground 共:", sum(1 for r in recs if r["kind"] == "ground"))
+    print(f"沿岸/沿路重複錨點: {sum(1 for r in recs if r.get('anchors'))} 個地名、共 {na} 個额外錨點（其中 z6+ 才出现的深層錨點 {ndeep} 個）"
           f"| 旋轉標籤: {sum(1 for r in recs if r.get('rot'))} 個")
     print("未譯（上游中文名就是英文）:", sum(1 for r in recs if r.get("zh_pending")),
           "→ 優先序已降 15")
