@@ -337,9 +337,20 @@ const nearLayer = new ol.layer.Vector({
   zIndex: 4,
 });
 
+// 未命名點 tạm pin（2026-12-09 UX）：未命名點預設不進地圖層（3,878 個、太杂）；
+// 但附近清單会列它們、点了会平移開卡——這裡補一個「 Temporary pin」：
+// 被選取時顯示問號 pin、取消選取即消失（地圖與清單不再互相矛盾）。
+const peekSource = new ol.source.Vector();
+const peekLayer = new ol.layer.Vector({
+  source: peekSource,
+  style: (feat, resolution) =>
+    new ol.style.Style({ image: new ol.style.Icon({ src: unknownPin(), scale: iconScale(resolution), anchor: [0.5, 0.95] }) }),
+  zIndex: 5,
+});
+
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, yanisLayer, unnamedLayer, rawNamedLayer, customLayer, nearLayer, sharedLayer],
+  layers: [tileLayer, yanisLayer, unnamedLayer, rawNamedLayer, peekLayer, customLayer, nearLayer, sharedLayer],
   // rotate 控制項移除（2026-12-08）：本 CRS 無旋轉、預設控制項的
   // 「Reset rotation」箭頭钮是死钮（按了没反应，使用者回報）。
   // 手組 Zoom＋Attribution（vendored bundle 的 ol.control.defaults 是
@@ -621,7 +632,7 @@ function showInfo(p) {
   head.className = "pp-head";
   const t = document.createElement("div");
   t.className = "pp-title";
-  t.textContent = zh || en || catZh;
+  t.textContent = zh || en || (p.unnamed ? "未命名點" : catZh);
   head.appendChild(t);
   if (cat) {
     const cb = document.createElement("span");
@@ -783,6 +794,7 @@ function showCustomInfo(rec) {
     renderCustom();
     refreshRegUI();
     selected = null;
+    peekSource.clear();
     info.textContent = "點一個地標看卡片";
     const u = new URL(location.href);
     u.searchParams.delete("c");
@@ -1063,6 +1075,12 @@ refreshUserBadge();
 // 統一面板頁籤（2026-12-09 B 案）：自訂景點／標記草稿
 const upTabCustom = document.getElementById("up-tab-custom");
 const upTabMark = document.getElementById("up-tab-mark");
+// 玩家提交 PR 功能＝測試站限定（2026-12-09 使用者裁示：目前不合進 main、
+// 正式站不暴露）。用 domain gate：dev-／localhost 才显示入口。
+if (!/^(dev-|localhost|127\.)/.test(location.hostname)) {
+  btnMark.hidden = true;
+  upTabMark.hidden = true;
+}
 function upTab(which) {
   const c = which === "custom";
   upTabCustom.classList.toggle("on", c);
@@ -1507,6 +1525,9 @@ btnSideOpen.addEventListener("click", () => setSideClosed(false));
 function select(f) {
   selected = f;
   popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
+  peekSource.clear();
+  const pp = f.get("p");
+  if (pp && pp.unnamed) peekSource.addFeature(f); // 未命名點被選＝顯暫定 pin
   const u = new URL(location.href);
   if (f.get("custom")) {
     // 自訂點：?c=<id>、卡片走自訂版
@@ -1532,6 +1553,7 @@ function select(f) {
 // 點空白／關卡／Esc＝關卡＋移除選取環＋清網址（2026-12-09 bug 修：環會殘留）
 function clearSelection() {
   selected = null;
+  peekSource.clear();
   popupAnchor = null;
   popup.hidden = true;
   sharedSource.clear();
@@ -1608,7 +1630,12 @@ function appendNearList(coord, host, excludeId) {
   );
   const d = (p) => Math.hypot(p.x - coord[0], p.y - coord[1]);
   const others = (p) => p.id !== excludeId;
-  const nameOf = (p) => (p.custom ? `[自訂]${p.custom.name || "自訂點"}` : p.name_zh || p.name_en || p.label_en || p.id);
+  const nameOf = (p) =>
+    p.custom
+      ? `[自訂]${p.custom.name || "自訂點"}`
+      : p.unnamed
+        ? `[未命名] ${p.id}`
+        : p.name_zh || p.name_en || p.label_en || p.id;
   const hits = cands.filter((p) => others(p) && d(p) <= 100).sort((a, b) => d(a) - d(b));
   const wrap = document.createElement("div");
   wrap.className = "near-wrap";
