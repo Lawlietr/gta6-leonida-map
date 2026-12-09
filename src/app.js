@@ -287,6 +287,7 @@ function renderCustomList() {
   const countEl = document.getElementById("custom-count");
   const recs = Object.values(customRecords).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   if (countEl) countEl.textContent = `${recs.length}/${CUSTOM_MAX}`;
+  refreshUserBadge();
   list.textContent = "";
   for (const rec of recs) {
     const b = document.createElement("button");
