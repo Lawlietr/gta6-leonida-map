@@ -2056,6 +2056,8 @@ function appendNearList(coord, host, excludeId) {
 }
 
 map.on("singleclick", (evt) => {
+  // 量距模式（2026-12-10）：量距中點地圖＝加下一段，不做選點／開卡
+  if (measurePts.length) { measureAdd(evt.coordinate); return; }
   // 標記模式（2026-12-09 v1）：點地圖＝開標記點 dialog；已開時再點＝關閉（防 backdrop 困住）
   if (markMode) {
     if (markModal.hidden) openMarkModal(evt.coordinate);
@@ -2433,6 +2435,7 @@ function closeCtx() { ctxMenu.hidden = true; }
 ctxMenu.addEventListener("click", (e) => e.stopPropagation());
 map.getTargetElement().addEventListener("contextmenu", (e) => {
   e.preventDefault();
+  if (measurePts.length >= 2) { measureFinish(); return; } // 量距中：右鍵＝結束
   const coord = map.getCoordinateFromPixel(map.getEventPixel(e));
   ctxMenu.dataset.coord = coord[0] + "," + coord[1];
   ctxMenu.hidden = false;
@@ -2559,6 +2562,98 @@ setYanis(localStorage.getItem(YANIS_KEY) === "1");
 
 // ---- 滑鼠座標读出（2026-12-09 裁示）----
 // in-game X／Y（與地點卡座標同單位）；游標離地图即 hide。
+// ---- 量距（2026-12-10）----
+// 本 CRS 的單位就是公尺（doc/crs-and-tiles.md 三），所以兩點距離直接算線段長。
+// 沒有路網層，算出來的只能是「直線段」，UI 上要把這句話寫明，不要讓人以為是車程。
+const measureSource = new ol.source.Vector();
+const measureLayer = new ol.layer.Vector({
+  source: measureSource,
+  zIndex: 8,
+  style: (feat) =>
+    feat.getGeometry().getType() === "LineString"
+      ? [new ol.style.Style({ stroke: new ol.style.Stroke({ color: "#2e86de", width: 3, lineDash: [8, 5] }) })]
+      : [new ol.style.Style({
+          image: new ol.style.Circle({
+            radius: 5,
+            fill: new ol.style.Fill({ color: "#ffffff" }),
+            stroke: new ol.style.Stroke({ color: "#2e86de", width: 3 }),
+          }),
+        })],
+});
+map.addLayer(measureLayer);
+let measurePts = [];
+let measureDone = false;
+const measureBar = document.getElementById("measure-bar");
+
+function fmtMeters(m) {
+  if (m < 950) return String(Math.round(m / 10) * 10) + " m";
+  if (m < 9500) return (m / 1000).toFixed(2) + " km";
+  return (m / 1000).toFixed(1) + " km";
+}
+function measureTotal() {
+  let t = 0;
+  for (let i = 1; i < measurePts.length; i++) {
+    t += Math.hypot(measurePts[i][0] - measurePts[i - 1][0], measurePts[i][1] - measurePts[i - 1][1]);
+  }
+  return t;
+}
+function measureDraw() {
+  measureSource.clear();
+  measurePts.forEach((c) => measureSource.addFeature(new ol.Feature({ geometry: new ol.geom.Point(c) })));
+  if (measurePts.length >= 2) {
+    measureSource.addFeature(new ol.Feature({ geometry: new ol.geom.LineString(measurePts.slice()) }));
+  }
+}
+function measurePaintBar() {
+  const total = measureTotal();
+  measureBar.hidden = false;
+  measureBar.textContent = "";
+  const span = document.createElement("span");
+  if (measureDone) {
+    span.textContent = `量距 ${fmtMeters(total)}（${measurePts.length - 1} 段，直線段、不沿道路）`;
+  } else {
+    span.textContent =
+      `量距 ${fmtMeters(total)}｜點地圖加下一段，右鍵結束、Esc 清除（直線段、不沿道路）`;
+  }
+  const x = document.createElement("button");
+  x.type = "button";
+  x.textContent = "✕";
+  x.setAttribute("aria-label", "清除量距");
+  x.onclick = measureCancel;
+  measureBar.append(span, x);
+}
+function measureStart(coord) {
+  measurePts = [coord];
+  measureDone = false;
+  measureDraw();
+  measurePaintBar();
+}
+function measureAdd(coord) {
+  measurePts.push(coord);
+  measureDraw();
+  measurePaintBar();
+}
+function measureFinish() {
+  measureDone = true;
+  measurePaintBar();
+}
+function measureCancel() {
+  measurePts = [];
+  measureDone = false;
+  measureSource.clear();
+  measureBar.hidden = true;
+}
+
+const ctxMeasure = document.getElementById("ctx-measure");
+ctxMeasure.addEventListener("click", () => {
+  const [x, y] = ctxMenu.dataset.coord.split(",").map(Number);
+  closeCtx();
+  measureStart([x, y]);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && measurePts.length) measureCancel();
+});
+
 const coordReadout = document.getElementById("coord-readout");
 map.on("pointermove", (evt) => {
   coordReadout.hidden = false;

@@ -86,6 +86,8 @@
   </button>
   <div id="map">
     <div id="coord-readout" hidden aria-label="滑鼠位置座標"></div>
+    <!-- 量距結果列（2026-12-10）：點地圖加點、右鍵結束、Esc 清除 -->
+    <div id="measure-bar" hidden aria-label="量距結果"></div>
     <div id="map-ctl-tr" role="group" aria-label="地圖圖層">
       <button id="btn-yanis" class="ctl-btn" aria-label="疊上社群樣式底圖（只到 z4）" title="疊上社群樣式 yanis（只到 z4）：地名、道路、公路盾牌燒在 tile 裡。z5 以上一律用 gtadb 原圖 day。" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg>
@@ -228,6 +230,7 @@
     <button id="ctx-share" type="button">分享此座標</button>
     <button id="ctx-add" type="button">建立自訂景點</button>
     <button id="ctx-near" type="button">附近地標 100 公尺</button>
+    <button id="ctx-measure" type="button">量距離這裡</button>
   </div>
 <script src="config.js"></script>
 <script src="icons-data.js"></script>
