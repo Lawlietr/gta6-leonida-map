@@ -156,10 +156,11 @@ const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIco
 // z6–z8 是 z5 tile 的自動放大層：點距地圖線性變大，圖示也隨之放大（上限 2×），
 // 否則深放大時圖示相對地圖過小、且與主流地圖站體驗不一致。
 function iconScale(resolution) {
-  // zoom-in 後的成長曲線（2026-12-09 裁示：圖示再大一點）：
-  // 上限 2→2.4、底數 1.35→1.45；淺 zoom 不變。
+  // overzoom 層（z6–z8）的圖示成長：2026-12-30 使用者裁示「准」縮小。
+  // 之前 2026-12-09 放大到上限 2.4×，結果 pin 蓋掉燒入底圖的地名與我方地名標籤。
+  // 現在上限 1.5×、底數 1.32；淺 zoom（z0–z5）不變。
   const extra = Math.max(0, Math.log2(32 / (resolution || 32)) - 5);
-  return Math.min(2.4, Math.pow(1.45, extra));
+  return Math.min(1.5, Math.pow(1.32, extra));
 }
 
 function pointStyle(p, scale = 1) {
@@ -2201,7 +2202,9 @@ for (const inter of map.getInteractions().getArray()) {
     if ("duration_" in inter) inter.duration_ = 200;
   }
 }
-setYanis(localStorage.getItem(YANIS_KEY) === "1");
+// 預設開 yanis,18 當底圖（2026-12-30 A+B 裁定）：該樣式把地名、公路盾牌燒在 tile 裡，
+// 是最接近主流地圖站的觀感；day 退為缺檔補底。使用者按钮關掉後記本機偏好。
+setYanis(localStorage.getItem(YANIS_KEY) !== "0");
 
 // ---- 滑鼠座標读出（2026-12-09 裁示）----
 // in-game X／Y（與地點卡座標同單位）；游標離地图即 hide。
