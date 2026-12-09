@@ -196,6 +196,9 @@ const unnamedLayer = new ol.layer.Vector({
 // 獨立圖層（紫色 pin）、使用者自建；隨 master 開關＋自己的 checkbox 顯示；
 // 併進同一份匯出匯入快照（v3，總共只做一個匯出匯入）。
 const CUSTOM_KEY = "gtavi-maps-custom-v1";
+// 快照格式版本契約（2026-12-09 裁示）：匯入收 v≤SNAP_VER（v1–v3 逐欄 migrate、
+// 最低收 hiện行格式）；v>SNAP_VER＝未来版→明確拒收。改格式时此数＋1 並加 migrate。
+const SNAP_VER = 4;
 // 輸入上限（2026-12-09 裁示）：名稱／備註字數＋自訂點上限；超出＝紅字警告＋擋儲存。
 // 放这里（不能放 modal 區）：renderCustom() 啟動時就会读 CUSTOM_MAX（TDZ）。
 const NAME_MAX = 60;
@@ -1103,7 +1106,7 @@ async function decShare(s) {
 }
 document.getElementById("btn-export").addEventListener("click", () => {
   const snap = {
-    v: 4,
+    v: SNAP_VER,
     exportedAt: new Date().toISOString(),
     records,
     settings: {
@@ -1125,6 +1128,11 @@ document.getElementById("btn-import").addEventListener("click", () => {
     snap = decodeCode(inp.value);
   } catch {
     alert("匯入失敗：代碼格式不對（要base64快照）");
+    return;
+  }
+  if (snap.v > SNAP_VER) {
+    // 向下相容契約（2026-12-09）：旧版必收、未来版不收（避免半懂狀態）
+    alert(`匯入失敗：代碼版本 v${snap.v} 比本站 v${SNAP_VER} 新。請更新網站後再匯入。`);
     return;
   }
   runImport(snap);

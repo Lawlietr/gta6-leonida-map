@@ -9,8 +9,9 @@
   "assets": {
     "directory": "./dist"
   },
-  // 自訂域名：wrangler 建 custom domain（自動 DNS＋憑證）
+  // 自訂域名（2026-12-09 裁示）：双域名共存
   "routes": [
-    { "pattern": "maps-gtavi.lawatch.dpdns.org", "custom_domain": true }
+    { "pattern": "maps-gtavi.lawatch.dpdns.org", "custom_domain": true },
+    { "pattern": "maps-gtavi.avpclub.uk", "custom_domain": true }
   ]
 }
