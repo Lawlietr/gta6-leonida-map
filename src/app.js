@@ -368,10 +368,14 @@ function labelStyleFor(feat, resolution) {
     max = 6;
     px = z < 3 ? 20 : 15;
   } else if (tier === "county") {
-    // 獨立郡／礁島／群島名（2026-12-09）：對齊 gta6map.io 低 zoom 的地region密度
+    // 獨立郡名（2026-12-09）：對齊 gta6map.io 低 zoom 的地region密度
     min = 0;
     max = 3;
     px = 14;
+  } else if (tier === "water") {
+    // 水域名（海灣／海峽／大洋／群島／礁島）：全 zoom 显（2026-12-09）
+    min = 0;
+    px = z < 3 ? 13 : z < 6 ? 12 : 10;
   } else if (tier === "area") {
     min = 3;
     px = z < 6 ? 13 : 10;
@@ -423,14 +427,46 @@ function buildAreaLabels() {
     g.n += 1;
     groups.set(a, g);
   }
+  // 水域名層（2026-12-09）：海灣／海峽／大洋／群島／礁島 全 zoom 显，
+  // 與 area 層的 major 規則脱钩（否则 z6+ 只有 ≥100 点的地区显，
+  // 孔雀灣 92 点、弗蘭普頓群島 43 点等消失）。複合名（含「・」）取
+  // 其中的水域段（孔雀灣・罪惡市 → 孔雀灣）。
+  const waterRe = /(海灣|灣|海峽|大洋|群島|礁島)$/;
+  const waterGroups = new Map();
+  const addWater = (name, x, y, w) => {
+    if (!name || !waterRe.test(name)) return;
+    const g = waterGroups.get(name) || { sx: 0, sy: 0, n: 0 };
+    g.sx += x * w;
+    g.sy += y * w;
+    g.n += w;
+    waterGroups.set(name, g);
+  };
   for (const [name, g] of groups) {
+    const cx = g.sx / g.n;
+    const cy = g.sy / g.n;
+    if (!name.includes("・") && waterRe.test(name)) {
+      addWater(name, cx, cy, g.n);
+    } else {
+      for (const seg of name.split("・")) addWater(seg, cx, cy, g.n);
+    }
+  }
+  const waterNames = new Set(waterGroups.keys());
+  for (const [name, g] of waterGroups) {
+    const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
+    f.set("tier", "water");
+    f.set("label", name);
+    areaLabelSource.addFeature(f);
+  }
+  for (const [name, g] of groups) {
+    if (waterNames.has(name)) continue; // 水域名归 water 层
     const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
     f.set("tier", "area");
     f.set("label", name);
     f.set("major", g.n >= 100);
     areaLabelSource.addFeature(f);
-    // 獨立郡／礁島／群島（不含「・」复合名）＝低 zoom 的 region 层
-    if (!name.includes("・") && /(郡|礁島|群島)$/.test(name) && g.n >= 20) {
+    // 獨立郡名（不含「・」複合名）＝低 zoom 的 region 层；
+    // 群島／礁島归 water 层（2026-12-09 調整）。
+    if (!name.includes("・") && /郡$/.test(name) && g.n >= 20) {
       const cf = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
       cf.set("tier", "county");
       cf.set("label", name);
@@ -467,7 +503,7 @@ function buildAreaLabels() {
     const nm = p.name_zh || "";
     if (!nm || p.unnamed || nm.startsWith("未命名") || nm.length > 14) continue;
     if (p.cat !== "landmark" && !nm.includes("機場")) continue;
-    if (seenPoi.has(nm) || areaNames.has(nm) || fineNames.has(nm)) continue;
+    if (seenPoi.has(nm) || areaNames.has(nm) || fineNames.has(nm) || waterNames.has(nm)) continue;
     seenPoi.add(nm);
     const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
     f.set("tier", "poi");
