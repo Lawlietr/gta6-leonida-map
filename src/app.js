@@ -967,6 +967,37 @@ document.getElementById("mm-export").addEventListener("click", async () => {
   a.click();
   URL.revokeObjectURL(a.href);
 });
+// 複製提交內容（2026-12-09）：行式提交 block，貼進 fork 的 data/mark/inbox/submission.txt
+function buildMarkSubmission() {
+  const lines = ["GTAVI-MAPS MARK v1", "license: CC BY 4.0"];
+  let n = 0;
+  for (const rec of markDraft) {
+    lines.push("point:");
+    lines.push(`name: ${rec.name_zh}`);
+    lines.push(`cat: ${rec.cat}`);
+    lines.push(`x: ${rec.x}`);
+    lines.push(`y: ${rec.y}`);
+    lines.push(`note: ${rec.note || ""}`);
+    if (rec.img_b64) {
+      n += 1;
+      lines.push(`img: pt-${n}.jpg`);
+    }
+    lines.push("---");
+  }
+  return lines.join("\n");
+}
+document.getElementById("mm-copy").addEventListener("click", async () => {
+  if (!markDraft.length) {
+    alert("草稿是空的");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(buildMarkSubmission());
+    alert("已複製；貼進你 fork 的 data/mark/inbox/submission.txt。提交即授予站方 CC BY 4.0。");
+  } catch {
+    alert("複製失敗：請改用匯出檔案，或手動選取面板內容");
+  }
+});
 document.getElementById("mm-clear").addEventListener("click", () => {
   if (!confirm("清除草稿？需要時請先匯出。")) return;
   markDraft = [];
