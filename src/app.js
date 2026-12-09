@@ -814,6 +814,7 @@ function showCustomInfo(rec) {
   row.appendChild(del);
   row.appendChild(share);
   info.appendChild(row);
+  appendNearList([rec.x, rec.y], info, rec.id); // 2026-12-09：自訂卡也列附近 100 公尺（與地標卡同款）
 }
 
 // ---- 自訂景點：放點模式與表單（新增／編輯共用 modal）----
