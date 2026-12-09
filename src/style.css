@@ -474,6 +474,14 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   background: rgba(0, 0, 0, .45);
 }
 #mark-modal[hidden] { display: none; }
+/* 提交引導 modal（2026-12-09 修：原本缺 overlay CSS、modal 被算入正常流推出螢幕外） */
+#guide-modal {
+  position: fixed; inset: 0; z-index: 320;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .45);
+}
+#guide-modal[hidden] { display: none; }
+.mk-help { font-size: 12px; color: var(--muted); margin: 6px 0; line-height: 1.5; }
 #mark-panel {
   position: fixed; right: 12px; bottom: 64px; z-index: 290;
   width: min(300px, 82vw); max-height: 50vh; overflow: auto;
