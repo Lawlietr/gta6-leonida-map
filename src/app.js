@@ -937,6 +937,13 @@ function openMarkModal(coord) {
   mmName.focus();
 }
 document.getElementById("mm-cancel").addEventListener("click", () => { markModal.hidden = true; });
+// 逃生門（2026-12-09 bug 修）：backdrop 點擊／Esc 关標記 dialog，防全螢幕 backdrop 困住所有操作
+markModal.addEventListener("click", (e) => {
+  if (e.target === markModal) markModal.hidden = true;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !markModal.hidden) markModal.hidden = true;
+});
 document.getElementById("mm-add").addEventListener("click", () => {
   const name = mmName.value.trim().slice(0, 60);
   if (!name) {
@@ -1616,9 +1623,10 @@ function appendNearList(coord, host, excludeId) {
 }
 
 map.on("singleclick", (evt) => {
-  // 標記模式（2026-12-09 v1）：點地圖＝開標記點 dialog
+  // 標記模式（2026-12-09 v1）：點地圖＝開標記點 dialog；已開時再點＝關閉（防 backdrop 困住）
   if (markMode) {
-    openMarkModal(evt.coordinate);
+    if (markModal.hidden) openMarkModal(evt.coordinate);
+    else markModal.hidden = true;
     return;
   }
   // 放點模式：點地圖＝放自訂點（優先於點既有點）
