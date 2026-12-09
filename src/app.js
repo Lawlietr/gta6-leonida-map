@@ -372,6 +372,10 @@ function labelStyleFor(feat, resolution) {
     px = z < 6 ? 13 : 10;
     // z6+ 只留主要地區（点數>=100）：深 zoom 時 pin 密、全显会浊
     if (z >= 6 && !feat.get("major")) return [];
+  } else if (tier === "fine") {
+    // 細地区（neighborhood／街名级、机翻草稿）：z4+ 显
+    min = 4;
+    px = z < 6 ? 12 : 10;
   } else {
     min = 6;
     px = 11;
@@ -419,6 +423,23 @@ function buildAreaLabels() {
     f.set("tier", "area");
     f.set("label", name);
     f.set("major", g.n >= 100);
+    areaLabelSource.addFeature(f);
+  }
+  // 細地区层（area_zh_fine、机翻草稿）：z4+ centroids
+  const fineGroups = new Map();
+  for (const p of places) {
+    const a = p.area_zh_fine;
+    if (!a) continue;
+    const g = fineGroups.get(a) || { sx: 0, sy: 0, n: 0 };
+    g.sx += p.x;
+    g.sy += p.y;
+    g.n += 1;
+    fineGroups.set(a, g);
+  }
+  for (const [name, g] of fineGroups) {
+    const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
+    f.set("tier", "fine");
+    f.set("label", name);
     areaLabelSource.addFeature(f);
   }
   // 關鍵 POI：地標類＋名稱含機場；未命名／佔位型名稱（未命名*）與過長名稱不进
