@@ -93,7 +93,7 @@
       <button id="btn-mark" class="ctl-btn" aria-label="切換標記模式（點地圖加玩法點）" title="標記模式（點地圖加玩法點）" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       </button>
-      <button id="btn-user" class="ctl-btn" aria-label="使用者地點（自訂／標記）" title="使用者地點（自訂景點／標記草稿）" hidden>0</button>
+      <button id="btn-user" class="ctl-btn" aria-label="我的自訂景點與標記草稿" title="我的自訂景點與標記草稿：列出你自己建立的地點，點選跳到該點" hidden>0</button>
     </div>
     <div id="map-ctl" role="group" aria-label="地圖控制">
       <button id="btn-zin" class="ctl-btn" aria-label="放大" title="放大">
@@ -185,12 +185,12 @@
 </div>
 <div id="user-panel" hidden>
   <div class="up-tabs" role="tablist">
-    <button id="up-tab-custom" class="up-tab" role="tab">自訂景點 <span id="up-n-custom" class="up-n"></span></button>
+    <button id="up-tab-custom" class="up-tab" role="tab">我的自訂景點 <span id="up-n-custom" class="up-n"></span></button>
     <button id="up-tab-mark" class="up-tab" role="tab">標記草稿 <span id="up-n-mark" class="up-n"></span></button>
   </div>
   <div id="up-body-custom">
     <p class="mk-help">私有景點：存本瀏覽器、隨快照匯出匯入。点列跳到該點。</p>
-    <div id="custom-list"></div>
+    <div id="custom-list" class="custom-list"></div>
     <div class="cm-btns"><button id="up-add-custom" class="btn primary">＋ 新增自訂景點</button></div>
   </div>
   <div id="up-body-mark" hidden>

@@ -285,35 +285,48 @@ function renderCustom() {
 // 側欄自訂清單（2026-12-09 整合进分类群組）：cat-item 风格列；
 // count 写进 section 标题的 #custom-count（buildCats 建壳、这里填内容）。
 function renderCustomList() {
-  const list = document.getElementById("custom-list");
-  if (!list) return; // buildCats 还没跑（启动时 renderCustom 先呼叫）
+  // 兩處列表共用同一份内容：左側欄的「我的自訂景點」群組、右下角面板（都帶 .custom-list）。
+  // 2026-12-30 修：之前只有面板那份存在（#custom-list），側欄那組的容器根本没人建 →
+  // 自訂點在地圖上有 pin、側欄列到數量但下拉不出東西。
+  const lists = document.querySelectorAll(".custom-list");
+  if (!lists.length) return; // buildCats 還沒跑（啟動時 renderCustom 先呼叫）
   const countEl = document.getElementById("custom-count");
   const recs = Object.values(customRecords).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   if (countEl) countEl.textContent = `${recs.length}/${CUSTOM_MAX}`;
   refreshUserBadge();
-  list.textContent = "";
-  for (const rec of recs) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "cat-item";
-    const col = rec.color || "#8a2eff";
-    const ic = document.createElement("img");
-    ic.className = "chip-ic";
-    ic.alt = "";
-    ic.src = rec.icon ? makePin(rec.icon, col) || plainPin(col) : plainPin(col);
-    const nm = document.createElement("span");
-    nm.className = "cat-nm";
-    nm.textContent = rec.name;
-    const bg = document.createElement("span");
-    bg.className = "cat-badge";
-    bg.textContent = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "自訂";
-    b.append(ic, nm, bg);
-    b.onclick = () => {
-      flyTo({ x: rec.x, y: rec.y });
-      select(findCustomFeature(rec.id));
-    };
-    list.appendChild(b);
+  for (const list of lists) {
+    list.textContent = "";
+    if (!recs.length) {
+      const hint = document.createElement("span");
+      hint.className = "hint";
+      hint.textContent = "尚無自訂景點（右鍵地圖可就地建立）";
+      list.appendChild(hint);
+      continue;
+    }
+    for (const rec of recs) list.appendChild(customItemButton(rec));
   }
+}
+function customItemButton(rec) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "cat-item";
+  const col = rec.color || "#8a2eff";
+  const ic = document.createElement("img");
+  ic.className = "chip-ic";
+  ic.alt = "";
+  ic.src = rec.icon ? makePin(rec.icon, col) || plainPin(col) : plainPin(col);
+  const nm = document.createElement("span");
+  nm.className = "cat-nm";
+  nm.textContent = rec.name;
+  const bg = document.createElement("span");
+  bg.className = "cat-badge";
+  bg.textContent = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "自訂";
+  b.append(ic, nm, bg);
+  b.onclick = () => {
+    flyTo({ x: rec.x, y: rec.y });
+    select(findCustomFeature(rec.id));
+  };
+  return b;
 }
 renderCustom(); // 啟動時從 localStorage 還原
 
@@ -1886,7 +1899,10 @@ function buildCats() {
       box.classList.toggle("collapsed");
       saveCats();
     };
-    box.append(head);
+        // 列表容器：.cat-items 才吃收合的 CSS；.custom-list 給 renderCustomList 填
+    const items = document.createElement("div");
+    items.className = "cat-items custom-list";
+    box.append(head, items);
     catSecs.appendChild(box);
     renderCustomList();
   }
