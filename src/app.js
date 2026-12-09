@@ -853,7 +853,9 @@ function saveMarkDraft() {
   }
   refreshUserBadge();
 }
+let userBadgeReady = false; // 標記段初始化完成前 refreshUserBadge 跳過（renderCustom 早於標記段）
 function refreshUserBadge() {
+  if (!userBadgeReady) return;
   const nc = Object.keys(customRecords).length;
   const total = nc + markDraft.length;
   btnUser.textContent = String(total);
@@ -986,6 +988,7 @@ function updateMarkCount() {
   const el = document.getElementById("mark-count");
   if (el) el.textContent = String(places.filter((p) => p.src === "mark").length);
 }
+userBadgeReady = true;
 refreshUserBadge();
 // 統一面板頁籤（2026-12-09 B 案）：自訂景點／標記草稿
 const upTabCustom = document.getElementById("up-tab-custom");
