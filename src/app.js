@@ -323,6 +323,12 @@ function customItemButton(rec) {
   bg.textContent = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "自訂";
   b.append(ic, nm, bg);
   b.onclick = () => {
+    // 該層被關著時點列表＝意圖要看這個點：先把它開起來，否則跳過去看不到 pin（2026-12-30）
+    if (!customEnabled) {
+      customEnabled = true;
+      applyMarkerVisibility();
+      buildCats();
+    }
     flyTo({ x: rec.x, y: rec.y });
     select(findCustomFeature(rec.id));
   };
@@ -2105,12 +2111,15 @@ map.on("postrender", () => {
 // 與登記核對無關：這裡只控制圖層可見性，不動 records。
 let markersVisible = true;
 let unnamedEnabled = false;
-let customEnabled = true; // 自訂景點：獨立圖層、隨 master 開關一起顯示（2026-12-07 裁定）
+let customEnabled = true; // 自訂景點：獨立圖層，自己一顆開關；顯示／隱藏全部會帶著它一起動（2026-12-30）
 let markEnabled = true; // 標記點（使用者提交）：獨立開關（2026-12-09）
 function applyMarkerVisibility() {
   rawNamedLayer.setVisible(markersVisible);
   unnamedLayer.setVisible(markersVisible && unnamedEnabled);
-  customLayer.setVisible(markersVisible && customEnabled);
+  // 自訂景點屬使用者自己的資料，可見與否只由「我的自訂景點」那顆 checkbox 決定（2026-12-30 修）。
+  // 之前寫成 markersVisible && customEnabled：按了「隱藏全部標記」之後，勾它也不會出現，
+  // 因為 master 開關把這一層一起綁死了（其他群組正常，是因為它們會順手把 markersVisible 打開）。
+  customLayer.setVisible(customEnabled);
   document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
     b.classList.toggle("on", b.dataset.mv === (markersVisible ? "show" : "hide"))
   );
@@ -2118,6 +2127,9 @@ function applyMarkerVisibility() {
 document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
   b.addEventListener("click", () => {
     markersVisible = b.dataset.mv === "show";
+    // 「全部」包含使用者自己的自訂景點：顯示全部→一起開、隱藏全部→一起關（2026-12-30）。
+    // 之後只想看自己的點，就在側欄勾「我的自訂景點」一顆即可。
+    customEnabled = markersVisible;
     // 顯示全部＝同時清除分類勾選（2026-12-09 bug：只開 master 没清 filter，
     // 地图会依旧只显示刚勾的几类、按了没动作）
     if (b.dataset.mv === "show") {
