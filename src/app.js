@@ -376,9 +376,13 @@ function labelStyleFor(feat, resolution) {
         font: `600 ${px}px "Noto Sans TC", sans-serif`,
         fill: new ol.style.Fill({ color: "#ffffff" }),
         stroke: new ol.style.Stroke({ color: "rgba(24,12,36,0.82)", width: 3 }),
-        offsetY: -6,
+        // 具名場所的標籤點＝该點的 pin 座標，pin 主體在點上方 → 文字放到點下面，
+        // 不然必然盖在自己的 pin icon 上（使用者回報「名字看不到」的成因之一）。
+        offsetY: feat.get("kind") === "poi" ? 13 : -6,
         overflow: false,
       }),
+      // declutter 按画序取捨：重要名先画，才不会被隨機小店顶掉。
+      zIndex: feat.get("pri") || 0,
     }),
   ];
 }
@@ -398,6 +402,7 @@ function buildAreaLabels() {
     f.set("level", r.level);
     f.set("kind", r.kind);
     f.set("min_zoom", r.min_zoom);
+    f.set("pri", r.pri || 0);
     areaLabelSource.addFeature(f);
   }
 }

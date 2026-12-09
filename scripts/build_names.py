@@ -255,26 +255,63 @@ def expand_footprints(cand, places):
     return grew
 
 
-def mine_pois(places, taken):
+KEEP_POI_CATS = {"landmark", "building", "service", "shop", "food", "leisure", "transit"}
+# 標籤優先序：OL 的 declutter 按画序取捨，画序由 style zIndex 决定。
+# 没這個時同屏取捨就是插入序 → 隨機小店可能把重要地標顶掉。
+KIND_PRI = {"state": 100, "county": 95, "water": 90, "district": 80, "park": 78,
+            "ground": 70, "neighborhood": 60, "poi": 40, "street": 30}
+POI_CAT_PRI = {"landmark": 58, "building": 50, "transit": 46, "leisure": 44,
+               "shop": 42, "food": 40, "service": 38}
+CHAIN_CELL = 1456  # 連鎖判定格子邊（m）
+CHAIN_MAX = 4      # 同一名字出现在超过 CHAIN_MAX 個格子 → 連鎖／通用設施，不標
+
+
+def brand_of(nm):
+    """取品牌段：去掉「（附註）」與「・分店」尾巴。
+    上游很多店名是「希羅食品超市・鹿皮沼澤」這種形。之前整串含「・」就排除
+    → 市中心幾乎沒商店與餐飲標籤（587 個點被丢）。"""
+    n = re.sub(r"（[^）]*）", "", nm)
+    return SEP.split(n)[0].strip()
+
+
+def mine_pois(places):
     """具名場所（商店／設施／地標／車站）進地名表，填補 z5+ 的空白。
-    為什麼要這層：區域名只有 149 個（上游區域欄位能挖出的極限），全州平均每
-    幾公里才一個名字 → z4/z5 大片区域没標籤（實測 z4 13/36 格、z5 24/36 格為空）。
-    参考站在這層級標的就是具名場所。
-    排除：未命名、收集品／特技（玩法項目不是場所）、名字太長或含分隔符
-    （那是「物品・地區」形）、已在地名表的名字（不重複標）。"""
-    keep = {"landmark", "building", "service", "shop", "food", "leisure",
-            "mission", "robbery", "transit"}
-    out = {}
+    **按地點進，不按名字全域去重**：同一名字在不同地點各自一條 record。
+    之前按名字去重→標籤只留在被留的那一點，其他地點就變成「應該出现的地名没出现」
+    （實測：機場 1.46 km 視窗内 37 個具名場所，表内只剩 9 筆）。
+    同一地點（200 m 格）内的同名點只留一條。
+    排除：未命名；收集品／特技／载具／任務／搶劫（不是地名）；
+    出现在超过 CHAIN_MAX 個格子的連鎖名（公車站／加油站／停車場／倉庫／街頭小吃攤…）。"""
+    cells = defaultdict(set)
+    hits = defaultdict(int)
+    rows = []
     for p in places:
-        if p.get("unnamed") or p.get("cat") not in keep:
-            continue
         nm = (p.get("name_zh") or "").strip()
-        if not (2 <= len(nm) <= 16) or SEP.search(nm) or "（" in nm or nm.startswith("未命名"):
+        if p.get("unnamed") or not nm or nm.startswith("未命名"):
             continue
-        key = nk(nm)
-        if key in taken or key in out:
+        if p.get("cat") in {"collectible", "stunt", "mission", "robbery"}:
             continue
-        out[key] = {"zh": nm, "en": p.get("name_en"), "pts": [(p["x"], p["y"])], "n": 1}
+        b = brand_of(nm)
+        if not (2 <= len(b) <= 16):
+            continue
+        # 連鎖/通用判定用「所有類別」來数格子：加油站常被判成 vehicle、倉庫常被判成
+        # building，只看保留類別会让它们看起来不像連鎖。
+        cells[b].add((int(p["x"] // CHAIN_CELL), int(p["y"] // CHAIN_CELL)))
+        hits[b] += 1
+        if p.get("cat") not in KEEP_POI_CATS:
+            continue
+        rows.append((b, p))
+    out = {}
+    for b, p in rows:
+        # 兩條都算連鎖/通用：点多（倉庫、加油站、公車站這種通用词在地圖上讲不出一個地方）
+        # 或地名分佈廣（同一個名字散落各處）。
+        if len(cells[b]) > CHAIN_MAX or hits[b] > CHAIN_MAX:
+            continue
+        key = nk(b) + "@%d,%d" % (int(p["x"] // 200), int(p["y"] // 200))
+        if key in out:
+            continue
+        out[key] = {"zh": b, "en": p.get("name_en"), "pts": [(p["x"], p["y"])],
+                    "n": 1, "cat": p.get("cat")}
     return out
 
 
@@ -434,7 +471,7 @@ def main():
     recs = list(by_key.values())
     regions = [(r["zh"], r["bbox"][0], r["bbox"][1], r["bbox"][2], r["bbox"][3])
                for r in by_key.values()]
-    pois = mine_pois(places, area_keys | set(by_key.keys()))
+    pois = mine_pois(places)
     n_sub = suppress_sub_buildings(pois, regions)
     for key, c in pois.items():
         x, y = label_point(c["pts"])
@@ -444,7 +481,7 @@ def main():
         by = [q[1] for q in c["pts"]]
         recs.append({
             "id": key, "zh": c["zh"], "en": c["en"], "kind": "poi_point", "level": 5,
-            "x": round(x), "y": round(y), "n": c["n"],
+            "x": round(x), "y": round(y), "n": c["n"], "cat": c["cat"],
             "bbox": [round(min(bx)), round(min(by)), round(max(bx)), round(max(by))],
             "zh_src": "oplay", "verified": False,
         })
@@ -469,6 +506,8 @@ def main():
         floor_z = 0 if r["level"] <= 2 else 1
         r["min_zoom"] = max(floor_z, min(kind_min, ez))
         r["max_zoom"] = 9
+        r["pri"] = (POI_CAT_PRI.get(r.get("cat"), KIND_PRI["poi"]) if r["kind"] == "poi"
+                    else KIND_PRI.get(r["kind"], 50))
     out = {
         "attribution": d["attribution"],
         "license": d["license"],
