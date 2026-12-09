@@ -261,9 +261,31 @@ function renderCustom() {
 }
 renderCustom(); // 啟動時從 localStorage 還原
 
+// 分享點臨時層（2026-12-09）：?at= 的藍色 pin＋附近 100 公尺圓圈。
+// 不存 localStorage；clearSelection 時清除。
+const sharedSource = new ol.source.Vector();
+const sharedLayer = new ol.layer.Vector({
+  source: sharedSource,
+  style: (feat, resolution) => [
+    new ol.style.Style({ image: new ol.style.Icon({ src: plainPin("#2e86de"), scale: iconScale(resolution) }) }),
+  ],
+  zIndex: 6,
+});
+const nearSource = new ol.source.Vector();
+const nearLayer = new ol.layer.Vector({
+  source: nearSource,
+  style: () => [
+    new ol.style.Style({
+      stroke: new ol.style.Stroke({ color: "#2e86de", width: 2, lineDash: [6, 4] }),
+      fill: new ol.style.Fill({ color: "rgba(46, 134, 222, 0.08)" }),
+    }),
+  ],
+  zIndex: 4,
+});
+
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, yanisLayer, unnamedLayer, rawNamedLayer, customLayer],
+  layers: [tileLayer, yanisLayer, unnamedLayer, rawNamedLayer, customLayer, nearLayer, sharedLayer],
   // rotate 控制項移除（2026-12-08）：本 CRS 無旋轉、預設控制項的
   // 「Reset rotation」箭頭钮是死钮（按了没反应，使用者回報）。
   // 手組 Zoom＋Attribution（vendored bundle 的 ol.control.defaults 是
@@ -1127,10 +1149,90 @@ function clearSelection() {
   selected = null;
   popupAnchor = null;
   popup.hidden = true;
+  sharedSource.clear();
+  nearSource.clear();
   const u = new URL(location.href);
   u.searchParams.delete("p");
   u.searchParams.delete("c");
   history.replaceState(null, "", u.toString());
+}
+
+// 分享點卡片（2026-12-09）：臨時藍色 pin＋卡（複製連結／在此建立自訂景點）。
+function showSharedInfo(coord) {
+  popup.hidden = false;
+  info.textContent = "";
+  const fields = document.createElement("div");
+  fields.className = "pp";
+  fields.textContent = `分享座標（此處無地標）\nX ${Math.round(coord[0])}　Y ${Math.round(coord[1])}`;
+  info.appendChild(fields);
+  const row = document.createElement("div");
+  row.className = "cm-actions";
+  const copy = document.createElement("button");
+  copy.className = "btn";
+  copy.textContent = "複製分享連結";
+  copy.addEventListener("click", () => {
+    const u = new URL(location.href);
+    u.searchParams.set("at", Math.round(coord[0]) + "," + Math.round(coord[1]));
+    copyText(u.toString()).then(() => {
+      copy.textContent = "已複製";
+      setTimeout(() => (copy.textContent = "複製分享連結"), 700);
+    });
+  });
+  const mk = document.createElement("button");
+  mk.className = "btn";
+  mk.textContent = "在此建立自訂景點";
+  mk.addEventListener("click", () => {
+    pendingCoord = coord;
+    openCustomModal(null, coord);
+    clearSelection();
+  });
+  row.append(copy, mk);
+  info.appendChild(row);
+}
+function showSharedPoint(coord) {
+  sharedSource.clear();
+  const f = new ol.Feature({ geometry: new ol.geom.Point(coord) });
+  sharedSource.addFeature(f);
+  popupAnchor = f;
+  showSharedInfo(coord);
+  placePopup();
+}
+
+// 附近地標（2026-12-09）：100 公尺（座標單位＝公尺，doc/crs-and-tiles.md 二）圓圈＋清單。
+function showNearby(coord) {
+  nearSource.clear();
+  const circle = new ol.Feature({ geometry: new ol.geom.Circle(coord, 100) });
+  nearSource.addFeature(circle);
+  popupAnchor = circle;
+  popup.hidden = false;
+  info.textContent = "";
+  const fields = document.createElement("div");
+  fields.className = "pp";
+  fields.textContent = `附近地標（100 公尺）\n中心：X ${Math.round(coord[0])}　Y ${Math.round(coord[1])}`;
+  info.appendChild(fields);
+  const d = (p) => Math.hypot(p.x - coord[0], p.y - coord[1]);
+  const hits = places.filter((p) => d(p) <= 100).sort((a, b) => d(a) - d(b));
+  const list = document.createElement("div");
+  list.className = "near-list";
+  const rows = hits.length
+    ? hits
+    : places.slice().sort((a, b) => d(a) - d(b)).slice(0, 3); // 圈內無點：列最近 3 個當參考
+  if (!hits.length) {
+    const none = document.createElement("div");
+    none.className = "near-none";
+    none.textContent = "100 公尺內無其他地標。最近：";
+    list.appendChild(none);
+  }
+  for (const p of rows) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "near-row";
+    b.textContent = `${p.name_zh || p.name_en || p.label_en || p.id}　${Math.round(d(p))} 公尺`;
+    b.addEventListener("click", () => select(toFeature(p)));
+    list.appendChild(b);
+  }
+  info.appendChild(list);
+  placePopup();
 }
 
 map.on("singleclick", (evt) => {
@@ -1429,6 +1531,7 @@ document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
 const ctxMenu = document.getElementById("map-ctx");
 const ctxShare = document.getElementById("ctx-share");
 const ctxAdd = document.getElementById("ctx-add");
+const ctxNear = document.getElementById("ctx-near");
 function closeCtx() { ctxMenu.hidden = true; }
 ctxMenu.addEventListener("click", (e) => e.stopPropagation());
 map.getTargetElement().addEventListener("contextmenu", (e) => {
@@ -1455,6 +1558,11 @@ ctxAdd.addEventListener("click", () => {
   const [x, y] = ctxMenu.dataset.coord.split(",").map(Number);
   pendingCoord = [x, y];
   openCustomModal(null, [x, y]);
+  closeCtx();
+});
+ctxNear.addEventListener("click", () => {
+  const [x, y] = ctxMenu.dataset.coord.split(",").map(Number);
+  showNearby([x, y]);
   closeCtx();
 });
 // 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
@@ -1600,7 +1708,11 @@ fetch(CFG.dataUrl)
     const at = qs.get("at");
     if (at) {
       const [ax, ay] = at.split(",").map(Number);
-      if (isFinite(ax) && isFinite(ay)) map.getView().setCenter([ax, ay]);
+      if (isFinite(ax) && isFinite(ay)) {
+        map.getView().setZoom(6); // 預設 zoom 太遠看不到座標所在（2026-12-09 優化）
+        map.getView().setCenter([ax, ay]);
+        showSharedPoint([ax, ay]); // 藍色臨時 pin＋卡（2026-12-09 優化）
+      }
     }
     if (cs) {
       // 分享連結：payload 寫入本地自訂點（同 id 取較新）、再直開卡（2026-12-09）
