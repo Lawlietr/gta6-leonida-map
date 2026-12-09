@@ -11,7 +11,7 @@ A fan-made interactive map site for GTA 6 (set in Leonida): includes all items/l
 | Official Site (Second Domain) | https://maps-gtavi.avpclub.uk |
 | Test Site | https://dev-maps-gtavi.lawatch.dpdns.org |
 
-The map version is displayed below the sidebar header in the format `0.1.0+mmddssyy` (Semver + build date).
+The map version is displayed below the sidebar header in the format `0.1.0+mmddhhmmyy` (Semver + build date, hour+minute).
 
 ## Features
 

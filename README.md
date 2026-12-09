@@ -10,7 +10,7 @@ GTA 6（舞台：雷歐納州 Leonida）粉絲製作互動地圖站：收錄全�
 | 正式站（第二域名） | https://maps-gtavi.avpclub.uk |
 | 測試站 | https://dev-maps-gtavi.lawatch.dpdns.org |
 
-地圖版本顯示在側欄標題下方：格式 `0.1.0+mmddssyy`（semver＋編譯日期）。
+地圖版本顯示在側欄標題下方：格式 `0.1.0+mmddhhmmyy`（semver＋編譯日期）。
 
 ## 功能
 

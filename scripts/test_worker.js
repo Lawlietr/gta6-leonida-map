@@ -6,15 +6,19 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/tiles/yanis18/")) {
       const key = decodeURIComponent(url.pathname.slice(1));
-      const obj = await env.YANIS_BUCKET.get(key);
-      if (obj) {
-        return new Response(obj.body, {
-          headers: {
-            "content-type": "image/jpeg",
-            "cache-control": "public, max-age=31536000, immutable",
-            "x-served-by": "r2",
-          },
-        });
+      try {
+        const obj = await env.YANIS_BUCKET.get(key);
+        if (obj) {
+          return new Response(obj.body, {
+            headers: {
+              "content-type": "image/jpeg",
+              "cache-control": "public, max-age=31536000, immutable",
+              "x-served-by": "r2",
+            },
+          });
+        }
+      } catch (e) {
+        // 桶未就緒或讀取失敗：回落 assets（不讓 yanis 路徑 500）
       }
     }
     return env.ASSETS.fetch(request);
