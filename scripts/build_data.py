@@ -435,6 +435,14 @@ def main():
     except Exception:
         audit_results = {}
     n_cat_accept = apply_cat_accept(out, audit_results)
+    # 佔位中文名複核（2026-12-09）：name_zh 以「未命名」開頭＝佔位譯名（oplay 带来），
+    # 视同 unnamed（顯示層走未命名規則：不进搜索／清單標 [未命名] id）。
+    # 必须在 apply_oplay 之后跑（name_zh 那时才填进来）。
+    n_zhph = 0
+    for r in out:
+        if (r.get("name_zh") or "").startswith("未命名") and not r["unnamed"]:
+            r["unnamed"] = True
+            n_zhph += 1
     # tag 衛生（2026-12-09）：oplay 把部分機場標 train-station（其資料瑕疵），
     # chip 取首 tag 會讓機場顯示「火車站」——共存時移掉 train-station。
     n_tagfix = 0
