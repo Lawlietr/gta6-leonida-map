@@ -474,6 +474,7 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   background: rgba(0, 0, 0, .45);
 }
 #mark-modal[hidden] { display: none; }
+#mark-modal .cm-box { max-height: 92vh; overflow: auto; }
 /* 提交引導 modal（2026-12-09 修：原本缺 overlay CSS、modal 被算入正常流推出螢幕外） */
 #guide-modal {
   position: fixed; inset: 0; z-index: 320;
