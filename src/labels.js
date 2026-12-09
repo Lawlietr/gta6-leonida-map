@@ -46,6 +46,21 @@ function catIcon(cat) {
   const g = window.PHOSPHOR_GLYPH[cat];
   return g ? makePin(g.name, CAT_COLOR[cat] || "#64748b") : null;
 }
+// 未命名點圖示（2026-12-09 裁示）：石灰 teardrop＋白問號＝「未知」。
+// 與分類 pin 同尺寸（30×40）、同錨點：取代原本 3px 圓點（太小、不好按）。
+function unknownPin() {
+  if (svgCache.unknown) return svgCache.unknown;
+  const pin =
+    "M15 0.5A11.5 11.5 0 0 1 26.5 12c0 6.4-5.5 11.9-11.5 25.5C9.5 23.9 4 18.4 4 12" +
+    "A11.5 11.5 0 0 1 15 0.5Z";
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="40" viewBox="0 0 30 40">` +
+    `<path d="${pin}" fill="#7d7469" stroke="#ffffff" stroke-width="2.2"/>` +
+    `<text x="15" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">?</text>` +
+    `</svg>`;
+  svgCache.unknown = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  return svgCache.unknown;
+}
 // tag 級圖示（2026-12-08）：側欄 chip 用；tag 直接對應圖示名，
 // 不繞分類（分類圖示可能語意不合，如提款機≠扳手）。
 const TAG_ICON = {
@@ -102,5 +117,5 @@ function catOf(p) {
   for (const c of CAT_PRIORITY) if (tags.some((t) => TAG2CAT[t] === c)) return c;
   return null;
 }
-  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon, makePin };
+  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon, makePin, unknownPin };
 })();

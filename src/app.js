@@ -147,7 +147,7 @@ const ringStyle = (color, radius, width) =>
     }),
   });
 
-const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin } =
+const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin, unknownPin } =
   window.GT_LABELS;
 
 // 一個地點的基礎樣式：有分類＝圖示；無分類＝圓點。已核對加綠環。
@@ -181,7 +181,10 @@ const rawNamedLayer = new ol.layer.Vector({
 });
 const unnamedLayer = new ol.layer.Vector({
   source: unnamedSource,
-  style: circleStyle("#1e88e5", 3),
+  // 未知圖示（2026-12-09）：石灰 teardrop＋問號、與分類 pin 同尺寸同縮放；
+  // 取代 3px 圓點（太小、不好按）。
+  style: (feat, resolution) =>
+    new ol.style.Style({ image: new ol.style.Icon({ src: unknownPin(), scale: iconScale(resolution), anchor: [0.5, 0.95] }) }),
   visible: false,
 });
 
