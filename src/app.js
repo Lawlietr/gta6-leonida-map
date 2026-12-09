@@ -1816,6 +1816,7 @@ function buildCats() {
       box.classList.toggle("collapsed");
       saveCats();
     };
+    box.append(head);
     catSecs.appendChild(box);
   }
 }
