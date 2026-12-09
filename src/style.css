@@ -144,7 +144,6 @@ body { display: block; }
 /* 搜尋結果區（2026-12-09）：預設隱藏；計數＋卡片＋選中態 */
 #search-results[hidden] { display: none; }
 #results { list-style: none; margin: 0; padding: 0; }
-#custom-list { list-style: none; margin: 4px 0 0; padding: 0; }
 .res-card {
   display: flex; align-items: center; gap: 8px;
   padding: 7px 8px; border-radius: 8px; cursor: pointer;
@@ -411,9 +410,7 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
 /* 匯出／匯入區 */
 #reg-details { border-top: 1px solid var(--border); padding-top: 8px; }
 #reg-details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
-#custom-details { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
-#custom-details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
-#custom-details[open] summary { margin-bottom: 6px; }
+#reg-details[open] summary { margin-bottom: 6px; }
 #reg-details[open] summary { margin-bottom: 6px; }
 .reg-exp { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
 .reg-exp textarea {

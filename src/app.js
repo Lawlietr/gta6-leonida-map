@@ -276,37 +276,36 @@ function renderCustom() {
   renderCustomList();
 }
 
-// 側欄自訂清單（2026-12-09 裁示）：計數＋點列跳地图（與搜尋結果列同風格）
+// 側欄自訂清單（2026-12-09 整合进分类群組）：cat-item 风格列；
+// count 写进 section 标题的 #custom-count（buildCats 建壳、这里填内容）。
 function renderCustomList() {
   const list = document.getElementById("custom-list");
-  const count = document.getElementById("custom-count");
+  if (!list) return; // buildCats 还没跑（启动时 renderCustom 先呼叫）
+  const countEl = document.getElementById("custom-count");
   const recs = Object.values(customRecords).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  count.textContent = `已建立 ${recs.length}／${CUSTOM_MAX} 個`;
+  if (countEl) countEl.textContent = `${recs.length}/${CUSTOM_MAX}`;
   list.textContent = "";
   for (const rec of recs) {
-    const li = document.createElement("li");
-    li.className = "res-card";
-    li.dataset.id = rec.id;
-    const ic = document.createElement("img");
-    ic.className = "res-ic";
-    ic.alt = "";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "cat-item";
     const col = rec.color || "#8a2eff";
+    const ic = document.createElement("img");
+    ic.className = "chip-ic";
+    ic.alt = "";
     ic.src = rec.icon ? makePin(rec.icon, col) || plainPin(col) : plainPin(col);
-    const txt = document.createElement("div");
-    txt.className = "res-txt";
-    const nm = document.createElement("div");
-    nm.className = "res-nm";
+    const nm = document.createElement("span");
+    nm.className = "cat-nm";
     nm.textContent = rec.name;
-    const br = document.createElement("div");
-    br.className = "res-br";
-    br.textContent = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "自訂";
-    txt.append(nm, br);
-    li.append(ic, txt);
-    li.onclick = () => {
+    const bg = document.createElement("span");
+    bg.className = "cat-badge";
+    bg.textContent = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "自訂";
+    b.append(ic, nm, bg);
+    b.onclick = () => {
       flyTo({ x: rec.x, y: rec.y });
       select(findCustomFeature(rec.id));
     };
-    list.appendChild(li);
+    list.appendChild(b);
   }
 }
 renderCustom(); // 啟動時從 localStorage 還原
@@ -1455,6 +1454,41 @@ const NEUTRAL_CHIP_ICON =
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="14"><circle cx="5" cy="7" r="4.5" fill="#8a7a66"/></svg>');
 function buildCats() {
   catSecs.textContent = "";
+  // 我的自訂景點 group（2026-12-09 整合）：比照其他群組——标题列＋group checkbox＋count；
+  // items＝自訂點列（cat-item 风格、点列 flyTo＋开卡）。放最前（不需捲就能開關）。
+  {
+    const box = document.createElement("div");
+    box.className = "cat-sec" + (collapsedSecs.has("custom") ? " collapsed" : "");
+    const head = document.createElement("div");
+    head.className = "cat-sec-head";
+    head.innerHTML =
+      '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
+      '<span>我的自訂景點</span>' +
+      `<span class="sec-n" id="custom-count"></span>`;
+    const gcb = document.createElement("input");
+    gcb.type = "checkbox";
+    gcb.className = "sec-check";
+    gcb.title = "顯示／隱藏「我的自訂景點」";
+    gcb.checked = customEnabled;
+    gcb.addEventListener("click", (e) => e.stopPropagation());
+    gcb.addEventListener("change", () => {
+      customEnabled = gcb.checked;
+      applyMarkerVisibility();
+    });
+    head.appendChild(gcb);
+    head.onclick = () => {
+      if (collapsedSecs.has("custom")) collapsedSecs.delete("custom");
+      else collapsedSecs.add("custom");
+      box.classList.toggle("collapsed");
+      saveCats();
+    };
+    const items = document.createElement("div");
+    items.className = "cat-items";
+    items.id = "custom-list";
+    box.append(head, items);
+    catSecs.appendChild(box);
+    renderCustomList();
+  }
   // 可見態單一來源（2026-12-09 邏輯修）：master 隱藏＝全不可見；
   // 否則 selectedTags 空＝全顯、非空＝只顯勾選的。
   const visOf = (t) => (markersVisible ? (selectedTags.size === 0 ? true : selectedTags.has(t)) : false);
@@ -1577,10 +1611,6 @@ function buildCats() {
 
 document.getElementById("cb-unnamed").addEventListener("change", (e) => {
   unnamedEnabled = e.target.checked;
-  applyMarkerVisibility();
-});
-document.getElementById("cb-custom").addEventListener("change", (e) => {
-  customEnabled = e.target.checked;
   applyMarkerVisibility();
 });
 // 视野变更（pan/zoom）后 150ms 防跳重填独立图示层（viewport＋抽樣）
