@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Lawlietr
+Copyright (c) 2026 Lawlietr and GTAVI-MAPS contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope and exclusions (2026-12-09 ruling)
+-------------------------------------------------------------------------------
+The MIT license above covers ONLY the project's own code and artifacts:
+`src/`, `scripts/`, the `assets/` icon set, and documentation structure.
+
+It does NOT cover the data layers, which carry their own terms:
+
+- gtadb.org data and map tiles: CC BY 4.0. Attribution required:
+  - "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org"
+  - "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org"
+- The oplay.cc-derived name layer: provisional lookup values cross-checked
+  against the in-game Traditional Chinese UI. No redistribution rights are
+  claimed over the game's own names.
+- Rockstar Games / Take-Two official assets (art, logos, covers): not used
+  and not licensed by this project.
+- The site's self-imposed non-commercial constraint is an operational
+  decision of the project, independent of the licenses above.
