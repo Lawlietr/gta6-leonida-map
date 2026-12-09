@@ -355,7 +355,8 @@ const peekLayer = new ol.layer.Vector({
 // 州名＝手動表（ground truth＝遊戲內繁中，待 audit 實機核對）。
 const areaLabelSource = new ol.source.Vector();
 function zoomOfRes(resolution) {
-  return 5 + Math.log2(32 / (resolution || 32));
+  // RESOLUTIONS[z] = 32/2^z（z0=32m）→ zoom = log2(32/res)
+  return Math.log2(32 / (resolution || 32));
 }
 function labelStyleFor(feat, resolution) {
   const z = zoomOfRes(resolution);
