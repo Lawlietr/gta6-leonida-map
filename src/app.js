@@ -834,6 +834,7 @@ function showCustomInfo(rec) {
       img_name: null,
     });
     saveMarkDraft();
+    renderMarkPanel();
     alert(`已加入標記草稿（共 ${markDraft.length} 筆）。`);
   });
   row.appendChild(toMark);
@@ -984,6 +985,7 @@ document.getElementById("mm-add").addEventListener("click", () => {
     img_name: markPendingImgName,
   });
   saveMarkDraft();
+  renderMarkPanel();
   markModal.hidden = true;
   alert(`已加入草稿（共 ${markDraft.length} 筆）；用右上的草稿鈕匯出檔案。`);
 });
