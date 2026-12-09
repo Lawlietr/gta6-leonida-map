@@ -155,6 +155,12 @@
   </div>
 </div>
 
+  <!-- 右鍵選單（2026-12-09 需求）：分享座標／在此建立自訂景點。
+       放 script 前：app.js 評估時就要 getElement 得到它（放 body 尾会 null 炸掉初始化）。 -->
+  <div id="map-ctx" hidden>
+    <button id="ctx-share" type="button">分享此座標</button>
+    <button id="ctx-add" type="button">建立自訂景點</button>
+  </div>
 <script src="config.js"></script>
 <script src="icons-data.js"></script>
 <script src="labels.js"></script>

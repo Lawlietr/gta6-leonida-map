@@ -1423,6 +1423,40 @@ document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
     buildCats(); // master 切換後重側欄三態（2026-12-09 邏輯修：舊 checked 殘留會反轉第一次點擊）
   })
 );
+
+// ---- 右鍵選單（2026-12-09 需求）：分享該座標／在此建立自訂景點 ----
+// 分享座標＝?at=x,y 連結（不需要本地有自訂點）；建立＝直接開 modal 帶座標。
+const ctxMenu = document.getElementById("map-ctx");
+const ctxShare = document.getElementById("ctx-share");
+const ctxAdd = document.getElementById("ctx-add");
+function closeCtx() { ctxMenu.hidden = true; }
+ctxMenu.addEventListener("click", (e) => e.stopPropagation());
+map.getTargetElement().addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  const coord = map.getCoordinateFromPixel(map.getEventPixel(e));
+  ctxMenu.dataset.coord = coord[0] + "," + coord[1];
+  ctxMenu.hidden = false;
+  ctxMenu.style.left = Math.min(e.clientX, window.innerWidth - 170) + "px";
+  ctxMenu.style.top = Math.min(e.clientY, window.innerHeight - 100) + "px";
+});
+document.addEventListener("click", closeCtx);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCtx(); });
+window.addEventListener("wheel", closeCtx, { passive: true });
+ctxShare.addEventListener("click", () => {
+  const [x, y] = ctxMenu.dataset.coord.split(",").map(Number);
+  const u = new URL(location.href);
+  u.searchParams.set("at", Math.round(x) + "," + Math.round(y));
+  copyText(u.toString()).then(() => {
+    ctxShare.textContent = "已複製";
+    setTimeout(() => { ctxShare.textContent = "分享此座標"; closeCtx(); }, 700);
+  });
+});
+ctxAdd.addEventListener("click", () => {
+  const [x, y] = ctxMenu.dataset.coord.split(",").map(Number);
+  pendingCoord = [x, y];
+  openCustomModal(null, [x, y]);
+  closeCtx();
+});
 // 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
 // 點按鈕 toggle、點外面／Esc 收合。
 // 桌面側欄與手機頂欄兩個实例共用同一套邏輯（2026-12-07 手機相容）。
@@ -1562,6 +1596,12 @@ fetch(CFG.dataUrl)
     const cid = qs.get("c");
     const pid = qs.get("p");
     const cs = qs.get("cs");
+    // 右鍵分享座標連結（2026-12-09）：?at=x,y 置中到該座標（保留當前 zoom）
+    const at = qs.get("at");
+    if (at) {
+      const [ax, ay] = at.split(",").map(Number);
+      if (isFinite(ax) && isFinite(ay)) map.getView().setCenter([ax, ay]);
+    }
     if (cs) {
       // 分享連結：payload 寫入本地自訂點（同 id 取較新）、再直開卡（2026-12-09）
       try {

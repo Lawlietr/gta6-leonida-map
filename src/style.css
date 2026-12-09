@@ -167,6 +167,18 @@ body { display: block; }
 .cat-sec-head .chev { transition: transform .15s ease; flex: none; }
 /* 群組開關（2026-12-09）：標題列右側 checkbox（三態） */
 .cat-sec-head .sec-check { margin-left: 8px; flex: none; cursor: pointer; }
+/* 右鍵選單（2026-12-09） */
+#map-ctx {
+  position: fixed; z-index: 60; min-width: 150px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+  display: flex; flex-direction: column; padding: 4px;
+}
+#map-ctx button {
+  text-align: left; padding: 6px 10px; background: none; border: none;
+  cursor: pointer; font: inherit; font-size: 13px; color: var(--fg); border-radius: 6px;
+}
+#map-ctx button:hover { background: var(--hover, rgba(0, 0, 0, .06)); }
 .cat-sec.collapsed .chev { transform: rotate(-90deg); }
 .cat-sec.collapsed .cat-items { display: none; }
 .sec-n { margin-left: auto; color: var(--muted); font-size: 11.5px; font-weight: 400; }
