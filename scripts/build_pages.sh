@@ -71,6 +71,10 @@ python3 "$ROOT/scripts/enhance_tiles.py" \
 # yanis,18 不做亮度修正（社群圖本身鮮艷）；只改檔名逗號→連字號進包。
 # Pages 免費方案上限 20,000 檔：yanis 取 z0–z3＋z5（跳 z4，該層透出 day）
 # ＝7,150 檔；全收 8,830 會爆上限（12,495＋8,830＝21,325）。
+# BUILD_SKIP_YANIS=1（測試站 R2 接入）：yanis 完全不進包，改由 R2 桶供給（含 z4）。
+if [ "${BUILD_SKIP_YANIS:-0}" = "1" ]; then
+  echo "yanis tiles skipped (R2 bucket serves them)"
+else
 python3 - "$ROOT" "$OUT" <<'PY'
 import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]
@@ -94,6 +98,7 @@ if os.path.isdir(src):
             n += 1
 print(f"yanis tiles copied: {n}")
 PY
+fi
 python3 - "$ROOT" "$OUT" <<'PY'
 import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]

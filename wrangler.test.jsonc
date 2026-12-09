@@ -8,6 +8,11 @@
   // 保留 workers.dev 備用網址（自訂域名掛掉時还能看）
   "workers_dev": true,
   "compatibility_date": "2026-12-06",
+  // 2026-12-09：R2 接入（測試站先檢視）——yanis 社群底圖由桶供給，其餘回落 assets。
+  "main": "./scripts/test_worker.js",
+  "r2_buckets": [
+    { "binding": "YANIS_BUCKET", "bucket_name": "gtavi-maps-assets" }
+  ],
   "assets": {
     "directory": "./dist"
   },
