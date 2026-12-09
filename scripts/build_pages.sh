@@ -87,7 +87,7 @@ import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]
 src = os.path.join(root, ".cache/gtadb-up/gtadb/maps/tiles/6/yanis,18")
 dst = os.path.join(out, "tiles/yanis18")
-SKIP = set()
+SKIP = {"5"}   # z5 不進包也不請求：z5 一律用 day（完整清晰）；z4 進包，否則 z4 會掉回 day 樣式
 n = 0
 if os.path.isdir(src):
     for dirpath, dirs, files in os.walk(src):
@@ -115,30 +115,20 @@ fi
 python3 - "$ROOT" "$OUT" <<'PY'
 import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]
-# day = 缺口補底（2026-12-30）：yanis 蓋住的格子不再進包。
-# 實測 yanis 覆蓋 day 的 85%，重疊的 6,676 檔在包内永远看不见（yanis 压在上面）。
-# z0／z1 例外：雨層都留完整（只有 42 檔），保证全州视图不会因缺檔留白。
-# 副作用：把 yanis 关掉后，被删掉的格子会是空白——要 day 全圖可切换只能改用 R2。
+# day = 預設底圖，必須完整 z0–z5（7,840 檔）。2026-12-30 第二次修正：
+# 上一版把 day 被 yanis 蓋住的格子拿掉（省 6,676 檔），後果是 yanis 一關掉（使用者本機偏好
+# 本來就是關的）那些格子就 404，OL 改用上一層 tile 放大補 →「zoom in 沒幾級就糊」。
+# 兩套樣式都完整是 21,328 檔，爆 Pages 20,000 上限，所以改由 yanis 退 z5（見上面的 SKIP）。
 src = os.path.join(root, ".cache/tiles-enhanced/day")
 dst = os.path.join(out, "tiles/day")
-yan = os.path.join(out, "tiles/yanis18")
-have = set()
-if os.path.isdir(yan):
-    for z in os.listdir(yan):
-        for f in os.listdir(os.path.join(yan, z)):
-            have.add(f"{z}/{f}")
-n = skip = 0
+n = 0
 for dirpath, _, files in os.walk(src):
     rel = os.path.relpath(dirpath, src)
-    z = rel.split(os.sep)[0]
+    os.makedirs(os.path.join(dst, rel), exist_ok=True)
     for fn in files:
-        if z not in ("0", "1") and f"{rel}/{fn}" in have:
-            skip += 1
-            continue
-        os.makedirs(os.path.join(dst, rel), exist_ok=True)
         shutil.copy2(os.path.join(dirpath, fn), os.path.join(dst, rel, fn))
         n += 1
-print(f"day tiles copied: {n}（跳過被 yanis 蓋住的 {skip} 檔）")
+print(f"day tiles copied: {n}（完整 z0–z5）")
 PY
 # 照片：gtadb ig 照片（CC BY 4.0）進包；檔名逗號改連字號（同 tile 的理由）。
 python3 - "$ROOT" "$OUT" <<'PY'

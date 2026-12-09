@@ -2189,8 +2189,10 @@ const updZoomReadout = () => {
   zoomReadout.title = `縮放階級 z${z}（${ZNOTE[z] || ""}）`;
 };
 const ZNOTE = {
-  0: "全州", 1: "全州", 2: "半島", 3: "區域", 4: "區域",
-  5: "街道级", 6: "z5 圖格自動放大", 7: "z5 圖格自動放大", 8: "z5 圖格自動放大",
+  0: "全州（可疊社群樣式 yanis）", 1: "全州（可疊 yanis）", 2: "半島（可疊 yanis）",
+  3: "區域（可疊 yanis）", 4: "區域（可疊 yanis）",
+  5: "街道級（底圖＝gtadb 原圖 day）", 6: "z5 圖格自動放大（day）",
+  7: "z5 圖格自動放大（day）", 8: "z5 圖格自動放大（day）",
 };
 map.on("moveend", updZoomReadout);
 updZoomReadout();
@@ -2217,9 +2219,10 @@ for (const inter of map.getInteractions().getArray()) {
     if ("duration_" in inter) inter.duration_ = 200;
   }
 }
-// 預設開 yanis,18 當底圖（2026-12-30 A+B 裁定）：該樣式把地名、公路盾牌燒在 tile 裡，
-// 是最接近主流地圖站的觀感；day 退為缺檔補底。使用者按钮關掉後記本機偏好。
-setYanis(localStorage.getItem(YANIS_KEY) !== "0");
+// 預設＝gtadb 原圖 day（2026-12-30 第二次修正）：day 在包内是完整的 z0–z5，清晰且不會缺格。
+// yanis 社群樣式改回**選擇性疊層**（只到 z4）：開啟後 z0–z4 換成燒入地名舆公路盾牌的社群樣式。
+// 不能拿 yanis 當預設底圖还把 day 抽稀：缺 tile 的格子會被上一層放大補，畫面就糊。
+setYanis(localStorage.getItem(YANIS_KEY) === "1");
 
 // ---- 滑鼠座標读出（2026-12-09 裁示）----
 // in-game X／Y（與地點卡座標同單位）；游標離地图即 hide。
