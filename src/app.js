@@ -375,7 +375,7 @@ function labelStyleFor(feat, resolution) {
   } else if (tier === "water") {
     // 水域名（海灣／海峽／大洋／群島／礁島）：全 zoom 显（2026-12-09）
     min = 0;
-    px = z < 3 ? 13 : z < 6 ? 12 : 10;
+    px = z < 3 ? 14 : z < 6 ? 13 : 11;
   } else if (tier === "area") {
     min = 3;
     px = z < 6 ? 13 : 10;
@@ -481,6 +481,11 @@ function buildAreaLabels() {
   for (const p of places) {
     const a = p.area_zh_fine;
     if (!a || areaNames.has(a)) continue;
+    // 水域名归 water 层（2026-12-09）：fine 层不再重复标水域体
+    if (waterRe.test(a)) {
+      addWater(a, p.x, p.y, 1);
+      continue;
+    }
     const g = fineGroups.get(a) || { sx: 0, sy: 0, n: 0 };
     g.sx += p.x;
     g.sy += p.y;
@@ -503,6 +508,12 @@ function buildAreaLabels() {
     const nm = p.name_zh || "";
     if (!nm || p.unnamed || nm.startsWith("未命名") || nm.length > 14) continue;
     if (p.cat !== "landmark" && !nm.includes("機場")) continue;
+    // 水域名归 water 层（2026-12-09）：如 庫德群島 只有 landmark 点、
+    // 无 area_zh——旧规则让它走 poi 层（z6+ 才显、字小）。
+    if (waterRe.test(nm)) {
+      addWater(nm, p.x, p.y, 1);
+      continue;
+    }
     if (seenPoi.has(nm) || areaNames.has(nm) || fineNames.has(nm) || waterNames.has(nm)) continue;
     seenPoi.add(nm);
     const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
