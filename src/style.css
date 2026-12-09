@@ -353,6 +353,16 @@ html[data-theme="dark"] .ctl-btn {
   border-color: rgba(255, 255, 255, 0.16);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
+/* 縮放階級讀數（2026-12-30）：縮在縮放钮下面，尺寸跟 ctl-btn 對齊 */
+.zoom-readout {
+  width: 42px; height: 22px; margin: 2px 0; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(74, 52, 35, 0.18); border-radius: 10px;
+  background: var(--panel); color: var(--fg);
+  box-shadow: 0 2px 10px rgba(30, 18, 8, 0.18);
+  font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+}
+html[data-theme="dark"] .zoom-readout { border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
 /* 夜模式：tile 是日間圖，只暗化 tile canvas（OL 的 canvas 依圖層順序排，tile 是第一張）；
    向量圖層 canvas 在其後，不受影響＝標記維持鮮明。 */
 /* 夜模式 tile 暗化（2026-12-09 注意：OL 單 canvas、圖示同畫，

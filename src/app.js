@@ -2180,6 +2180,21 @@ const stepZoom = (d) => {
 document.getElementById("btn-zin").addEventListener("click", () => stepZoom(1));
 document.getElementById("btn-zout").addEventListener("click", () => stepZoom(-1));
 
+// 縮放階級顯示（2026-12-30）：z 是tile 層級，影響地名密度舆底圖樣式（yanis 的 z4 未進包）。
+// 没有這個讀數的話，使用者無法判斷「為什座 z4 舆 z5 看起來不一樣」。
+const zoomReadout = document.getElementById("zoom-readout");
+const updZoomReadout = () => {
+  const z = Math.round(map.getView().getZoom());
+  zoomReadout.textContent = "z" + z;
+  zoomReadout.title = `縮放階級 z${z}（${ZNOTE[z] || ""}）`;
+};
+const ZNOTE = {
+  0: "全州", 1: "全州", 2: "半島", 3: "區域", 4: "區域（yanis z4 未進包＝回到 day 樣式）",
+  5: "街道级", 6: "z5 圖格自動放大", 7: "z5 圖格自動放大", 8: "z5 圖格自動放大",
+};
+map.on("moveend", updZoomReadout);
+updZoomReadout();
+
 // ---- yanis 切換按鈕（2026-12-09 裁示：地圖右上角）----
 const btnYanis = document.getElementById("btn-yanis");
 const YANIS_KEY = "gtavi-maps-yanis";

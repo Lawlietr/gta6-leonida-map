@@ -9,8 +9,13 @@ OUT="$ROOT/dist"
 rm -rf "$OUT"
 mkdir -p "$OUT/vendor" "$OUT/data" "$OUT/tiles/day"
 
-# 版號：asset 引用帶 ?v=，避免瀏覽器快取舊 JS（preview 踩過）
-V=$(date +%Y%m%d%H%M%S)
+# 版號：asset 引用帶 ?v=，避免瀏覽器快取舊 JS（preview 踩過）。
+# 2026-12-30 改：原本用 date，但同一次建置（或短時間内兩次）會產生同一個 URL，
+# 結果是邊緣／瀏覽器把上一版的 app.js 當新的送来（實測：新代碼沒執行、又沒報錯）。
+# 現在用 commit SHA ＋ 未提交改動的雜湊：内容變就變號，内容不變就不變（省重复下載）。
+SHA=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)
+DIRTY=$( { git -C "$ROOT" status --porcelain -- src scripts 2>/dev/null; cat "$ROOT"/src/app.js "$ROOT"/src/labels.js "$ROOT"/src/style.css 2>/dev/null; } | md5sum | cut -c1-8)
+V="${SHA}-${DIRTY}"
 # 地图版本（2026-12-09 裁示修订）：0.1.0＋编译日期 mmddhhmmyy（含时分、去秒、yy 最后）
 BVER="0.1.0+$(date +%m%d%H%M%y)"
 sed \
