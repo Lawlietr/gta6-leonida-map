@@ -196,6 +196,11 @@ const unnamedLayer = new ol.layer.Vector({
 // 獨立圖層（紫色 pin）、使用者自建；隨 master 開關＋自己的 checkbox 顯示；
 // 併進同一份匯出匯入快照（v3，總共只做一個匯出匯入）。
 const CUSTOM_KEY = "gtavi-maps-custom-v1";
+// 輸入上限（2026-12-09 裁示）：名稱／備註字數＋自訂點上限；超出＝紅字警告＋擋儲存。
+// 放这里（不能放 modal 區）：renderCustom() 啟動時就会读 CUSTOM_MAX（TDZ）。
+const NAME_MAX = 60;
+const NOTE_MAX = 200;
+const CUSTOM_MAX = 500;
 let customRecords = {};
 try {
   customRecords = JSON.parse(localStorage.getItem(CUSTOM_KEY)) || {};
@@ -267,6 +272,41 @@ function renderCustom() {
     const f = new ol.Feature({ geometry: new ol.geom.Point([rec.x, rec.y]) });
     f.set("custom", rec);
     customSource.addFeature(f);
+  }
+  renderCustomList();
+}
+
+// 側欄自訂清單（2026-12-09 裁示）：計數＋點列跳地图（與搜尋結果列同風格）
+function renderCustomList() {
+  const list = document.getElementById("custom-list");
+  const count = document.getElementById("custom-count");
+  const recs = Object.values(customRecords).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  count.textContent = `已建立 ${recs.length}／${CUSTOM_MAX} 個`;
+  list.textContent = "";
+  for (const rec of recs) {
+    const li = document.createElement("li");
+    li.className = "res-card";
+    li.dataset.id = rec.id;
+    const ic = document.createElement("img");
+    ic.className = "res-ic";
+    ic.alt = "";
+    const col = rec.color || "#8a2eff";
+    ic.src = rec.icon ? makePin(rec.icon, col) || plainPin(col) : plainPin(col);
+    const txt = document.createElement("div");
+    txt.className = "res-txt";
+    const nm = document.createElement("div");
+    nm.className = "res-nm";
+    nm.textContent = rec.name;
+    const br = document.createElement("div");
+    br.className = "res-br";
+    br.textContent = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "自訂";
+    txt.append(nm, br);
+    li.append(ic, txt);
+    li.onclick = () => {
+      flyTo({ x: rec.x, y: rec.y });
+      select(findCustomFeature(rec.id));
+    };
+    list.appendChild(li);
   }
 }
 renderCustom(); // 啟動時從 localStorage 還原
@@ -787,13 +827,9 @@ const cmTitle = document.getElementById("cm-title");
 const cmNameCount = document.getElementById("cm-name-count");
 const cmNoteCount = document.getElementById("cm-note-count");
 const cmWarn = document.getElementById("cm-warn");
-// 輸入上限（2026-12-09 裁示）：名稱／備註字數＋自訂點上限；超出＝紅字警告＋擋儲存
-const NAME_MAX = 60;
-const NOTE_MAX = 200;
-const CUSTOM_MAX = 500;
-let cmEditing = null; // 正在編輯的 record；null＝新增
 
 // 字數計數／超限警告／閃紅框／圖示預覽換色（2026-12-09）
+let cmEditing = null; // 正在編輯的 record；null＝新增
 function updateCmCounts() {
   const n = cmName.value.length;
   const t = cmNote.value.length;
