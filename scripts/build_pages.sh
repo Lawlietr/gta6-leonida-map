@@ -100,9 +100,9 @@ print(f"yanis tiles copied: {n}")
 PY
 fi
 # 標記層截圖（2026-12-09 v1）：.cache/mark/img → dist/assets/mark/img（沒就跳過）
-if [ -d "$ROOT/.cache/mark/img" ]; then
+if [ -d "$ROOT/data/mark/img" ]; then
   mkdir -p "$OUT/assets/mark/img"
-  cp -f "$ROOT/.cache/mark/img/"*.jpg "$OUT/assets/mark/img/" 2>/dev/null || true
+  cp -f "$ROOT/data/mark/img/"*.jpg "$OUT/assets/mark/img/" 2>/dev/null || true
   echo "mark images copied: $(ls "$OUT/assets/mark/img" | wc -l)"
 fi
 python3 - "$ROOT" "$OUT" <<'PY'

@@ -42,7 +42,7 @@ OPLAY = next((p for p in OPLAY_CANDIDATES if p.is_file()), OPLAY_CANDIDATES[0])
 # 人工核對結果（audit.html 匯出 → scripts/audit_merge.py 併入；我們自己的記錄、入 repo）
 AUDIT = ROOT / "data/audit/results.json"
 MARK_RESULTS = ROOT / "data/mark/results.json"
-MARK_IMG = ROOT / ".cache/mark/img"
+MARK_IMG = ROOT / "data/mark/img"  # 使用者提交截圖：進 repo（2026-12-09 裁示）
 
 # oplay 分類 slug → 前端分類鍵（圖示集 CAT_COLOR／CAT_ZH 的鍵）
 CAT_OPLAY = {

@@ -363,6 +363,7 @@ function toFeature(p) {
 }
 
 function passFilter(p) {
+  if (p.src === "mark" && !markEnabled) return false;
   if (selectedTags.size === 0) return true;
   return (p.tags || []).some((t) => selectedTags.has(t));
 }
@@ -937,12 +938,16 @@ document.getElementById("mm-add").addEventListener("click", () => {
   alert(`已加入草稿（共 ${markDraft.length} 筆）；用右上的草稿鈕匯出檔案。`);
 });
 document.getElementById("mm-export").addEventListener("click", async () => {
+  if (!document.getElementById("mm-license").checked) {
+    alert("請先勾選授權確認");
+    return;
+  }
   const points = markDraft.map(({ id, x, y, name_zh, cat, note, img_b64 }) => ({
     id, x, y, name_zh, cat, note, img_b64,
   }));
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(points)));
   const checksum = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-  const blob = new Blob([JSON.stringify({ version: 1, checksum, points })], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ version: 1, license: true, checksum, points })], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `mark-export-${new Date().toISOString().slice(0, 10)}.json`;
@@ -956,6 +961,20 @@ document.getElementById("mm-clear").addEventListener("click", () => {
   renderMarkPanel();
   markPanel.hidden = true;
 });
+document.getElementById("mm-submit").addEventListener("click", () => {
+  document.getElementById("guide-modal").hidden = false;
+});
+document.getElementById("gd-close").addEventListener("click", () => {
+  document.getElementById("guide-modal").hidden = true;
+});
+// 懸停提示（2026-12-09）：右上控制鈕 hover 顯示作用（title 轉 data-tip 給 CSS tooltip）
+for (const b of document.querySelectorAll(".ctl-btn")) {
+  b.dataset.tip = b.title || b.getAttribute("aria-label") || "";
+}
+function updateMarkCount() {
+  const el = document.getElementById("mark-count");
+  if (el) el.textContent = String(places.filter((p) => p.src === "mark").length);
+}
 refreshMarkBadge();
 
 // ---- 自訂景點：放點模式與表單（新增／編輯共用 modal）----
@@ -1770,6 +1789,35 @@ function buildCats() {
     box.append(head, items);
     catSecs.appendChild(box);
   }
+  // 標記點群組（2026-12-09）：使用者提交的玩法點；獨立開關 markEnabled。
+  {
+    const box = document.createElement("div");
+    box.className = "cat-sec" + (collapsedSecs.has("mark") ? " collapsed" : "");
+    const head = document.createElement("div");
+    head.className = "cat-sec-head";
+    head.innerHTML =
+      '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
+      '<span>標記點（使用者提交）</span>' +
+      '<span class="sec-n" id="mark-count"></span>';
+    const gcb = document.createElement("input");
+    gcb.type = "checkbox";
+    gcb.className = "sec-check";
+    gcb.title = "顯示／隱藏標記點（使用者提交）";
+    gcb.checked = markEnabled;
+    gcb.addEventListener("click", (e) => e.stopPropagation());
+    gcb.addEventListener("change", () => {
+      markEnabled = gcb.checked;
+      applyFilter();
+    });
+    head.appendChild(gcb);
+    head.onclick = () => {
+      if (collapsedSecs.has("mark")) collapsedSecs.delete("mark");
+      else collapsedSecs.add("mark");
+      box.classList.toggle("collapsed");
+      saveCats();
+    };
+    catSecs.appendChild(box);
+  }
 }
 
 document.getElementById("cb-unnamed").addEventListener("change", (e) => {
@@ -1821,6 +1869,7 @@ map.on("postrender", () => {
 let markersVisible = true;
 let unnamedEnabled = false;
 let customEnabled = true; // 自訂景點：獨立圖層、隨 master 開關一起顯示（2026-12-07 裁定）
+let markEnabled = true; // 標記點（使用者提交）：獨立開關（2026-12-09）
 function applyMarkerVisibility() {
   rawNamedLayer.setVisible(markersVisible);
   unnamedLayer.setVisible(markersVisible && unnamedEnabled);
@@ -1998,6 +2047,7 @@ fetch(CFG.dataUrl)
   .then((r) => r.json())
   .then(async (d) => {
     places = (d.places || []).filter((p) => p.x != null && p.y != null);
+    updateMarkCount();
     // 优先级排序（关群聚时 raw 上限用）：gtadb 具名地点最前、
     // 再 mission→crime→stunt→vehicle→weapon→activity、其余最后。rank 小者先绘。
     const CAT_RANK = { mission: 0, crime: 1, stunt: 2, vehicle: 3, weapon: 4, activity: 5 };

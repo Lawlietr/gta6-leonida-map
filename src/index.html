@@ -173,6 +173,7 @@
     <label>備註<textarea id="mm-note" rows="2" placeholder="選填"></textarea></label>
     <label>遊戲截圖<input id="mm-file" type="file" accept="image/*"></label>
     <img id="mm-preview" class="mark-preview" hidden alt="截圖預覽" />
+    <label class="mm-license"><input id="mm-license" type="checkbox" /> 我確認截圖與紀錄為我自行創作，並授權站方以 CC BY 4.0 使用</label>
     <div class="cm-btns">
       <button id="mm-cancel" class="btn">取消</button>
       <button id="mm-add" class="btn primary">加入草稿</button>
@@ -184,7 +185,24 @@
   <div id="mark-list"></div>
   <div class="cm-btns">
     <button id="mm-export" class="btn primary">匯出檔案</button>
+    <button id="mm-submit" class="btn">提交到 repo（PR）</button>
     <button id="mm-clear" class="btn danger">清除草稿</button>
+  </div>
+</div>
+
+<!-- 提交引導 modal（2026-12-09）：fork＋upload＋PR 五步 -->
+<div id="guide-modal" hidden>
+  <div class="cm-box" role="dialog" aria-modal="true" aria-labelledby="gd-title">
+    <div id="gd-title" class="cm-title">提交標記到 repo（PR 流程）</div>
+    <ol class="gd-steps">
+      <li>註冊免費 GitHub 帳號。</li>
+      <li><a href="https://github.com/Lawlietr/GTAVI-MAPS/fork" target="_blank" rel="noopener">fork 本 repo</a>，建立你的副本。</li>
+      <li>在你的 fork 頁：Add file → Upload files，把匯出的 mark-export-*.json 上傳到 data/mark/inbox/ 目錄。</li>
+      <li>Commit，然後 Contribute → Open pull request。</li>
+      <li>審核（座標／截圖／授權）後併入 data/mark/results.json 與 data/mark/img/，下次部署進所有地圖。</li>
+    </ol>
+    <p class="gd-note">提交即視為授予站方 CC BY 4.0 使用權（截圖與紀錄）。</p>
+    <div class="cm-btns"><button id="gd-close" class="btn">關閉</button></div>
   </div>
 </div>
 
