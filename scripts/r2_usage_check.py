@@ -28,6 +28,9 @@ while True:
     try:
         d = get(url)
     except urllib.error.HTTPError as e:
+        if e.code == 404:
+            print("桶尚未建立（R2 未啟用或未建桶）——跳過本次檢查")
+            sys.exit(0)
         sys.exit(f"API {e.code}: {e.read()[:200]}")
     objs = d.get("result") or []
     for o in objs:
