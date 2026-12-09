@@ -3,6 +3,12 @@
 
 A fan-made interactive map site for GTA 6 (set in Leonida): includes all items/locations, Traditional Chinese names, an interactive map, and search functionality. Static site, non-commercial, no login required.
 
+## Preview
+
+![Map home](assets/readme/home.png)
+![Landmark info card](assets/readme/card.png)
+![Night mode](assets/readme/night.png)
+
 ## Online Locations
 
 | Role | URL |

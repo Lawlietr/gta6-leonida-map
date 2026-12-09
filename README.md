@@ -2,6 +2,12 @@
 
 GTA 6（舞台：雷歐納州 Leonida）粉絲製作互動地圖站：收錄全部物品／地點、繁體中文名稱、互動地圖與搜尋。靜態站、非商業、免登入。
 
+## 預覽
+
+![地圖首頁](assets/readme/home.png)
+![地標資訊卡](assets/readme/card.png)
+![夜模式](assets/readme/night.png)
+
 ## 線上位置
 
 | 角色 | 網址 |
