@@ -1340,9 +1340,14 @@ function showNearby(coord) {
 
 // 附近清單（2026-12-09）：分享卡／地標卡／右鍵圓圈卡共用。圈內無點列最近 3 個。
 function appendNearList(coord, host, excludeId) {
+  // 2026-12-09 裁示：自訂點也算附近候選（與地標同半徑 100 公尺）。
+  const cands = places.concat(
+    Object.values(customRecords).map((r) => ({ id: r.id, x: r.x, y: r.y, custom: r }))
+  );
   const d = (p) => Math.hypot(p.x - coord[0], p.y - coord[1]);
   const others = (p) => p.id !== excludeId;
-  const hits = places.filter((p) => others(p) && d(p) <= 100).sort((a, b) => d(a) - d(b));
+  const nameOf = (p) => (p.custom ? `[自訂]${p.custom.name || "自訂點"}` : p.name_zh || p.name_en || p.label_en || p.id);
+  const hits = cands.filter((p) => others(p) && d(p) <= 100).sort((a, b) => d(a) - d(b));
   const wrap = document.createElement("div");
   wrap.className = "near-wrap";
   const head = document.createElement("div");
@@ -1350,7 +1355,7 @@ function appendNearList(coord, host, excludeId) {
   head.textContent = "附近地標（100 公尺）";
   const list = document.createElement("div");
   list.className = "near-list";
-  const rows = hits.length ? hits : places.filter(others).slice().sort((a, b) => d(a) - d(b)).slice(0, 3);
+  const rows = hits.length ? hits : cands.filter(others).slice().sort((a, b) => d(a) - d(b)).slice(0, 3);
   if (!hits.length) {
     const none = document.createElement("div");
     none.className = "near-none";
@@ -1361,8 +1366,11 @@ function appendNearList(coord, host, excludeId) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "near-row";
-    b.textContent = `${p.name_zh || p.name_en || p.label_en || p.id}　${Math.round(d(p))} 公尺`;
-    b.addEventListener("click", () => select(toFeature(p)));
+    b.textContent = `${nameOf(p)}　${Math.round(d(p))} 公尺`;
+    b.addEventListener("click", () => {
+      if (p.custom) { flyTo({ x: p.custom.x, y: p.custom.y }); select(findCustomFeature(p.custom.id)); }
+      else select(toFeature(p));
+    });
     list.appendChild(b);
   }
   wrap.append(head, list);
