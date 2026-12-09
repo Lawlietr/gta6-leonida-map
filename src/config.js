@@ -18,6 +18,8 @@ window.GT_CONFIG = {
   yanisSkipZ: [4],
   // 照片路徑模板（上游檔名含逗號：{id},ig.jpg；組包時改連字號，見 build_pages.sh）
   photoUrl: "../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg",
+  // 標記層截圖（2026-12-09 v1）：build 期從 .cache/mark/img 拷進 dist
+  markPhotoUrl: "assets/mark/img/{id}.jpg",
   // 標籤繁中譯名（自建譯，見 data/translations/tags-zh.json）
   tagsZhUrl: "../data/build/tags-zh.json",
   dataUrl: "../data/build/landmarks.json",

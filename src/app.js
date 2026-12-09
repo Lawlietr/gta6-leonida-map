@@ -714,12 +714,13 @@ function showInfo(p) {
   const rlUrl = p.photo_rl
     ? CFG.photoUrl.replace(/([,-])ig\.jpg$/, "-rl.jpg").replaceAll("{id}", p.id)
     : null;
-  const url = igUrl || rlUrl;
+  const markUrl = p.photo_mark ? CFG.markPhotoUrl.replaceAll("{id}", p.id) : null;
+  const url = igUrl || rlUrl || markUrl;
   if (url) {
     const img = document.createElement("img");
     img.className = "card-img";
     img.src = url;
-    img.alt = `${p.id} ${igUrl ? "in-game 照片" : "實景照片"}（gtadb.org）`;
+    img.alt = `${p.id} ${igUrl ? "in-game 照片（gtadb.org）" : rlUrl ? "實景照片（gtadb.org）" : "遊戲截圖（使用者提供）"}`;
     img.loading = "lazy";
     img.addEventListener("error", () => img.remove());
     img.addEventListener("click", () => openLightbox(url, img.alt));
@@ -816,6 +817,146 @@ function showCustomInfo(rec) {
   info.appendChild(row);
   appendNearList([rec.x, rec.y], info, rec.id); // 2026-12-09：自訂卡也列附近 100 公尺（與地標卡同款）
 }
+
+// ---- 標記模式（2026-12-09 v1）：點地圖加玩法點（任務／收集品／特技／犯罪／載具／武器）＋遊戲截圖草稿。
+// 草稿存 localStorage；「匯出檔案」produces mark-export-*.json（含 checksum），
+// 經 scripts/mark_merge.py 併入 repo（圖→.cache/mark/img/、metadata→data/mark/results.json）。
+const MARK_DRAFT_KEY = "gtavi-maps-mark-draft-v1";
+const MARK_CATS = ["mission", "collectible", "stunt", "robbery", "vehicle", "weapon"];
+let markMode = false;
+let markDraft = (() => {
+  try { return JSON.parse(localStorage.getItem(MARK_DRAFT_KEY)) || []; } catch { return []; }
+})();
+let markPendingImg = null; // modal 目前的截圖 data url
+const btnMark = document.getElementById("btn-mark");
+const btnMarkList = document.getElementById("btn-mark-list");
+const markModal = document.getElementById("mark-modal");
+const markPanel = document.getElementById("mark-panel");
+const mmName = document.getElementById("mm-name");
+const mmCat = document.getElementById("mm-cat");
+const mmNote = document.getElementById("mm-note");
+const mmFile = document.getElementById("mm-file");
+const mmPreview = document.getElementById("mm-preview");
+for (const c of MARK_CATS) {
+  const o = document.createElement("option");
+  o.value = c;
+  o.textContent = CAT_ZH[c] || c;
+  mmCat.appendChild(o);
+}
+function saveMarkDraft() {
+  try {
+    localStorage.setItem(MARK_DRAFT_KEY, JSON.stringify(markDraft));
+  } catch {
+    alert("草稿太大（截圖 base64 超過 localStorage 上限）：請先匯出再清除草稿");
+  }
+  refreshMarkBadge();
+}
+function refreshMarkBadge() {
+  btnMarkList.textContent = String(markDraft.length);
+  btnMarkList.hidden = markDraft.length === 0;
+}
+btnMark.addEventListener("click", () => {
+  markMode = !markMode;
+  btnMark.setAttribute("aria-pressed", String(markMode));
+  document.getElementById("map").style.cursor = markMode ? "crosshair" : "";
+});
+btnMarkList.addEventListener("click", () => {
+  renderMarkPanel();
+  markPanel.hidden = !markPanel.hidden;
+});
+function renderMarkPanel() {
+  const list = document.getElementById("mark-list");
+  list.textContent = "";
+  for (const rec of markDraft) {
+    const row = document.createElement("div");
+    row.className = "mark-row";
+    if (rec.img_b64) {
+      const im = document.createElement("img");
+      im.src = rec.img_b64;
+      im.alt = rec.name_zh;
+      row.appendChild(im);
+    }
+    const sp = document.createElement("span");
+    sp.textContent = `${rec.name_zh}（${CAT_ZH[rec.cat] || rec.cat}）`;
+    row.appendChild(sp);
+    const del = document.createElement("button");
+    del.className = "btn danger";
+    del.textContent = "刪除";
+    del.addEventListener("click", () => {
+      markDraft = markDraft.filter((r) => r.id !== rec.id);
+      saveMarkDraft();
+      renderMarkPanel();
+    });
+    row.appendChild(del);
+    list.appendChild(row);
+  }
+}
+mmFile.addEventListener("change", () => {
+  const f = mmFile.files[0];
+  if (!f) {
+    mmPreview.hidden = true;
+    markPendingImg = null;
+    return;
+  }
+  const rd = new FileReader();
+  rd.onload = () => {
+    markPendingImg = rd.result;
+    mmPreview.src = rd.result;
+    mmPreview.hidden = false;
+  };
+  rd.readAsDataURL(f);
+});
+function openMarkModal(coord) {
+  mmName.value = "";
+  mmNote.value = "";
+  mmFile.value = "";
+  mmPreview.hidden = true;
+  markPendingImg = null;
+  markModal.hidden = false;
+  markModal._coord = coord;
+  mmName.focus();
+}
+document.getElementById("mm-cancel").addEventListener("click", () => { markModal.hidden = true; });
+document.getElementById("mm-add").addEventListener("click", () => {
+  const name = mmName.value.trim().slice(0, 60);
+  if (!name) {
+    alert("請填名稱");
+    return;
+  }
+  markDraft.push({
+    id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    x: Math.round(markModal._coord[0] * 100) / 100,
+    y: Math.round(markModal._coord[1] * 100) / 100,
+    name_zh: name,
+    cat: mmCat.value,
+    note: mmNote.value.trim().slice(0, 200),
+    img_b64: markPendingImg || null,
+  });
+  saveMarkDraft();
+  markModal.hidden = true;
+  alert(`已加入草稿（共 ${markDraft.length} 筆）；用右上的草稿鈕匯出檔案。`);
+});
+document.getElementById("mm-export").addEventListener("click", async () => {
+  const points = markDraft.map(({ id, x, y, name_zh, cat, note, img_b64 }) => ({
+    id, x, y, name_zh, cat, note, img_b64,
+  }));
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(points)));
+  const checksum = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const blob = new Blob([JSON.stringify({ version: 1, checksum, points })], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `mark-export-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById("mm-clear").addEventListener("click", () => {
+  if (!confirm("清除草稿？需要時請先匯出。")) return;
+  markDraft = [];
+  saveMarkDraft();
+  renderMarkPanel();
+  markPanel.hidden = true;
+});
+refreshMarkBadge();
 
 // ---- 自訂景點：放點模式與表單（新增／編輯共用 modal）----
 let placingMode = false;
@@ -1378,6 +1519,11 @@ function appendNearList(coord, host, excludeId) {
 }
 
 map.on("singleclick", (evt) => {
+  // 標記模式（2026-12-09 v1）：點地圖＝開標記點 dialog
+  if (markMode) {
+    openMarkModal(evt.coordinate);
+    return;
+  }
   // 放點模式：點地圖＝放自訂點（優先於點既有點）
   if (placingMode) {
     pendingCoord = evt.coordinate;

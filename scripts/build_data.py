@@ -41,6 +41,8 @@ OPLAY_CANDIDATES = [
 OPLAY = next((p for p in OPLAY_CANDIDATES if p.is_file()), OPLAY_CANDIDATES[0])
 # 人工核對結果（audit.html 匯出 → scripts/audit_merge.py 併入；我們自己的記錄、入 repo）
 AUDIT = ROOT / "data/audit/results.json"
+MARK_RESULTS = ROOT / "data/mark/results.json"
+MARK_IMG = ROOT / ".cache/mark/img"
 
 # oplay 分類 slug → 前端分類鍵（圖示集 CAT_COLOR／CAT_ZH 的鍵）
 CAT_OPLAY = {
@@ -147,6 +149,40 @@ def apply_audit(out):
                 stats["mismatch_blank"] += 1
     return stats
 
+
+def apply_mark(out):
+    """併入標記層（data/mark/results.json，經 scripts/mark_merge.py 由 mark 模式匯出檔併入）。
+    圖檔在 .cache/mark/img/<id>.jpg（不進 repo）；存在時 photo_mark=True。"""
+    if not MARK_RESULTS.is_file():
+        return 0
+    points = json.loads(MARK_RESULTS.read_text(encoding="utf-8")).get("points", [])
+    ids = {r["id"] for r in out}
+    n = 0
+    for p in points:
+        if p.get("id") in ids or p.get("x") is None:
+            continue
+        out.append({
+            "id": p["id"],
+            "name_en": None,
+            "name_key": None,
+            "area_en": None,
+            "x": p["x"],
+            "y": p["y"],
+            "tags": [],
+            "reallife": None,
+            "photo_ig": False,
+            "photo_rl": False,
+            "photo_mark": (MARK_IMG / f"{p['id']}.jpg").is_file(),
+            "image_source": "user-capture",
+            "name_zh": p.get("name_zh"),
+            "verified": True,
+            "src": "mark",
+            "cat": p.get("cat"),
+            "ts": None,
+        })
+        n += 1
+    out.sort(key=lambda r: r["id"])
+    return n
 
 def norm_cmp(s):
     """比對用正規化：NFKC、去空白標點、只留英數與漢字。"""
@@ -385,6 +421,8 @@ def main():
     oplay_merged, oplay_added = apply_oplay(out)
     # 人工核對結果套用於所有名稱之上（最高權威：遊戲內名稱親手確認過）
     audit_stats = apply_audit(out)
+    n_mark = apply_mark(out)
+    print(f"mark points merged: {n_mark}")
     # 機器初篩（zh_suspect，只對高品質自譯）＋機器互證（zh_xmatch）＋抽樣驗收推導（zh_sampled）
     n_suspect = mark_zh_suspect(out, zh_map)
     mt9b = {}

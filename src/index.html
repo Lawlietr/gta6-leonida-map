@@ -90,6 +90,10 @@
       <button id="btn-yanis" class="ctl-btn" aria-label="切換 yanis 社群底圖" title="yanis 社群底圖（切換）" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg>
       </button>
+      <button id="btn-mark" class="ctl-btn" aria-label="切換標記模式（點地圖加玩法點）" title="標記模式（點地圖加玩法點）" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      </button>
+      <button id="btn-mark-list" class="ctl-btn" aria-label="標記草稿清單" title="標記草稿" hidden>0</button>
     </div>
     <div id="map-ctl" role="group" aria-label="地圖控制">
       <button id="btn-zin" class="ctl-btn" aria-label="放大" title="放大">
@@ -157,6 +161,30 @@
       <button id="cm-cancel" class="btn">取消</button>
       <button id="cm-save" class="btn primary">儲存</button>
     </div>
+  </div>
+</div>
+
+<!-- 標記模式 dialog（2026-12-09 v1）：點地圖加玩法點＋遊戲截圖草稿 -->
+<div id="mark-modal" hidden>
+  <div class="cm-box" role="dialog" aria-modal="true" aria-labelledby="mm-title">
+    <div id="mm-title" class="cm-title">新增標記點</div>
+    <label>名稱<input id="mm-name" type="text" autocomplete="off" placeholder="例：刷車點"><span id="mm-name-count" class="cm-count"></span></label>
+    <label>分類<select id="mm-cat"></select></label>
+    <label>備註<textarea id="mm-note" rows="2" placeholder="選填"></textarea></label>
+    <label>遊戲截圖<input id="mm-file" type="file" accept="image/*"></label>
+    <img id="mm-preview" class="mark-preview" hidden alt="截圖預覽" />
+    <div class="cm-btns">
+      <button id="mm-cancel" class="btn">取消</button>
+      <button id="mm-add" class="btn primary">加入草稿</button>
+    </div>
+  </div>
+</div>
+<div id="mark-panel" hidden>
+  <div class="cm-title">標記草稿</div>
+  <div id="mark-list"></div>
+  <div class="cm-btns">
+    <button id="mm-export" class="btn primary">匯出檔案</button>
+    <button id="mm-clear" class="btn danger">清除草稿</button>
   </div>
 </div>
 
