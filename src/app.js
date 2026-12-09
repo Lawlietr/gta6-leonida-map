@@ -4,6 +4,10 @@
 // tile：day z0…z5，檔名 {z},{ty},{tx}.jpg；tileSetRanges 外的格子不發請求（config.js）。
 "use strict";
 
+// 用 var：init 有幾處頂層呼叫（例：renderCustom 在 map 建立之前）會叫到 labelPinPass，
+// const／let 在宣告列之前是 TDZ，讀它會丟 ReferenceError（實測炸掉整個 init）。
+var mapReady = false;
+
 const CFG = window.GT_CONFIG;
 const TRANSP =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -49,6 +53,11 @@ darkMql.addEventListener("change", () => {
 applyTheme();
 
 const EXTENT = [-16384, -16384, 16384, 16384];
+// 可拖曳範圍（2026-12-30 使用者裁示）：tile 只蓋一塊，拖出範圍外是空白格。
+// z5 tile 的實際涵蓋＝x −12032…5120、y −10240…12032（由 dist/tiles/day/5 的檔名算出），
+// 外擴 800 m 當邊界緩衝，讓海岸線邊緣還能拖到一半。淺 zoom 裝不下這個範圍時
+// OL 會自動置中，不會卡住（實測 z0/z1 正常）。
+const VIEW_EXTENT = [-12832, -11040, 5920, 12832];
 // z0…z5 有真 tile；z6/z7/z8 是放大層（tile 不到，OpenLayers 用 z5 圖自動放大）。
 // 上游 day 有 z6（23,182 檔）但 z0…z6 共 31,022 超 Pages 25,000 檔上限 → 不收，
 // 用放大層換取「繼續放大、圖示散開」的體驗（見 doc/crs-and-tiles.md 二）。
@@ -280,6 +289,7 @@ function renderCustom() {
     customSource.addFeature(f);
   }
   renderCustomList();
+  labelPinPass(); // 自訂 pin 變了也要重算遮擋
 }
 
 // 側欄自訂清單（2026-12-09 整合进分类群組）：cat-item 风格列；
@@ -346,6 +356,40 @@ const sharedLayer = new ol.layer.Vector({
   ],
   zIndex: 6,
 });
+// 搜地名時的位置提示：沒有 pin（那不是地點記錄），用暫存圓環標示後自動消失。
+const flashSource = new ol.source.Vector();
+const flashLayer = new ol.layer.Vector({
+  source: flashSource,
+  style: () => [
+    new ol.style.Style({
+      image: new ol.style.Circle({
+        radius: 16,
+        fill: new ol.style.Fill({ color: "rgba(46,134,222,0.16)" }),
+        stroke: new ol.style.Stroke({ color: "#2e86de", width: 3 }),
+      }),
+    }),
+    new ol.style.Style({
+      image: new ol.style.Circle({
+        radius: 4,
+        fill: new ol.style.Fill({ color: "#2e86de" }),
+        stroke: new ol.style.Stroke({ color: "#ffffff", width: 2 }),
+      }),
+    }),
+  ],
+  zIndex: 8,
+});
+let flashTimer = 0;
+function flashAt(r) {
+  const f = new ol.Feature({ geometry: new ol.geom.Point([r.x, r.y]) });
+  flashSource.clear();
+  flashSource.addFeature(f);
+  const v = map.getView();
+  v.setCenter([r.x, r.y]);
+  v.setZoom(Math.max(5, Math.min(7, (r.min_zoom || 5) + 2)));
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => flashSource.clear(), 3000);
+}
+
 const nearSource = new ol.source.Vector();
 const nearLayer = new ol.layer.Vector({
   source: nearSource,
@@ -402,8 +446,18 @@ function shieldIcon(num) {
   SHIELD_CACHE.set(key, url);
   return url;
 }
+function labelPxFor(kind, lvl, z) {
+  // 字級只由 kind 決定（2026-12-30 使用者裁示「深 zoom 字太小＝無法讀」）。
+  let px = LABEL_KIND_PX[kind] || LABEL_PX[lvl] || 11;
+  if (kind === "state") px = z < 3 ? 20 : 15;
+  if (z >= 6 && px < 16) px += 1;
+  if (z >= 7 && px < 17) px += 1;
+  return px;
+}
+
 function labelStyleFor(feat, resolution) {
   const z = zoomOfRes(resolution);
+  if (feat.get("_pinhide")) return []; // 會壓到 pin（見 labelPinPass）
   const lvl = feat.get("level");
   const minZ = feat.get("min_zoom");
   if (z < minZ) return [];
@@ -417,10 +471,7 @@ function labelStyleFor(feat, resolution) {
     const tg = feat.get("tags");
     if (tg && !tg.some((t) => selectedTags.has(t))) return [];
   }
-  let px = LABEL_KIND_PX[kind] || LABEL_PX[lvl] || 11;
-  if (kind === "state") px = z < 3 ? 20 : 15;
-  if (z >= 6 && px < 16) px += 1;
-  if (z >= 7 && px < 17) px += 1;
+  const px = labelPxFor(feat.get("kind"), lvl, z);
   const halo = Math.max(3, Math.round(px * 0.30));
   const rot = feat.get("rot") || 0; // 狹長水域／道路：沿主軸旋（建表時算好）
   const sh = feat.get("shield");
@@ -449,8 +500,159 @@ function labelStyleFor(feat, resolution) {
       zIndex: (feat.get("pri") || 0) + 1,
     }));
   }
+  // 擺位位移（labelPinPass 選的）最後才套，避免被上面 shield 的 setOffsetY 蓋掉
+  const ox = feat.get("_ox") || 0, oy2 = feat.get("_oy") || 0;
+  if (ox || oy2) {
+    const t = out[0].getText();
+    t.setOffsetX((t.getOffsetX() || 0) + ox);
+    t.setOffsetY((t.getOffsetY() || 0) + oy2);
+  }
   return out;
 }
+// ---- 文字標籤不壓 pin（2026-12-30 使用者裁示）----
+// pin 層故意沒開 declutter：pin 被 OL 收掉的話，側欄計數與「這個點在這裡」就變騙人。
+// 所以標籤與 pin 的取捨要自己算：pin 贏，蓋到 pin 的文字藏起來。
+// 門檻分開定：POI 名（某個點的複製）壓到任何 pin 就藏；地區／水域／道路名（一塊地的名字）
+// 壓到 3 個以上才藏——壓一兩個 pin 換一個地區名值得。
+const PIN_W = 30, PIN_H = 40, PIN_Y_ANCHOR = 0.95; // labels.js 的 pin SVG：30×40、anchor [0.5,0.95]
+const PIN_HIDE_AT = { poi: 1 };
+const PIN_HIDE_AT_OTHER = 3;
+
+function textWidthPx(str, px) {
+  let w = 0;
+  for (const ch of str) w += (ch.charCodeAt(0) >= 0x2e80 ? px : px * 0.58);
+  return w + 4; // halo 的餘裕
+}
+
+// 五個擺位（2026-12-30）：預設擺點下方；壓到 pin 就換邊，全壓到才藏。
+// 只藏不換邊的話，pin 密的市區 z5 一屏 30 個標籤會藏掉 21 個＝資訊跟著不見（實測）。
+// dx/dy 是相對預設擺位的位移（px），存進 feature 後 labelStyleFor 照同一個位移画。
+const LABEL_PLACEMENTS = [
+  [0, 0], // 點下方（POI）／點上方偏一点（其他）
+  [0, -2], // 換到點上方
+  [1, 0], // 移到右邊
+  [-1, 0], // 移到左邊
+  [0, 2], // 更下面（跨過 pin 的細尾巴）
+];
+
+function labelBoxFor(feat, res, ax, ay, z) {
+  // 回傳標籤文字在畫面上的像素框 [x0,y0,x1,y1]（旋轉後取外包框）。
+  const kind = feat.get("kind");
+  const px = labelPxFor(kind, feat.get("level"), z);
+  const txt = feat.get("label") || "";
+  let w = textWidthPx(txt, px), h = px * 1.25;
+  let oy = kind === "poi" ? Math.round(px * 1.15) : -Math.round(px * 0.45);
+  const sh = feat.get("shield");
+  if (sh && sh.num) oy = Math.round(px * 1.7);
+  const rot = feat.get("rot") || 0;
+  if (rot) {
+    const c = Math.abs(Math.cos(rot)), si = Math.abs(Math.sin(rot));
+    const w2 = w * c + h * si, h2 = w * si + h * c;
+    w = w2; h = h2;
+  }
+  const cy = ay + oy;
+  let x0 = ax - w / 2, x1 = ax + w / 2;
+  let y0 = cy - h / 2, y1 = cy + h / 2;
+  const dx = feat.get("_ox") || 0, dy = feat.get("_oy") || 0;
+  return [x0 + dx, y0 + dy, x1 + dx, y1 + dy];
+}
+
+// 這個擺位要補的位移（px）。pin 的寬度用 PIN_W×scale 估，高度用 PIN_H×scale。
+function placementOffset(px, txt, s, place) {
+  const w = textWidthPx(txt, px);
+  const h = px * 1.25; // 文字框高（與 labelBoxFor 同一個算法）
+  const [sx, sy] = place;
+  if (sx === 1) return [w / 2 + PIN_W * s * 0.5 + 4, 0];
+  if (sx === -1) return [-(w / 2 + PIN_W * s * 0.5 + 4), 0];
+  if (sy === -2) return [0, -(px * 1.15 * 2 + h + PIN_H * s * 0.15)];
+  if (sy === 2) return [0, px * 1.6];
+  return [0, 0];
+}
+
+function labelPinPass() {
+  if (!mapReady) return;
+  const size = map.getSize();
+  const res = map.getView().getResolution();
+  const z = zoomOfRes(res);
+  // 1) 畫面內可见 pin 的像素框，塞進 64 px 的網格（查表用）
+  const grid = new Map();
+  const put = (b) => {
+    const k0 = Math.floor(b[0] / 64), k1 = Math.floor(b[2] / 64);
+    const j0 = Math.floor(b[1] / 64), j1 = Math.floor(b[3] / 64);
+    for (let i = k0; i <= k1; i++) for (let j = j0; j <= j1; j++) {
+      const key = i + "," + j;
+      if (!grid.has(key)) grid.set(key, []);
+      grid.get(key).push(b);
+    }
+  };
+  const s = iconScale(res);
+  const pw = PIN_W * s, ph = PIN_H * s;
+  const pinSources = [];
+  if (markersVisible) {
+    pinSources.push(rawViewSource);
+    if (unnamedEnabled) pinSources.push(unnamedSource);
+  }
+  pinSources.push(customSource); // 自訂景點的紫色 pin 也是 pin
+  for (const src of pinSources) {
+    for (const f of src.getFeatures()) {
+      const c = f.getGeometry().getCoordinates();
+      const p = map.getPixelFromCoordinate(c);
+      if (!p || p[0] < -40 || p[1] < -40 || p[0] > size[0] + 40 || p[1] > size[1] + 40) continue;
+      put([p[0] - pw / 2, p[1] - PIN_Y_ANCHOR * ph, p[0] + pw / 2, p[1] + (1 - PIN_Y_ANCHOR) * ph]);
+    }
+  }
+  // 2) 每個標籤：数它壓了幾個 pin，超過門檻就標隱藏
+  let changed = 0;
+  for (const f of areaLabelSource.getFeatures()) {
+    const c = f.getGeometry().getCoordinates();
+    const p = map.getPixelFromCoordinate(c);
+    if (!p || p[0] < -200 || p[1] < -200 || p[0] > size[0] + 200 || p[1] > size[1] + 200) {
+      if (f.get("_pinhide")) { f.set("_pinhide", false); changed++; }
+      continue;
+    }
+    const limit = f.get("kind") === "poi" ? PIN_HIDE_AT.poi : PIN_HIDE_AT_OTHER;
+    const kind = f.get("kind");
+    const txt = f.get("label") || "";
+    const sizeNow = labelPxFor(kind, f.get("level"), z);
+    // 先試上一次的擺位（穩定：拖曳時標籤不會一跳一跳換位置）
+    const order = [f.get("_place") || 0];
+    for (let k = 0; k < LABEL_PLACEMENTS.length; k++) if (k !== order[0]) order.push(k);
+    let chosen = -1;
+    for (const k of order) {
+      const off = placementOffset(sizeNow, txt, s, LABEL_PLACEMENTS[k]);
+      f.set("_ox", off[0]); f.set("_oy", off[1]);
+      const box = labelBoxFor(f, res, p[0], p[1], z);
+      const k0 = Math.floor(box[0] / 64), k1 = Math.floor(box[2] / 64);
+      const j0 = Math.floor(box[1] / 64), j1 = Math.floor(box[3] / 64);
+      const hit = new Set();
+      let n = 0;
+      for (let i = k0; i <= k1; i++) for (let j = j0; j <= j1; j++) {
+        const arr = grid.get(i + "," + j);
+        if (!arr) continue;
+        for (const b of arr) {
+          const id = b[0] + "/" + b[1];
+          if (hit.has(id)) continue;
+          // 交叠超過 6 px 才算壓到（擦邊不計）
+          if (Math.min(box[2], b[2]) - Math.max(box[0], b[0]) > 6 &&
+              Math.min(box[3], b[3]) - Math.max(box[1], b[1]) > 6) {
+            hit.add(id); n++;
+          }
+        }
+      }
+      if (n < limit) { chosen = k; break; }
+    }
+    if (chosen < 0) {
+      // 五個位置都壓到 pin：藏起來，並清掉位移（下次再從預設試）
+      f.set("_ox", 0); f.set("_oy", 0);
+      if (!f.get("_pinhide")) { f.set("_pinhide", true); changed++; }
+    } else {
+      f.set("_place", chosen);
+      if (f.get("_pinhide")) { f.set("_pinhide", false); changed++; }
+    }
+  }
+  if (changed) areaLabelSource.changed(); // 只有開關變了才重畫一次，避免 postrender 回圈
+}
+
 const areaLabelLayer = new ol.layer.Vector({
   source: areaLabelSource,
   style: (feat, resolution) => labelStyleFor(feat, resolution),
@@ -466,13 +668,13 @@ function buildAreaLabels() {
     addNameFeature(r, r.x, r.y, r.min_zoom, r.pri || 0, rot);
     // 大範圍地名（灣、礁島群、郡、城）沿岸重複：一個點撑不住一個視窗，
     // 拖一下名字就不見了（使用者回報「海灣都沒有名字」的主因）。
-    // 錨點只從該地名的真實支撐點裡挑（不會把「灣」放到陸地上），
-    // 且在 min_zoom+2 才出现——淺 zoom 仍只出現一次，不會一片重複。
-    // 每個錨點有自己的開始層級（azooms）：半距那層 z+1、1/4 距那層 z+2，
-    // 所以拖到街口層級時同一個名字會排得更密，淺 zoom 仍是一個名字一次。
+    // 錨點只從該地名的真實支撐點裡挑（不會把「灣」放到陸地上）。
+    // 每個錨點自帶開始層級（azooms）：由建表按「該層間距對上視窗寬」算出來，
+    // 不是前端猜。規則與踩過的坑見 doc/place-labels.md。
     const azs = r.azooms || [];
     (r.anchors || []).forEach(([ax, ay], i) => addNameFeature(r, ax, ay, azs[i] || r.azoom, r.pri || 0, rot));
   }
+  labelPinPass(); // 新建的標籤要立刻算一次遮擋，否則第一帧會压住 pin
 }
 function addNameFeature(r, x, y, minZoom, pri, rot) {
   const f = new ol.Feature({ geometry: new ol.geom.Point([x, y]) });
@@ -490,7 +692,7 @@ function addNameFeature(r, x, y, minZoom, pri, rot) {
 }
 const map = new ol.Map({
   target: "map",
-  layers: [tileLayer, yanisLayer, areaLabelLayer, unnamedLayer, rawNamedLayer, peekLayer, customLayer, nearLayer, sharedLayer],
+  layers: [tileLayer, yanisLayer, areaLabelLayer, unnamedLayer, rawNamedLayer, peekLayer, customLayer, nearLayer, sharedLayer, flashLayer],
   // rotate 控制項移除（2026-12-08）：本 CRS 無旋轉、預設控制項的
   // 「Reset rotation」箭頭钮是死钮（按了没反应，使用者回報）。
   // 手組 Zoom＋Attribution（vendored bundle 的 ol.control.defaults 是
@@ -498,6 +700,7 @@ const map = new ol.Map({
   controls: [new ol.control.Attribution()],
   view: new ol.View({
     projection: GTADB,
+    extent: VIEW_EXTENT,
     center: [0, 0],
     zoom: 1,
     minZoom: 0,
@@ -505,6 +708,7 @@ const map = new ol.Map({
     resolutions: RESOLUTIONS,
   }),
 });
+mapReady = true;
 window.__map = map; // 測試/除錯把手（正式站無害：僅供 console 與自動化檢查）
 window.__select = select; // 同上：自動化驗證資訊卡錨定用
 
@@ -583,6 +787,26 @@ function briefOf(p) {
   const area = p.area_zh || p.area_en || "";
   return area ? `${cz}・${area}` : cz;
 }
+// 地名層（names.json）也能搜（2026-12-30 使用者裁示）：路名、地區名、水域名。
+// 這些不是「地點記錄」，沒有 pin 也沒有卡片，點結果＝移到那個座標並閃一下。
+// poi 級的名字不進搜尋：那些就是地點本身，已經由 places 搜到了。
+const NAME_KIND_ZH = {
+  state: "州", county: "郡", water: "水域", district: "地區", park: "公園",
+  neighborhood: "街區", ground: "地形／場域", street: "道路", road: "公路",
+};
+function searchNames(q) {
+  const out = [];
+  for (const r of mapNames) {
+    if (!NAME_KIND_ZH[r.kind]) continue;
+    const zh = (r.zh || "").toLowerCase();
+    const en = (r.en || "").toLowerCase();
+    if (!zh.includes(q) && !en.includes(q)) continue;
+    out.push(r);
+    if (out.length >= 24) break;
+  }
+  return out;
+}
+
 function searchHay(p) {
   return [
     p.name_zh || "", p.name_en || "", p.label_en || "",
@@ -605,6 +829,7 @@ function runSearch() {
   // 搜尋與分類過濾為 AND：搜尋不重置分類勾選，但結果受目前勾選約束
   const hitsAll = places.filter((p) => !p.unnamed && passFilter(p) && searchHay(p).includes(q));
   const hits = hitsAll.slice(0, 40);
+  const nameHits = searchNames(q);
   const cust = [];
   if (customEnabled) {
     for (const rec of Object.values(customRecords)) {
@@ -612,13 +837,13 @@ function runSearch() {
     }
   }
   results.innerHTML = "";
-  const n = hitsAll.length + cust.length;
+  const n = hitsAll.length + cust.length + nameHits.length;
   searchResults.hidden = false;
   searchCount.textContent = n ? `${n} 個結果` : "";
   if (!n) {
     const li = document.createElement("li");
     li.className = "res-empty";
-    li.textContent = "找不到符合的地標";
+    li.textContent = "找不到符合的地標、地名或自訂景點";
     results.appendChild(li);
     return;
   }
@@ -641,6 +866,29 @@ function runSearch() {
     txt.append(nm, br);
     li.append(ic, txt);
     li.onclick = () => { flyTo(p); markSel(p.id); };
+    results.appendChild(li);
+  }
+  for (const r of nameHits) {
+    const li = document.createElement("li");
+    li.className = "res-card";
+    const ic = document.createElement("img");
+    ic.className = "res-ic";
+    ic.alt = "";
+    ic.src = NEUTRAL_CHIP_ICON;
+    const txt = document.createElement("div");
+    txt.className = "res-txt";
+    const nm = document.createElement("div");
+    nm.className = "res-nm";
+    nm.textContent = r.zh;
+    const br = document.createElement("div");
+    br.className = "res-br";
+    const bits = [NAME_KIND_ZH[r.kind]];
+    if (r.sh && r.sh.num) bits.push("公路 " + r.sh.num);
+    if (r.en && r.en !== r.zh) bits.push(r.en);
+    br.textContent = bits.join("・");
+    txt.append(nm, br);
+    li.append(ic, txt);
+    li.onclick = () => flashAt(r);
     results.appendChild(li);
   }
   for (const rec of cust) {
@@ -2120,6 +2368,7 @@ function updateRawView(z) {
       new ol.Feature({ geometry: f.getGeometry().clone(), p: f.get("p") })
     );
   }
+  labelPinPass(); // pin 集合變了就重算一次標籤遮擋（見 labelPinPass 註解）
 }
 map.on("moveend", () => {
   applyMarkerVisibility();
@@ -2150,6 +2399,7 @@ function applyMarkerVisibility() {
   // 之前寫成 markersVisible && customEnabled：按了「隱藏全部標記」之後，勾它也不會出現，
   // 因為 master 開關把這一層一起綁死了（其他群組正常，是因為它們會順手把 markersVisible 打開）。
   customLayer.setVisible(customEnabled);
+  labelPinPass(); // pin Hide/show 會改變標籤該不該讓位
   document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
     b.classList.toggle("on", b.dataset.mv === (markersVisible ? "show" : "hide"))
   );
