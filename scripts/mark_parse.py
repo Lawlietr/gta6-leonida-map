@@ -17,6 +17,8 @@ def parse(text):
     lic, pts, cur = None, [], None
     for l in lines[1:]:
         s = l.strip()
+        if s.startswith("#"):
+            continue
         if s.startswith("license:"):
             lic = s.split(":", 1)[1].strip()
         elif s == "point:":
