@@ -1051,15 +1051,6 @@ document.getElementById("up-add-custom").addEventListener("click", () => {
   userPanel.hidden = true;
   setPlacing(true);
 });
-// 雙向交叉連結：custom modal→標記模式；mark modal→自訂放點
-document.getElementById("cm-mark-link").addEventListener("click", () => {
-  document.getElementById("custom-modal").hidden = true;
-  if (!markMode) btnMark.click();
-});
-document.getElementById("mm-custom-link").addEventListener("click", () => {
-  markModal.hidden = true;
-  setPlacing(true);
-});
 
 // ---- 自訂景點：放點模式與表單（新增／編輯共用 modal）----
 let placingMode = false;
