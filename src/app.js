@@ -694,6 +694,7 @@ function showInfo(p) {
   ctl.appendChild(cbLabel);
   ctl.appendChild(ta);
   info.appendChild(ctl);
+  appendNearList([p.x, p.y], info, p.id); // 2026-12-09 優化：地標卡也列附近 100 公尺（不列自己）
 }
 
 // 自訂點卡片（編輯／刪除／複製連結）
@@ -1188,6 +1189,7 @@ function showSharedInfo(coord) {
   });
   row.append(copy, mk);
   info.appendChild(row);
+  appendNearList(coord, info); // 2026-12-09 優化：分享卡也列附近 100 公尺
 }
 function showSharedPoint(coord) {
   sharedSource.clear();
@@ -1208,15 +1210,25 @@ function showNearby(coord) {
   info.textContent = "";
   const fields = document.createElement("div");
   fields.className = "pp";
-  fields.textContent = `附近地標（100 公尺）\n中心：X ${Math.round(coord[0])}　Y ${Math.round(coord[1])}`;
+  fields.textContent = `中心：X ${Math.round(coord[0])}　Y ${Math.round(coord[1])}`;
   info.appendChild(fields);
+  appendNearList(coord, info);
+  placePopup();
+}
+
+// 附近清單（2026-12-09）：分享卡／地標卡／右鍵圓圈卡共用。圈內無點列最近 3 個。
+function appendNearList(coord, host, excludeId) {
   const d = (p) => Math.hypot(p.x - coord[0], p.y - coord[1]);
-  const hits = places.filter((p) => d(p) <= 100).sort((a, b) => d(a) - d(b));
+  const others = (p) => p.id !== excludeId;
+  const hits = places.filter((p) => others(p) && d(p) <= 100).sort((a, b) => d(a) - d(b));
+  const wrap = document.createElement("div");
+  wrap.className = "near-wrap";
+  const head = document.createElement("div");
+  head.className = "near-head";
+  head.textContent = "附近地標（100 公尺）";
   const list = document.createElement("div");
   list.className = "near-list";
-  const rows = hits.length
-    ? hits
-    : places.slice().sort((a, b) => d(a) - d(b)).slice(0, 3); // 圈內無點：列最近 3 個當參考
+  const rows = hits.length ? hits : places.filter(others).slice().sort((a, b) => d(a) - d(b)).slice(0, 3);
   if (!hits.length) {
     const none = document.createElement("div");
     none.className = "near-none";
@@ -1231,8 +1243,8 @@ function showNearby(coord) {
     b.addEventListener("click", () => select(toFeature(p)));
     list.appendChild(b);
   }
-  info.appendChild(list);
-  placePopup();
+  wrap.append(head, list);
+  host.appendChild(wrap);
 }
 
 map.on("singleclick", (evt) => {
