@@ -865,11 +865,15 @@ function refreshUserBadge() {
   const m = document.getElementById("up-n-mark");
   if (m) m.textContent = String(markDraft.length);
 }
-btnMark.addEventListener("click", () => {
-  markMode = !markMode;
+btnMark.addEventListener("click", () => setMark(!markMode));
+// 標記／放點互斥＋集中切換（2026-12-09 bug 修：兩模式同時開時狀態交織）
+function setMark(on) {
+  markMode = on;
   btnMark.setAttribute("aria-pressed", String(markMode));
-  document.getElementById("map").style.cursor = markMode ? "crosshair" : "";
-});
+  if (on && placingMode) exitPlacing();
+  document.getElementById("map").style.cursor =
+    on || placingMode ? "crosshair" : "";
+}
 btnUser.addEventListener("click", () => {
   userPanel.hidden = !userPanel.hidden;
   if (!userPanel.hidden) {
@@ -921,6 +925,8 @@ mmFile.addEventListener("change", () => {
   rd.readAsDataURL(f);
 });
 function openMarkModal(coord) {
+  const cm = document.getElementById("custom-modal");
+  if (cm) cm.hidden = true; // 重疊時以標記 dialog 優先
   mmName.value = "";
   mmNote.value = "";
   mmFile.value = "";
@@ -1110,6 +1116,7 @@ function refreshIconPreviews() {
   }
 }
 function setPlacing(on) {
+  if (on && markMode) setMark(false);
   placingMode = on;
   addCustomBtn.classList.toggle("on", on);
   addCustomBtn.textContent = on ? "✕ 取消放點（點地圖放置）" : "＋ 新增自訂景點";
