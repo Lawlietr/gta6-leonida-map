@@ -1441,6 +1441,18 @@ function setYanis(on) {
   localStorage.setItem(YANIS_KEY, on ? "1" : "0");
 }
 btnYanis.addEventListener("click", () => setYanis(!yanisLayer.getVisible()));
+// 滾輪縮放調參（2026-12-09 裁示：更絲滑、更少滾動更快）：OL 預設
+// deltaPerZoom_=300（300px 滾輪＝1 階、單格約 0.33 階＝慢）。改实例参数：
+// 100＝一格滾輪約 1 階；maxDelta_=4＝快速連滾每窗最多 4 階；
+// timeout 80→40＝回應更早；duration 250→200ms 動作緊湊。不換 interaction（免雙重縮放）。
+for (const inter of map.getInteractions().getArray()) {
+  if (inter.deltaPerZoom_ === 300) {
+    inter.deltaPerZoom_ = 100;
+    inter.maxDelta_ = 4;
+    inter.timeout_ = 40;
+    if ("duration_" in inter) inter.duration_ = 200;
+  }
+}
 setYanis(localStorage.getItem(YANIS_KEY) === "1");
 
 // ---- 滑鼠座標读出（2026-12-09 裁示）----
