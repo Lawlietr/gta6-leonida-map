@@ -712,9 +712,18 @@ function showCustomInfo(rec) {
   const share = document.createElement("button");
   share.className = "btn";
   share.textContent = "複製連結";
-  share.addEventListener("click", () => {
+  share.addEventListener("click", async () => {
     const u = new URL(location.href);
-    u.searchParams.set("c", rec.id);
+    // ?cs= 携完整卡片內容：新視窗／無痕開啟也還原（2026-12-09）
+    u.searchParams.delete("c");
+    u.searchParams.set(
+      "cs",
+      await encShare({
+        id: rec.id, x: rec.x, y: rec.y, name: rec.name, cat: rec.cat || null,
+        icon: rec.icon || null, color: rec.color || null, note: rec.note || "",
+        updatedAt: rec.updatedAt || rec.createdAt || Date.now(),
+      })
+    );
     copyText(u.toString()).then(
       () => {
         share.textContent = "已複製";
@@ -924,6 +933,38 @@ function encodeCode(obj) {
 function decodeCode(code) {
   return JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
 }
+// 分享連結 payload（2026-12-09）：?cs= 携自訂點卡片 100% 內容（名稱／分類／圖示／
+// 顏色／備註／座標）。deflate-raw 壓縮＋base64url（"z" 前綴）；
+// CompressionStream  unavailable 時退純 base64url。無痕／新視窗直接可開。
+function b64url(buf) {
+  const a = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000));
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function unb64url(s) {
+  const b = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+  const a = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+  return a.buffer;
+}
+async function encShare(obj) {
+  const j = JSON.stringify(obj);
+  if (typeof CompressionStream !== "undefined") {
+    try {
+      const buf = await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer();
+      return "z" + b64url(buf);
+    } catch {}
+  }
+  return b64url(new TextEncoder().encode(j));
+}
+async function decShare(s) {
+  if (s.startsWith("z")) {
+    const buf = await new Response(new Blob([unb64url(s.slice(1))]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+  return JSON.parse(new TextDecoder().decode(unb64url(s)));
+}
 document.getElementById("btn-export").addEventListener("click", () => {
   const snap = {
     v: 4,
@@ -1063,6 +1104,7 @@ function select(f) {
   if (f.get("custom")) {
     // 自訂點：?c=<id>、卡片走自訂版
     u.searchParams.delete("p");
+    u.searchParams.delete("cs"); // payload 載入即耗用（2026-12-09）：URL 回 ?c=<id>
     u.searchParams.set("c", f.get("custom").id);
     history.replaceState(null, "", u.toString());
     showCustomInfo(f.get("custom"));
@@ -1438,7 +1480,7 @@ applyMarkerVisibility();
 // ---- 載入 ----
 fetch(CFG.dataUrl)
   .then((r) => r.json())
-  .then((d) => {
+  .then(async (d) => {
     places = (d.places || []).filter((p) => p.x != null && p.y != null);
     // 优先级排序（关群聚时 raw 上限用）：gtadb 具名地点最前、
     // 再 mission→crime→stunt→vehicle→weapon→activity、其余最后。rank 小者先绘。
@@ -1464,7 +1506,24 @@ fetch(CFG.dataUrl)
     const qs = new URLSearchParams(location.search);
     const cid = qs.get("c");
     const pid = qs.get("p");
-    if (cid) {
+    const cs = qs.get("cs");
+    if (cs) {
+      // 分享連結：payload 寫入本地自訂點（同 id 取較新）、再直開卡（2026-12-09）
+      try {
+        const rec = await decShare(cs);
+        const cur = customRecords[rec.id];
+        if (!cur || (rec.updatedAt || 0) > (cur.updatedAt || 0)) {
+          customRecords[rec.id] = rec;
+          saveCustomStore();
+          renderCustom();
+        }
+        const fc = customSource.getFeatures().find((f) => f.get("custom").id === rec.id);
+        if (fc) {
+          select(fc);
+          map.getView().fit(fc.getGeometry(), { maxZoom: 6, duration: 0 });
+        }
+      } catch {}
+    } else if (cid) {
       const fc = customSource.getFeatures().find((f) => f.get("custom").id === cid);
       if (fc) {
         select(fc);
