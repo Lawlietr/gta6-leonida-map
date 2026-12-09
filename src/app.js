@@ -113,6 +113,7 @@ const yanisLayer = new ol.layer.Tile({ source: yanisSource });
 
 // ---- 資料與圖層 ----
 let places = [];
+let userBadgeReady = false; // 標記段初始化完成前 refreshUserBadge 跳過（renderCustom 早於標記段）
 let selectedTags = new Set();
 let selected = null;
 
@@ -853,7 +854,6 @@ function saveMarkDraft() {
   }
   refreshUserBadge();
 }
-let userBadgeReady = false; // 標記段初始化完成前 refreshUserBadge 跳過（renderCustom 早於標記段）
 function refreshUserBadge() {
   if (!userBadgeReady) return;
   const nc = Object.keys(customRecords).length;
