@@ -31,6 +31,17 @@ sed \
 cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/style.css" "$ROOT/src/icons-data.js" "$OUT/"
 cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
 cp "$ROOT/src/credits.html" "$OUT/credits.html"
+# _headers（2026-12-09）：index.html 不快取（entry 檔快取会让用户拿到旧 ?v= 指向旧 app.js）
+cat > "$OUT/_headers" <<'EOF'
+/index.html
+  Cache-Control: no-cache
+
+/app.js
+  Cache-Control: no-cache
+
+/style.css
+  Cache-Control: no-cache
+EOF
 cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png" "$ROOT/src/favicon-512.png" "$ROOT/src/favicon.ico" "$OUT/"
 # config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
 sed \

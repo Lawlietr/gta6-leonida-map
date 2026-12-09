@@ -227,6 +227,10 @@ const CUSTOM_COLORS = [
   ["#8a2eff", "紫"], ["#ff2e88", "粉"], ["#ff954c", "橘"], ["#ffc24b", "琥珀"],
   ["#43a047", "綠"], ["#00897b", "青"], ["#1e88e5", "藍"], ["#5c6bc0", "靛"],
   ["#ef5350", "紅"], ["#8d6e63", "棕"],
+  // 2026-12-09 裁示：10→20 色
+  ["#fdd835", "亮黃"], ["#c0ca33", "莱姆"], ["#26c6da", "亮青"], ["#3949ab", "深靨"],
+  ["#d81b60", "深粉"], ["#7e57c2", "深紫"], ["#fb8c00", "深橘"], ["#546e7a", "蓝灰"],
+  ["#eceff1", "白"], ["#37474f", "深灰"],
 ];
 let cmColorSel = "";
 // 自訂點圖示可選（2026-12-09 裁示）：19 個 Phosphor 圖示＋純 pin＝20 種；
@@ -243,10 +247,13 @@ const customSource = new ol.source.Vector();
 const customLayer = new ol.layer.Vector({
   source: customSource,
   style: (feat, resolution) => {
-    // 自訂點逐點圖示（2026-12-09）：rec.icon 圖示、預設純 pin
+    // 自訂點逐點圖示（2026-12-09）：rec.icon 圖示、預設純 pin。
+    // preview＝編輯中即時預覽（2026-12-09 bug 修：改色/圖示地图 pin 同步變、不等儲存）
     const rec = feat.get("custom") || {};
-    const color = rec.color || "#8a2eff";
-    const src = rec.icon ? makePin(rec.icon, color) || plainPin(color) : plainPin(color);
+    const prev = feat.get("preview") || {};
+    const color = prev.color || rec.color || "#8a2eff";
+    const icon = prev.icon !== undefined ? prev.icon : rec.icon;
+    const src = icon ? makePin(icon, color) || plainPin(color) : plainPin(color);
     return [new ol.style.Style({ image: new ol.style.Icon({ src, scale: iconScale(resolution) }) })];
   },
   zIndex: 5, // 壓在群聚上面、選取高亮層下面
@@ -876,6 +883,8 @@ function openCustomModal(rec, coord) {
       cmIconSel = g;
       ibox.querySelectorAll(".cm-icon").forEach((x) => x.classList.remove("on"));
       b.classList.add("on");
+      const f = cmEditing ? findCustomFeature(cmEditing.id) : null;
+      if (f) f.set("preview", { color: cmColorSel, icon: g }); // 地图 pin 即時預覽
     });
     ibox.appendChild(b);
   }
@@ -894,6 +903,8 @@ function openCustomModal(rec, coord) {
       cbox.querySelectorAll(".cm-color").forEach((x) => x.classList.remove("on"));
       b.classList.add("on");
       refreshIconPreviews(); // 預覽圖示馬上換色（2026-12-09 優化 a）
+      const f = cmEditing ? findCustomFeature(cmEditing.id) : null;
+      if (f) f.set("preview", { color: hex, icon: cmIconSel }); // 地图 pin 即時預覽
     });
     cbox.appendChild(b);
   }
@@ -905,6 +916,18 @@ function openCustomModal(rec, coord) {
 function closeCustomModal() {
   customModal.hidden = true;
   cmEditing = null;
+  clearCustomPreviews(); // 取消編輯＝还原本來圖示（2026-12-09）
+}
+function findCustomFeature(id) {
+  let found = null;
+  customSource.forEachFeature((f) => {
+    const r = f.get("custom");
+    if (r && r.id === id) found = f;
+  });
+  return found;
+}
+function clearCustomPreviews() {
+  customSource.forEachFeature((f) => f.unset("preview"));
 }
 cmName.addEventListener("input", () => cmName.classList.remove("err"));
 cmName.addEventListener("input", updateCmCounts);
