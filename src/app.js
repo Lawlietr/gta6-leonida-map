@@ -432,6 +432,12 @@ function buildAreaLabels() {
   // 孔雀灣 92 点、弗蘭普頓群島 43 点等消失）。複合名（含「・」）取
   // 其中的水域段（孔雀灣・罪惡市 → 孔雀灣）。
   const waterRe = /(海灣|灣|海峽|大洋|群島|礁島)$/;
+  // 複合名取水域段（「1號公路，蘭托礁島」→「蘭托礁島」）
+  const waterSeg = (name) => {
+    if (waterRe.test(name) && !/[，、・]/.test(name)) return name;
+    for (const s of name.split(/[，、・]/)) if (waterRe.test(s)) return s;
+    return null;
+  };
   const waterGroups = new Map();
   const addWater = (name, x, y, w) => {
     if (!name || !waterRe.test(name)) return;
@@ -477,7 +483,8 @@ function buildAreaLabels() {
     if (!a || areaNames.has(a)) continue;
     // 水域名归 water 层（2026-12-09）：fine 层不再重复标水域体
     if (waterRe.test(a)) {
-      addWater(a, p.x, p.y, 1);
+      const seg = waterSeg(a);
+      if (seg) addWater(seg, p.x, p.y, 1);
       continue;
     }
     const g = fineGroups.get(a) || { sx: 0, sy: 0, n: 0 };
@@ -505,7 +512,8 @@ function buildAreaLabels() {
     // 水域名归 water 层（2026-12-09）：如 庫德群島 只有 landmark 点、
     // 无 area_zh——旧规则让它走 poi 层（z6+ 才显、字小）。
     if (waterRe.test(nm)) {
-      addWater(nm, p.x, p.y, 1);
+      const seg = waterSeg(nm);
+      if (seg) addWater(seg, p.x, p.y, 1);
       continue;
     }
     if (seenPoi.has(nm) || areaNames.has(nm) || fineNames.has(nm) || waterNames.has(nm)) continue;
