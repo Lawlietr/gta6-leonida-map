@@ -21,6 +21,8 @@ window.GT_CONFIG = {
   // 標籤繁中譯名（自建譯，見 data/translations/tags-zh.json）
   tagsZhUrl: "../data/build/tags-zh.json",
   dataUrl: "../data/build/landmarks.json",
+  // 任務清單（主線／支線，oplay 衍生暫用層；2026-12-09）
+  questsUrl: "../data/build/quests.json",
   // day 的 tileSetRanges（上游 maps.js @ ab8ea60，與 doc/crs-and-tiles.md 六同源）。
   // 範圍外不發 tile 請求（否則一頁 hundreds 個 404）。
   dayRanges: {

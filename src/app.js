@@ -1561,6 +1561,75 @@ fetch(CFG.tagsZhUrl)
   })
   .catch(() => {}); // 譯名檔缺：chips 退回顯示英文原文
 
+// ---- 任務清單（2026-12-09）：主線／支線進度勾選，重用 records（q: 前綴）
+// → 匯出匯入快照自動涵蓋；名稱＝oplay 暫用對照值（未核對標記）。
+let QUESTS = [];
+function questKey(id) {
+  return "q:" + id;
+}
+function renderQuests() {
+  const list = document.getElementById("quest-list");
+  list.textContent = "";
+  if (!QUESTS.length) return;
+  for (const [t, zh] of [["main", "主線"], ["side", "支線"]]) {
+    const qs = QUESTS.filter((q) => q.type === t);
+    if (!qs.length) continue;
+    const done = qs.filter((q) => {
+      const r = records[questKey(q.id)];
+      return r && r.verified;
+    }).length;
+    const head = document.createElement("div");
+    head.className = "quest-head";
+    head.textContent = `${zh} ${done}/${qs.length}`;
+    list.appendChild(head);
+    for (const q of qs) {
+      const r = records[questKey(q.id)];
+      const label = document.createElement("label");
+      label.className = "quest-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.dataset.q = q.id;
+      cb.checked = !!(r && r.verified);
+      label.appendChild(cb);
+      const zhSpan = document.createElement("span");
+      zhSpan.className = "qzh";
+      zhSpan.textContent = q.zh;
+      label.appendChild(zhSpan);
+      if (q.char) {
+        const c = document.createElement("span");
+        c.className = "qchar";
+        c.textContent = q.char;
+        label.appendChild(c);
+      }
+      if (!q.verified) {
+        const u = document.createElement("span");
+        u.className = "qun";
+        u.textContent = "未核對";
+        label.appendChild(u);
+      }
+      list.appendChild(label);
+    }
+  }
+}
+document.getElementById("quest-list").addEventListener("change", (e) => {
+  const cb = e.target;
+  const id = cb.dataset.q;
+  if (!id) return;
+  const key = questKey(id);
+  const cur = records[key] || {};
+  records[key] = { verified: cb.checked, note: cur.note || "", updatedAt: Date.now() };
+  localStorage.setItem(STORE_KEY, JSON.stringify(records));
+  renderQuests();
+  refreshRegUI();
+});
+fetch(CFG.questsUrl)
+  .then((r) => r.json())
+  .then((j) => {
+    QUESTS = j.quests || [];
+    renderQuests();
+  })
+  .catch(() => {});
+
 // 連結／QR 匯入入口（2026-12-09）：#i=<code> → 自動匯入、清地址列（重新整理不重複匯）。
 // 放檔案尾：runImport 用到的 cbRemember 等 const 在後段宣告，IIFE 必須等全檔評估完。
 (function hashImport() {

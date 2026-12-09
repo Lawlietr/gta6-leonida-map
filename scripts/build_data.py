@@ -444,6 +444,11 @@ def main():
         encoding="utf-8",
     )
 
+    # 任務清單（主線／支線）直通：oplay-derived/quests.json → build/quests.json
+    quests_src = ROOT / "data/upstream/oplay-derived/quests.json"
+    if quests_src.is_file():
+        (BUILD / "quests.json").write_text(quests_src.read_text(encoding="utf-8"), encoding="utf-8")
+
     dup = {}
     for r in out:
         if r["name_key"]:

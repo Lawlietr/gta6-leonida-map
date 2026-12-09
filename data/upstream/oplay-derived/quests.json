@@ -1,0 +1,784 @@
+{
+  "generatedAt": "2026-12-09T03:48:05.496531+00:00",
+  "source": "oplay.cc/gta6/map (embedded name map)",
+  "counts": {
+    "main": 74,
+    "side": 12
+  },
+  "quests": [
+    {
+      "id": "mission.kyle",
+      "zh": "凱爾",
+      "char": null,
+      "type": "side",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.moses",
+      "zh": "摩西",
+      "char": null,
+      "type": "side",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.bret",
+      "zh": "布列特",
+      "char": "傑森",
+      "type": "side",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.billy",
+      "zh": "比利",
+      "char": null,
+      "type": "side",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.yago",
+      "zh": "雅高",
+      "char": "傑森",
+      "type": "side",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.andy",
+      "zh": "安蒂",
+      "char": "露西亞",
+      "type": "side",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.randy",
+      "zh": "蘭迪",
+      "char": null,
+      "type": "side",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.pilot-pete",
+      "zh": "飛行員彼特",
+      "char": "傑森",
+      "type": "side",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.dodo-rising",
+      "zh": "渡渡鳥起義",
+      "char": null,
+      "type": "side",
+      "type_code": 0,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.prologue",
+      "zh": "序章",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.gone-fishing",
+      "zh": "出門獵魚",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.gear-up",
+      "zh": "整裝待發",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.lab-fees",
+      "zh": "實驗室費用",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.just-a-scratch",
+      "zh": "只是小擦傷",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.unwanted-attention",
+      "zh": "避人耳目",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.pipework",
+      "zh": "暢通管道",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.hey-arnold",
+      "zh": "嘿，阿諾！",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.island-dreams",
+      "zh": "島之夢",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.feng-shui",
+      "zh": "風生水起",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.coming-home",
+      "zh": "歸家",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.clean-up-after-donnie",
+      "zh": "幫唐尼收拾善後",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.buck-me",
+      "zh": "元交",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.down-to-earth",
+      "zh": "實地行動",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.find-the-lost-drugs",
+      "zh": "找到遺失的毒品",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.day-release",
+      "zh": "一日解放",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.clock-out",
+      "zh": "打卡下班",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.clear-skies",
+      "zh": "萬里無雲",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.building-a-life",
+      "zh": "打造新生活",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.swamped",
+      "zh": "身陷沼澤",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.don-gone",
+      "zh": "第一章〈身陷沼澤〉之後的任務",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.donnies-lost-drugs",
+      "zh": "唐尼遺失的毒品",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.recalibration",
+      "zh": "重新整頓",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.tourist-trap",
+      "zh": "遊客陷阱",
+      "char": null,
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.home-sweet-home",
+      "zh": "溫暖的家",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.discharge-time",
+      "zh": "出院時間",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.whats-in-the-bag",
+      "zh": "袋子裡裝什麼？",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.take-care-of-jason",
+      "zh": "照顧傑森",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.overnight-charges",
+      "zh": "過夜費用",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.just-moved-in",
+      "zh": "初來乍到",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.girls-trip",
+      "zh": "姊妹淘之旅",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.pick-up-a-gun",
+      "zh": "取得一把槍",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.moses",
+      "zh": "摩西",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.ambulance-chaser",
+      "zh": "乘人之危",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.behind-on-payments",
+      "zh": "拖欠款項",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.slam-dunk",
+      "zh": "鄧峰造極",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.daily-driver",
+      "zh": "日常代步車",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.breakfast-run",
+      "zh": "早餐任務",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.coffee-break",
+      "zh": "喝杯咖啡",
+      "char": null,
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.hit-avery-pawn",
+      "zh": "洗劫艾佛瑞當鋪",
+      "char": null,
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.hit-kingpin-bowling",
+      "zh": "洗劫霸道保齡球館",
+      "char": null,
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.impounded-vehicle",
+      "zh": "被扣押的載具",
+      "char": null,
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.afternoon-delight",
+      "zh": "午後歡豔",
+      "char": null,
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.checking-out",
+      "zh": "辦理退房",
+      "char": null,
+      "type": "main",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.dealers-choice",
+      "zh": "毒家自選",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.dubious-provenance",
+      "zh": "來歷不明",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.mami-knows-best",
+      "zh": "媽咪最知道",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.here-kitty-kitty",
+      "zh": "貓咪來哦",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.boobie-time",
+      "zh": "波比時間",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.meet-the-heders",
+      "zh": "會面黑德爾夫婦",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.car-service",
+      "zh": "汽車服務",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.top-billing",
+      "zh": "登台主演",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.first-impressions",
+      "zh": "第一印象",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.credit-check",
+      "zh": "信用調查",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.clonin-keys",
+      "zh": "複製鑰匙，爽賺銀子",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.ride-or-die",
+      "zh": "不飆則死",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.sinfrontera-national-bank",
+      "zh": "無界國家銀行",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.security-expert",
+      "zh": "保全專家",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.company-property",
+      "zh": "公司資產",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.cooties",
+      "zh": "粉蝨瘋傳",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.south-leonida-real-estate",
+      "zh": "南雷歐奈達房地產",
+      "char": "露西亞",
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.the-cartel-heist",
+      "zh": "搶劫販毒集團",
+      "char": null,
+      "type": "main",
+      "type_code": 3,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.ocean-beach",
+      "zh": "海洋沙灘",
+      "char": null,
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.lawyer-up",
+      "zh": "找好律師",
+      "char": null,
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.heavy-lifting",
+      "zh": "全力重訓",
+      "char": null,
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.its-a-date",
+      "zh": "就這麼約定了！",
+      "char": null,
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.photo-shoot",
+      "zh": "拍/射",
+      "char": null,
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.bad-driver",
+      "zh": "爛駕駛！",
+      "char": null,
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.too-much-baggage",
+      "zh": "行李過多",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.adventures-in-babysitting",
+      "zh": "保姆大冒險",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.fresh-evidence",
+      "zh": "雷包證據",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.delivery-method",
+      "zh": "配送方式",
+      "char": "傑森",
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.fully-catered",
+      "zh": "全餐供應",
+      "char": null,
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "story.thats-where-the-money-is",
+      "zh": "那裡才有錢...",
+      "char": null,
+      "type": "main",
+      "type_code": 4,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.kenton",
+      "zh": "肯頓的沉船委託（海上糾紛）",
+      "char": "傑森",
+      "type": "side",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.scarlet",
+      "zh": "通靈師 Scarlet",
+      "char": null,
+      "type": "side",
+      "type_code": 2,
+      "zh_src": "oplay",
+      "verified": false
+    },
+    {
+      "id": "mission.get-shirleys-rum",
+      "zh": "取得雪莉的蘭姆酒",
+      "char": "傑森",
+      "type": "side",
+      "type_code": 1,
+      "zh_src": "oplay",
+      "verified": false
+    }
+  ]
+}

@@ -390,6 +390,11 @@ html[data-theme="dark"] #map .ol-viewport canvas:first-child { filter: brightnes
   border: 1px solid var(--border);
   max-height: 240px; object-fit: cover; /* 限高：避免長圖把卡撑到超出頂緣（2026-12-09） */
 }
+/* 任務清單（2026-12-09）：主線／支線分組＋進度勾選列 */
+.quest-head { margin: 8px 0 2px; font-weight: 600; font-size: 13px; }
+.quest-row { display: flex; gap: 6px; align-items: center; padding: 2px 0; font-size: 13px; cursor: pointer; }
+.quest-row .qchar { color: var(--muted); font-size: 11px; }
+.quest-row .qun { color: var(--muted); font-size: 10px; border: 1px solid var(--border); border-radius: 4px; padding: 0 3px; }
 
 /* 地標資訊卡版面（2026-12-09 裁示）：標題＋分類徽章＋meta 列＋標籤 chips＋monospace 附註；
    id 與 tile 降為小字附註、無名稱／無照片不显佔位行。 */
