@@ -53,11 +53,6 @@ darkMql.addEventListener("change", () => {
 applyTheme();
 
 const EXTENT = [-16384, -16384, 16384, 16384];
-// 可拖曳範圍（2026-12-30 使用者裁示）：tile 只蓋一塊，拖出範圍外是空白格。
-// z5 tile 的實際涵蓋＝x −12032…5120、y −10240…12032（由 dist/tiles/day/5 的檔名算出），
-// 外擴 800 m 當邊界緩衝，讓海岸線邊緣還能拖到一半。淺 zoom 裝不下這個範圍時
-// OL 會自動置中，不會卡住（實測 z0/z1 正常）。
-const VIEW_EXTENT = [-12832, -11040, 5920, 12832];
 // z0…z5 有真 tile；z6/z7/z8 是放大層（tile 不到，OpenLayers 用 z5 圖自動放大）。
 // 上游 day 有 z6（23,182 檔）但 z0…z6 共 31,022 超 Pages 25,000 檔上限 → 不收，
 // 用放大層換取「繼續放大、圖示散開」的體驗（見 doc/crs-and-tiles.md 二）。
@@ -700,7 +695,6 @@ const map = new ol.Map({
   controls: [new ol.control.Attribution()],
   view: new ol.View({
     projection: GTADB,
-    extent: VIEW_EXTENT,
     center: [0, 0],
     zoom: 1,
     minZoom: 0,
