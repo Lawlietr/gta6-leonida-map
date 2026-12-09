@@ -367,6 +367,11 @@ function labelStyleFor(feat, resolution) {
   if (tier === "state") {
     max = 6;
     px = z < 3 ? 20 : 15;
+  } else if (tier === "county") {
+    // 獨立郡／礁島／群島名（2026-12-09）：對齊 gta6map.io 低 zoom 的地region密度
+    min = 0;
+    max = 3;
+    px = 14;
   } else if (tier === "area") {
     min = 3;
     px = z < 6 ? 13 : 10;
@@ -424,6 +429,13 @@ function buildAreaLabels() {
     f.set("label", name);
     f.set("major", g.n >= 100);
     areaLabelSource.addFeature(f);
+    // 獨立郡／礁島／群島（不含「・」复合名）＝低 zoom 的 region 层
+    if (!name.includes("・") && /(郡|礁島|群島)$/.test(name) && g.n >= 20) {
+      const cf = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
+      cf.set("tier", "county");
+      cf.set("label", name);
+      areaLabelSource.addFeature(cf);
+    }
   }
   // 細地区层（area_zh_fine、机翻草稿）：z4+ centroids
   const fineGroups = new Map();
