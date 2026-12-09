@@ -19,6 +19,7 @@ landmarks.json 的 area_zh / area_zh_fine / name_zh 三個欄位各自分組取�
 """
 import json
 import math
+import os
 import difflib
 import re
 import unicodedata
@@ -424,8 +425,20 @@ ANCHOR_TIERS = 3
 # 每個名字最多幾個錨點：道路要能一路重複（一条 3 km 的路在 z7 每隔兩三百公尺
 # 就要再看一次路名），地區／水域不需要那麼密。
 ANCHOR_CAP = {"road": 16, "street": 14}
-ANCHOR_CAP_DEFAULT = 10
+ANCHOR_CAP_DEFAULT = int(os.environ.get("NAME_CAP", "16"))
 VIEW_W_PX = 1280  # 桌面視窗寬（px）。res(z)=32/2^z → 視窗寬 = 1280*32/2^z 公尺
+MAX_VIEW_ZOOM = 8  # 前端 view 最深到 z8
+# 重複要出現的时机：看「同名兩標籤的間距」對上「視窗寬」，不是看這個地方有多大。
+# 只用跳度會出包：蓋爾霍恩港跳度 3.07 km、gap 1.1 km → base z4，結果 z4 一屏画了
+# 3 個同名、z5 画 4 個（使用者回報「z3、z4 都有重複名稱」；z3 的元兇是凱利郡画 3 次）。
+# 規則：視窗寬 <= 該層間距時才准出现 → 一屏最多兩個同名（主標籤算在內）。
+REPEAT_F = float(os.environ.get("NAME_REPEAT_F", "1.0"))  # 視窗寬 <= F×間距 時才准出现重複
+
+
+def repeat_azoom(gap_m):
+    """這個間距的重複從第幾層 zoom 才开始出现（視窗寬 <= gap_m）。"""
+    z = math.log2(VIEW_W_PX * 32.0 * REPEAT_F / max(gap_m, 1.0))
+    return max(3, min(MAX_VIEW_ZOOM, int(math.ceil(z))))
 
 
 def _axis(pts):
@@ -444,6 +457,9 @@ def _axis(pts):
     lam1 = (sxx + syy) / 2 + d
     lam2 = max((sxx + syy) / 2 - d, 1e-6)
     return th, ux, uy, (max(ts) - min(ts)), math.sqrt(lam1 / lam2)
+
+
+SEP_F = float(os.environ.get("NAME_SEP", "0.8"))
 
 
 def area_anchors(pts, primary, kind):
@@ -520,29 +536,56 @@ def area_anchors(pts, primary, kind):
     # z5 一屏常常只有 1 個；先取四分點 → 間距 600–1250 m，一屏 2–3 個。
     # 回傳 [(點, tier)]：tier 決定這個錨點從第幾層 zoom 開始出现（見 azooms）。
     sel = []
-    for t in range(ANCHOR_TIERS):
-        if tier_allow[t] <= 0:
-            continue
-        g = gap / (2 ** t)
-        near2 = (g * 0.40) ** 2
-        # 這一層要幾個位置：跳度除以間距。取用順序＝離中心最近的先（新標籤插在
-        # 已選點之间，而不是把跳度切成兩大塊）。
-        nslot = max(1, min(cap * 2, int(round(span_along / g))))
-        fracs = sorted([(i + 1.0) / (nslot + 1) for i in range(nslot)], key=lambda f: abs(f - 0.5))
-        cands = [snap(tmin + (tmax - tmin) * f, g) for f in fracs]
-        cands = [p for p in cands if p]
-        taken = 0
-        for p in cands:
-            if (p[0] - primary[0]) ** 2 + (p[1] - primary[1]) ** 2 < near2:
+    if kind in ("road", "street"):
+        # 道路：沿主軸等距放點（路本來就是一維）。見上面註解。
+        for t in range(ANCHOR_TIERS):
+            if tier_allow[t] <= 0:
                 continue
-            if any((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 < near2 for q, _tt in sel):
-                continue
-            sel.append((p, t))
-            taken += 1
-            if taken >= tier_allow[t] or len(sel) >= cap:
+            g = gap / (2 ** t)
+            near2 = (g * SEP_F) ** 2
+            nslot = max(1, min(cap * 2, int(round(span_along / g))))
+            fracs = sorted([(i + 1.0) / (nslot + 1) for i in range(nslot)], key=lambda f: abs(f - 0.5))
+            cands = [snap(tmin + (tmax - tmin) * f, g) for f in fracs]
+            for p in [q for q in cands if q]:
+                if (p[0] - primary[0]) ** 2 + (p[1] - primary[1]) ** 2 < near2:
+                    continue
+                if any((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 < near2 for q, _tt in sel):
+                    continue
+                sel.append((p, t))
+                if len(sel) >= cap:
+                    break
+            if len(sel) >= cap:
                 break
-        if len(sel) >= cap:
-            break
+        return sel, span_along
+
+    # 非道路（地區／水域／場域／郡）：二維撒點。
+    # 為什麼不用主軸分點：地區是「一塊地」，錨點只沿一根軸排 → 軸外的角落永遠
+    # 看不到這個名字（實測：蓋爾霍恩港 z5 只有 37% 的視窗位置看得到自己郡區的名）。
+    # 做法＝farthest-point sampling：從主標籤出發，每輪挑「離已選點最遠」的支撐點，
+    # 只要它離已選點 >= 這一層的間距就收下；收不下表示這塊地已覆蓋完，換下一層
+    # （間距減半）再填。支撐點本身就是這個名字的成員點，所以錨點一定落在地上。
+    if len(pts) > 240:  # 支撐點太密：先做網格粗採（每格留一點），否則下面 O(n^2) 會慢
+        cell = max(gap / 4.0, 120.0)
+        grid = {}
+        for p in pts:
+            grid.setdefault((int(p[0] / cell), int(p[1] / cell)), p)
+        pts2 = list(grid.values())
+    else:
+        pts2 = pts
+    placed = [(primary[0], primary[1])]  # 已放好的標籤點（含主標籤）
+    for t in range(ANCHOR_TIERS):
+        g = gap / (2 ** t)
+        need2 = (g * SEP_F) ** 2
+        while len(sel) < cap:
+            best, bd = None, -1.0
+            for p in pts2:
+                d = min((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 for q in placed)
+                if d > bd:
+                    best, bd = p, d
+            if best is None or bd < need2:
+                break
+            sel.append((best, t))
+            placed.append(best)
     return sel, span_along
 
 
@@ -825,18 +868,18 @@ def main():
             r["zh_pending"] = True
             r["pri"] = max(20, r["pri"] - 15)
         if r.get("anchorPts"):
-            # 錨點何時开始出现：視窗寬比這個地方的範圍还窄時（浅 zoom 一个主標籤就
-            # 够了，拖到細節才需要重複）。用主軸跳度算：z >= log2(VIEW_W_PX*32/span)。
-            # 之前用「min_zoom + 3」：大地區 min_zoom 3 → 錨點要 z6 才出现，等於沒用
-            # （實測踩過：哈姆雷特 z4/z5 视窗一個地區名都没有）。
             r["anchors"] = r.pop("anchorPts")
             tiers = r.pop("anchorTiers", [0] * len(r["anchors"]))
-            span = max(r.pop("aspan"), 1)
-            base = max(r["min_zoom"], 3, int(math.ceil(math.log2(VIEW_W_PX * 32.0 / span))))
-            r["azoom"] = base
-            # 每個錨點自己的開始層級：半距那一層要 base+1、1/4 距要 base+2。
-            # 不分層的話淺 zoom 就會看到 1/4 距的重複（整片同名）。
-            r["azooms"] = [base + t for t in tiers]
+            r.pop("aspan", None)
+            gap = GAP_BY_KIND.get(r["kind"], 1200)
+            # 每個錨點按「它那一層的間距」決定何時出现：tier t 的間距是 gap/2^t，
+            # 間距越小代表要放到越深的 zoom（見 repeat_azoom 註解）。
+            azs = []
+            for t in tiers:
+                g = gap / (2 ** t)
+                azs.append(max(r["min_zoom"], repeat_azoom(g)))
+            r["azooms"] = azs
+            r["azoom"] = min(azs)
         else:
             r.pop("anchorPts", None)
             r.pop("anchorTiers", None)

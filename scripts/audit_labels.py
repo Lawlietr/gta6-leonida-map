@@ -101,6 +101,77 @@ def grid(places, names, cell=1200, min_pts=25, mz=4, use_anchors=False):
     return bad
 
 
+def dup_report(names, view_w=1280, view_h=800):
+    """[8] 同一屏同一名字出现幾次（使用者回報「蓋爾霍恩港在 z3、z4 都有重複名稱」）。
+    一屏＝view_w × view_h px；res(z)=32/2^z m/px → 視窗公尺數＝px*res。
+    算法：每個名字的合格實例（主標籤＋azoom<=z 的錨點）裡，以每個實例當窗口左上
+    的候选，数窗口内装了幾個同名；取最大值。"""
+    print("\n[8] 同一屏同一名字的實例數（>2 就是重複到看起來像 bug）")
+    for z in range(2, 9):
+        res = 32.0 / (2 ** z)
+        hw, hh = view_w * res / 2.0, view_h * res / 2.0
+        worst = []
+        for r in names:
+            if r["min_zoom"] > z:
+                continue
+            inst = [(r["x"], r["y"])]
+            azs = r.get("azooms") or [r.get("azoom", 99)] * len(r.get("anchors") or [])
+            for i, (ax, ay) in enumerate(r.get("anchors") or []):
+                if (azs[i] if i < len(azs) else 99) <= z:
+                    inst.append((ax, ay))
+            if len(inst) < 2:
+                continue
+            best = 1
+            for (px, py) in inst:
+                n = sum(1 for (qx, qy) in inst if abs(qx - px) <= hw and abs(qy - py) <= hh)
+                if n > best:
+                    best = n
+            if best >= 3:
+                worst.append((best, r["zh"], r["kind"], len(inst)))
+        worst.sort(key=lambda t: (-t[0], t[1]))
+        view = "%dkm" % round(view_w * res / 1000.0) if res >= 1 else "%dm" % round(view_w * res)
+        if not worst:
+            print("     z%d 視窗 %s 寬：沒有名字超過 2 次" % (z, view))
+        else:
+            print("     z%d 視窗 %s 寬：%d 個名字會画 3 次以上，最多 %d 次"
+                  % (z, view, len(worst), worst[0][0]))
+            for w in worst[:6]:
+                print("        %d 次：%s（%s，合格實例 %d）" % w)
+
+
+def tradeoff_report(names, view_w=1280, view_h=800, nx=9, ny=7):
+    """[9] 重複次數 對 拖曳時看得到名字 的取捨（兩個都是使用者回報過的問題：
+    「蓋爾霍恩港 z3/z4 重複」與「海灣都沒有名字」）。
+    對每個有錨點的大地名，在它外框上撒 nx*ny 個視窗中心，数兩件事：
+      看到名字的樣本比例（覆蓋）、一屏最多幾個同名（重複）。"""
+    big = [r for r in names if (r.get("anchors"))][:24]
+    print("\n[9] 重複 對 覆蓋（前 %d 個有錨點的地名，撒 %.0fx%.0f 個視窗中心）" % (len(big), nx, ny))
+    for z in (4, 5, 6, 7):
+        res = 32.0 / (2 ** z)
+        hw, hh = view_w * res / 2.0, view_h * res / 2.0
+        seen = tot = 0
+        worst_c, worst_n = 0, ""
+        for r in big:
+            x0, y0, x1, y1 = r["bbox"]
+            inst = [(r["x"], r["y"])] if r["min_zoom"] <= z else []
+            azs = r.get("azooms") or [r.get("azoom", 99)] * len(r.get("anchors") or [])
+            for i, (ax, ay) in enumerate(r.get("anchors") or []):
+                if (azs[i] if i < len(azs) else 99) <= z:
+                    inst.append((ax, ay))
+            for i in range(nx):
+                for j in range(ny):
+                    cx = x0 + (x1 - x0) * (i + .5) / nx
+                    cy = y0 + (y1 - y0) * (j + .5) / ny
+                    n = sum(1 for (ax, ay) in inst if abs(ax - cx) <= hw and abs(ay - cy) <= hh)
+                    tot += 1
+                    if n:
+                        seen += 1
+                    if n > worst_c:
+                        worst_c, worst_n = n, r["zh"]
+        view = ("%dkm" % round(view_w * res / 1000.0)) if res >= 1 else ("%dm" % round(view_w * res))
+        print("     z%d 視窗 %s：拖到哪看得到名字 %d%%｜一屏最多同名 %d 次（%s）" % (z, view, round(100.0 * seen / tot), worst_c, worst_n))
+
+
 def anchor_stats(names):
     """沿岸／沿路重複與旋轉的覆蓋面，以及「無法重複」的筆數（單點撐起來的名字）。"""
     byk = collections.Counter(r["kind"] for r in names if r.get("anchors"))
@@ -172,6 +243,8 @@ def main():
           % (sum(byk.values()), nanchor, dict(byk), nrot))
     print("     撑不起重複的水域名（支撐點 <=2、没有 polygon 可用）：%d / %d 個"
           % (spanless, sum(1 for r in names if r["kind"] == "water")))
+    dup_report(names)
+    tradeoff_report(names)
     for mz in (3, 4, 5):
         a = grid(places, names, mz=mz)
         b = grid(places, names, mz=mz, use_anchors=True)

@@ -14,7 +14,10 @@ mkdir -p "$OUT/vendor" "$OUT/data" "$OUT/tiles/day"
 # 結果是邊緣／瀏覽器把上一版的 app.js 當新的送来（實測：新代碼沒執行、又沒報錯）。
 # 現在用 commit SHA ＋ 未提交改動的雜湊：内容變就變號，内容不變就不變（省重复下載）。
 SHA=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)
-DIRTY=$( { git -C "$ROOT" status --porcelain -- src scripts 2>/dev/null; cat "$ROOT"/src/app.js "$ROOT"/src/labels.js "$ROOT"/src/style.css 2>/dev/null; } | md5sum | cut -c1-8)
+# 雜湊要含資料檔：只有 names.json／landmarks.json 變（前端碼沒動）時，版號也要變。
+# 2026-12-10 踩過：只改地名表就部署，瀏覽器拿 ?v= 沒變的 data/names.json →
+# 拿到上一版（實測：改了錨點層級，線上還是舊的重複行為）。
+DIRTY=$( { git -C "$ROOT" status --porcelain -- src scripts data 2>/dev/null; cat "$ROOT"/src/app.js "$ROOT"/src/labels.js "$ROOT"/src/style.css 2>/dev/null; md5sum "$ROOT"/data/build/*.json 2>/dev/null; } | md5sum | cut -c1-8)
 V="${SHA}-${DIRTY}"
 # 地图版本（2026-12-09 裁示修订）：0.1.0＋编译日期 mmddhhmmyy（含时分、去秒、yy 最后）
 BVER="0.1.0+$(date +%m%d%H%M%y)"
@@ -49,6 +52,12 @@ cat > "$OUT/_headers" <<'EOF'
 
 /style.css
   Cache-Control: no-cache
+
+# 資料檔也要每次驗證：它們的 URL 帶 ?v=，但 v 只含到 build 當下的雜湊，
+# 边缘/瀏覽器仍可能拿到同 URL 的舊檔（2026-12-10 踩過）。no-cache 只多一次
+# If-None-Match 往復（没變就是 304，不重傳位元組）。
+/data/*
+  Cache-Control: no-cache
 EOF
 cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png" "$ROOT/src/favicon-512.png" "$ROOT/src/favicon.ico" "$OUT/"
 # config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
@@ -62,6 +71,7 @@ sed \
   -e 's|../data/build/names.json|data/names.json|' \
   -e 's|../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg|assets/img/gtadb/{id}-ig.jpg|' \
   -e 's|../data/build/tags-zh.json|data/tags-zh.json|' \
+  -e "s|\"data/\([a-z-]*\.json\)\"|\"data/\1?v=$V\"|" \
   "$ROOT/src/config.js" > "$OUT/config.js"
 cp "$ROOT/data/build/landmarks.json" "$OUT/data/landmarks.json"
 cp "$ROOT/data/build/tags-zh.json" "$OUT/data/tags-zh.json"
