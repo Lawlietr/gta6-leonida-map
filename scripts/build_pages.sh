@@ -11,7 +11,10 @@ mkdir -p "$OUT/vendor" "$OUT/data" "$OUT/tiles/day"
 
 # 版號：asset 引用帶 ?v=，避免瀏覽器快取舊 JS（preview 踩過）
 V=$(date +%Y%m%d%H%M%S)
+# 地图版本（2026-12-09 裁示）：0.1.0＋编译日期 mmddssyy
+BVER="0.1.0+$(date +%m%d%S%y)"
 sed \
+  -e "s|__BUILD_VERSION__|$BVER|g" \
   -e "s|href=\"style.css\"|href=\"style.css?v=$V\"|" \
   -e "s|href=\"credits.html\"|href=\"credits.html?v=$V\"|" \
   -e "s|href=\"audit.html\"|href=\"audit.html?v=$V\"|" \

@@ -1,0 +1,18 @@
+// 測試站（2026-12-09 裁示）：與正式站 gtavi-maps 同構的獨立 script＋獨立自訂域名。
+// 正式站＝maps-gtavi.lawatch.dpdns.org（wrangler.prod.jsonc）；測試站＝testing-maps-gtavi.lawatch.dpdns.org。
+// 注意：使用者原要求 testing_maps-gtavi（底線）——DNS 主機名不合規（不得含底線），改連字號。
+// 部署：./scripts/deploy_test.sh（build_pages＋wrangler deploy -c wrangler.test.jsonc）。
+// 預覽站另用根目錄 wrangler.jsonc（gtavi-maps-preview），兩者不混。
+{
+  "name": "gtavi-maps-testing",
+  // 保留 workers.dev 備用網址（自訂域名掛掉時还能看）
+  "workers_dev": true,
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist"
+  },
+  // 自訂域名：wrangler 建 custom domain（自動 DNS＋憑證）
+  "routes": [
+    { "pattern": "testing-maps-gtavi.lawatch.dpdns.org", "custom_domain": true }
+  ]
+}
