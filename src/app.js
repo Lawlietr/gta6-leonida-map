@@ -113,6 +113,7 @@ const yanisLayer = new ol.layer.Tile({ source: yanisSource });
 
 // ---- 資料與圖層 ----
 let places = [];
+let mapNames = []; // 地名表 record（data/build/names.json）
 let userBadgeReady = false; // 標記段初始化完成前 refreshUserBadge 跳過（renderCustom 早於標記段）
 let selectedTags = new Set();
 let selected = null;
@@ -348,56 +349,35 @@ const peekLayer = new ol.layer.Vector({
   zIndex: 5,
 });
 
-// ---- 地區標籤層（2026-12-09 新功能、測試站驗證中）----
-// 参考 gta6map.io 的 zoom 分層中文地區標籤，但用我們自己的 CRS／調色盤／
-// 樣式渲染；名稱來自我們自己的資料（gtadb CC BY，署名已有）。
-// 層級：z0–2 州名；z3–5 area_zh centroids；z6+ 關鍵 POI 名稱（小字）。
-// 州名＝手動表（ground truth＝遊戲內繁中，待 audit 實機核對）。
+// ---- 地名標籤層（2026-12-10 重建）----
+// 地名不再由 pin 欄位推斷，而是讀 data/build/names.json（由 scripts/build_names.py
+// 建的地名表）：一個地名一筆 record，帶 kind／level／min_zoom／標籤點。
+// 層級：0 州、1 郡、2 水域／島嶼、3 地區、4 細地區、5 POI／街道。
+// 去重在建表時完成（同名只会留一筆）；重疊則交給 OpenLayers 的 declutter。
 const areaLabelSource = new ol.source.Vector();
 function zoomOfRes(resolution) {
   // RESOLUTIONS[z] = 32/2^z（z0=32m）→ zoom = log2(32/res)
   return Math.log2(32 / (resolution || 32));
 }
+// 層級 → 字級（px）。min_zoom 由 record 带，不再用點數推斷重要性。
+const LABEL_PX = { 0: 20, 1: 15, 2: 13, 3: 12, 4: 11, 5: 10 };
 function labelStyleFor(feat, resolution) {
   const z = zoomOfRes(resolution);
-  const tier = feat.get("tier");
-  let min = 0;
-  let max = 99;
-  let px = 12;
-  if (tier === "state") {
-    max = 6;
-    px = z < 3 ? 20 : 15;
-  } else if (tier === "county") {
-    // 獨立郡名（2026-12-09）：對齊 gta6map.io 低 zoom 的地region密度
-    min = 0;
-    max = 3;
-    px = 14;
-  } else if (tier === "water") {
-    // 水域名（海灣／海峽／大洋／群島／礁島）：全 zoom 显（2026-12-09）
-    min = 0;
-    px = z < 3 ? 14 : z < 6 ? 13 : 11;
-  } else if (tier === "area") {
-    min = 3;
-    px = z < 6 ? 13 : 10;
-    // z6+ 只留主要地區（点數>=100）：深 zoom 時 pin 密、全显会浊
-    if (z >= 6 && !feat.get("major")) return [];
-  } else if (tier === "fine") {
-    // 細地区（neighborhood／街名级、机翻草稿）：z4+ 显
-    min = 4;
-    px = z < 6 ? 12 : 10;
-  } else {
-    min = 6;
-    px = 11;
-  }
-  if (z < min || z >= max) return [];
+  const lvl = feat.get("level");
+  const minZ = feat.get("min_zoom");
+  if (z < minZ) return [];
+  let px = LABEL_PX[lvl] || 11;
+  if (lvl === 0) px = z < 3 ? 20 : 15;
+  else if (z >= 7 && px > 10) px += 1;
   return [
     new ol.style.Style({
       text: new ol.style.Text({
         text: feat.get("label"),
         font: `600 ${px}px "Noto Sans TC", sans-serif`,
         fill: new ol.style.Fill({ color: "#ffffff" }),
-        stroke: new ol.style.Stroke({ color: "rgba(24,12,36,0.78)", width: 3 }),
+        stroke: new ol.style.Stroke({ color: "rgba(24,12,36,0.82)", width: 3 }),
         offsetY: -6,
+        overflow: false,
       }),
     }),
   ];
@@ -405,133 +385,22 @@ function labelStyleFor(feat, resolution) {
 const areaLabelLayer = new ol.layer.Vector({
   source: areaLabelSource,
   style: (feat, resolution) => labelStyleFor(feat, resolution),
+  declutter: true, // 標籤互相回避（旧實作完全没開：標籤互撞、互遮）
+  zIndex: 7, // 画在 pin 層之上：旧實作標籤在 pin 之下，會被 pin 壓住一半
 });
 function buildAreaLabels() {
   areaLabelSource.clear();
-  if (!places.length) return;
-  // 州名：全點質心（手動名稱）
-  const cx = places.reduce((s, p) => s + p.x, 0) / places.length;
-  const cy = places.reduce((s, p) => s + p.y, 0) / places.length;
-  const sf = new ol.Feature({ geometry: new ol.geom.Point([cx, cy]) });
-  sf.set("tier", "state");
-  sf.set("label", "雷歐納達州");
-  areaLabelSource.addFeature(sf);
-  // area_zh centroids
-  const groups = new Map();
-  for (const p of places) {
-    const a = p.area_zh;
-    if (!a) continue;
-    const g = groups.get(a) || { sx: 0, sy: 0, n: 0 };
-    g.sx += p.x;
-    g.sy += p.y;
-    g.n += 1;
-    groups.set(a, g);
-  }
-  // 水域名層（2026-12-09）：海灣／海峽／大洋／群島／礁島 全 zoom 显，
-  // 與 area 層的 major 規則脱钩（否则 z6+ 只有 ≥100 点的地区显，
-  // 孔雀灣 92 点、弗蘭普頓群島 43 点等消失）。複合名（含「・」）取
-  // 其中的水域段（孔雀灣・罪惡市 → 孔雀灣）。
-  const waterRe = /(海灣|灣|海峽|大洋|群島|礁島)$/;
-  // 複合名取水域段（「1號公路，蘭托礁島」→「蘭托礁島」）
-  const waterSeg = (name) => {
-    if (waterRe.test(name) && !/[，、・]/.test(name)) return name;
-    for (const s of name.split(/[，、・]/)) if (waterRe.test(s)) return s;
-    return null;
-  };
-  const waterGroups = new Map();
-  const addWater = (name, x, y, w) => {
-    if (!name || !waterRe.test(name)) return;
-    const g = waterGroups.get(name) || { sx: 0, sy: 0, n: 0 };
-    g.sx += x * w;
-    g.sy += y * w;
-    g.n += w;
-    waterGroups.set(name, g);
-  };
-  for (const [name, g] of groups) {
-    const cx = g.sx / g.n;
-    const cy = g.sy / g.n;
-    if (!name.includes("・") && waterRe.test(name)) {
-      addWater(name, cx, cy, g.n);
-    } else {
-      for (const seg of name.split("・")) addWater(seg, cx, cy, g.n);
-    }
-  }
-  const waterNames = new Set(waterGroups.keys());
-  for (const [name, g] of groups) {
-    if (waterNames.has(name)) continue; // 水域名归 water 层
-    const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
-    f.set("tier", "area");
-    f.set("label", name);
-    f.set("major", g.n >= 100);
-    areaLabelSource.addFeature(f);
-    // 獨立郡名（不含「・」複合名）＝低 zoom 的 region 层；
-    // 群島／礁島归 water 层（2026-12-09 調整）。
-    if (!name.includes("・") && /郡$/.test(name) && g.n >= 20) {
-      const cf = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
-      cf.set("tier", "county");
-      cf.set("label", name);
-      areaLabelSource.addFeature(cf);
-    }
-  }
-  // 細地区层（area_zh_fine、机翻草稿）：z4+ centroids
-  // 去重（2026-12-09 bug 修）：与 area 层同名者跳过——两层在 z4–5 同时显，
-  // 同名会双影（如 蓋爾霍恩港 area 625 點＋fine 93 點）。
-  const areaNames = new Set(groups.keys());
-  const fineGroups = new Map();
-  for (const p of places) {
-    const a = p.area_zh_fine;
-    if (!a || areaNames.has(a)) continue;
-    // 水域名归 water 层（2026-12-09）：fine 层不再重复标水域体
-    if (waterRe.test(a)) {
-      const seg = waterSeg(a);
-      if (seg) addWater(seg, p.x, p.y, 1);
-      continue;
-    }
-    const g = fineGroups.get(a) || { sx: 0, sy: 0, n: 0 };
-    g.sx += p.x;
-    g.sy += p.y;
-    g.n += 1;
-    fineGroups.set(a, g);
-  }
-  const fineNames = new Set(fineGroups.keys());
-  for (const [name, g] of fineGroups) {
-    const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
-    f.set("tier", "fine");
-    f.set("label", name);
-    areaLabelSource.addFeature(f);
-  }
-  // 關鍵 POI：地標類＋名稱含機場；未命名／佔位型名稱（未命名*）與過長名稱不进
-  // 全局去重（2026-12-09 bug 修）：同名只标一次，且跳过已被 area/fine
-  // 层占用的名字（否則 z6+ area-major/fine 與 POI 同名双影，
-  // 如 蓋爾霍恩港、404號州際公路）。
-  const seenPoi = new Set();
-  for (const p of places) {
-    const nm = p.name_zh || "";
-    if (!nm || p.unnamed || nm.startsWith("未命名") || nm.length > 14) continue;
-    if (p.cat !== "landmark" && !nm.includes("機場")) continue;
-    // 水域名归 water 层（2026-12-09）：如 庫德群島 只有 landmark 点、
-    // 无 area_zh——旧规则让它走 poi 层（z6+ 才显、字小）。
-    if (waterRe.test(nm)) {
-      const seg = waterSeg(nm);
-      if (seg) addWater(seg, p.x, p.y, 1);
-      continue;
-    }
-    if (seenPoi.has(nm) || areaNames.has(nm) || fineNames.has(nm) || waterNames.has(nm)) continue;
-    seenPoi.add(nm);
-    const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
-    f.set("tier", "poi");
-    f.set("label", nm);
-    areaLabelSource.addFeature(f);
-  }
-  // water 层 feature 在 fine/POI 提名之后才建（否则提名名没 feature）
-  for (const [name, g] of waterGroups) {
-    const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
-    f.set("tier", "water");
-    f.set("label", name);
+  if (!mapNames.length) return;
+  // record 已按（層級、點數）排序：重要名先进 source → declutter 服盾時重要名保留
+  for (const r of mapNames) {
+    const f = new ol.Feature({ geometry: new ol.geom.Point([r.x, r.y]) });
+    f.set("label", r.zh);
+    f.set("level", r.level);
+    f.set("kind", r.kind);
+    f.set("min_zoom", r.min_zoom);
     areaLabelSource.addFeature(f);
   }
 }
-
 const map = new ol.Map({
   target: "map",
   layers: [tileLayer, yanisLayer, areaLabelLayer, unnamedLayer, rawNamedLayer, peekLayer, customLayer, nearLayer, sharedLayer],
@@ -2356,6 +2225,13 @@ document.addEventListener("keydown", (e) => {
 applyMarkerVisibility();
 
 // ---- 載入 ----
+fetch(CFG.namesUrl)
+  .then((r) => r.json())
+  .then((j) => {
+    mapNames = j.names || [];
+    buildAreaLabels();
+  })
+  .catch(() => {});
 fetch(CFG.dataUrl)
   .then((r) => r.json())
   .then(async (d) => {

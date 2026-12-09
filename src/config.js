@@ -23,6 +23,8 @@ window.GT_CONFIG = {
   // 標籤繁中譯名（自建譯，見 data/translations/tags-zh.json）
   tagsZhUrl: "../data/build/tags-zh.json",
   dataUrl: "../data/build/landmarks.json",
+  // 地名表（2026-12-10）：一个地名一笔 record，带层级／min_zoom／标签点
+  namesUrl: "../data/build/names.json",
   // 任務清單（主線／支線，oplay 衍生暫用層；2026-12-09）
   questsUrl: "../data/build/quests.json",
   // day 的 tileSetRanges（上游 maps.js @ ab8ea60，與 doc/crs-and-tiles.md 六同源）。
