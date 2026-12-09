@@ -451,6 +451,7 @@ function buildAreaLabels() {
     g.n += 1;
     fineGroups.set(a, g);
   }
+  const fineNames = new Set(fineGroups.keys());
   for (const [name, g] of fineGroups) {
     const f = new ol.Feature({ geometry: new ol.geom.Point([g.sx / g.n, g.sy / g.n]) });
     f.set("tier", "fine");
@@ -458,20 +459,20 @@ function buildAreaLabels() {
     areaLabelSource.addFeature(f);
   }
   // 關鍵 POI：地標類＋名稱含機場；未命名／佔位型名稱（未命名*）與過長名稱不进
-  // 去重（2026-12-09 bug 修）：同名 POI 只标一次（如 9 個地標叫「河」，
-  // z6+ 同屏重复显）。
+  // 全局去重（2026-12-09 bug 修）：同名只标一次，且跳过已被 area/fine
+  // 层占用的名字（否則 z6+ area-major/fine 與 POI 同名双影，
+  // 如 蓋爾霍恩港、404號州際公路）。
   const seenPoi = new Set();
   for (const p of places) {
     const nm = p.name_zh || "";
     if (!nm || p.unnamed || nm.startsWith("未命名") || nm.length > 14) continue;
-    if (seenPoi.has(nm)) continue;
+    if (p.cat !== "landmark" && !nm.includes("機場")) continue;
+    if (seenPoi.has(nm) || areaNames.has(nm) || fineNames.has(nm)) continue;
     seenPoi.add(nm);
-    if (p.cat === "landmark" || nm.includes("機場")) {
-      const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
-      f.set("tier", "poi");
-      f.set("label", nm);
-      areaLabelSource.addFeature(f);
-    }
+    const f = new ol.Feature({ geometry: new ol.geom.Point([p.x, p.y]) });
+    f.set("tier", "poi");
+    f.set("label", nm);
+    areaLabelSource.addFeature(f);
   }
 }
 
