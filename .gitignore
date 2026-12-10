@@ -10,4 +10,5 @@ data/build/
 
 # Pages 部署組包目錄（build_pages.sh 生成）
 dist/
+dist-docker/
 __pycache__/
