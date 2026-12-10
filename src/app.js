@@ -171,16 +171,18 @@ const ringStyle = (color, radius, width) =>
     }),
   });
 
-const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin, unknownPin } =
+const { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin, unknownPin } =
   window.GT_LABELS;
 
 // i18n 動態層（S3）：tt(key, params) 取 UI 字串（字典在 i18n-app.js）。
 // 叫 tt 不叫 t：app.js 大量局部變數/參數叫 t，全域函式叫 t 會被遮蔽。
 const tt = (k, p) => window.GT_I18N.t(k, p);
-// 分類顯示名：zh 用 CAT_ZH（labels.js）；en 用 CAT_EN（S4 補，缺時退回 slug）。
+// 分類顯示名：zh 用 CAT_ZH（labels.js）；zh-cn 用 CAT_CN，缺 key 退回繁；en 用 CAT_EN（S4 補，缺時退回 slug）。
 function catLabel(c) {
   if (!c) return "";
-  if (window.GT_I18N.getLang() === "en") { const v = tt("cat." + c); return v === "cat." + c ? c : v; }
+  const gl = window.GT_I18N.getLang();
+  if (gl === "en") { const v = tt("cat." + c); return v === "cat." + c ? c : v; }
+  if (gl === "zh-cn") return CAT_CN[c] || CAT_ZH[c] || c;
   return CAT_ZH[c] || c;
 }
 
@@ -1006,7 +1008,7 @@ function placePopup() {
 map.on("postrender", placePopup);
 window.addEventListener("resize", placePopup);
 // ---- 標籤顯示：UI 只看語意 tag；maintenance 標記（// 註解、@人名、l1–l9 區域代碼）不進 UI ----
-let TAGS_ZH = {};
+let TAGS_ZH = {}, TAGS_CN = {};
 function isVisTag(t) {
   return !t.startsWith("//") && !t.startsWith("@") && !t.startsWith("/") && !/^l\d+$/.test(t);
 }
@@ -1014,7 +1016,10 @@ function visTags(p) {
   return (p.tags || []).filter(isVisTag);
 }
 function tagLabel(t) {
-  return window.GT_I18N.getLang() === "en" ? t : TAGS_ZH[t] || t;
+  const gl = window.GT_I18N.getLang();
+  if (gl === "en") return t;
+  if (gl === "zh-cn") return TAGS_CN[t] || TAGS_ZH[t] || t;
+  return TAGS_ZH[t] || t;
 }
 
 // 複製文字：secure context 用 clipboard API；http（dev 的 IP 位置）退回 execCommand
@@ -2841,6 +2846,20 @@ fetch(CFG.tagsZhUrl)
     }
   })
   .catch(() => {}); // 譯名檔缺：chips 退回顯示英文原文
+// 簡體標籤表（i18n S6）：自建翻譯 data/translations/tags-zhcn.json。
+// 載入後重建分類群組（繁→簡詞換代）；缺檔時 tagLabel/catLabel 退回繁體。
+if (CFG.tagsZhcnUrl) {
+  fetch(CFG.tagsZhcnUrl)
+    .then((r) => r.json())
+    .then((j) => {
+      TAGS_CN = j;
+      if (places.length && window.GT_I18N.getLang() === "zh-cn") {
+        catSecs.textContent = "";
+        buildCats();
+      }
+    })
+    .catch(() => {});
+}
 
 // ---- 任務清單（2026-12-09）：主線／支線進度勾選，重用 records（q: 前綴）
 // → 匯出匯入快照自動涵蓋；名稱＝oplay 暫用對照值（未核對標記）。

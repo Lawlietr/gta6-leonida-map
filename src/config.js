@@ -24,6 +24,8 @@ window.GT_CONFIG = {
   markPhotoUrl: "assets/mark/img/{id}.jpg",
   // 標籤繁中譯名（自建譯，見 data/translations/tags-zh.json）
   tagsZhUrl: "../data/build/tags-zh.json",
+  // 簡體標籤譯名（i18n S6，data/translations/tags-zhcn.json）
+  tagsZhcnUrl: "../data/build/tags-zhcn.json",
   dataUrl: "../data/build/landmarks.json",
   // 地名表（2026-12-10）：一個地名一笔 record，帶層級／min_zoom／標签點
   namesUrl: "../data/build/names.json",

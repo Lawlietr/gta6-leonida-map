@@ -532,6 +532,10 @@ def main():
         (ROOT / "data/translations/tags-zh.json").read_text(encoding="utf-8"),
         encoding="utf-8",
     )
+    (BUILD / "tags-zhcn.json").write_text(
+        (ROOT / "data/translations/tags-zhcn.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
 
     # 任務清單（主線／支線）直通：oplay-derived/quests.json → build/quests.json
     quests_src = ROOT / "data/upstream/oplay-derived/quests.json"

@@ -16,6 +16,15 @@ const CAT_ZH = {
   service: "公共服務", vehicle: "載具", weapon: "武器", collectible: "收集品",
   stunt: "特技挑戰", robbery: "犯罪與搶劫", mission: "任務",
 };
+// 簡體版分類詞（i18n S6，19 條全部 1:1 字形轉换、無歧義）：
+// 群組詞簡單，人工定稿，不走模型。
+const CAT_CN = {
+  transit: "交通", fuel: "加油／车辆服务", lodging: "住宿", gov: "政府／警察",
+  medical: "医疗", shop: "购物", food: "餐饮", nightlife: "夜生活",
+  leisure: "休闲运动", nature: "自然", landmark: "地标", building: "建筑／住宅",
+  service: "公共服务", vehicle: "载具", weapon: "武器", collectible: "收集品",
+  stunt: "特技挑战", robbery: "犯罪与抢劫", mission: "任务",
+};
 // 圖示：pin 徽章（2026-12-08 v2，使用者裁示參考 oplay／gta6map.io 視覺語言）：
 // 分類色淚滴 pin＋白色 Phosphor 圖示（MIT，src/icons-data.js）。
 // pin 形體自建；不複製那兩站的圖示資產（自有美術、無授權）。
@@ -117,5 +126,5 @@ function catOf(p) {
   for (const c of CAT_PRIORITY) if (tags.some((t) => TAG2CAT[t] === c)) return c;
   return null;
 }
-  return { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon, makePin, unknownPin };
+  return { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon, makePin, unknownPin };
 })();
