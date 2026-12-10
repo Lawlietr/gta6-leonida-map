@@ -8,7 +8,7 @@
 # 放行時把 docker 從這行移除。
 set -euo pipefail
 cd "$(dirname "$0")/.."
-EXCLUDE=(AGENTS.md TODO.md doc docker scripts/build_docker_dist.sh)
+EXCLUDE=(AGENTS.md TODO.md doc docker scripts/build_docker_dist.sh src/llms.txt src/llms-full.txt)
 
 git push -q origin main testing
 
