@@ -66,7 +66,7 @@ def landmark_gap(places, names):
     for p in places:
         if p.get("cat") == "landmark" and not p.get("reallife") and zh(p):
             by[zh(p)].append(p)
-    # 通用類型名（未命名＊、純類型字）不該進表、也不計缺口（2026-12-11）
+    # 通用類型名（未命名＊、純類型字）不該進表、也不計缺口（2026-12-10）
     GENERIC = {"河", "湖", "海", "灣", "島", "礁", "池", "溪"}
     miss = {k: v for k, v in by.items()
             if k not in have and not k.startswith("未命名") and k not in GENERIC}

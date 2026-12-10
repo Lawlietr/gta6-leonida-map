@@ -589,7 +589,7 @@ def area_anchors(pts, primary, kind):
     return sel, span_along
 
 
-# ---- 道路層（2026-12-30）----
+# ---- 道路層----
 # 路名只在「地區路徑」裡出現：上游 area_en 與 oplay 的 area_zh（例：
 # "Westbrook Dr・索頓・罪惡市"）。遊戲內路牌是英文，所以路名保留英文、
 # 不標 zh_pending（那是老實寫法，不是未譯）。
@@ -689,7 +689,7 @@ def principal_rotation(pts, max_deg=35, min_pts=8, min_span=600):
 
 
 def merge_extra(recs):
-    """策展補標籤（data/labels-extra.json，2026-12-11）：挖掘管線未收的具名
+    """策展補標籤（data/labels-extra.json，2026-12-10）：挖掘管線未收的具名
     landmark＋水域名＋場域群深層錨點。add 以 zh 去重（已存在則跳過）、
     override 依 zh 改欄位。寫表前合併、不影響挖掘邏輯本身。"""
     p = ROOT / "data/labels-extra.json"
