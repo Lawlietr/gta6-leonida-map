@@ -53,6 +53,7 @@ cp "$ROOT/src/pricing.html" "$OUT/pricing.html"
 cat > "$OUT/_headers" <<'EOF'
 /index.html
   Cache-Control: no-cache
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </docs/>; rel="section", </sitemap.xml>; rel="sitemap"
 
 /app.js
   Cache-Control: no-cache
@@ -73,6 +74,28 @@ cat > "$OUT/_headers" <<'EOF'
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+EOF
+
+# Link headers（發現性）：爬蟲/agent 第一次訪問首頁就被指到 llms.txt、docs、sitemap。
+# （同一 path 不重复块，Link 合并进上方的 /index.html 块（Cache-Control 同一块））
+
+# sitemap.xml＋robots.txt（搜尋發現）：canonical 用主域名 lawatch。
+SITE="https://maps-gtavi.lawatch.dpdns.org"
+TODAY=$(date -u +%Y-%m-%d)
+cat > "$OUT/sitemap.xml" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>$SITE/</loc><lastmod>$TODAY</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>$SITE/credits.html</loc><lastmod>$TODAY</lastmod><priority>0.5</priority></url>
+  <url><loc>$SITE/docs/</loc><lastmod>$TODAY</lastmod><priority>0.6</priority></url>
+  <url><loc>$SITE/pricing</loc><lastmod>$TODAY</lastmod><priority>0.3</priority></url>
+</urlset>
+EOF
+cat > "$OUT/robots.txt" <<EOF
+User-agent: *
+Allow: /
+
+Sitemap: $SITE/sitemap.xml
 EOF
 cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png" "$ROOT/src/favicon-512.png" "$ROOT/src/favicon.ico" "$OUT/"
 # config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
