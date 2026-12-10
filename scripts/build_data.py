@@ -58,6 +58,13 @@ CAT_OPLAY = {
 # 複數寫法僅 L3844（Halloween House）一點。tags-zh.json 兩個 slug 都保留（無害）。
 TAG_ALIAS = {"curiosities": "curiosity"}
 
+# oplay 顯示名（z 欄）殘留修正 map（id → 修正值）：已知殘留英文普通名詞者
+# （oplay 名是暫用對照值、未核對；"sports car" 非遊戲內名稱）。顯式覆蓋、不改上游
+# raw snapshot（.cache 優先、derived 為換機 fallback）。
+OPLAY_ZH_OVERRIDE = {
+    "Bvehicle-spawn-003": "Pfister 跑車（載具刷新點）",
+}
+
 
 def norm_tags(raw):
     """tag 解析：# 前綴正規化＋別名整併（見 TAG_ALIAS）。"""
@@ -435,6 +442,12 @@ def main():
 
     # oplay 併入放在自建譯之後：oplay 名稱蓋草稿譯（使用者裁定）
     oplay_merged, oplay_added = apply_oplay(out)
+    # oplay 顯示名 artifact 修正（見 OPLAY_ZH_OVERRIDE；置於 audit 前——audit 若核對過遊戲內名則 audit 優先）
+    for r in out:
+        ov = OPLAY_ZH_OVERRIDE.get(r["id"])
+        if ov:
+            r["name_zh"] = ov
+            r["zh_src"] = "self"
     # 人工核對結果套用於所有名稱之上（最高權威：遊戲內名稱親手確認過）
     audit_stats = apply_audit(out)
     n_mark = apply_mark(out)
