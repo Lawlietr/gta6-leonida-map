@@ -1,0 +1,15 @@
+{
+ "source": "https://gta6map.io/zh-CN/（地點列表＋任務頁；其站自述名稱由站方人工維護）",
+ "fetched": "2026-12-10",
+ "fetch_tool": "scripts/fetch_gta6map.py（單發、4.2s+抖動、退避重試）＋任務名由已渲染 DOM 提取（scripts/parse_gta6map.py 只讀快取）",
+ "fields": "id→en 英文名／cat 分類／x,y 座標（gtadb 系）／zh_cn 官方簡體短名",
+ "not_used": "描述文字（站方編輯作品，版權資產）、照片 img.gta6map.io、tile、用戶投稿層",
+ "license_note": "名稱層依使用者裁定＝遊戲內官方譯名（使用者實機比對簡體一致）；與 oplay 層同級：標 zh_src、走抽查核對，描述與圖一律不用。",
+ "counts": {
+  "locations": 4824,
+  "with_zh_cn": 4426,
+  "with_zh_tw": 4426,
+  "missions_zh_tw": 198,
+  "missions": 198
+ }
+}

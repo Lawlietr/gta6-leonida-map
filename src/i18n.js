@@ -5,24 +5,33 @@
 // 沒有 lang 欄位＝不動本機；v5 含 null＝恢復 auto。
 // S2 接靜態文案（data-i18n）、S3 接動態文案（t()）；字典經 addDict 分段註冊。
 window.GT_I18N = (() => {
-  const LANG_KEY = "gtavi-lang"; // localStorage：只存手動選擇（zh/en）；無值＝auto
-  const dict = { zh: {}, en: {} }; // key→文案；S2/S3 逐步補，缺 key 時 t() 回 key（可見、不靜默錯）
+  const LANG_KEY = "gtavi-lang"; // localStorage：只存手動選擇（zh/zh-cn/en）；無值＝auto
+  const VALID_LANGS = ["zh", "zh-cn", "en"];
+  const dict = { zh: {}, "zh-cn": {}, en: {} }; // key→文案；S2/S3 逐步補，缺 key 時 t() 回 key（可見、不靜默錯）
 
   function getManual() {
-    try { return localStorage.getItem(LANG_KEY); } catch { return null; }
+    try {
+      const v = localStorage.getItem(LANG_KEY);
+      return VALID_LANGS.includes(v) ? v : null;
+    } catch { return null; }
   }
   function detect() {
     const m = getManual();
-    if (m === "zh" || m === "en") return m;
+    if (m) return m;
     const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    return String(nav).toLowerCase().startsWith("zh") ? "zh" : "en";
+    const s = String(nav).toLowerCase();
+    if (!s.startsWith("zh")) return "en";
+    // Hans 系統（zh-Hans、zh-CN、zh-SG）→ 簡體；其餘 zh（zh-TW/HK/MO、裸 zh）→ 繁體。
+    // 裸 zh 歸繁體是刻意的：本站主用戶群與既有譯名基準都是繁體（S1 契約）。
+    if (s.includes("hans") || s === "zh-cn" || s === "zh-sg") return "zh-cn";
+    return "zh";
   }
   let cur = detect();
   function getLang() { return cur; }
   function setManual(v) {
-    // v＝"zh"｜"en"＝手動選擇；其餘（含 null）＝清除選擇、回復 auto
+    // v＝"zh"｜"zh-cn"｜"en"＝手動選擇；其餘（含 null）＝清除選擇、回復 auto
     try {
-      if (v === "zh" || v === "en") localStorage.setItem(LANG_KEY, v);
+      if (VALID_LANGS.includes(v)) localStorage.setItem(LANG_KEY, v);
       else localStorage.removeItem(LANG_KEY);
     } catch {}
     cur = detect();
@@ -32,7 +41,7 @@ window.GT_I18N = (() => {
   }
   function t(key, params) {
     const hit = dict[cur] && dict[cur][key];
-    let s = hit != null ? hit : (dict.zh && dict.zh[key] != null ? dict.zh[key] : key);
+  let s = hit != null ? hit : (dict.zh && dict.zh[key] != null ? dict.zh[key] : key);
     if (params) s = String(s).replace(/\{(\w+)\}/g, (mm, k) => (params[k] != null ? params[k] : mm));
     return s;
   }
@@ -87,7 +96,7 @@ const UI_ZH = {
   'gd.s6': '審核（座標／截圖／授權）後併入 data/mark/results.json 與 data/mark/img/，下次部署進所有地圖。',
   'gd.note': '提交即視為授予站方 CC BY 4.0 使用權（截圖與紀錄）。',
   'ctx.share': '分享此座標', 'ctx.add': '建立自訂景點', 'ctx.near': '附近地標 100 公尺', 'ctx.measure': '量距離這裡',
-  'lang.auto': '語言：自動（跟隨瀏覽器）', 'lang.enNow': 'Language: English (manual)', 'lang.zhNow': '語言：中文（手動）',
+  'lang.auto': '語言：自動（跟隨瀏覽器）', 'lang.enNow': 'Language: English', 'lang.zhNow': '語言：繁體中文', 'lang.hansNow': '語言：簡體中文',
   'meta.title': 'GTAVI-MAPS — GTA 6 Leonida 互動地圖（繁中）',
   'meta.desc': 'GTA 6（雷歐奈達州 Leonida）互動地圖：12,587 個地點、繁體中文名稱、任務／收集品／商店／餐飲／地名路名，免登入、可搜尋。資料 CC BY 4.0（gtadb.org）。',
 };
@@ -135,22 +144,34 @@ const UI_EN = {
   'gd.s6': 'After review (coordinates / screenshot / license) it is merged into data/mark/results.json and data/mark/img/, and appears on every map at the next deploy.',
   'gd.note': 'Submitting grants the site a CC BY 4.0 licence for your screenshots and records.',
   'ctx.share': 'Share these coordinates', 'ctx.add': 'Create custom place', 'ctx.near': 'Nearby landmarks (100 m)', 'ctx.measure': 'Measure from here',
-  'lang.auto': 'Language: auto (follows browser)', 'lang.enNow': 'Language: English (manual)', 'lang.zhNow': '語言：中文（手動）',
+  'lang.auto': 'Language: auto (follows browser)', 'lang.enNow': 'Language: English', 'lang.zhNow': 'Language: Traditional Chinese', 'lang.hansNow': 'Language: Simplified Chinese',
   'meta.title': 'GTAVI-MAPS — GTA 6 Leonida interactive map',
   'meta.desc': 'Interactive GTA 6 (Leonida) map: 12,587 places, quests, collectibles, shops, food, roads and place names. Free, no login. Data CC BY 4.0 (gtadb.org).',
 };
 addDict('zh', UI_ZH);
 addDict('en', UI_EN);
+// 簡體字典（S6）：由 scripts/gen_zhcn_dict.py 産出的 src/i18n-zhcn.js 提供
+// window.GT_I18N_ZHCN（在 index.html 於本檔之前載入）。缺 key 時 t() 自動退回繁體。
+if (typeof window !== 'undefined' && window.GT_I18N_ZHCN) addDict('zh-cn', window.GT_I18N_ZHCN);
 
 function syncLangBtns() {
+  const m = getManual();
+  // 選單沒有「自動」選項（2026-12-31 使用者裁示）：auto 只在首次生效，
+  // 選過就固定。未選過時選單高光目前偵測到的語言；钮上標籤四態 A/EN/繁/简。
+  const sel = m === null ? getLang() : m;
   for (const id of ['lang-btn', 'lang-btn-m']) {
     const b = document.getElementById(id);
     if (!b) continue;
-    const m = getManual();
-    b.textContent = m === 'en' ? 'EN' : m === 'zh' ? '中' : 'A';
-    const label = m === 'en' ? t('lang.enNow') : m === 'zh' ? t('lang.zhNow') : t('lang.auto');
+    // 鈕上文字＝目前語言的短標籤；四態：A（auto）／EN／繁／简
+    b.textContent = m === 'en' ? 'EN' : m === 'zh' ? '繁' : m === 'zh-cn' ? '简' : 'A';
+    const label = m === 'en' ? t('lang.enNow') : m === 'zh' ? t('lang.zhNow')
+      : m === 'zh-cn' ? t('lang.hansNow') : t('lang.auto');
     b.setAttribute('aria-label', label);
-    b.title = label;
+    b.removeAttribute('title'); // 破 Chromium 對 hover 中元素的 title 快取殘留
+    b.setAttribute('title', label);
+  }
+  for (const el of document.querySelectorAll('.lang-menu .drop button')) {
+    el.classList.toggle('on', el.dataset.langVal === sel);
   }
 }
 function setIf(el, attr, key) {
@@ -158,7 +179,8 @@ function setIf(el, attr, key) {
   if (v !== key) el.setAttribute(attr, v);
 }
 function applyUI() {
-  document.documentElement.lang = getLang() === 'en' ? 'en' : 'zh-Hant';
+  const gl = getLang();
+  document.documentElement.lang = gl === 'en' ? 'en' : gl === 'zh-cn' ? 'zh-Hans' : 'zh-Hant';
   for (const el of document.querySelectorAll('[data-i18n]')) {
     const k = el.getAttribute('data-i18n');
     const v = t(k);
@@ -185,18 +207,47 @@ function setAttrKeep(el, attr, keyName) {
   const v = t(el.getAttribute(keyName));
   if (v !== el.getAttribute(keyName)) el.setAttribute(attr, v);
 }
-function cycleLang() {
-  const m = getManual();
-  setManual(m === null ? 'en' : m === 'en' ? 'zh' : null);
-  applyUI();
+// 語言選單（2026-12-10 使用者裁示：改為與日夜切換同款的下拉選單，
+// 不再點擊循環）。行為對齊 theme-menu：點鈕 toggle、點外面／Esc 收合、
+// 兩個實例（側欄＋手機頂欄）共用邏輯。
+function closeLangDrops() {
+  for (const m of document.querySelectorAll('.lang-menu')) {
+    const d = m.querySelector('.drop');
+    const b = m.querySelector('.icon-btn');
+    if (d) d.hidden = true;
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
 }
 if (typeof document !== 'undefined' && document.getElementById) {
-  for (const id of ['lang-btn', 'lang-btn-m']) {
-    const b = document.getElementById(id);
-    if (b) b.addEventListener('click', cycleLang);
+  for (const menu of document.querySelectorAll('.lang-menu')) {
+    const btn = menu.querySelector('.icon-btn');
+    const drop = menu.querySelector('.drop');
+    if (!btn || !drop) continue;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = drop.hidden;
+      closeLangDrops();
+      if (willOpen) {
+        drop.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+    for (const b of drop.querySelectorAll('button')) {
+      b.addEventListener('click', () => {
+        setManual(b.dataset.langVal);
+        applyUI();
+        closeLangDrops();
+      });
+    }
   }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.lang-menu')) closeLangDrops();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLangDrops();
+  });
   applyUI();
 }
 
-  return { getLang, getManual, setManual, addDict, t, applyUI, cycleLang, onChange };
+  return { getLang, getManual, setManual, addDict, t, applyUI, onChange };
 })();

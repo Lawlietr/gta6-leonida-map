@@ -1,0 +1,1388 @@
+{
+ "prologue": {
+  "zh": "序幕",
+  "zh_cn": "序幕",
+  "en": "Prologue",
+  "num": "01",
+  "zh_tw": "序章"
+ },
+ "gone-fishing": {
+  "zh": "垂钓",
+  "zh_cn": "垂钓",
+  "en": "Gone Fishing",
+  "num": "02",
+  "zh_tw": "出門獵魚"
+ },
+ "gear-up": {
+  "zh": "整装待发",
+  "zh_cn": "整装待发",
+  "en": "Gear Up",
+  "num": "03",
+  "zh_tw": "整裝待發"
+ },
+ "unwanted-attention": {
+  "zh": "避人耳目",
+  "zh_cn": "避人耳目",
+  "en": "Unwanted Attention",
+  "num": "04",
+  "zh_tw": "避人耳目"
+ },
+ "lab-fees": {
+  "zh": "作坊费用",
+  "zh_cn": "作坊费用",
+  "en": "Lab Fees",
+  "num": "05",
+  "zh_tw": "實驗室費用"
+ },
+ "pipework": {
+  "zh": "管道活",
+  "zh_cn": "管道活",
+  "en": "Pipework",
+  "num": "06",
+  "zh_tw": "暢通管道"
+ },
+ "just-a-scratch": {
+  "zh": "小剐蹭而已",
+  "zh_cn": "小剐蹭而已",
+  "en": "Just a Scratch",
+  "num": "07",
+  "zh_tw": "只是小擦傷"
+ },
+ "hey-arnold": {
+  "zh": "嘿，阿诺德！",
+  "zh_cn": "嘿，阿诺德！",
+  "en": null,
+  "num": "08",
+  "zh_tw": "嘿，阿諾！"
+ },
+ "get-shirleys-rum": {
+  "zh": "拿到雪莉的朗姆酒",
+  "zh_cn": "拿到雪莉的朗姆酒",
+  "en": "Get Shirley's Rum",
+  "num": null,
+  "zh_tw": "取得雪莉的蘭姆酒"
+ },
+ "steal-the-scooter": {
+  "zh": "偷走代步车",
+  "zh_cn": "偷走代步车",
+  "en": "Steal the Scooter",
+  "num": null,
+  "zh_tw": "偷走代步車"
+ },
+ "island-dreams": {
+  "zh": "岛屿之梦",
+  "zh_cn": "岛屿之梦",
+  "en": "Island Dreams",
+  "num": "09",
+  "zh_tw": "島之夢"
+ },
+ "feng-shui": {
+  "zh": "风水",
+  "zh_cn": "风水",
+  "en": "Feng Shui",
+  "num": "10",
+  "zh_tw": "風生水起"
+ },
+ "coming-home": {
+  "zh": "回家",
+  "zh_cn": "回家",
+  "en": "Coming Home",
+  "num": "11",
+  "zh_tw": "歸家"
+ },
+ "catch-a-bigger-fish": {
+  "zh": "钓一条更大的鱼",
+  "zh_cn": "钓一条更大的鱼",
+  "en": "Catch a Bigger Fish",
+  "num": null,
+  "zh_tw": "釣大魚"
+ },
+ "buy-flowers": {
+  "zh": "买花",
+  "zh_cn": "买花",
+  "en": "Buy Flowers",
+  "num": null,
+  "zh_tw": "購買花"
+ },
+ "buy-lucia-a-necklace": {
+  "zh": "给露西娅买条项链",
+  "zh_cn": "给露西娅买条项链",
+  "en": "Buy Lucia a Necklace",
+  "num": null,
+  "zh_tw": "購買項鍊給露西亞"
+ },
+ "get-lucias-clothes": {
+  "zh": "拿露西娅的衣服",
+  "zh_cn": "拿露西娅的衣服",
+  "en": "Get Lucia's Clothes",
+  "num": null,
+  "zh_tw": "取得露西亞的衣服"
+ },
+ "get-the-chop": {
+  "zh": "剪个头发",
+  "zh_cn": "剪个头发",
+  "en": "Get the Chop",
+  "num": null,
+  "zh_tw": "修整儀容"
+ },
+ "pick-up-groceries": {
+  "zh": "选购杂货",
+  "zh_cn": "选购杂货",
+  "en": "Pick Up Groceries",
+  "num": null,
+  "zh_tw": "採買雜貨"
+ },
+ "clean-up-after-donnie": {
+  "zh": "给唐尼擦屁股",
+  "zh_cn": "给唐尼擦屁股",
+  "en": "Clean Up After Donnie",
+  "num": "12",
+  "zh_tw": "幫唐尼收拾善後"
+ },
+ "buck-me": {
+  "zh": "元交",
+  "zh_cn": "元交",
+  "en": "Buck Me",
+  "num": "13",
+  "zh_tw": "元交"
+ },
+ "down-to-earth": {
+  "zh": "如梦方醒",
+  "zh_cn": "如梦方醒",
+  "en": "Down to Earth",
+  "num": "14",
+  "zh_tw": "實地行動"
+ },
+ "meditate-with-lucia": {
+  "zh": "Meditate with Lucia",
+  "zh_cn": "Meditate with Lucia",
+  "en": null,
+  "num": null,
+  "zh_tw": "Meditate with Lucia"
+ },
+ "deposit-cash-into-buckme": {
+  "zh": "把现金存进元交",
+  "zh_cn": "把现金存进元交",
+  "en": "Deposit Cash Into BuckMe",
+  "num": "15",
+  "zh_tw": "把錢存進元交"
+ },
+ "find-the-lost-drugs": {
+  "zh": "找到丢失毒品",
+  "zh_cn": "找到丢失毒品",
+  "en": "Find the Lost Drugs",
+  "num": null,
+  "zh_tw": "找到遺失的毒品"
+ },
+ "save-for-the-future": {
+  "zh": "为将来存钱",
+  "zh_cn": "为将来存钱",
+  "en": "Save for the Future",
+  "num": "16",
+  "zh_tw": "儲蓄未來"
+ },
+ "day-release": {
+  "zh": "自在一日",
+  "zh_cn": "自在一日",
+  "en": "Day Release",
+  "num": "17",
+  "zh_tw": "一日解放"
+ },
+ "clear-skies": {
+  "zh": "朗朗晴空",
+  "zh_cn": "朗朗晴空",
+  "en": "Clear Skies",
+  "num": "18",
+  "zh_tw": "萬里無雲"
+ },
+ "clock-out": {
+  "zh": "收工",
+  "zh_cn": "收工",
+  "en": "Clock Out",
+  "num": null,
+  "zh_tw": "打卡下班"
+ },
+ "building-a-life": {
+  "zh": "组建新生活",
+  "zh_cn": "组建新生活",
+  "en": "Building a Life",
+  "num": "19",
+  "zh_tw": "打造新生活"
+ },
+ "swamped": {
+  "zh": "沼泽困境",
+  "zh_cn": "沼泽困境",
+  "en": "Swamped",
+  "num": "20",
+  "zh_tw": "身陷沼澤"
+ },
+ "ring-the-bell": {
+  "zh": "铃铛敲起来！",
+  "zh_cn": "铃铛敲起来！",
+  "en": null,
+  "num": null,
+  "zh_tw": "敲鐘啦！"
+ },
+ "don-gone": {
+  "zh": "消失的老唐",
+  "zh_cn": "消失的老唐",
+  "en": "Don Gone",
+  "num": "21",
+  "zh_tw": "阿唐的消失"
+ },
+ "recalibration": {
+  "zh": "渔过天晴",
+  "zh_cn": "渔过天晴",
+  "en": "Recalibration",
+  "num": "22",
+  "zh_tw": "重新整頓"
+ },
+ "donnies-lost-drugs": {
+  "zh": "唐尼的丢失毒品",
+  "zh_cn": "唐尼的丢失毒品",
+  "en": "Donnie's Lost Drugs",
+  "num": null,
+  "zh_tw": "唐尼遺失的毒品"
+ },
+ "tourist-trap": {
+  "zh": "游客陷阱",
+  "zh_cn": "游客陷阱",
+  "en": "Tourist Trap",
+  "num": "23",
+  "zh_tw": "遊客陷阱"
+ },
+ "home-sweet-home": {
+  "zh": "甜蜜的家",
+  "zh_cn": "甜蜜的家",
+  "en": "Home Sweet Home",
+  "num": "24",
+  "zh_tw": "溫暖的家"
+ },
+ "discharge-time": {
+  "zh": "出院时间",
+  "zh_cn": "出院时间",
+  "en": "Discharge Time",
+  "num": "25",
+  "zh_tw": "出院時間"
+ },
+ "whats-in-the-bag": {
+  "zh": "包中何物？",
+  "zh_cn": "包中何物？",
+  "en": null,
+  "num": "26",
+  "zh_tw": "袋子裡裝什麼？"
+ },
+ "ambulance-chaser": {
+  "zh": "追击救护车",
+  "zh_cn": "追击救护车",
+  "en": "Ambulance Chaser",
+  "num": "27",
+  "zh_tw": "乘人之危"
+ },
+ "take-care-of-jason": {
+  "zh": "客串护士",
+  "zh_cn": "客串护士",
+  "en": "Play Nurse",
+  "num": "28",
+  "zh_tw": "扮演護士"
+ },
+ "overnight-charges": {
+  "zh": "过夜费用",
+  "zh_cn": "过夜费用",
+  "en": "Overnight Charges",
+  "num": "29",
+  "zh_tw": "過夜費用"
+ },
+ "just-moved-in": {
+  "zh": "初来乍到",
+  "zh_cn": "初来乍到",
+  "en": "Just Moved In",
+  "num": "30",
+  "zh_tw": "初來乍到"
+ },
+ "girls-trip": {
+  "zh": "姐妹出游",
+  "zh_cn": "姐妹出游",
+  "en": "Girls' Trip",
+  "num": "31",
+  "zh_tw": "姊妹淘之旅"
+ },
+ "moses": {
+  "zh": "摩西",
+  "zh_cn": "摩西",
+  "en": "Moses",
+  "num": "32",
+  "zh_tw": "摩西"
+ },
+ "pick-up-a-gun": {
+  "zh": "买把枪",
+  "zh_cn": "买把枪",
+  "en": "Pick Up a Gun",
+  "num": null,
+  "zh_tw": "取得一把槍"
+ },
+ "new-look": {
+  "zh": "新造型",
+  "zh_cn": "新造型",
+  "en": "New Look",
+  "num": "33",
+  "zh_tw": "新造型"
+ },
+ "how-do-i-look": {
+  "zh": "我这身怎么样？",
+  "zh_cn": "我这身怎么样？",
+  "en": null,
+  "num": "34",
+  "zh_tw": "這樣好看嗎？"
+ },
+ "painkiller-supplier": {
+  "zh": "有药吗？",
+  "zh_cn": "有药吗？",
+  "en": null,
+  "num": "35",
+  "zh_tw": "有藥嗎？"
+ },
+ "daily-driver": {
+  "zh": "代步座驾",
+  "zh_cn": "代步座驾",
+  "en": "Daily Driver",
+  "num": "36",
+  "zh_tw": "日常代步車"
+ },
+ "behind-on-payments": {
+  "zh": "欠缴房费",
+  "zh_cn": "欠缴房费",
+  "en": "Behind on Payments",
+  "num": "37",
+  "zh_tw": "拖欠款項"
+ },
+ "slam-dunk": {
+  "zh": "稳操“邓”券",
+  "zh_cn": "稳操“邓”券",
+  "en": "Slam Dunk",
+  "num": "38",
+  "zh_tw": "鄧峰造極"
+ },
+ "breakfast-run": {
+  "zh": "早餐行动",
+  "zh_cn": "早餐行动",
+  "en": "Breakfast Run",
+  "num": "39",
+  "zh_tw": "早餐任務"
+ },
+ "coffee-break": {
+  "zh": "咖啡小憩",
+  "zh_cn": "咖啡小憩",
+  "en": "Coffee Break",
+  "num": "40",
+  "zh_tw": "喝杯咖啡"
+ },
+ "prepare-for-vice-city": {
+  "zh": "为迁居罪恶城做准备",
+  "zh_cn": "为迁居罪恶城做准备",
+  "en": "Vice City",
+  "num": "41",
+  "zh_tw": "為前往罪惡市做準備"
+ },
+ "thrillbillies": {
+  "zh": "嗨土",
+  "zh_cn": "嗨土",
+  "en": "Thrillbillies",
+  "num": null,
+  "zh_tw": "冒險佬"
+ },
+ "twist-wrist-smash-grab": {
+  "zh": "拧油门，打砸抢",
+  "zh_cn": "拧油门，打砸抢",
+  "en": null,
+  "num": null,
+  "zh_tw": "飆騎砸搶"
+ },
+ "hit-avery-pawn": {
+  "zh": "袭击艾弗里当铺",
+  "zh_cn": "袭击艾弗里当铺",
+  "en": "Hit Avery Pawn",
+  "num": null,
+  "zh_tw": "洗劫艾佛瑞當鋪"
+ },
+ "hit-kingpin-bowling": {
+  "zh": "洗劫王牌保龄球",
+  "zh_cn": "洗劫王牌保龄球",
+  "en": "Hit Kingpin Bowling",
+  "num": null,
+  "zh_tw": "洗劫霸道保齡球館"
+ },
+ "impounded-vehicle": {
+  "zh": "被扣押的载具",
+  "zh_cn": "被扣押的载具",
+  "en": "Impounded Vehicle",
+  "num": null,
+  "zh_tw": "被扣押的載具"
+ },
+ "afternoon-delight": {
+  "zh": "偷欢快感",
+  "zh_cn": "偷欢快感",
+  "en": "Afternoon Delight",
+  "num": "42",
+  "zh_tw": "午後歡豔"
+ },
+ "checking-out": {
+  "zh": "退房",
+  "zh_cn": "退房",
+  "en": "Checking Out",
+  "num": "43",
+  "zh_tw": "辦理退房"
+ },
+ "welcome-to-vice-city": {
+  "zh": "罪恶城欢迎您",
+  "zh_cn": "罪恶城欢迎您",
+  "en": "Vice City",
+  "num": "44",
+  "zh_tw": "歡迎來到罪惡市"
+ },
+ "dealers-choice": {
+  "zh": "毒贩之选",
+  "zh_cn": "毒贩之选",
+  "en": "Dealer's Choice",
+  "num": "45",
+  "zh_tw": "毒家自選"
+ },
+ "meet-the-heders": {
+  "zh": "再会赫德",
+  "zh_cn": "再会赫德",
+  "en": "Meet the Heders",
+  "num": "46",
+  "zh_tw": "會面黑德爾夫婦"
+ },
+ "dubious-provenance": {
+  "zh": "来路不明",
+  "zh_cn": "来路不明",
+  "en": "Dubious Provenance",
+  "num": "47",
+  "zh_tw": "來歷不明"
+ },
+ "mami-knows-best": {
+  "zh": "老妈最懂",
+  "zh_cn": "老妈最懂",
+  "en": "Mami Knows Best",
+  "num": "48",
+  "zh_tw": "媽咪最知道"
+ },
+ "tyrone": {
+  "zh": "泰龙",
+  "zh_cn": "泰龙",
+  "en": "Tyrone",
+  "num": "49",
+  "zh_tw": "泰朗"
+ },
+ "get-your-wheels": {
+  "zh": "获取座驾",
+  "zh_cn": "获取座驾",
+  "en": "Get Your Wheels",
+  "num": null,
+  "zh_tw": "取得您的載具"
+ },
+ "here-kitty-kitty": {
+  "zh": "过来，小猫咪",
+  "zh_cn": "过来，小猫咪",
+  "en": null,
+  "num": "50",
+  "zh_tw": "貓咪來哦"
+ },
+ "send-money-to-lorena": {
+  "zh": "给洛瑞娜转钱",
+  "zh_cn": "给洛瑞娜转钱",
+  "en": "Send Money to Lorena",
+  "num": "51",
+  "zh_tw": "匯錢給洛蕾娜"
+ },
+ "car-service": {
+  "zh": "车辆服务",
+  "zh_cn": "车辆服务",
+  "en": "Car Service",
+  "num": "52",
+  "zh_tw": "汽車服務"
+ },
+ "send-more-money-to-lorena": {
+  "zh": "继续给洛瑞娜转钱",
+  "zh_cn": "继续给洛瑞娜转钱",
+  "en": "Send More Money to Lorena",
+  "num": "53",
+  "zh_tw": "匯更多錢給洛蕾娜"
+ },
+ "top-billing": {
+  "zh": "聚光灯下",
+  "zh_cn": "聚光灯下",
+  "en": "Top Billing",
+  "num": "54",
+  "zh_tw": "登台主演"
+ },
+ "boobie-time": {
+  "zh": "波比时间",
+  "zh_cn": "波比时间",
+  "en": "Boobie Time",
+  "num": "55",
+  "zh_tw": "波比時間"
+ },
+ "yasmanis-jewelry-jobs": {
+  "zh": "亚斯马尼的珠宝差事",
+  "zh_cn": "亚斯马尼的珠宝差事",
+  "en": "Yasmani's Jewelry Jobs",
+  "num": "56",
+  "zh_tw": "亞斯馬尼的珠寶差事"
+ },
+ "first-impressions": {
+  "zh": "第一印象",
+  "zh_cn": "第一印象",
+  "en": "First Impressions",
+  "num": "57",
+  "zh_tw": "第一印象"
+ },
+ "caught-slipping": {
+  "zh": "逮个正着",
+  "zh_cn": "逮个正着",
+  "en": "Caught Slipping",
+  "num": "58",
+  "zh_tw": "逮個正著"
+ },
+ "crosstown-traffic": {
+  "zh": "穿城而过",
+  "zh_cn": "穿城而过",
+  "en": "Crosstown Traffic",
+  "num": "59",
+  "zh_tw": "跨城區交通"
+ },
+ "credit-check": {
+  "zh": "能力评估",
+  "zh_cn": "能力评估",
+  "en": "Credit Check",
+  "num": "60",
+  "zh_tw": "信用調查"
+ },
+ "steal-the-zorrusso-for-randy": {
+  "zh": "克隆钥匙，赚点票子",
+  "zh_cn": "克隆钥匙，赚点票子",
+  "en": null,
+  "num": "61",
+  "zh_tw": "複製鑰匙，爽賺銀子"
+ },
+ "sinfrontera-national-bank": {
+  "zh": "无疆国家银行",
+  "zh_cn": "无疆国家银行",
+  "en": "Bank",
+  "num": "62",
+  "zh_tw": "無界國家銀行"
+ },
+ "race-against-yago": {
+  "zh": "与亚戈竞速",
+  "zh_cn": "与亚戈竞速",
+  "en": "Race Against Yago",
+  "num": null,
+  "zh_tw": "與雅高競速"
+ },
+ "security-expert": {
+  "zh": "安保专家",
+  "zh_cn": "安保专家",
+  "en": "Security Expert",
+  "num": "63",
+  "zh_tw": "保全專家"
+ },
+ "heist-planning": {
+  "zh": "抢劫计划",
+  "zh_cn": "抢劫计划",
+  "en": "Heist Planning",
+  "num": "64",
+  "zh_tw": "搶劫策劃"
+ },
+ "ride-or-die": {
+  "zh": "不飙车毋宁死",
+  "zh_cn": "不飙车毋宁死",
+  "en": "Ride or Die",
+  "num": "65",
+  "zh_tw": "不飆則死"
+ },
+ "company-property": {
+  "zh": "公司财产",
+  "zh_cn": "公司财产",
+  "en": "Company Property",
+  "num": "66",
+  "zh_tw": "公司資產"
+ },
+ "the-missing-link": {
+  "zh": "缺失的一环",
+  "zh_cn": "缺失的一环",
+  "en": "The Missing Link",
+  "num": "67",
+  "zh_tw": "失落環節"
+ },
+ "safe-word": {
+  "zh": "芝麻开门",
+  "zh_cn": "芝麻开门",
+  "en": "Safe Word",
+  "num": "68",
+  "zh_tw": "安全詞"
+ },
+ "cooties": {
+  "zh": "脏病传播",
+  "zh_cn": "脏病传播",
+  "en": "Cooties",
+  "num": "69",
+  "zh_tw": "粉蝨瘋傳"
+ },
+ "south-leonida-real-estate": {
+  "zh": "南雷奥奈达地产",
+  "zh_cn": "南雷奥奈达地产",
+  "en": "South Leonida Real Estate",
+  "num": "70",
+  "zh_tw": "南雷歐奈達房地產"
+ },
+ "hidden-charges": {
+  "zh": "暗中悄炸",
+  "zh_cn": "暗中悄炸",
+  "en": "Hidden Charges",
+  "num": "71",
+  "zh_tw": "電信炸騙"
+ },
+ "this-is-a-free-call-from": {
+  "zh": "接上雪娜",
+  "zh_cn": "接上雪娜",
+  "en": "Pick Up Shayna",
+  "num": null,
+  "zh_tw": "去接雪娜"
+ },
+ "bricked-up": {
+  "zh": "砖家楼",
+  "zh_cn": "砖家楼",
+  "en": "Bricked Up",
+  "num": "72",
+  "zh_tw": "磚斷毒行"
+ },
+ "the-cartel-heist": {
+  "zh": "抢劫贩毒集团",
+  "zh_cn": "抢劫贩毒集团",
+  "en": "The Cartel Heist",
+  "num": "73",
+  "zh_tw": "搶劫販毒集團"
+ },
+ "ocean-beach": {
+  "zh": "大洋海滩",
+  "zh_cn": "大洋海滩",
+  "en": "Ocean Beach",
+  "num": "74",
+  "zh_tw": "海洋沙灘"
+ },
+ "another-life": {
+  "zh": "恍若隔世",
+  "zh_cn": "恍若隔世",
+  "en": "Another Life",
+  "num": "75",
+  "zh_tw": "另一種人生"
+ },
+ "pool-day": {
+  "zh": "泳池时光",
+  "zh_cn": "泳池时光",
+  "en": "Pool Day",
+  "num": "76",
+  "zh_tw": "泳池日"
+ },
+ "company-cars": {
+  "zh": "公务车",
+  "zh_cn": "公务车",
+  "en": "Company Cars",
+  "num": "77",
+  "zh_tw": "公司座駕"
+ },
+ "attend-eddie-acostas-party": {
+  "zh": "参加艾迪·阿科斯塔的派对",
+  "zh_cn": "参加艾迪·阿科斯塔的派对",
+  "en": "Attend Eddie Acosta's Party",
+  "num": null,
+  "zh_tw": "參加艾迪．阿科斯塔的派對"
+ },
+ "lawyer-up": {
+  "zh": "请个律师",
+  "zh_cn": "请个律师",
+  "en": "Lawyer Up",
+  "num": "78",
+  "zh_tw": "找好律師"
+ },
+ "party-hard": {
+  "zh": "龙虎派对",
+  "zh_cn": "龙虎派对",
+  "en": "Party Hard",
+  "num": "79",
+  "zh_tw": "終極狂歡"
+ },
+ "heavy-lifting": {
+  "zh": "负重在肩",
+  "zh_cn": "负重在肩",
+  "en": "Heavy Lifting",
+  "num": "80",
+  "zh_tw": "全力重訓"
+ },
+ "photo-shoot": {
+  "zh": "拍/射",
+  "zh_cn": "拍/射",
+  "en": "Photo/Shoot",
+  "num": "81",
+  "zh_tw": "拍/射"
+ },
+ "its-a-date": {
+  "zh": "来约会！",
+  "zh_cn": "来约会！",
+  "en": null,
+  "num": null,
+  "zh_tw": "就這麼約定了！"
+ },
+ "making-gainz": {
+  "zh": "健美增肌",
+  "zh_cn": "健美增肌",
+  "en": "Making Gainz",
+  "num": "82",
+  "zh_tw": "增肌特訓"
+ },
+ "bad-driver": {
+  "zh": "烂司机！",
+  "zh_cn": "烂司机！",
+  "en": null,
+  "num": null,
+  "zh_tw": "爛駕駛！"
+ },
+ "too-much-baggage": {
+  "zh": "全是行李",
+  "zh_cn": "全是行李",
+  "en": "Too Much Baggage",
+  "num": "83",
+  "zh_tw": "行李過多"
+ },
+ "watch-it": {
+  "zh": "“表”面功夫",
+  "zh_cn": "“表”面功夫",
+  "en": "Watch It",
+  "num": "84",
+  "zh_tw": "錶現一下"
+ },
+ "cash-injections": {
+  "zh": "注射资金",
+  "zh_cn": "注射资金",
+  "en": "Cash Injections",
+  "num": "85",
+  "zh_tw": "注入資金"
+ },
+ "amateur-hour": {
+  "zh": "素人表演",
+  "zh_cn": "素人表演",
+  "en": "Amateur Hour",
+  "num": "86",
+  "zh_tw": "素人時間"
+ },
+ "dirty-work": {
+  "zh": "脏活累活",
+  "zh_cn": "脏活累活",
+  "en": "Dirty Work",
+  "num": "87",
+  "zh_tw": "骯髒勾當"
+ },
+ "adventures-in-babysitting": {
+  "zh": "带小孩大冒险",
+  "zh_cn": "带小孩大冒险",
+  "en": "Adventures in Babysitting",
+  "num": "88",
+  "zh_tw": "保姆大冒險"
+ },
+ "fresh-evidence": {
+  "zh": "证据“弗”现",
+  "zh_cn": "证据“弗”现",
+  "en": "Fresh Evidence",
+  "num": "89",
+  "zh_tw": "雷包證據"
+ },
+ "power-play": {
+  "zh": "秀下肌肉",
+  "zh_cn": "秀下肌肉",
+  "en": "Power Play",
+  "num": "90",
+  "zh_tw": "優勢團隊"
+ },
+ "childs-play": {
+  "zh": "过个家家",
+  "zh_cn": "过个家家",
+  "en": "Child's Play",
+  "num": "91",
+  "zh_tw": "輕兒易舉"
+ },
+ "headliners": {
+  "zh": "头版头条",
+  "zh_cn": "头版头条",
+  "en": "Headliners",
+  "num": "92",
+  "zh_tw": "壓軸大咖"
+ },
+ "close-surveillance": {
+  "zh": "贴脸监视",
+  "zh_cn": "贴脸监视",
+  "en": "Close Surveillance",
+  "num": "93",
+  "zh_tw": "密切監視"
+ },
+ "delivery-method": {
+  "zh": "配送方式",
+  "zh_cn": "配送方式",
+  "en": "Delivery Method",
+  "num": "94",
+  "zh_tw": "配送方式"
+ },
+ "team-building": {
+  "zh": "团队建设",
+  "zh_cn": "团队建设",
+  "en": "Team Building",
+  "num": "95",
+  "zh_tw": "凝聚團隊"
+ },
+ "fully-catered": {
+  "zh": "全包餐",
+  "zh_cn": "全包餐",
+  "en": "Fully Catered",
+  "num": "96",
+  "zh_tw": "全餐供應"
+ },
+ "vcia-takedown": {
+  "zh": "罪恶城国际机场行动",
+  "zh_cn": "罪恶城国际机场行动",
+  "en": "VCIA Takedown",
+  "num": "97",
+  "zh_tw": "罪惡機場交鋒"
+ },
+ "tie-up-loose-ends": {
+  "zh": "清清旧账",
+  "zh_cn": "清清旧账",
+  "en": "Tie Up Loose Ends",
+  "num": "98",
+  "zh_tw": "處理善後"
+ },
+ "sunset": {
+  "zh": "日落",
+  "zh_cn": "日落",
+  "en": "Sunset",
+  "num": "99",
+  "zh_tw": "日落"
+ },
+ "thats-where-the-money-is": {
+  "zh": "That's Where the Money Is…",
+  "zh_cn": "That's Where the Money Is…",
+  "en": null,
+  "num": null,
+  "zh_tw": "That's Where the Money Is…"
+ },
+ "starting-from-zero": {
+  "zh": "从零开始",
+  "zh_cn": "从零开始",
+  "en": "100",
+  "num": "100",
+  "zh_tw": "從零開始"
+ },
+ "bird-in-the-hand": {
+  "zh": "有“机”可乘",
+  "zh_cn": "有“机”可乘",
+  "en": "101",
+  "num": "101",
+  "zh_tw": "有機可乘"
+ },
+ "taking-liberties": {
+  "zh": "“自”意妄为",
+  "zh_cn": "“自”意妄为",
+  "en": "102",
+  "num": "102",
+  "zh_tw": "自由作風"
+ },
+ "doggie-bag": {
+  "zh": "打包带狗",
+  "zh_cn": "打包带狗",
+  "en": "103",
+  "num": "103",
+  "zh_tw": "打包帶狗"
+ },
+ "vc-baby": {
+  "zh": "罪恶城宝贝",
+  "zh_cn": "罪恶城宝贝",
+  "en": "104",
+  "num": "104",
+  "zh_tw": "罪惡市寶貝"
+ },
+ "operation-savage-glory": {
+  "zh": "野性荣耀行动",
+  "zh_cn": "野性荣耀行动",
+  "en": "105",
+  "num": "105",
+  "zh_tw": "野性榮耀行動"
+ },
+ "honest-abe": {
+  "zh": "诚实的亚伯",
+  "zh_cn": "诚实的亚伯",
+  "en": "106",
+  "num": "106",
+  "zh_tw": "老實亞伯"
+ },
+ "unfinished-business": {
+  "zh": "未竟之事",
+  "zh_cn": "未竟之事",
+  "en": "107",
+  "num": "107",
+  "zh_tw": "未竟事業"
+ },
+ "protective-custody": {
+  "zh": "保护性拘留",
+  "zh_cn": "保护性拘留",
+  "en": "108",
+  "num": "108",
+  "zh_tw": "保護性拘留"
+ },
+ "the-end-of-the-road": {
+  "zh": "路的尽头",
+  "zh_cn": "路的尽头",
+  "en": "109",
+  "num": "109",
+  "zh_tw": "長路將盡"
+ },
+ "retest-freddies-defenses": {
+  "zh": "重测弗雷迪的防御系统",
+  "zh_cn": "重测弗雷迪的防御系统",
+  "en": "Retest Freddie's Defenses",
+  "num": null,
+  "zh_tw": "重新測試佛萊迪的防禦系統"
+ },
+ "help-kirk-find-mr-mangrove": {
+  "zh": "帮助柯克找到红树林先生",
+  "zh_cn": "帮助柯克找到红树林先生",
+  "en": "Help Kirk Find Mr. Mangrove",
+  "num": null,
+  "zh_tw": "幫助柯克找到紅樹林先生"
+ },
+ "search-for-tree-effigies": {
+  "zh": "搜寻树雕",
+  "zh_cn": "搜寻树雕",
+  "en": "Search for Tree Effigies",
+  "num": null,
+  "zh_tw": "尋找樹木雕像"
+ },
+ "search-for-the-skunk-ape": {
+  "zh": "Skunk Apeology 101 (Search Skunk Ape)",
+  "zh_cn": "Skunk Apeology 101 (Search Skunk Ape)",
+  "en": null,
+  "num": null,
+  "zh_tw": "Skunk Apeology 101 (Search Skunk Ape)"
+ },
+ "the-final-flush": {
+  "zh": "最后一冲",
+  "zh_cn": "最后一冲",
+  "en": "The Final Flush",
+  "num": null,
+  "zh_tw": "最後一沖"
+ },
+ "search-the-dive-sites": {
+  "zh": "搜查潜水点",
+  "zh_cn": "搜查潜水点",
+  "en": "Search the Dive Sites",
+  "num": null,
+  "zh_tw": "搜索潛點"
+ },
+ "maritime-disputes": {
+  "zh": "海事纠纷",
+  "zh_cn": "海事纠纷",
+  "en": "Maritime Disputes",
+  "num": null,
+  "zh_tw": "海上糾紛"
+ },
+ "gellhorns-missing-tourists": {
+  "zh": "盖尔霍恩的失踪游客",
+  "zh_cn": "盖尔霍恩的失踪游客",
+  "en": "Gellhorn's Missing Tourists",
+  "num": null,
+  "zh_tw": "蓋爾霍恩的失蹤遊客"
+ },
+ "missing-person": {
+  "zh": "Missing Persons",
+  "zh_cn": "Missing Persons",
+  "en": null,
+  "num": null,
+  "zh_tw": "Missing Persons"
+ },
+ "buddy": {
+  "zh": "Buddy?",
+  "zh_cn": "Buddy?",
+  "en": null,
+  "num": null,
+  "zh_tw": "Buddy?"
+ },
+ "check-out-mckittrick-farm": {
+  "zh": "去麦基特里克农场看看",
+  "zh_cn": "去麦基特里克农场看看",
+  "en": "Check Out McKittrick Farm",
+  "num": null,
+  "zh_tw": "查看麥基特里克農場"
+ },
+ "collect-chemicals-for-kyle": {
+  "zh": "为凯尔取得化学药剂",
+  "zh_cn": "为凯尔取得化学药剂",
+  "en": "Collect Chemicals for Kyle",
+  "num": null,
+  "zh_tw": "替凱爾取得化學藥劑"
+ },
+ "brets-hunting-decks": {
+  "zh": "Bret's Hunting Decks",
+  "zh_cn": "Bret's Hunting Decks",
+  "en": null,
+  "num": null,
+  "zh_tw": "Bret's Hunting Decks"
+ },
+ "veteran-hunted": {
+  "zh": "老兵猎人",
+  "zh_cn": "老兵猎人",
+  "en": "Veteran Hunted",
+  "num": null,
+  "zh_tw": "老兵打獵"
+ },
+ "collect-moses-gift": {
+  "zh": "收取摩西的礼物",
+  "zh_cn": "收取摩西的礼物",
+  "en": "Collect Moses' Gift",
+  "num": null,
+  "zh_tw": "領取摩西的禮物"
+ },
+ "steal-vehicles-for-moses": {
+  "zh": "给摩西偷载具",
+  "zh_cn": "给摩西偷载具",
+  "en": "Steal Vehicles for Moses",
+  "num": null,
+  "zh_tw": "替摩西竊取載具"
+ },
+ "scarlet-sun": {
+  "zh": "Scarlet Sun (Aura Reading)",
+  "zh_cn": "Scarlet Sun (Aura Reading)",
+  "en": null,
+  "num": null,
+  "zh_tw": "Scarlet Sun (Aura Reading)"
+ },
+ "president-russos-bunkers": {
+  "zh": "President Russo's Bunkers",
+  "zh_cn": "President Russo's Bunkers",
+  "en": null,
+  "num": null,
+  "zh_tw": "President Russo's Bunkers"
+ },
+ "project-rumba-brainwashing": {
+  "zh": "Project Rumba (Brainwashing)",
+  "zh_cn": "Project Rumba (Brainwashing)",
+  "en": null,
+  "num": null,
+  "zh_tw": "Project Rumba (Brainwashing)"
+ },
+ "brother-to-brother": {
+  "zh": "好兄弟",
+  "zh_cn": "好兄弟",
+  "en": "Brother to Brother",
+  "num": null,
+  "zh_tw": "兄弟一場"
+ },
+ "bumper-to-bumper": {
+  "zh": "碰碰车",
+  "zh_cn": "碰碰车",
+  "en": "Bumper to Bumper",
+  "num": null,
+  "zh_tw": "飛車一場"
+ },
+ "join-a-street-race": {
+  "zh": "参加一场街头竞速",
+  "zh_cn": "参加一场街头竞速",
+  "en": "Join a Street Race",
+  "num": null,
+  "zh_tw": "參加街頭競速"
+ },
+ "steal-the-gold-blammer": {
+  "zh": "偷走黄金唬炮",
+  "zh_cn": "偷走黄金唬炮",
+  "en": "Steal the Gold Blammer",
+  "num": null,
+  "zh_tw": "偷走金銃"
+ },
+ "tail-the-security-van": {
+  "zh": "尾随运钞车",
+  "zh_cn": "尾随运钞车",
+  "en": "Tail the Security Van",
+  "num": null,
+  "zh_tw": "尾隨運鈔車"
+ },
+ "yasmanis-atm-jobs": {
+  "zh": "亚斯马尼的ATM差事",
+  "zh_cn": "亚斯马尼的ATM差事",
+  "en": "Yasmani's ATM Jobs",
+  "num": null,
+  "zh_tw": "亞斯馬尼的自動提款機差事"
+ },
+ "yasmanis-payday-loans-jobs": {
+  "zh": "亚斯马尼的发薪日贷款差事",
+  "zh_cn": "亚斯马尼的发薪日贷款差事",
+  "en": "Yasmani's Payday Loans Jobs",
+  "num": null,
+  "zh_tw": "亞斯馬尼的發薪日借貸差事"
+ },
+ "dodo-rise": {
+  "zh": "起飞吧，嘟嘟鸟！",
+  "zh_cn": "起飞吧，嘟嘟鸟！",
+  "en": null,
+  "num": null,
+  "zh_tw": "渡渡鳥起義！"
+ },
+ "collect-the-tempesta": {
+  "zh": "取得风暴",
+  "zh_cn": "取得风暴",
+  "en": "Collect the Tempesta",
+  "num": null,
+  "zh_tw": "領取泰皮斯達"
+ },
+ "dale-mamba": {
+  "zh": "Dale Mamba",
+  "zh_cn": "Dale Mamba",
+  "en": null,
+  "num": null,
+  "zh_tw": "Dale Mamba"
+ },
+ "delivery-day": {
+  "zh": "送货日",
+  "zh_cn": "送货日",
+  "en": "Delivery Day",
+  "num": null,
+  "zh_tw": "出貨日"
+ },
+ "mansion-thrax": {
+  "zh": "特拉克斯豪宅",
+  "zh_cn": "特拉克斯豪宅",
+  "en": "Mansion Thrax",
+  "num": null,
+  "zh_tw": "瑟雷斯豪宅"
+ },
+ "randys-wish-list": {
+  "zh": "兰迪的心愿单",
+  "zh_cn": "兰迪的心愿单",
+  "en": "Randy's Wish List",
+  "num": null,
+  "zh_tw": "蘭迪的願望清單"
+ },
+ "audacity-stunts": {
+  "zh": "大胆城特技",
+  "zh_cn": "大胆城特技",
+  "en": "AudaCity Stunts",
+  "num": null,
+  "zh_tw": "勇於徜市特技"
+ },
+ "catching-a-whale": {
+  "zh": "逮条大鱼",
+  "zh_cn": "逮条大鱼",
+  "en": "Catching a Whale",
+  "num": null,
+  "zh_tw": "捕捉大戶"
+ },
+ "quit-your-job-sell-your-house": {
+  "zh": "辞掉工作，卖掉房子",
+  "zh_cn": "辞掉工作，卖掉房子",
+  "en": null,
+  "num": null,
+  "zh_tw": "辭掉工作，賣掉房子"
+ },
+ "the-audacity": {
+  "zh": "大胆城",
+  "zh_cn": "大胆城",
+  "en": "The AudaCity",
+  "num": null,
+  "zh_tw": "勇於徜市"
+ },
+ "the-unknown-stuntman": {
+  "zh": "无名特技演员",
+  "zh_cn": "无名特技演员",
+  "en": "The Unknown Stuntman",
+  "num": null,
+  "zh_tw": "不知名特技演員"
+ },
+ "trial-by-tire": {
+  "zh": "轮胎上的试炼",
+  "zh_cn": "轮胎上的试炼",
+  "en": "Trial by Tire",
+  "num": null,
+  "zh_tw": "輪胎試煉"
+ },
+ "climbing-the-cellerichain": {
+  "zh": "塞勒丽链晋升路",
+  "zh_cn": "塞勒丽链晋升路",
+  "en": "Climbing the Cellerichain",
+  "num": null,
+  "zh_tw": "爬上塞勒里卡鏈"
+ },
+ "peach": {
+  "zh": "谨遵塞旨！",
+  "zh_cn": "谨遵塞旨！",
+  "en": null,
+  "num": null,
+  "zh_tw": "美莉果！"
+ },
+ "pay-the-cellerica-fee": {
+  "zh": "支付塞勒丽卡入会费",
+  "zh_cn": "支付塞勒丽卡入会费",
+  "en": "Pay the Cellerica Fee",
+  "num": null,
+  "zh_tw": "支付塞勒里卡費用"
+ },
+ "puff-puff-pass": {
+  "zh": "口口相传",
+  "zh_cn": "口口相传",
+  "en": "Puff Puff Pass",
+  "num": null,
+  "zh_tw": "吸兩口就換人"
+ },
+ "read-the-label": {
+  "zh": "查看标签",
+  "zh_cn": "查看标签",
+  "en": "Read the Label",
+  "num": null,
+  "zh_tw": "閱讀標籤"
+ },
+ "sisters-of-the-sea": {
+  "zh": "海洋姐妹",
+  "zh_cn": "海洋姐妹",
+  "en": "Sisters of the Sea",
+  "num": null,
+  "zh_tw": "海洋姊妹"
+ },
+ "hometown-heroes": {
+  "zh": "家乡英雄",
+  "zh_cn": "家乡英雄",
+  "en": "Hometown Heroes",
+  "num": null,
+  "zh_tw": "衣錦還鄉"
+ },
+ "mall-rats": {
+  "zh": "商场老鼠",
+  "zh_cn": "商场老鼠",
+  "en": "Mall Rats",
+  "num": null,
+  "zh_tw": "商場鼠竄"
+ },
+ "the-impaler": {
+  "zh": "刺刑官",
+  "zh_cn": "刺刑官",
+  "en": "The Impaler",
+  "num": null,
+  "zh_tw": "穿刺者"
+ },
+ "twin-flames": {
+  "zh": "双生火焰",
+  "zh_cn": "双生火焰",
+  "en": "Twin Flames",
+  "num": null,
+  "zh_tw": "雙生火焰"
+ },
+ "spin-on-this": {
+  "zh": "甩一甩",
+  "zh_cn": "甩一甩",
+  "en": "Spin on This",
+  "num": null,
+  "zh_tw": "轉飛天"
+ },
+ "take-out-kitty-litter": {
+  "zh": "端掉喵砂",
+  "zh_cn": "端掉喵砂",
+  "en": "Take Out Kitty Litter",
+  "num": null,
+  "zh_tw": "清理貓砂"
+ },
+ "bring-out-the-chimp": {
+  "zh": "带出黑猩猩",
+  "zh_cn": "带出黑猩猩",
+  "en": "Bring Out the Chimp",
+  "num": null,
+  "zh_tw": "拯救黑猩猩"
+ },
+ "dunks-robbery-tips": {
+  "zh": "邓的抢劫提示",
+  "zh_cn": "邓的抢劫提示",
+  "en": "Dunk's Robbery Tips",
+  "num": null,
+  "zh_tw": "阿鄧的搶劫情報"
+ },
+ "deliver-packages-pilot-pete": {
+  "zh": "运送包裹",
+  "zh_cn": "运送包裹",
+  "en": "Deliver Packages",
+  "num": null,
+  "zh_tw": "運送包裹"
+ },
+ "petes-deliveries-avery-allen-co": {
+  "zh": "Pete's Deliveries: Avery Allen & Co.",
+  "zh_cn": "Pete's Deliveries: Avery Allen & Co.",
+  "en": null,
+  "num": null,
+  "zh_tw": "Pete's Deliveries: Avery Allen & Co."
+ },
+ "petes-deliveries-southpoint-airfield": {
+  "zh": "Pete's Deliveries: Southpoint Airfield",
+  "zh_cn": "Pete's Deliveries: Southpoint Airfield",
+  "en": null,
+  "num": null,
+  "zh_tw": "Pete's Deliveries: Southpoint Airfield"
+ },
+ "the-last-mile-backseat-pilot": {
+  "zh": "最后一英里：后座指挥家",
+  "zh_cn": "最后一英里：后座指挥家",
+  "en": null,
+  "num": null,
+  "zh_tw": "最後一哩：後座駕駛"
+ },
+ "the-last-mile-passing-the-torch": {
+  "zh": "最后一英里：交接重任",
+  "zh_cn": "最后一英里：交接重任",
+  "en": null,
+  "num": null,
+  "zh_tw": "最後一哩：傳承"
+ },
+ "defeat-satan": {
+  "zh": "Defeat Satan",
+  "zh_cn": "Defeat Satan",
+  "en": null,
+  "num": null,
+  "zh_tw": "Defeat Satan"
+ },
+ "manhunt-hyde-island": {
+  "zh": "Manhunt (Hyde Island)",
+  "zh_cn": "Manhunt (Hyde Island)",
+  "en": null,
+  "num": null,
+  "zh_tw": "Manhunt (Hyde Island)"
+ },
+ "mushroom-trip": {
+  "zh": "Mushroom Trip (Obstacle Course)",
+  "zh_cn": "Mushroom Trip (Obstacle Course)",
+  "en": null,
+  "num": null,
+  "zh_tw": "Mushroom Trip (Obstacle Course)"
+ },
+ "ufo-abduction": {
+  "zh": "UFO Abduction",
+  "zh_cn": "UFO Abduction",
+  "en": null,
+  "num": null,
+  "zh_tw": "UFO Abduction"
+ },
+ "by-invitation-only": {
+  "zh": "Capri Cops (By Invitation Only)",
+  "zh_cn": "Capri Cops (By Invitation Only)",
+  "en": null,
+  "num": null,
+  "zh_tw": "Capri Cops (By Invitation Only)"
+ },
+ "no-paws-clause": {
+  "zh": "禁爪条款",
+  "zh_cn": "禁爪条款",
+  "en": "No Paws Clause",
+  "num": null,
+  "zh_tw": "禁爪條款"
+ }
+}

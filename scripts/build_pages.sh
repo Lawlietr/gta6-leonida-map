@@ -17,7 +17,7 @@ SHA=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)
 # 雜湊要含資料檔：只有 names.json／landmarks.json 變（前端碼沒動）時，版號也要變。
 # 2026-12-10 踩過：只改地名表就部署，瀏覽器拿 ?v= 沒變的 data/names.json →
 # 拿到上一版（實測：改了錨點層級，線上還是舊的重複行為）。
-DIRTY=$( { git -C "$ROOT" status --porcelain -- src scripts data 2>/dev/null; cat "$ROOT"/src/app.js "$ROOT"/src/i18n.js "$ROOT"/src/i18n-app.js "$ROOT"/src/labels.js "$ROOT"/src/style.css 2>/dev/null; md5sum "$ROOT"/data/build/*.json 2>/dev/null; } | md5sum | cut -c1-8)
+DIRTY=$( { git -C "$ROOT" status --porcelain -- src scripts data 2>/dev/null; cat "$ROOT"/src/app.js "$ROOT"/src/i18n-zhcn.js "$ROOT"/src/i18n.js "$ROOT"/src/i18n-app.js "$ROOT"/src/labels.js "$ROOT"/src/style.css 2>/dev/null; md5sum "$ROOT"/data/build/*.json 2>/dev/null; } | md5sum | cut -c1-8)
 V="${SHA}-${DIRTY}"
 # 地圖版本（2026-12-09 裁示修订）：0.1.0＋編譯日期 mmddhhmmyy（含時分、去秒、yy 最後）
 BVER="0.1.0+$(date +%m%d%H%M%y)"
@@ -28,6 +28,7 @@ sed \
   -e "s|href=\"audit.html\"|href=\"audit.html?v=$V\"|" \
   -e "s|src=\"config.js\"|src=\"config.js?v=$V\"|" \
   -e "s|src=\"icons-data.js\"|src=\"icons-data.js?v=$V\"|" \
+  -e "s|src=\"i18n-zhcn.js\"|src=\"i18n-zhcn.js?v=$V\"|" \
   -e "s|src=\"i18n.js\"|src=\"i18n.js?v=$V\"|" \
   -e "s|src=\"i18n-app.js\"|src=\"i18n-app.js?v=$V\"|" \
   -e "s|src=\"labels.js\"|src=\"labels.js?v=$V\"|" \
@@ -41,7 +42,7 @@ sed \
   -e "s|src=\"labels.js\"|src=\"labels.js?v=$V\"|" \
   -e "s|src=\"audit.js\"|src=\"audit.js?v=$V\"|" \
   "$ROOT/src/audit.html" > "$OUT/audit.html"
-cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/i18n.js" "$ROOT/src/i18n-app.js" "$ROOT/src/style.css" "$ROOT/src/icons-data.js" "$OUT/"
+cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/i18n-zhcn.js" "$ROOT/src/i18n.js" "$ROOT/src/i18n-app.js" "$ROOT/src/style.css" "$ROOT/src/icons-data.js" "$OUT/"
 cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
 cp "$ROOT/src/credits.html" "$OUT/credits.html"
 cp "$ROOT/src/llms.txt" "$ROOT/src/llms-full.txt" "$ROOT/src/llms-data.txt" "$ROOT/src/llms-audit.txt" "$ROOT/src/pricing.md" "$OUT/"
@@ -138,10 +139,12 @@ sed \
   -e 's|../data/build/names.json|data/names.json|' \
   -e 's|../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg|assets/img/gtadb/{id}-ig.jpg|' \
   -e 's|../data/build/tags-zh.json|data/tags-zh.json|' \
+  -e 's|../data/build/tags-zhcn.json|data/tags-zhcn.json|' \
   -e "s|\"data/\([a-z-]*\.json\)\"|\"data/\1?v=$V\"|" \
   "$ROOT/src/config.js" > "$OUT/config.js"
 cp "$ROOT/data/build/landmarks.json" "$OUT/data/landmarks.json"
 cp "$ROOT/data/build/tags-zh.json" "$OUT/data/tags-zh.json"
+cp "$ROOT/data/build/tags-zhcn.json" "$OUT/data/tags-zhcn.json"
 cp "$ROOT/data/build/quests.json" "$OUT/data/quests.json"
 cp "$ROOT/data/build/names.json" "$OUT/data/names.json"
 # tile 檔名上游用逗號（{z},{ty},{tx}.jpg）；Workers assets 會把逗號

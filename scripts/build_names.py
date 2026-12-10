@@ -940,6 +940,122 @@ def main():
         "count": len(recs),
         "names": recs,
     }
+    # 地名 zh_cn（i18n S6c）：gta6map 主陣列英文名全等注入官方簡體（如 Vice City→罪恶城）。
+    import re as _re
+    def _nc(x):
+        return _re.sub(r"[^0-9a-z\u4e00-\u9fff]", "", (x or "").lower())
+    g6f = ROOT / "data/upstream/gta6map-derived/locations.json"
+    if g6f.is_file():
+        by_en, by_en_tw = {}, {}
+        for v in json.loads(g6f.read_text(encoding="utf-8")).values():
+            if v.get("en") and v.get("zh_cn"):
+                by_en.setdefault(_nc(v["en"]), set()).add(v["zh_cn"])
+            if v.get("en") and v.get("zh_tw"):
+                by_en_tw.setdefault(_nc(v["en"]), set()).add(v["zh_tw"])
+        n = k = 0
+        for r in out["names"]:
+            if not r.get("en"):
+                continue
+            got = by_en.get(_nc(r["en"]))
+            if got and len(got) == 1:
+                r["zh_cn"] = got.pop()
+                n += 1
+            got2 = by_en_tw.get(_nc(r["en"]))
+            if got2 and len(got2) == 1:
+                r["zh_tw"] = got2.pop()
+                if r.get("zh"):
+                    r["zh_cross"] = ("ok" if _nc(r["zh_tw"]) == _nc(r["zh"]) else "diff")
+                k += 1
+        print("地名 zh_cn 注入:", n, "| zh_tw 注入:", k)
+
+    def _fill_zh():
+            # ── 地名層簡體補齊（2026-12-10，使用者實測：地圖地名標籤大量維持繁體）──
+            # 四個來源，全部「只填缺 zh_cn 的記錄」：
+            # ① region 頁六大區（頁面自帶英文名對照，信心最高）
+            # ② 手動裁定（g6 簡體名實證，見各條註解）
+            # ③ 從 g6 簡體點名抽地區詞（方向前綴對齊＋一致性 ≥80% 且 ≥2 票）
+            # ④ POI 從 landmark 層回填（同一英文名、點已有官方簡體）
+            filled = 0
+            def _fill(en_key, val):
+                nonlocal filled
+                for r in out["names"]:
+                    if r.get("en") and _nc(r["en"]) == en_key and not r.get("zh_cn") and val:
+                        r["zh_cn"] = val
+                        filled += 1
+
+            regf = ROOT / "data/upstream/gta6map-derived/regions.json"
+            if regf.is_file():
+                for it in json.loads(regf.read_text(encoding="utf-8")).get("regions", []):
+                    _fill(_nc(it["en"]), it["zh_cn"])
+            # ② 手動裁定（證據＝gta6map 簡體頁原文）：
+            MANUAL_CN = {
+                "Kelly County": "凯利郡",        # 南凯莉郡 ×2
+                "Mariana County": "马里亚纳郡",   # 马里亚纳小馆
+                "Leonida": "雷奥奈达州",          # 雷奥奈达湖／礁岛群
+                "Vice-Dale County": "罪恶戴尔郡", # 西（西）罪恶戴尔郡去方向詞
+                # Lummox／Leonard 兩郡不填：他們簡體頁大部分保留英文郡名
+                # （Lummox County Airfield），無一致簡體證據→留待實機核對。
+            }
+            for en_key, val in MANUAL_CN.items():
+                _fill(_nc(en_key), val)
+            # ③ 地區詞抽取
+            DIR_EN = {"East": "东", "West": "西", "South": "南", "North": "北",
+                      "NE": "东北", "NW": "西北", "SE": "东南", "SW": "西南"}
+            need = {}
+            for r in out["names"]:
+                if (r.get("en") and not r.get("zh_cn")
+                        and r.get("kind") in ("county", "water", "district", "neighborhood", "ground", "state")):
+                    need.setdefault(_nc(r["en"]), r["en"])
+            pairs = {}
+            for v in json.loads(g6f.read_text(encoding="utf-8")).values():
+                en, zh = v.get("en") or "", v.get("zh_cn") or ""
+                if not en or not zh:
+                    continue
+                for sep_en in (": ", ":", " - "):
+                    if sep_en in en:
+                        tail_en = en.split(sep_en, 1)[1]
+                        break
+                else:
+                    continue
+                for sep_zh in ("：", "・", ":"):
+                    if sep_zh in zh:
+                        tail_zh = zh.split(sep_zh, 1)[1].strip()
+                        break
+                else:
+                    continue
+                for nk, raw_en in need.items():
+                    te = tail_en.strip()
+                    pref = ""
+                    words = te.split()
+                    if words and words[0] in DIR_EN:
+                        pref = DIR_EN[words[0]]
+                        te = " ".join(words[1:])
+                    if te == raw_en or (len(raw_en) > 4 and raw_en in te):
+                        tok = pref + tail_zh
+                        if tok[0] == tok[1] and tok[0] in "东南西北":
+                            tok = tok[1:]  # 「西西…」叠字修正
+                        if re.search(r"(北部|南部|湖|天线塔|机场|管道|度假村|河畔|大桥|桥)$", tok):
+                            continue
+                        pairs.setdefault(nk, Counter())[tok] += 1
+            for nk, cnt in pairs.items():
+                top, votes = cnt.most_common(1)[0]
+                if votes >= 2 and votes / sum(cnt.values()) >= 0.8:
+                    _fill(nk, top)
+            # ④ POI 從 landmark 層回填
+            lmf = ROOT / "data/build/landmarks.json"
+            if lmf.is_file():
+                en2cn = {}
+                for r in json.loads(lmf.read_text(encoding="utf-8")).get("places", []):
+                    if r.get("zh_cn") and r.get("name_en"):
+                        en2cn.setdefault(_nc(r["name_en"]), set()).add(r["zh_cn"])
+                for r in out["names"]:
+                    if r.get("kind") == "poi" and not r.get("zh_cn") and r.get("en"):
+                        got = en2cn.get(_nc(r["en"]))
+                        if got and len(got) == 1:
+                            r["zh_cn"] = next(iter(got))
+                            filled += 1
+            print("地名簡體補齊（region／手動／抽取／POI 回填）:", filled)
+    _fill_zh()
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     lv = Counter(r["level"] for r in recs)

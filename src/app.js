@@ -171,16 +171,18 @@ const ringStyle = (color, radius, width) =>
     }),
   });
 
-const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin, unknownPin } =
+const { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin, unknownPin } =
   window.GT_LABELS;
 
 // i18n 動態層（S3）：tt(key, params) 取 UI 字串（字典在 i18n-app.js）。
 // 叫 tt 不叫 t：app.js 大量局部變數/參數叫 t，全域函式叫 t 會被遮蔽。
 const tt = (k, p) => window.GT_I18N.t(k, p);
-// 分類顯示名：zh 用 CAT_ZH（labels.js）；en 用 CAT_EN（S4 補，缺時退回 slug）。
+// 分類顯示名：zh 用 CAT_ZH（labels.js）；zh-cn 用 CAT_CN，缺 key 退回繁；en 用 CAT_EN（S4 補，缺時退回 slug）。
 function catLabel(c) {
   if (!c) return "";
-  if (window.GT_I18N.getLang() === "en") { const v = tt("cat." + c); return v === "cat." + c ? c : v; }
+  const gl = window.GT_I18N.getLang();
+  if (gl === "en") { const v = tt("cat." + c); return v === "cat." + c ? c : v; }
+  if (gl === "zh-cn") return CAT_CN[c] || CAT_ZH[c] || c;
   return CAT_ZH[c] || c;
 }
 
@@ -707,7 +709,8 @@ function buildAreaLabels() {
 }
 function addNameFeature(r, x, y, minZoom, pri, rot) {
   const f = new ol.Feature({ geometry: new ol.geom.Point([x, y]) });
-  f.set("label", window.GT_I18N.getLang() === "en" ? r.en || r.zh : r.zh);
+  const gl = window.GT_I18N.getLang();
+  f.set("label", gl === "en" ? r.en || r.zh : gl === "zh-cn" ? r.zh_cn || r.zh : r.zh);
   f.set("level", r.level);
   f.set("kind", r.kind);
   f.set("min_zoom", minZoom);
@@ -811,13 +814,28 @@ const btnSearch = document.getElementById("btn-search");
 // 簡述（E 資料契約）：資料無 desc 欄；用分類＋地區合成一行（不編造文字）。
 // S4：顯示名依語言——en 優先英文原名（gtadb name_en／label_en），缺退繁中。
 function dispName(p) {
-  if (window.GT_I18N.getLang() === "en") return p.name_en || p.label_en || p.name_zh || p.id;
+  const gl = window.GT_I18N.getLang();
+  if (gl === "en") return p.name_en || p.label_en || p.name_zh || p.id;
+  if (gl === "zh-cn") return p.zh_cn || p.name_zh || p.name_en || p.label_en || p.id;
   return p.name_zh || p.name_en || p.label_en || p.id;
+}
+// zh-cn 地區詞換官方簡體（映射來自 names 層，缺則保留繁體）。
+// area_zh 可能是「A・B」串接多地區：逐段映射再串回（2026-12-10 實測發現
+// 整串查表查不到、卡片地區欄維持繁體）。
+function areaCn(zh) {
+  if (!zh) return zh;
+  if (AREA_CN[zh]) return AREA_CN[zh];
+  if (zh.includes("・")) return zh.split("・").map((x) => AREA_CN[x] || x).join("・");
+  return zh;
+}
+function areaOf(p, gl) {
+  const a = gl === "en" ? p.area_en || p.area_zh || "" : p.area_zh || p.area_en || "";
+  return gl === "zh-cn" ? areaCn(a) : a;
 }
 function briefOf(p) {
   const c = catOf(p);
   const cz = c ? catLabel(c) : tt('app.other');
-  const area = window.GT_I18N.getLang() === "en" ? p.area_en || p.area_zh || "" : p.area_zh || p.area_en || "";
+  const area = areaOf(p, window.GT_I18N.getLang());
   return area ? `${cz}・${area}` : cz;
 }
 // 地名層（names.json）也能搜（2026-12-30 使用者裁示）：路名、地區名、水域名。
@@ -842,8 +860,8 @@ function searchNames(q) {
 
 function searchHay(p) {
   return [
-    p.name_zh || "", p.name_en || "", p.label_en || "",
-    p.area_zh || "", p.area_en || "",
+    p.name_zh || "", p.zh_cn || "", p.name_en || "", p.label_en || "",
+    p.area_zh || "", areaCn(p.area_zh), p.area_en || "",
     ...(p.tags || []).map((t) => tagLabel(t)),
   ].join(" ").toLowerCase();
 }
@@ -912,12 +930,14 @@ function runSearch() {
     txt.className = "res-txt";
     const nm = document.createElement("div");
     nm.className = "res-nm";
-    nm.textContent = window.GT_I18N.getLang() === 'en' ? r.en || r.zh : r.zh;
+    const gl = window.GT_I18N.getLang();
+    nm.textContent = gl === 'en' ? r.en || r.zh : gl === 'zh-cn' ? r.zh_cn || r.zh : r.zh;
     const br = document.createElement("div");
     br.className = "res-br";
     const bits = [tt(NAME_KIND_ZH[r.kind])];
     if (r.sh && r.sh.num) bits.push(tt('app.roadWord', { n: r.sh.num }));
-    const alt = window.GT_I18N.getLang() === 'en' ? r.zh : r.en;
+    // 副行顯示「主名以外」的另一個名字：en→繁中；zh-cn→簡體名與繁體名不同時标繁體；zh→英文
+    const alt = gl === 'en' ? r.zh : gl === 'zh-cn' ? (r.zh_cn !== r.zh ? r.zh : r.en) : r.en;
     if (alt && alt !== nm.textContent) bits.push(alt);
     br.textContent = bits.join("・");
     txt.append(nm, br);
@@ -1006,7 +1026,7 @@ function placePopup() {
 map.on("postrender", placePopup);
 window.addEventListener("resize", placePopup);
 // ---- 標籤顯示：UI 只看語意 tag；maintenance 標記（// 註解、@人名、l1–l9 區域代碼）不進 UI ----
-let TAGS_ZH = {};
+let TAGS_ZH = {}, TAGS_CN = {};
 function isVisTag(t) {
   return !t.startsWith("//") && !t.startsWith("@") && !t.startsWith("/") && !/^l\d+$/.test(t);
 }
@@ -1014,7 +1034,10 @@ function visTags(p) {
   return (p.tags || []).filter(isVisTag);
 }
 function tagLabel(t) {
-  return window.GT_I18N.getLang() === "en" ? t : TAGS_ZH[t] || t;
+  const gl = window.GT_I18N.getLang();
+  if (gl === "en") return t;
+  if (gl === "zh-cn") return TAGS_CN[t] || TAGS_ZH[t] || t;
+  return TAGS_ZH[t] || t;
 }
 
 // 複製文字：secure context 用 clipboard API；http（dev 的 IP 位置）退回 execCommand
@@ -1053,11 +1076,14 @@ function showInfo(p) {
   // 無名稱不顯「（未命名）」佔位行、無照片不顯文字行（有照片時thumbnail 自己說話）。
   const cat = catOf(p);
   const catZh = cat ? catLabel(cat) : "";
-  const zh = p.unnamed ? "" : p.name_zh || ""; // 佔位譯名不進標題（2026-12-09）
+  // S6c-2：zh-cn 模式卡片標題優先官方簡體名（zh_cn），缺才退回繁中——
+  // 先前只接了搜尋結果與地图標籤，卡片標題漏接（使用者實測回報）。
+  const glCard = window.GT_I18N.getLang();
+  const zh = p.unnamed ? "" : (glCard === "zh-cn" ? (p.zh_cn || p.name_zh || "") : p.name_zh || "");
   const en = p.label_en || p.name_en || "";
   // S4：en 模式鏡像版面——英文主名＋繁中副行
-  const mainNm = window.GT_I18N.getLang() === "en" ? en || zh : zh;
-  const subNm = window.GT_I18N.getLang() === "en" ? zh : en;
+  const mainNm = glCard === "en" ? en || zh : zh;
+  const subNm = glCard === "en" ? zh : en;
   const head = document.createElement("div");
   head.className = "pp-head";
   const t = document.createElement("div");
@@ -1104,7 +1130,8 @@ function showInfo(p) {
   if (p.area_zh || p.area_en) {
     const dd = mkRow(tt('card.area'));
     const aEn = window.GT_I18N.getLang() === "en";
-    const aMain = aEn ? p.area_en || p.area_zh : p.area_zh || p.area_en;
+    const aCn = window.GT_I18N.getLang() === "zh-cn";
+    const aMain = aEn ? p.area_en || p.area_zh : (aCn ? areaCn(p.area_zh) : p.area_zh) || p.area_en;
     const aSub = aEn ? p.area_zh : p.area_en;
     dd.textContent = aMain;
     if (aSub && aSub !== aMain) {
@@ -2752,10 +2779,14 @@ document.addEventListener("keydown", (e) => {
 applyMarkerVisibility();
 
 // ---- 載入 ----
+let AREA_CN = {};
 fetch(CFG.namesUrl)
   .then((r) => r.json())
   .then((j) => {
     mapNames = j.names || [];
+    // zh-cn 地區欄映射（S6c）：地區詞與地名表同字時換官方簡體（names.zh_cn 帶）。
+    AREA_CN = {};
+    for (const r of mapNames) if (r.zh_cn && r.zh) AREA_CN[r.zh] = r.zh_cn;
     buildAreaLabels();
   })
   .catch(() => {});
@@ -2841,6 +2872,20 @@ fetch(CFG.tagsZhUrl)
     }
   })
   .catch(() => {}); // 譯名檔缺：chips 退回顯示英文原文
+// 簡體標籤表（i18n S6）：自建翻譯 data/translations/tags-zhcn.json。
+// 載入後重建分類群組（繁→簡詞換代）；缺檔時 tagLabel/catLabel 退回繁體。
+if (CFG.tagsZhcnUrl) {
+  fetch(CFG.tagsZhcnUrl)
+    .then((r) => r.json())
+    .then((j) => {
+      TAGS_CN = j;
+      if (places.length && window.GT_I18N.getLang() === "zh-cn") {
+        catSecs.textContent = "";
+        buildCats();
+      }
+    })
+    .catch(() => {});
+}
 
 // ---- 任務清單（2026-12-09）：主線／支線進度勾選，重用 records（q: 前綴）
 // → 匯出匯入快照自動涵蓋；名稱＝oplay 暫用對照值（未核對標記）。
@@ -2874,7 +2919,7 @@ function renderQuests() {
       label.appendChild(cb);
       const zhSpan = document.createElement("span");
       zhSpan.className = "qzh";
-      zhSpan.textContent = q.zh;
+      zhSpan.textContent = q.zh_cn || q.zh;
       label.appendChild(zhSpan);
       if (q.char) {
         const c = document.createElement("span");
