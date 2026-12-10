@@ -1,0 +1,29 @@
+{
+ "source": "gta6map.io/zh-CN/region（頁面条帶英文名對照）",
+ "regions": [
+  {
+   "en": "Vice City",
+   "zh_cn": "罪恶城"
+  },
+  {
+   "en": "Leonida Keys",
+   "zh_cn": "雷奥奈达礁岛群"
+  },
+  {
+   "en": "Grassrivers",
+   "zh_cn": "大草泽"
+  },
+  {
+   "en": "Mount Kalaga",
+   "zh_cn": "卡拉加山"
+  },
+  {
+   "en": "Port Gellhorn",
+   "zh_cn": "盖尔霍恩港"
+  },
+  {
+   "en": "Ambrosia",
+   "zh_cn": "安柏西亚"
+  }
+ ]
+}

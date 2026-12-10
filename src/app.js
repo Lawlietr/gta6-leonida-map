@@ -820,9 +820,17 @@ function dispName(p) {
   return p.name_zh || p.name_en || p.label_en || p.id;
 }
 // zh-cn 地區詞換官方簡體（映射來自 names 層，缺則保留繁體）。
+// area_zh 可能是「A・B」串接多地區：逐段映射再串回（2026-12-10 實測發現
+// 整串查表查不到、卡片地區欄維持繁體）。
+function areaCn(zh) {
+  if (!zh) return zh;
+  if (AREA_CN[zh]) return AREA_CN[zh];
+  if (zh.includes("・")) return zh.split("・").map((x) => AREA_CN[x] || x).join("・");
+  return zh;
+}
 function areaOf(p, gl) {
   const a = gl === "en" ? p.area_en || p.area_zh || "" : p.area_zh || p.area_en || "";
-  return gl === "zh-cn" ? AREA_CN[a] || a : a;
+  return gl === "zh-cn" ? areaCn(a) : a;
 }
 function briefOf(p) {
   const c = catOf(p);
@@ -853,7 +861,7 @@ function searchNames(q) {
 function searchHay(p) {
   return [
     p.name_zh || "", p.zh_cn || "", p.name_en || "", p.label_en || "",
-    p.area_zh || "", AREA_CN[p.area_zh] || "", p.area_en || "",
+    p.area_zh || "", areaCn(p.area_zh), p.area_en || "",
     ...(p.tags || []).map((t) => tagLabel(t)),
   ].join(" ").toLowerCase();
 }
@@ -1123,7 +1131,7 @@ function showInfo(p) {
     const dd = mkRow(tt('card.area'));
     const aEn = window.GT_I18N.getLang() === "en";
     const aCn = window.GT_I18N.getLang() === "zh-cn";
-    const aMain = aEn ? p.area_en || p.area_zh : (aCn ? AREA_CN[p.area_zh] || p.area_zh : p.area_zh) || p.area_en;
+    const aMain = aEn ? p.area_en || p.area_zh : (aCn ? areaCn(p.area_zh) : p.area_zh) || p.area_en;
     const aSub = aEn ? p.area_zh : p.area_en;
     dd.textContent = aMain;
     if (aSub && aSub !== aMain) {
