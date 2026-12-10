@@ -171,9 +171,9 @@ body { display: block; }
 .cat-sec-head {
   display: flex; align-items: center; gap: 6px; width: 100%;
   background: none; border: none; padding: 7px 4px; cursor: pointer;
-  /* 群組標題（2026-12-11）：比景點分類（14px）更大＋GTA6 日落橘 --orange
-     （粉太搶眼、改偏橘）；选中態橘是底色/ring、標題是文字，層級靠字級分。 */
-  font: inherit; font-size: 16px; font-weight: 700; color: var(--orange);
+  /* 群組標題（2026-12-11）：18px 白色粗體（使用者指定）。注意：淺色側欄米色底、
+     白字對比近零＝看不到；夜主題白字才讀得到。淺色修法待使用者裁（見回貼）。 */
+  font: inherit; font-size: 18px; font-weight: 700; color: #fff;
 }
 .cat-sec-head .chev { transition: transform .15s ease; flex: none; }
 /* 群組開關（2026-12-09）：標題列右側 checkbox（三態） */
