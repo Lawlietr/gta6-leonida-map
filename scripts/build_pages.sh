@@ -53,8 +53,8 @@ cp "$ROOT/src/docs/index.html" "$OUT/docs/index.html"
 cp "$ROOT/src/pricing.html" "$OUT/pricing.html"
 # _headers（2026-12-09）：index.html 不快取（entry 檔快取會讓用戶拿到舊 ?v= 指向舊 app.js）
 cat > "$OUT/_headers" <<'EOF'
-# / 与 /index.html 要分开写：Pages 的 _headers 按请求路径匹配，/ 不会
-# 命中 /index.html 规则（实测 / 拿到默认 cache-control、Link 也不送）。
+# / 與 /index.html 要分開寫：Pages 的 _headers 依請求路徑匹配，/ 不會
+# 命中 /index.html 規則（實測 / 拿到預設 cache-control、Link 也不送）。
 /
   Cache-Control: no-cache
   Link: </llms.txt>; rel="alternate"; type="text/plain"
@@ -71,6 +71,23 @@ cat > "$OUT/_headers" <<'EOF'
   Cache-Control: no-cache
 
 /style.css
+  Cache-Control: no-cache
+
+# 附屬 HTML 頁同樣不快取（S5 實測：改了 credits.html 後，瀏覽器仍吃舊檔——
+# 只有 index 有 no-cache 時，附屬頁的更新對回訪使用者不可見）。
+/credits.html
+  Cache-Control: no-cache
+
+/audit.html
+  Cache-Control: no-cache
+
+/pricing.html
+  Cache-Control: no-cache
+
+/docs/
+  Cache-Control: no-cache
+
+/docs/index.html
   Cache-Control: no-cache
 
 # 資料檔也要每次驗證：它們的 URL 帶 ?v=，但 v 只含到 build 當下的雜湊，

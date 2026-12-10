@@ -977,7 +977,11 @@ let popupAnchor = null;
 function placePopup() {
   if (!popupAnchor || popup.hidden) return;
   const px = map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
+  // OL 在幀未就緒（載入首幀／view 尚無尺寸）會回 null：跳過本次定位，
+  // 下一幀 postrender 會補上（S5 回歸實測：開卡瞬間曾拋 TypeError）。
+  if (!px) return;
   const size = map.getSize();
+  if (!size) return;
   const pw = popup.offsetWidth; let ph = popup.offsetHeight;
   // 左界避开浮島側欄（2026-12-09 bug：卡被面板蓋住一半）：
   // 面板可見時左界＝面板右緣＋8；否則 8。

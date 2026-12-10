@@ -8,9 +8,14 @@
 </head>
 <body>
 <main class="credits">
-<h1>出處與授權</h1>
 
-<section>
+<!-- 雙語（S5）：zh／en 平行區塊，依使用者語言設定顯示其一；語言來源與主站相同
+     （localStorage gtavi-lang → 瀏覽器語言 → zh）。法律署名兩語言都保留原文。 -->
+
+<h1 class="loc" data-lang="zh">出處與授權</h1>
+<h1 class="loc" data-lang="en" hidden>Attribution &amp; Licences</h1>
+
+<section class="loc" data-lang="zh">
 <h2>地圖資料與 tile</h2>
 <p>
 GTA VI Landmarks Data (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gtadb.org</a><br>
@@ -26,7 +31,23 @@ GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gta
 </ul>
 </section>
 
-<section>
+<section class="loc" data-lang="en" hidden>
+<h2>Map data &amp; tiles</h2>
+<p>
+GTA VI Landmarks Data (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gtadb.org</a><br>
+GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gtadb.org</a>
+(including the community tile set <code>yanis,18</code>, switched by the top-right button; same repo, same licence)<br>
+Place photos (in-game screenshots <code>ig</code>, real-life photos <code>rl</code>, 4,637 files, shown on place cards) (CC BY 4.0) — same repo
+</p>
+<p>Upstream repo: <a href="https://github.com/rolux/gtadb.org">github.com/rolux/gtadb.org</a> (CC BY 4.0 data). This site uses git snapshots of it:</p>
+<ul>
+<li>landmarks.json (place data): upstream commit <code>12a297d7fabe492437eb124c4fb9388a9ca7b432</code> (2026-12-09)</li>
+<li>maps/maps.js (tile extent table): upstream commit <code>7c64dae0f7ca1a7487b4ef0655b0efafbc2b98c1</code> (2026-12-05)</li>
+<li>tiles: tilePath <code>day</code>, z0…z5, upstream commit <code>ab8ea601dbdd5ff508eabf9d54e5f336aa244d00</code> (captured 2026-12-03)</li>
+</ul>
+</section>
+
+<section class="loc" data-lang="zh">
 <h2>繁體中文名稱</h2>
 <p>
 暫定譯名來源有二：與 <a href="https://oplay.cc" rel="noopener">oplay.cc</a> 的對照（10,061 筆，其名稱與遊戲內官方繁中一致），
@@ -36,7 +57,19 @@ GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gta
 </p>
 </section>
 
-<section>
+<section class="loc" data-lang="en" hidden>
+<h2>Traditional Chinese names</h2>
+<p>
+Provisional translations come from two sources: a cross-reference with
+<a href="https://oplay.cc" rel="noopener">oplay.cc</a> (10,061 entries; their names match the game's official
+Traditional Chinese UI) and this site's own machine-translation drafts (504 entries).
+All are marked “unverified”. The in-game official UI is the ground truth; the mark is removed only after
+spot-checking with this site's <a href="audit.html">name audit tool</a>.<br>
+Category names and descriptions are written by this site, never copied from any upstream.
+</p>
+</section>
+
+<section class="loc" data-lang="zh">
 <h2>軟體</h2>
 <ul>
 <li>OpenLayers 9.2.3（BSD-2-Clause 授權），vendored 於 <code>vendor/ol.js</code>。</li>
@@ -44,7 +77,15 @@ GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gta
 </ul>
 </section>
 
-<section>
+<section class="loc" data-lang="en" hidden>
+<h2>Software</h2>
+<ul>
+<li>OpenLayers 9.2.3 (BSD-2-Clause), vendored at <code>vendor/ol.js</code>.</li>
+<li>All other front-end code: original work of this site.</li>
+</ul>
+</section>
+
+<section class="loc" data-lang="zh">
 <h2>地點圖示</h2>
 <ul>
 <li>Phosphor Icons（regular weight），MIT 授權—<a href="https://github.com/phosphor-icons/core">github.com/phosphor-icons/core</a>。</li>
@@ -52,7 +93,15 @@ GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gta
 </ul>
 </section>
 
-<section>
+<section class="loc" data-lang="en" hidden>
+<h2>Place icons</h2>
+<ul>
+<li>Phosphor Icons (regular weight), MIT licence — <a href="https://github.com/phosphor-icons/core">github.com/phosphor-icons/core</a>.</li>
+<li>Used as category icons (<code>src/icons-data.js</code>, taken from upstream raw/regular on 2026-12-08); the white halo layer and category colours are added by this site.</li>
+</ul>
+</section>
+
+<section class="loc" data-lang="zh">
 <h2>版權聲明</h2>
 <ul>
 <li>本站<strong>不使用</strong> Rockstar Games／Take-Two 官方圖片、美術、Logo 或封面素材。</li>
@@ -61,7 +110,36 @@ GTA VI Map Tiles (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gta
 </ul>
 </section>
 
-<p><a href="index.html">回地圖</a> · <a href="audit.html">名稱核對工具</a></p>
+<section class="loc" data-lang="en" hidden>
+<h2>Copyright notice</h2>
+<ul>
+<li>This site does <strong>not</strong> use Rockstar Games／Take-Two official images, art, logos or box art.</li>
+<li>This site is <strong>non-commercial</strong>.</li>
+<li>GTA VI is a trademark of Rockstar Games; this site is not affiliated with them.</li>
+</ul>
+</section>
+
+<p class="loc" data-lang="zh"><a href="index.html">回地圖</a> · <a href="audit.html">名稱核對工具</a></p>
+<p class="loc" data-lang="en" hidden><a href="index.html">Back to the map</a> · <a href="audit.html">Name audit tool</a></p>
+
 </main>
+<script>
+// 語言判定與主站一致：手動選過用手動值；否則看瀏覽器語言；都看不懂退 zh。
+(function () {
+  var l = null;
+  try { l = localStorage.getItem("gtavi-lang"); } catch (e) {}
+  if (l !== "en" && l !== "zh") {
+    var cand = (navigator.languages || []).concat([navigator.language]);
+    var anyEn = cand.some(function (x) { return x && /^en/i.test(x); });
+    var anyZh = cand.some(function (x) { return x && /^zh/i.test(x); });
+    l = anyEn && !anyZh ? "en" : "zh";
+  }
+  document.querySelectorAll(".loc").forEach(function (el) {
+    el.hidden = el.getAttribute("data-lang") !== l;
+  });
+  document.documentElement.lang = l === "en" ? "en" : "zh-Hant";
+  document.title = (l === "en" ? "Attribution & Licences" : "出處與授權") + " — GTAVI-MAPS";
+})();
+</script>
 </body>
 </html>
