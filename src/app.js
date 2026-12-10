@@ -31,7 +31,7 @@ function applyTheme() {
     b.classList.toggle("on", b.dataset.theme === themePref);
   }
   // icon 跟 themePref：跟隨系統＝半日半月、日＝太陽、夜＝月亮
-  //（桌面側欄與手機頂欄兩個实例一起更新）
+  //（桌面側欄與手機頂欄兩個實例一起更新）
   for (const tb of document.querySelectorAll(".theme-menu .icon-btn")) {
     tb.classList.toggle("eff-auto", themePref === "auto");
     tb.classList.toggle("eff-light", themePref === "light");
@@ -95,7 +95,7 @@ const tileSource = new ol.source.XYZ({
 const tileLayer = new ol.layer.Tile({ source: tileSource });
 
 // ---- yanis,18 社群底圖（2026-12-09 裁示：切換層）----
-// 同格線重合（對齊已驗證）；yanis 缺檔处透明＝透出 day 底圖。
+// 同格線重合（對齊已驗證）；yanis 缺檔處透明＝透出 day 底圖。
 const yanisSource = new ol.source.XYZ({
   projection: GTADB,
   tileGrid,
@@ -125,10 +125,10 @@ let selected = null;
 const pointSource = new ol.source.Vector();
 const unnamedSource = new ol.source.Vector();
 // 顯示策略（2026-12-08 v2，使用者裁示：參考 oplay、不用群聚泡泡）：
-// 各 zoom 都顯示獨立圖示；低 zoom 用網格抽樣压数量（最遠約數百個
-// 「重要標記」感），高 zoom 全显 viewport 內點；重疊容忍（同 oplay 視覺語言）。
-// capCellPx＝网格里距（螢幕 px）；0＝不抽樣。updateRawView 乘 resolution
-// 换算 CRS 單位（本 CRS 非度、坐标量級数千）。
+// 各 zoom 都顯示獨立圖示；低 zoom 用網格抽樣壓數量（最遠約數百個
+// 「重要標記」感），高 zoom 全顯 viewport 內點；重疊容忍（同 oplay 視覺語言）。
+// capCellPx＝網格裡距（螢幕 px）；0＝不抽樣。updateRawView 乘 resolution
+// 換算 CRS 單位（本 CRS 非度、坐標量級數千）。
 function capCellPx(z) {
   return z <= 2 ? 40 : z === 3 ? 20 : 0;
 }
@@ -160,7 +160,7 @@ const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIco
 // z6–z8 是 z5 tile 的自動放大層：點距地圖線性變大，圖示也隨之放大（上限 2×），
 // 否則深放大時圖示相對地圖過小、且與主流地圖站體驗不一致。
 function iconScale(resolution) {
-  // overzoom 層（z6–z8）的圖示成長：2026-12-30 使用者裁示「准」縮小。
+  // overzoom 層（z6–z8）的圖示成長：2026-12-30 使用者裁示「準」縮小。
   // 之前 2026-12-09 放大到上限 2.4×，結果 pin 蓋掉燒入底圖的地名與我方地名標籤。
   // 現在上限 1.5×、底數 1.32；淺 zoom（z0–z5）不變。
   const extra = Math.max(0, Math.log2(32 / (resolution || 32)) - 5);
@@ -178,8 +178,8 @@ function pointStyle(p, scale = 1) {
   return styles;
 }
 
-// 獨立圖示層（2026-12-08 v2：各 zoom 都显、無群聚泡泡）：source 只装
-// viewport 內的點＋低 zoom 網格抽樣压数量（見 updateRawView／capCell）。
+// 獨立圖示層（2026-12-08 v2：各 zoom 都顯、無群聚泡泡）：source 只装
+// viewport 內的點＋低 zoom 網格抽樣壓數量（見 updateRawView／capCell）。
 const rawViewSource = new ol.source.Vector();
 const rawNamedLayer = new ol.layer.Vector({
   source: rawViewSource,
@@ -196,18 +196,18 @@ const unnamedLayer = new ol.layer.Vector({
 });
 
 // 選取點高亮層（2026-12-06；2026-12-08 改樣式）：
-// 白晕＋霓虹粉双环＋圖示放大 1.1×——GTA6 Vice City 配色；
-// 旧版黃环與调色盘格格不入（使用者退件）。獨立圖層壓在泡泡上面，永遠可見。
+// 白晕＋霓虹粉雙環＋圖示放大 1.1×——GTA6 Vice City 配色；
+// 舊版黃環與調色盤格格不入（使用者退件）。獨立圖層壓在泡泡上面，永遠可見。
 
 // ---- 自訂景點（2026-12-07 需求）----
 // 獨立圖層（紫色 pin）、使用者自建；隨 master 開關＋自己的 checkbox 顯示；
 // 併進同一份匯出匯入快照（v3，總共只做一個匯出匯入）。
 const CUSTOM_KEY = "gtavi-maps-custom-v1";
 // 快照格式版本契約（2026-12-09 裁示）：匯入收 v≤SNAP_VER（v1–v3 逐欄 migrate、
-// 最低收 hiện行格式）；v>SNAP_VER＝未来版→明確拒收。改格式时此数＋1 並加 migrate。
+// 最低收 hiện行格式）；v>SNAP_VER＝未來版→明確拒收。改格式時此數＋1 並加 migrate。
 const SNAP_VER = 4;
 // 輸入上限（2026-12-09 裁示）：名稱／備註字數＋自訂點上限；超出＝紅字警告＋擋儲存。
-// 放这里（不能放 modal 區）：renderCustom() 啟動時就会读 CUSTOM_MAX（TDZ）。
+// 放這裡（不能放 modal 區）：renderCustom() 啟動時就會讀 CUSTOM_MAX（TDZ）。
 const NAME_MAX = 60;
 const NOTE_MAX = 200;
 const CUSTOM_MAX = 500;
@@ -246,9 +246,9 @@ const CUSTOM_COLORS = [
   ["#fdd835", "亮黃"], ["#c0ca33", "莱姆"], ["#26c6da", "亮青"], ["#3949ab", "深靨"],
   ["#d81b60", "深粉"], ["#7e57c2", "深紫"], ["#fb8c00", "深橘"], ["#546e7a", "蓝灰"],
   ["#eceff1", "白"], ["#37474f", "深灰"],
-  // 2026-12-09 裁示：20→27 色（末排不单调）
-  ["#4db6ac", "茶青"], ["#e040fb", "磁紫"], ["#689f38", "橄榄绿"], ["#4fc3f7", "天蓝"],
-  ["#f06292", "玫瑰粉"], ["#455a64", "蓝灰深"], ["#00e5ff", "电光青"],
+  // 2026-12-09 裁示：20→27 色（末排不單調）
+  ["#4db6ac", "茶青"], ["#e040fb", "磁紫"], ["#689f38", "橄榄綠"], ["#4fc3f7", "天蓝"],
+  ["#f06292", "玫瑰粉"], ["#455a64", "蓝灰深"], ["#00e5ff", "電光青"],
 ];
 let cmColorSel = "";
 // 自訂點圖示可選（2026-12-09 裁示）：19 個 Phosphor 圖示＋純 pin＝20 種；
@@ -266,7 +266,7 @@ const customLayer = new ol.layer.Vector({
   source: customSource,
   style: (feat, resolution) => {
     // 自訂點逐點圖示（2026-12-09）：rec.icon 圖示、預設純 pin。
-    // preview＝編輯中即時預覽（2026-12-09 bug 修：改色/圖示地图 pin 同步變、不等儲存）
+    // preview＝編輯中即時預覽（2026-12-09 bug 修：改色/圖示地圖 pin 同步變、不等儲存）
     const rec = feat.get("custom") || {};
     const prev = feat.get("preview") || {};
     const color = prev.color || rec.color || "#8a2eff";
@@ -287,11 +287,11 @@ function renderCustom() {
   labelPinPass(); // 自訂 pin 變了也要重算遮擋
 }
 
-// 側欄自訂清單（2026-12-09 整合进分类群組）：cat-item 风格列；
-// count 写进 section 标题的 #custom-count（buildCats 建壳、这里填内容）。
+// 側欄自訂清單（2026-12-09 整合進分类群組）：cat-item 風格列；
+// count 寫進 section 標題的 #custom-count（buildCats 建殼、這裡填內容）。
 function renderCustomList() {
-  // 兩處列表共用同一份内容：左側欄的「我的自訂景點」群組、右下角面板（都帶 .custom-list）。
-  // 2026-12-30 修：之前只有面板那份存在（#custom-list），側欄那組的容器根本没人建 →
+  // 兩處列表共用同一份內容：左側欄的「我的自訂景點」群組、右下角面板（都帶 .custom-list）。
+  // 2026-12-30 修：之前只有面板那份存在（#custom-list），側欄那組的容器根本沒人建 →
   // 自訂點在地圖上有 pin、側欄列到數量但下拉不出東西。
   const lists = document.querySelectorAll(".custom-list");
   if (!lists.length) return; // buildCats 還沒跑（啟動時 renderCustom 先呼叫）
@@ -397,7 +397,7 @@ const nearLayer = new ol.layer.Vector({
   zIndex: 4,
 });
 
-// 隐藏点暂定 pin（2026-12-09 UX；2026-12-10 延伸到被過濾掉的有名地點）：
+// 隱藏點暫定 pin（2026-12-09 UX；2026-12-10 延伸到被過濾掉的有名地點）：
 // 未命名點預設不進地圖層（3,878 個、太雜）；被分類過濾或 master 隱藏的點
 // 也不會畫——但附近清單仍列它們、點了會開卡。這裡補一個暫定 pin：
 // 未命名＝問號、有名＝它自己的分類圖示（pointStyle 同款）；取消選取即消失，
@@ -417,19 +417,19 @@ const peekLayer = new ol.layer.Vector({
 // 地名不再由 pin 欄位推斷，而是讀 data/build/names.json（由 scripts/build_names.py
 // 建的地名表）：一個地名一筆 record，帶 kind／level／min_zoom／標籤點。
 // 層級：0 州、1 郡、2 水域／島嶼、3 地區、4 細地區、5 POI／街道。
-// 去重在建表時完成（同名只会留一筆）；重疊則交給 OpenLayers 的 declutter。
+// 去重在建表時完成（同名只會留一筆）；重疊則交給 OpenLayers 的 declutter。
 const areaLabelSource = new ol.source.Vector();
 function zoomOfRes(resolution) {
   // RESOLUTIONS[z] = 32/2^z（z0=32m）→ zoom = log2(32/res)
   return Math.log2(32 / (resolution || 32));
 }
-// 層級 → 字級（px）。min_zoom 由 record 带，不再用點數推斷重要性。
+// 層級 → 字級（px）。min_zoom 由 record 帶，不再用點數推斷重要性。
 // 字級由 kind 決定（不是由 level）：之前 ground（監獄、機場、賽道）只有 11px，
-// 在一片 pin 裡根本讀不出来（使用者回報「監獄還是沒看到」）。地图站的地域名
-// 通常 13–16px，我們向它靠。halo 寬随字級走，小字才不會被底圖吃掉。
+// 在一片 pin 裡根本讀不出來（使用者回報「監獄還是沒看到」）。地圖站的地域名
+// 通常 13–16px，我們向它靠。halo 寬隨字級走，小字才不會被底圖吃掉。
 const LABEL_KIND_PX = { state: 20, county: 17, water: 14, district: 14, park: 13,
                         ground: 14, neighborhood: 12, poi: 11, street: 11, road: 12 };
-const LABEL_PX = { 0: 20, 1: 15, 2: 13, 3: 12, 4: 11, 5: 10 }; // 旧口径：僅供回退
+const LABEL_PX = { 0: 20, 1: 15, 2: 13, 3: 12, 4: 11, 5: 10 }; // 舊口径：僅供回退
 // 編號道路的盾牌：白底圓角方塊＋數字（一般道路標記的形狀，不是遊戲或官方商標圖形）。
 const SHIELD_CACHE = new Map();
 function shieldIcon(num) {
@@ -463,10 +463,10 @@ function labelStyleFor(feat, resolution) {
   if (z < minZ) return [];
   const kind = feat.get("kind");
   // 分類過濾要連同 POI 文字標籤一起生效（2026-12-30 修正）：之前勾了「火車站」
-  // 其他分類的 pin 不见了但它们的文字標籤還在，地图上看起來就是 filter 没作用。
-  // 只管 POI 級標籤（带 tags 的）；地區／水域／郡名是底圖級地名，不受分類影響。
-  // 注意：不能改 feature 的 visible——vendor 裡的 OL bundle 没有 Feature.setVisible
-  // （實測 typeof undefined），在这里直接回傳空樣式。
+  // 其他分類的 pin 不见了但它們的文字標籤還在，地圖上看起來就是 filter 沒作用。
+  // 只管 POI 級標籤（帶 tags 的）；地區／水域／郡名是底圖級地名，不受分類影響。
+  // 注意：不能改 feature 的 visible——vendor 裡的 OL bundle 沒有 Feature.setVisible
+  // （實測 typeof undefined），在這裡直接回傳空樣式。
   if (kind === "poi" && selectedTags.size) {
     const tg = feat.get("tags");
     if (tg && !tg.some((t) => selectedTags.has(t))) return [];
@@ -483,12 +483,12 @@ function labelStyleFor(feat, resolution) {
         fill: new ol.style.Fill({ color: "#ffffff" }),
         stroke: new ol.style.Stroke({ color: "rgba(20,10,32,0.92)", width: halo }),
         rotation: rot,
-        // 具名場所的標籤點＝该點的 pin 座標，pin 主體在點上方 → 文字放到點下面，
-        // 不然必然盖在自己的 pin icon 上（使用者回報「名字看不到」的成因之一）。
+        // 具名場所的標籤點＝該點的 pin 座標，pin 主體在點上方 → 文字放到點下面，
+        // 不然必然蓋在自己的 pin icon 上（使用者回報「名字看不到」的成因之一）。
         offsetY: kind === "poi" ? Math.round(px * 1.15) : -Math.round(px * 0.45),
         overflow: false,
       }),
-      // declutter 按画序取捨：重要名先画，才不会被隨機小店顶掉。
+      // declutter 按畫序取捨：重要名先畫，才不會被隨機小店頂掉。
       zIndex: feat.get("pri") || 0,
     }),
   ];
@@ -526,9 +526,9 @@ function textWidthPx(str, px) {
 
 // 五個擺位（2026-12-30）：預設擺點下方；壓到 pin 就換邊，全壓到才藏。
 // 只藏不換邊的話，pin 密的市區 z5 一屏 30 個標籤會藏掉 21 個＝資訊跟著不見（實測）。
-// dx/dy 是相對預設擺位的位移（px），存進 feature 後 labelStyleFor 照同一個位移画。
+// dx/dy 是相對預設擺位的位移（px），存進 feature 後 labelStyleFor 照同一個位移畫。
 const LABEL_PLACEMENTS = [
-  [0, 0], // 點下方（POI）／點上方偏一点（其他）
+  [0, 0], // 點下方（POI）／點上方偏一點（其他）
   [0, -2], // 換到點上方
   [1, 0], // 移到右邊
   [-1, 0], // 移到左邊
@@ -601,7 +601,7 @@ function labelPinPass() {
       put([p[0] - pw / 2, p[1] - PIN_Y_ANCHOR * ph, p[0] + pw / 2, p[1] + (1 - PIN_Y_ANCHOR) * ph]);
     }
   }
-  // 2) 每個標籤：数它壓了幾個 pin，超過門檻就標隱藏
+  // 2) 每個標籤：數它壓了幾個 pin，超過門檻就標隱藏
   let changed = 0;
   for (const f of areaLabelSource.getFeatures()) {
     const c = f.getGeometry().getCoordinates();
@@ -632,7 +632,7 @@ function labelPinPass() {
         for (const b of arr) {
           const id = b[0] + "/" + b[1];
           if (hit.has(id)) continue;
-          // 交叠超過 6 px 才算壓到（擦邊不計）
+          // 交疊超過 6 px 才算壓到（擦邊不計）
           if (Math.min(box[2], b[2]) - Math.max(box[0], b[0]) > 6 &&
               Math.min(box[3], b[3]) - Math.max(box[1], b[1]) > 6) {
             hit.add(id); n++;
@@ -656,13 +656,13 @@ function labelPinPass() {
 const areaLabelLayer = new ol.layer.Vector({
   source: areaLabelSource,
   style: (feat, resolution) => labelStyleFor(feat, resolution),
-  declutter: true, // 標籤互相回避（旧實作完全没開：標籤互撞、互遮）
-  zIndex: 7, // 画在 pin 層之上：旧實作標籤在 pin 之下，會被 pin 壓住一半
+  declutter: true, // 標籤互相回避（舊實作完全沒開：標籤互撞、互遮）
+  zIndex: 7, // 畫在 pin 層之上：舊實作標籤在 pin 之下，會被 pin 壓住一半
 });
 function buildAreaLabels() {
   areaLabelSource.clear();
   if (!mapNames.length) return;
-  // record 已按（層級、點數）排序：重要名先进 source → declutter 服盾時重要名保留
+  // record 已按（層級、點數）排序：重要名先進 source → declutter 服盾時重要名保留
   for (const r of mapNames) {
     const rot = r.rot || 0;
     addNameFeature(r, r.x, r.y, r.min_zoom, r.pri || 0, rot);
@@ -674,7 +674,7 @@ function buildAreaLabels() {
     const azs = r.azooms || [];
     (r.anchors || []).forEach(([ax, ay], i) => addNameFeature(r, ax, ay, azs[i] || r.azoom, r.pri || 0, rot));
   }
-  labelPinPass(); // 新建的標籤要立刻算一次遮擋，否則第一帧會压住 pin
+  labelPinPass(); // 新建的標籤要立刻算一次遮擋，否則第一帧會壓住 pin
 }
 function addNameFeature(r, x, y, minZoom, pri, rot) {
   const f = new ol.Feature({ geometry: new ol.geom.Point([x, y]) });
@@ -694,7 +694,7 @@ const map = new ol.Map({
   target: "map",
   layers: [tileLayer, yanisLayer, areaLabelLayer, unnamedLayer, rawNamedLayer, peekLayer, customLayer, nearLayer, sharedLayer, flashLayer],
   // rotate 控制項移除（2026-12-08）：本 CRS 無旋轉、預設控制項的
-  // 「Reset rotation」箭頭钮是死钮（按了没反应，使用者回報）。
+  // 「Reset rotation」箭頭鈕是死鈕（按了沒反应，使用者回報）。
   // 手組 Zoom＋Attribution（vendored bundle 的 ol.control.defaults 是
   // 命名空間物件、函數在 .defaults.defaults，不用它）。
   controls: [new ol.control.Attribution()],
@@ -732,9 +732,9 @@ function applyFilter() {
   }
   pointSource.clear();
   pointSource.addFeatures(named);
-  areaLabelSource.changed(); // 標籤样式中会讀 selectedTags → 重畫一次才跟著 filter 變
-  // 重填獨立圖示層：pointSource 不是渲染源、變更不會触发 postrender；
-  // 不在這裡填，載入後地圖会全空（2026-12-08 bug）。
+  areaLabelSource.changed(); // 標籤樣式中會讀 selectedTags → 重畫一次才跟著 filter 變
+  // 重填獨立圖示層：pointSource 不是渲染源、變更不會觸發 postrender；
+  // 不在這裡填，載入後地圖會全空（2026-12-08 bug）。
   updateRawView(Math.round(map.getView().getZoom()));
 }
 
@@ -763,7 +763,7 @@ function closeLightbox() {
   }, 260);
 }
 lightbox.addEventListener("click", (e) => {
-  if (e.target !== lightboxImg) closeLightbox(); // 點框外（背板）才关
+  if (e.target !== lightboxImg) closeLightbox(); // 點框外（背板）才關
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
@@ -937,15 +937,15 @@ const info = document.getElementById("info");
 const popup = document.getElementById("map-popup");
 document.getElementById("btn-popup-close").addEventListener("click", () => { clearSelection(); });
 // 錨定位置（2026-12-09 裁示）：資訊卡顯示在點擊點上方、隨地圖平移縮放跟隨；
-// 上方空間不够翻到點下方；邊界 clamp 不超出地圖。
+// 上方空間不夠翻到點下方；邊界 clamp 不超出地圖。
 let popupAnchor = null;
 function placePopup() {
   if (!popupAnchor || popup.hidden) return;
   const px = map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
   const size = map.getSize();
   const pw = popup.offsetWidth; let ph = popup.offsetHeight;
-  // 左界避开浮島側欄（2026-12-09 bug：卡被面板盖住一半）：
-  // 面板可见时左界＝面板右缘＋8；否则 8。
+  // 左界避开浮島側欄（2026-12-09 bug：卡被面板蓋住一半）：
+  // 面板可见時左界＝面板右緣＋8；否則 8。
   const sideRect = sideEl.getBoundingClientRect();
   const sideVisible = getComputedStyle(sideEl).display !== "none" && sideRect.right > 0 && sideRect.left < size[0];
   const bound = sideVisible ? Math.min(sideRect.right + 8, size[0] - 8) : 8;
@@ -954,7 +954,7 @@ function placePopup() {
   // 不翻到下方——翻轉會遮擋使用者真正想看的地方。
   const gap = Math.round(28.5 * iconScale(map.getView().getResolution())) + 14;
   // 卡高受地標上方空間約束（2026-12-09 bug 修：卡太長會超出頂緣遮文字）：
-  // 壓縮後內层 #info 捲动、尾巴仍指地標
+  // 壓縮後內層 #info 捲動、尾巴仍指地標
   const avail = px[1] - gap - 8;
   popup.style.maxHeight = Math.max(140, Math.min(avail, size[1] - 32)) + "px";
   ph = popup.offsetHeight;
@@ -1011,7 +1011,7 @@ function showInfo(p) {
           : "";
   // 版面重組（2026-12-09 裁示）：標題列（繁中優先、英文副行）＋分類徽章＋
   // meta 列（地區／座標）＋標籤 chips；id 與 tile 降為 monospace 附註；
-  // 無名稱不显「（未命名）」佔位行、無照片不显文字行（有照片時thumbnail 自己說話）。
+  // 無名稱不顯「（未命名）」佔位行、無照片不顯文字行（有照片時thumbnail 自己說話）。
   const cat = catOf(p);
   const catZh = cat ? CAT_ZH[cat] : "";
   const zh = p.unnamed ? "" : p.name_zh || ""; // 佔位譯名不進標題（2026-12-09）
@@ -1217,11 +1217,11 @@ function showCustomInfo(rec) {
   row.appendChild(edit);
   row.appendChild(del);
   row.appendChild(share);
-  // 加入標記草稿（2026-12-09）：自訂點复制进草稿供提交／共享
+  // 加入標記草稿（2026-12-09）：自訂點複製進草稿供提交／共享
   const toMark = document.createElement("button");
   toMark.className = "btn";
   toMark.textContent = "加入標記草稿";
-  toMark.title = "把這個景點复制进標記草稿（供提交 PR／共享）";
+  toMark.title = "把這個景點複製進標記草稿（供提交 PR／共享）";
   toMark.addEventListener("click", () => {
     markDraft.push({
       id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -1252,7 +1252,7 @@ let markDraft = (() => {
   try { return JSON.parse(localStorage.getItem(MARK_DRAFT_KEY)) || []; } catch { return []; }
 })();
 let markPendingImg = null; // modal 目前的截圖 data url
-let markPendingImgName = null; // 截圖原始檔名（提交块 img: 行用，玩家上傳免改名）
+let markPendingImgName = null; // 截圖原始檔名（提交塊 img: 行用，玩家上傳免改名）
 const btnMark = document.getElementById("btn-mark");
 const btnUser = document.getElementById("btn-user");
 const markModal = document.getElementById("mark-modal");
@@ -1361,7 +1361,7 @@ function openMarkModal(coord) {
   mmName.focus();
 }
 document.getElementById("mm-cancel").addEventListener("click", () => { markModal.hidden = true; });
-// 逃生門（2026-12-09 bug 修）：backdrop 點擊／Esc 关標記 dialog，防全螢幕 backdrop 困住所有操作
+// 逃生門（2026-12-09 bug 修）：backdrop 點擊／Esc 關標記 dialog，防全螢幕 backdrop 困住所有操作
 markModal.addEventListener("click", (e) => {
   if (e.target === markModal) markModal.hidden = true;
 });
@@ -1464,7 +1464,7 @@ refreshUserBadge();
 const upTabCustom = document.getElementById("up-tab-custom");
 const upTabMark = document.getElementById("up-tab-mark");
 // 玩家提交 PR 功能＝測試站限定（2026-12-09 使用者裁示：目前不合進 main、
-// 正式站不暴露）。用 domain gate：dev-／localhost 才显示入口。
+// 正式站不暴露）。用 domain gate：dev-／localhost 才顯示入口。
 if (!/^(dev-|localhost|127\.)/.test(location.hostname)) {
   btnMark.hidden = true;
   upTabMark.hidden = true;
@@ -1520,7 +1520,7 @@ function updateCmCounts() {
 function flashSaveErr() {
   const btn = document.getElementById("cm-save");
   btn.classList.remove("flash-err");
-  void btn.offsetWidth; // 重启动画
+  void btn.offsetWidth; // 重啟動畫
   btn.classList.add("flash-err");
   setTimeout(() => btn.classList.remove("flash-err"), 900);
 }
@@ -1594,7 +1594,7 @@ function openCustomModal(rec, coord) {
       ibox.querySelectorAll(".cm-icon").forEach((x) => x.classList.remove("on"));
       b.classList.add("on");
       const f = cmEditing ? findCustomFeature(cmEditing.id) : null;
-      if (f) f.set("preview", { color: cmColorSel, icon: g }); // 地图 pin 即時預覽
+      if (f) f.set("preview", { color: cmColorSel, icon: g }); // 地圖 pin 即時預覽
     });
     ibox.appendChild(b);
   }
@@ -1614,7 +1614,7 @@ function openCustomModal(rec, coord) {
       b.classList.add("on");
       refreshIconPreviews(); // 預覽圖示馬上換色（2026-12-09 優化 a）
       const f = cmEditing ? findCustomFeature(cmEditing.id) : null;
-      if (f) f.set("preview", { color: hex, icon: cmIconSel }); // 地图 pin 即時預覽
+      if (f) f.set("preview", { color: hex, icon: cmIconSel }); // 地圖 pin 即時預覽
     });
     cbox.appendChild(b);
   }
@@ -1626,7 +1626,7 @@ function openCustomModal(rec, coord) {
 function closeCustomModal() {
   customModal.hidden = true;
   cmEditing = null;
-  clearCustomPreviews(); // 取消編輯＝还原本來圖示（2026-12-09）
+  clearCustomPreviews(); // 取消編輯＝還原本來圖示（2026-12-09）
 }
 function findCustomFeature(id) {
   let found = null;
@@ -1643,7 +1643,7 @@ cmName.addEventListener("input", () => cmName.classList.remove("err"));
 cmName.addEventListener("input", updateCmCounts);
 cmNote.addEventListener("input", updateCmCounts);
 customModal.addEventListener("click", (e) => {
-  if (e.target === customModal) closeCustomModal(); // 點背板关闭
+  if (e.target === customModal) closeCustomModal(); // 點背板關闭
 });
 document.getElementById("cm-cancel").addEventListener("click", closeCustomModal);
 document.getElementById("cm-save").addEventListener("click", () => {
@@ -1800,7 +1800,7 @@ document.getElementById("btn-import").addEventListener("click", () => {
     return;
   }
   if (snap.v > SNAP_VER) {
-    // 向下相容契約（2026-12-09）：旧版必收、未来版不收（避免半懂狀態）
+    // 向下相容契約（2026-12-09）：舊版必收、未來版不收（避免半懂狀態）
     alert(`匯入失敗：代碼版本 v${snap.v} 比本站 v${SNAP_VER} 新。請更新網站後再匯入。`);
     return;
   }
@@ -1894,8 +1894,8 @@ function runImport(snap) {
 function isMobile() {
   return matchMedia("(max-width: 820px)").matches;
 }
-// ---- 側欄收合（2026-12-09）：桌面＝面板邊緣钮收合＋浮動钮叫回；
-//      窄屏＝抽屜（頂欄钮叫出），收合钮關抽屜 ----
+// ---- 側欄收合（2026-12-09）：桌面＝面板邊緣鈕收合＋浮動鈕叫回；
+//      窄屏＝抽屜（頂欄鈕叫出），收合鈕關抽屜 ----
 const btnCloseSide = document.getElementById("btn-close-side");
 const btnSideOpen = document.getElementById("btn-side-open");
 const sideEl = document.getElementById("side");
@@ -2135,9 +2135,9 @@ function secOfTag(t) {
   const c = TAGCAT_OVERRIDE[t] || TAG2CAT[t];
   return (c && SEC_OF_CAT[c]) || "places";
 }
-// tag→section 用「該 tag 所属地點的主分類」推（資料驅動）：
+// tag→section 用「該 tag 所屬地點的主分類」推（資料驅動）：
 // 例：atm 的地點 cat=robbery→犯罪、random-event cat=mission→活動。
-// buildCats 时填 SEC_OF_DOM；推不到才回 places。
+// buildCats 時填 SEC_OF_DOM；推不到才回 places。
 let SEC_OF_DOM = {};
 function loadCats() {
   let s = null;
@@ -2163,8 +2163,8 @@ const NEUTRAL_CHIP_ICON =
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="14"><circle cx="5" cy="7" r="4.5" fill="#8a7a66"/></svg>');
 function buildCats() {
   catSecs.textContent = "";
-  // 我的自訂景點 group（2026-12-09 整合）：比照其他群組——标题列＋group checkbox＋count；
-  // items＝自訂點列（cat-item 风格、点列 flyTo＋开卡）。放最前（不需捲就能開關）。
+  // 我的自訂景點 group（2026-12-09 整合）：比照其他群組——標題列＋group checkbox＋count；
+  // items＝自訂點列（cat-item 風格、點列 flyTo＋开卡）。放最前（不需捲就能開關）。
   {
     const box = document.createElement("div");
     box.className = "cat-sec" + (collapsedSecs.has("custom") ? " collapsed" : "");
@@ -2203,7 +2203,7 @@ function buildCats() {
   const visOf = (t) => (markersVisible ? (selectedTags.size === 0 ? true : selectedTags.has(t)) : false);
   const count = {};
   const catCnt = {}; // tag → {cat: n}（主分類推 section 用）
-  const domCat = {}; // tag → 主分類（侧栏图标 fallback 用，2026-12-09）
+  const domCat = {}; // tag → 主分類（側欄圖標 fallback 用，2026-12-09）
   for (const p of places) {
     if (p.unnamed) continue;
     const pc = p.cat && CAT_COLOR[p.cat] ? p.cat : catOf(p);
@@ -2252,7 +2252,7 @@ function buildCats() {
       e.stopPropagation();
       const intentShow = gcb.checked;
       if (intentShow && !markersVisible) {
-        // 從「全隱藏」态开一组＝只显该组（isolated，2026-12-09 需求）
+        // 從「全隱藏」態开一組＝只顯該組（isolated，2026-12-09 需求）
         selectedTags = new Set(sec.tags.map(([t]) => t));
         markersVisible = true;
       } else if (intentShow) {
@@ -2298,7 +2298,7 @@ function buildCats() {
       b.append(ic, nm, bg);
       b.onclick = () => {
         if (!markersVisible) {
-          // 從「全隱藏」态点单一项目＝只显该项（2026-12-09 逻辑修）
+          // 從「全隱藏」態點單一項目＝只顯該項（2026-12-09 逻輯修）
           selectedTags = new Set([t]);
           markersVisible = true;
         } else if (visOf(t)) {
@@ -2365,12 +2365,12 @@ document.getElementById("cb-unnamed").addEventListener("change", (e) => {
   unnamedEnabled = e.target.checked;
   applyMarkerVisibility();
 });
-// 视野变更（pan/zoom）后 150ms 防跳重填独立图示层（viewport＋抽樣）
+// 視野變更（pan/zoom）後 150ms 防跳重填獨立圖示層（viewport＋抽樣）
 function updateRawView(z) {
   rawViewSource.clear();
   const view = map.getView();
   const ext = view.calculateExtent(map.getSize()).slice();
-  const m = (view.getResolution() || 1) * 120; // 边缘外 120px 缓冲
+  const m = (view.getResolution() || 1) * 120; // 邊緣外 120px 緩衝
   ext[0] -= m; ext[1] -= m; ext[2] += m; ext[3] += m;
   const cell = capCellPx(z) * (view.getResolution() || 1);
   const seen = cell ? new Set() : null;
@@ -2378,8 +2378,8 @@ function updateRawView(z) {
     const c = f.getGeometry().getCoordinates();
     if (c[0] < ext[0] || c[0] > ext[2] || c[1] < ext[1] || c[1] > ext[3]) continue;
     if (seen) {
-      // 网格里距抽樣：每格留第一个（places 顺序＝确定性）；
-      // 低 zoom 的「重要標記」感靠这个压数量。
+      // 網格裡距抽樣：每格留第一個（places 順序＝確定性）；
+      // 低 zoom 的「重要標記」感靠這個壓數量。
       const k = Math.floor(c[0] / cell) + "," + Math.floor(c[1] / cell);
       if (seen.has(k)) continue;
       seen.add(k);
@@ -2395,8 +2395,8 @@ map.on("moveend", () => {
 });
 // 獨立圖示層的觸發：postrender＋防跳 150ms。
 // （2026-12-08 實測：OL 的 moveend／view change 事件對程式式 setCenter／setZoom
-// 觸發 unreliable——pan 不发 moveend、setCenter+setZoom 連發也不发；
-// postrender 每次渲染必發、covers 拖曳／滾輪／按鈕所有变更源。）
+// 觸發 unreliable——pan 不發 moveend、setCenter+setZoom 連發也不發；
+// postrender 每次渲染必發、covers 拖曳／滾輪／按鈕所有變更源。）
 let rawKey = "", rawTimer = 0;
 map.on("postrender", () => {
   const key = map.getView().getCenter().join(",") + "|" + map.getView().getResolution();
@@ -2430,8 +2430,8 @@ document.querySelectorAll("#marker-ctl button[data-mv]").forEach((b) =>
     // 「全部」包含使用者自己的自訂景點：顯示全部→一起開、隱藏全部→一起關（2026-12-30）。
     // 之後只想看自己的點，就在側欄勾「我的自訂景點」一顆即可。
     customEnabled = markersVisible;
-    // 顯示全部＝同時清除分類勾選（2026-12-09 bug：只開 master 没清 filter，
-    // 地图会依旧只显示刚勾的几类、按了没动作）
+    // 顯示全部＝同時清除分類勾選（2026-12-09 bug：只開 master 沒清 filter，
+    // 地圖會依舊只顯示剛勾的幾类、按了沒動作）
     if (b.dataset.mv === "show") {
       selectedTags.clear();
       document.querySelectorAll(".cat-item.on").forEach((el) => el.classList.remove("on"));
@@ -2485,7 +2485,7 @@ ctxNear.addEventListener("click", () => {
 });
 // 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
 // 點按鈕 toggle、點外面／Esc 收合。
-// 桌面側欄與手機頂欄兩個实例共用同一套邏輯（2026-12-07 手機相容）。
+// 桌面側欄與手機頂欄兩個實例共用同一套邏輯（2026-12-07 手機相容）。
 function closeAllThemeDrops() {
   for (const m of document.querySelectorAll(".theme-menu")) {
     const d = m.querySelector(".drop");
@@ -2525,7 +2525,7 @@ document.getElementById("btn-menu").addEventListener("click", () => {
 });
 document.getElementById("btn-close-side").addEventListener("click", () => side.classList.remove("open"));
 
-// ---- 地圖縮放钮（2026-12-08 控制欄：右中直向一欄）----
+// ---- 地圖縮放鈕（2026-12-08 控制欄：右中直向一欄）----
 const stepZoom = (d) => {
   const v = map.getView();
   const z = Math.round(v.getZoom());
@@ -2535,7 +2535,7 @@ document.getElementById("btn-zin").addEventListener("click", () => stepZoom(1));
 document.getElementById("btn-zout").addEventListener("click", () => stepZoom(-1));
 
 // 縮放階級顯示（2026-12-30）：z 是tile 層級，影響地名密度舆底圖樣式（yanis 的 z4 未進包）。
-// 没有這個讀數的話，使用者無法判斷「為什座 z4 舆 z5 看起來不一樣」。
+// 沒有這個讀數的話，使用者無法判斷「為什座 z4 舆 z5 看起來不一樣」。
 const zoomReadout = document.getElementById("zoom-readout");
 const updZoomReadout = () => {
   const z = Math.round(map.getView().getZoom());
@@ -2562,7 +2562,7 @@ function setYanis(on) {
 }
 btnYanis.addEventListener("click", () => setYanis(!yanisLayer.getVisible()));
 // 滾輪縮放調參（2026-12-09 裁示：更絲滑、更少滾動更快）：OL 預設
-// deltaPerZoom_=300（300px 滾輪＝1 階、單格約 0.33 階＝慢）。改实例参数：
+// deltaPerZoom_=300（300px 滾輪＝1 階、單格約 0.33 階＝慢）。改實例參數：
 // 100＝一格滾輪約 1 階；maxDelta_=4＝快速連滾每窗最多 4 階；
 // timeout 80→40＝回應更早；duration 250→200ms 動作緊湊。不換 interaction（免雙重縮放）。
 for (const inter of map.getInteractions().getArray()) {
@@ -2573,13 +2573,13 @@ for (const inter of map.getInteractions().getArray()) {
     if ("duration_" in inter) inter.duration_ = 200;
   }
 }
-// 預設＝gtadb 原圖 day（2026-12-30 第二次修正）：day 在包内是完整的 z0–z5，清晰且不會缺格。
+// 預設＝gtadb 原圖 day（2026-12-30 第二次修正）：day 在包內是完整的 z0–z5，清晰且不會缺格。
 // yanis 社群樣式改回**選擇性疊層**（只到 z4）：開啟後 z0–z4 換成燒入地名舆公路盾牌的社群樣式。
-// 不能拿 yanis 當預設底圖还把 day 抽稀：缺 tile 的格子會被上一層放大補，畫面就糊。
+// 不能拿 yanis 當預設底圖還把 day 抽稀：缺 tile 的格子會被上一層放大補，畫面就糊。
 setYanis(localStorage.getItem(YANIS_KEY) === "1");
 
-// ---- 滑鼠座標读出（2026-12-09 裁示）----
-// in-game X／Y（與地點卡座標同單位）；游標離地图即 hide。
+// ---- 滑鼠座標讀出（2026-12-09 裁示）----
+// in-game X／Y（與地點卡座標同單位）；游標離地圖即 hide。
 // ---- 量距（2026-12-10）----
 // 本 CRS 的單位就是公尺（doc/crs-and-tiles.md 三），所以兩點距離直接算線段長。
 // 沒有路網層，算出來的只能是「直線段」，UI 上要把這句話寫明，不要讓人以為是車程。
@@ -2678,12 +2678,12 @@ map.on("pointermove", (evt) => {
   coordReadout.textContent = `X ${Math.round(evt.coordinate[0])}  Y ${Math.round(evt.coordinate[1])}`;
 });
 // target 是字串 id（OL getTarget() 回傳字串、沒有 addEventListener）——
-// 2026-12-09 bug 修：這行抛错會炸掉後續初始化（側欄分類／地標全消失）。
+// 2026-12-09 bug 修：這行拋錯會炸掉後續初始化（側欄分類／地標全消失）。
 document.getElementById("map").addEventListener("pointerleave", () => { coordReadout.hidden = true; });
 
 // ---- 地圖全螢幕（2026-12-08 需求）----
-// 全屏整个 document（侧栏／modal／lightbox 都在 body 层，
-// 只全屏 #map 会把这些 overlay 遮掉）；Esc 原生离开。
+// 全屏整個 document（側欄／modal／lightbox 都在 body 層，
+// 只全屏 #map 會把這些 overlay 遮掉）；Esc 原生離开。
 const btnFs = document.getElementById("btn-fullscreen");
 btnFs.addEventListener("click", () => {
   const p = document.fullscreenElement
@@ -2696,7 +2696,7 @@ document.addEventListener("fullscreenchange", () => {
   map.updateSize();
 });
 
-// Esc：先关自訂表單、再取消放點（日夜下拉的 Esc 在上面）
+// Esc：先關自訂表單、再取消放點（日夜下拉的 Esc 在上面）
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   if (!customModal.hidden) closeCustomModal();
@@ -2718,8 +2718,8 @@ fetch(CFG.dataUrl)
     places = (d.places || []).filter((p) => p.x != null && p.y != null);
     buildAreaLabels();
     updateMarkCount();
-    // 优先级排序（关群聚时 raw 上限用）：gtadb 具名地点最前、
-    // 再 mission→crime→stunt→vehicle→weapon→activity、其余最后。rank 小者先绘。
+    // 優先級排序（關群聚時 raw 上限用）：gtadb 具名地點最前、
+    // 再 mission→crime→stunt→vehicle→weapon→activity、其餘最後。rank 小者先繪。
     const CAT_RANK = { mission: 0, crime: 1, stunt: 2, vehicle: 3, weapon: 4, activity: 5 };
     const rankKey = (p) => {
       const c = catOf(p);

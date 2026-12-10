@@ -79,8 +79,8 @@
     </details>
     </div>
   </aside>
-  <!-- 浮動開欄钮：必须在 #side 外（2026-12-09 bug：收合时 #side 加 transform，
-       祖先 transform 会让内部 fixed 失效、钮跟着面板移出画面） -->
+  <!-- 浮動開欄鈕：必须在 #side 外（2026-12-09 bug：收合時 #side 加 transform，
+       祖先 transform 會讓內部 fixed 失效、鈕跟著面板移出畫面） -->
   <button id="btn-side-open" class="icon-btn edge-open" aria-label="開啟側欄" title="開啟側欄" hidden>
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
   </button>
@@ -104,7 +104,7 @@
       <button id="btn-zout" class="ctl-btn" aria-label="縮小" title="縮小">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
       </button>
-      <div id="zoom-readout" class="zoom-readout" title="縮放階級 z：z0＝全州、z3～z4＝區域、z5＝街道级、z6–z8 為 z5 圖格的自動放大">z?</div>
+      <div id="zoom-readout" class="zoom-readout" title="縮放階級 z：z0＝全州、z3～z4＝區域、z5＝街道級、z6–z8 為 z5 圖格的自動放大">z?</div>
       <button id="btn-fullscreen" class="ctl-btn" aria-label="地圖全螢幕" title="全螢幕（Esc 離開）">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       </button>
@@ -191,7 +191,7 @@
     <button id="up-tab-mark" class="up-tab" role="tab">標記草稿 <span id="up-n-mark" class="up-n"></span></button>
   </div>
   <div id="up-body-custom">
-    <p class="mk-help">私有景點：存本瀏覽器、隨快照匯出匯入。点列跳到該點。</p>
+    <p class="mk-help">私有景點：存本瀏覽器、隨快照匯出匯入。點列跳到該點。</p>
     <div id="custom-list" class="custom-list"></div>
     <div class="cm-btns"><button id="up-add-custom" class="btn primary">＋ 新增自訂景點</button></div>
   </div>
@@ -225,7 +225,7 @@
 </div>
 
   <!-- 右鍵選單（2026-12-09 需求）：分享座標／在此建立自訂景點。
-       放 script 前：app.js 評估時就要 getElement 得到它（放 body 尾会 null 炸掉初始化）。 -->
+       放 script 前：app.js 評估時就要 getElement 得到它（放 body 尾會 null 炸掉初始化）。 -->
   <div id="map-ctx" hidden>
     <button id="ctx-share" type="button">分享此座標</button>
     <button id="ctx-add" type="button">建立自訂景點</button>

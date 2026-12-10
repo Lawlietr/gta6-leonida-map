@@ -3,7 +3,7 @@
 data/upstream/oplay-derived/quests.json（入 repo）。
 
 來源：oplay.cc map 頁內嵌的名稱地圖（"story.x":["繁中名",0,0,"角色",type]）。
-名稱＝暂用對照值（zh_src oplay、未核對），核對流程同其他 oplay 衍生層。
+名稱＝暫用對照值（zh_src oplay、未核對），核對流程同其他 oplay 衍生層。
 章節分組：v1 缺口（oplay 端點未取得），先以主線／支線分組。
 """
 import html

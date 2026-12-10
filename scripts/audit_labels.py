@@ -79,7 +79,7 @@ def grid(places, names, cell=1200, min_pts=25, mz=4, use_anchors=False):
     for p in places:
         cells[(int(p["x"] // cell), int(p["y"] // cell))].append(p)
     sel = [r for r in names if r["min_zoom"] <= mz]
-    # 錨點算不算：地圖上 z4+ 確實会在錨點位置再标一次同名（azoom 已考），
+    # 錨點算不算：地圖上 z4+ 確實會在錨點位置再標一次同名（azoom 已考），
     # 所以 use_anchors 那一組就是前端實際看到的覆盤。
     if use_anchors:
         exp = []
@@ -102,10 +102,10 @@ def grid(places, names, cell=1200, min_pts=25, mz=4, use_anchors=False):
 
 
 def dup_report(names, view_w=1280, view_h=800):
-    """[8] 同一屏同一名字出现幾次（使用者回報「蓋爾霍恩港在 z3、z4 都有重複名稱」）。
+    """[8] 同一屏同一名字出現幾次（使用者回報「蓋爾霍恩港在 z3、z4 都有重複名稱」）。
     一屏＝view_w × view_h px；res(z)=32/2^z m/px → 視窗公尺數＝px*res。
     算法：每個名字的合格實例（主標籤＋azoom<=z 的錨點）裡，以每個實例當窗口左上
-    的候选，数窗口内装了幾個同名；取最大值。"""
+    的候選，數窗口內装了幾個同名；取最大值。"""
     print("\n[8] 同一屏同一名字的實例數（>2 就是重複到看起來像 bug）")
     for z in range(2, 9):
         res = 32.0 / (2 ** z)
@@ -133,7 +133,7 @@ def dup_report(names, view_w=1280, view_h=800):
         if not worst:
             print("     z%d 視窗 %s 寬：沒有名字超過 2 次" % (z, view))
         else:
-            print("     z%d 視窗 %s 寬：%d 個名字會画 3 次以上，最多 %d 次"
+            print("     z%d 視窗 %s 寬：%d 個名字會畫 3 次以上，最多 %d 次"
                   % (z, view, len(worst), worst[0][0]))
             for w in worst[:6]:
                 print("        %d 次：%s（%s，合格實例 %d）" % w)
@@ -142,7 +142,7 @@ def dup_report(names, view_w=1280, view_h=800):
 def tradeoff_report(names, view_w=1280, view_h=800, nx=9, ny=7):
     """[9] 重複次數 對 拖曳時看得到名字 的取捨（兩個都是使用者回報過的問題：
     「蓋爾霍恩港 z3/z4 重複」與「海灣都沒有名字」）。
-    對每個有錨點的大地名，在它外框上撒 nx*ny 個視窗中心，数兩件事：
+    對每個有錨點的大地名，在它外框上撒 nx*ny 個視窗中心，數兩件事：
       看到名字的樣本比例（覆蓋）、一屏最多幾個同名（重複）。"""
     big = [r for r in names if (r.get("anchors"))][:24]
     print("\n[9] 重複 對 覆蓋（前 %d 個有錨點的地名，撒 %.0fx%.0f 個視窗中心）" % (len(big), nx, ny))
@@ -222,7 +222,7 @@ def main():
 
     for mz in (3, 4):
         bad = grid(places, names, mz=mz)
-        print("\n[4] 1.2 km 細格（>=25 點）内沒有 min_zoom<=%d 標籤：%d 格" % (mz, len(bad)))
+        print("\n[4] 1.2 km 細格（>=25 點）內沒有 min_zoom<=%d 標籤：%d 格" % (mz, len(bad)))
         for n, cx, cy, cats in sorted(bad, reverse=True)[:5]:
             print("     n=%d (%d,%d) 類別=%s" % (n, cx, cy, cats))
 
@@ -241,7 +241,7 @@ def main():
     byk, nanchor, nrot, spanless = anchor_stats(names)
     print("\n[7] 沿岸／沿路重複：%d 個地名共 %d 個额外錨點 %s｜旋轉標籤 %d 個"
           % (sum(byk.values()), nanchor, dict(byk), nrot))
-    print("     撑不起重複的水域名（支撐點 <=2、没有 polygon 可用）：%d / %d 個"
+    print("     撑不起重複的水域名（支撐點 <=2、沒有 polygon 可用）：%d / %d 個"
           % (spanless, sum(1 for r in names if r["kind"] == "water")))
     dup_report(names)
     tradeoff_report(names)

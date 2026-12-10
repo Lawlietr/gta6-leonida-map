@@ -5,7 +5,7 @@
   scripts/audit_merge.py 代碼檔案        # 代碼（base64）存成檔案
   pbpaste | scripts/audit_merge.py -     # 從剪貼簿／stdin
 
-語意：逐 id「at 較新者勝」。結果檔是我们自己的核對記錄、入 repo；
+語意：逐 id「at 較新者勝」。結果檔是我們自己的核對記錄、入 repo；
 build_data.py 讀它套 verified／名稱蓋掉（語意見 build_data.apply_audit）。
 """
 import base64

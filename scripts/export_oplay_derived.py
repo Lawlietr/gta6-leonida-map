@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """把 .cache/oplay/points.json 的**衍生彙整欄**寫進 data/upstream/oplay-derived/（入 repo）。
 
-动机：.cache/ 与 data/build/ 都 gitignore，oplay 层（6,467 点）只活在 .cache——
-换机器重建会丢 oplay 层与名称覆盖。衍生档＝build 实际读到的字段（id,n,x,y,c,t,z,a,s），
+動機：.cache/ 與 data/build/ 都 gitignore，oplay 層（6,467 點）只活在 .cache——
+換機器重建會丟 oplay 層與名称覆蓋。衍生檔＝build 實際讀到的字段（id,n,x,y,c,t,z,a,s），
 不是上游 raw snapshot（snapshot 仍只留 .cache、永不 commit，见 AGENTS.md）。
 
 用法：python3 scripts/export_oplay_derived.py
@@ -48,20 +48,20 @@ def main() -> int:
                 "fetched": "2026-12-06（單執行緒、檔間 sleep 2s，見 .cache/oplay/FETCH-NOTES.md）",
                 "license_note": (
                     "上游無公開資料授權。依 2026-12-06 使用者裁定：座標／分類／遊戲內繁中短名稱可用"
-                    "（短名稱通常不受著作權保護；名稱须经 audit.html 抽查核对才算定稿）。"
-                    "此档是 build 实际使用的衍生栏位（非上游 raw snapshot）；"
-                    "snapshot 与 regions.json 只留 .cache、不 commit。"
+                    "（短名稱通常不受著作權保護；名稱须经 audit.html 抽查核對才算定稿）。"
+                    "此檔是 build 實際使用的衍生欄位（非上游 raw snapshot）；"
+                    "snapshot 與 regions.json 只留 .cache、不 commit。"
                 ),
                 "fields": {
-                    "id": "点 id（与主站 ?p= 一致）",
+                    "id": "點 id（與主站 ?p= 一致）",
                     "n": "英文名",
-                    "x": "in-game X（gtadb 坐标空间）",
+                    "x": "in-game X（gtadb 坐標空間）",
                     "y": "in-game Y",
                     "c": "分类 slug（build 经 CAT_OPLAY 映射）",
                     "t": "tags（# 前缀已去除）",
-                    "z": "繁体中文名称（暂定对照值，未核对）",
+                    "z": "繁體中文名称（暫定對照值，未核對）",
                     "a": "地区繁中",
-                    "s": "地区英文段（部分点没有）",
+                    "s": "地区英文段（部分點沒有）",
                 },
                 "count": len(derived),
                 "sha256": sha,
@@ -72,7 +72,7 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
-    print(f"衍生档：{len(derived)} 笔、{len(body.encode())} bytes、sha256 {sha[:16]}…")
+    print(f"衍生檔：{len(derived)} 笔、{len(body.encode())} bytes、sha256 {sha[:16]}…")
     print(f"→ {out_points}")
     return 0
 

@@ -3,12 +3,12 @@
    - 移除過度裝飾（漸層文字、裝飾規則線、漸層按鈕、卡片漸層左緣）
    - 按鈕系統化（.btn：primary／danger／block／on＋focus-visible）
    - 手機相容（≤820px 側欄變抽屜、頂欄浮動按鈕、觸控目標 ≥40px）
-   - 字體定案：系統繁中堆疊（TC web font 每重量的檔案是數 MB，系统字體
+   - 字體定案：系統繁中堆疊（TC web font 每重量的檔案是數 MB，系統字體
      原生品質、即時渲染、零成本）
    - 配色沿用 v1 Vice City 日落調色盤（符合 GTA6 風格，使用者核定沿用） */
 * { box-sizing: border-box; }
-/* hidden 屬性必須贏過元件自身的 display（.icon-btn／#btn-side-open 自带 flex）：
-   否則 X 清除钮、浮動開欄钮会在不該出现时出现（2026-12-09 bug）。 */
+/* hidden 屬性必須贏過元件自身的 display（.icon-btn／#btn-side-open 自帶 flex）：
+   否則 X 清除鈕、浮動開欄鈕會在不該出現時出現（2026-12-09 bug）。 */
 [hidden] { display: none !important; }
 
 :root {
@@ -76,20 +76,20 @@ body { display: block; }
   position: absolute; left: 19px; top: 19px; bottom: 19px; width: 400px; z-index: 140;
   padding: 0; border: 1px solid var(--border); border-radius: 24px;
   background: var(--bg);
-  overflow: hidden; /* 外壳只负责圆角裁切；捲动在内层（顶／底不穿模，2026-12-09） */
+  overflow: hidden; /* 外殼只負責圓角裁切；捲動在內層（頂／底不穿模，2026-12-09） */
   box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
   transition: transform .22s ease;
   display: flex; flex-direction: column;
 }
-/* 固定頂欄（2026-12-09 裁示）：標題＋全顯／全隱＋搜尋不隨捲动消失；
-   捲动只发生在下方 #side-scroll。 */
+/* 固定頂欄（2026-12-09 裁示）：標題＋全顯／全隱＋搜尋不隨捲動消失；
+   捲動只發生在下方 #side-scroll。 */
 #side-top {
   flex: none; padding: 24px 24px 14px;
   display: flex; flex-direction: column; gap: 10px;
   border-bottom: 1px solid var(--border); background: var(--bg);
 }
-/* 内层捲动：圆角裁切由外壳 overflow:hidden 承担，捲轴／内容到极值时
-   被圆角曲线自然修掉，不会穿模到角落。 */
+/* 內層捲動：圓角裁切由外殼 overflow:hidden 承擔，捲軸／內容到極值時
+   被圓角曲線自然修掉，不會穿模到角落。 */
 #side-scroll {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   padding: 14px 24px 24px; display: flex; flex-direction: column; gap: 10px;
@@ -105,8 +105,8 @@ body { display: block; }
 #side-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--orange); border: 2px solid transparent; background-clip: padding-box;
 }
-/* 側欄子元素不可被 flex 压缩（2026-12-08 bug：内容超出侧栏高度时
-   marker-ctl（overflow:hidden → min-height 0）被压成细条）；內層自己捲动。 */
+/* 側欄子元素不可被 flex 壓縮（2026-12-08 bug：內容超出側欄高度時
+   marker-ctl（overflow:hidden → min-height 0）被壓成細條）；內層自己捲動。 */
 #side-scroll > * { flex: none; }
 
 /* ---- 按鈕系統（2026-12-07 可用性大修）---- */
@@ -223,7 +223,7 @@ body { display: block; }
 }
 .cat-item.on .cat-badge { background: var(--orange); color: #fff; }
 
-/* 側欄收合（2026-12-09）：桌面＝邊緣钮收合、浮動钮叫回 */
+/* 側欄收合（2026-12-09）：桌面＝邊緣鈕收合、浮動鈕叫回 */
 #btn-close-side.edge-btn {
   position: fixed; left: 421px; top: 50%; transform: translateY(-50%);
   width: 22px; height: 46px; z-index: 140;
@@ -234,7 +234,7 @@ body.side-closed #side { transform: translateX(calc(-100% - 40px)); pointer-even
 body.side-closed #btn-close-side { display: none; }
 #btn-side-open {
   position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 130;
-  /* 与收合钮同尺寸同圆角（2026-12-09 裁示）：22×46、四边圆角＋全边框 */
+  /* 與收合鈕同尺寸同圓角（2026-12-09 裁示）：22×46、四邊圓角＋全邊框 */
   width: 22px; height: 46px; border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--panel); color: var(--fg); cursor: pointer;
@@ -276,8 +276,8 @@ body.side-closed #btn-close-side { display: none; }
   width: min(340px, calc(100vw - 32px)); max-height: calc(100% - 32px);
   background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
   padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
-  /* overflow visible：尾巴（::after）要露在卡外；圆角裁切改由 ::before 承担 */
-  display: flex; flex-direction: column; /* 同側欄：內层捲动 */
+  /* overflow visible：尾巴（::after）要露在卡外；圓角裁切改由 ::before 承擔 */
+  display: flex; flex-direction: column; /* 同側欄：內層捲動 */
   /* left／top 由 JS 錨定在點擊點上方（2026-12-09）；不再固定右上 */
 }
 #map-popup[hidden] { display: none; }
@@ -299,7 +299,7 @@ body.side-closed #btn-close-side { display: none; }
 }
 #map-popup #info::-webkit-scrollbar-thumb:hover { background: var(--orange); }
 /* 捲軸主題適配（2026-12-09）：細圓軸、跟主題變色、track 透明；
-   捲动在内层 #info，圆角裁切由外壳承担（顶／底不穿模）。 */
+   捲動在內層 #info，圓角裁切由外殼承擔（頂／底不穿模）。 */
 #map-popup #info {
   padding-top: 24px; overflow-y: auto; overscroll-behavior: contain; min-height: 0;
   scrollbar-width: thin;
@@ -318,7 +318,7 @@ body.side-closed #btn-close-side { display: none; }
 /* 海域背景放 .ol-viewport（OL canvas 的容器）、不放 #map：夜 filter 套在 .ol-viewport，
    背景與 canvas 一起暗化→tile 外背景與 tile 海域同色無縫（背景留 #map 在 filter 外會色差）。 */
 .ol-viewport { background: var(--ocean); }
-/* 地圖右上角悬浮钮（全螢幕）；OL 自己的控制項在左上／右下，不重叠 */
+/* 地圖右上角悬浮鈕（全螢幕）；OL 自己的控制項在左上／右下，不重疊 */
 /* 地圖控制欄（2026-12-08 裁示：統一放地圖中央最右邊、參考 Google 地圖）：
    放大／縮小／全螢幕直向一欄、浮動卡片樣式；夜模式加陰影。 */
 #map-ctl {
@@ -331,7 +331,7 @@ body.side-closed #btn-close-side { display: none; }
   border-color: var(--orange); background: var(--orange-soft);
   box-shadow: inset 0 0 0 1px var(--orange);
 }
-/* 滑鼠座標读出（2026-12-09 裁示）：縮放／全螢幕欄左側、跟隨游標的 in-game X／Y */
+/* 滑鼠座標讀出（2026-12-09 裁示）：縮放／全螢幕欄左側、跟隨游標的 in-game X／Y */
 #coord-readout {
   position: absolute; right: 64px; bottom: 14px; z-index: 40;
   padding: 10px 12px; border-radius: 12px;
@@ -343,7 +343,7 @@ body.side-closed #btn-close-side { display: none; }
 }
 html[data-theme="dark"] #coord-readout { border-color: rgba(255, 255, 255, 0.16); }
 
-/* 量距結果列（2026-12-10）：與座標讀數同一區，但要能按里面的 ✕ */
+/* 量距結果列（2026-12-10）：與座標讀數同一區，但要能按裡面的 ✕ */
 #measure-bar {
   position: absolute; right: 64px; bottom: 52px; z-index: 41;
   display: flex; align-items: center; gap: 10px;
@@ -374,7 +374,7 @@ html[data-theme="dark"] .ctl-btn {
   border-color: rgba(255, 255, 255, 0.16);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
-/* 縮放階級讀數（2026-12-30）：縮在縮放钮下面，尺寸跟 ctl-btn 對齊 */
+/* 縮放階級讀數（2026-12-30）：縮在縮放鈕下面，尺寸跟 ctl-btn 對齊 */
 .zoom-readout {
   width: 42px; height: 22px; margin: 2px 0; display: flex; align-items: center; justify-content: center;
   border: 1px solid rgba(74, 52, 35, 0.18); border-radius: 10px;
@@ -388,7 +388,7 @@ html[data-theme="dark"] .zoom-readout { border-color: rgba(255, 255, 255, 0.16);
    讓海域背景（.ol-viewport 的 background）與 canvas 套同一 filter 一起暗化、維持同色無縫。
    （背景若留 #map（filter 外）只有自己沒暗化→邊界色差；且各瀏覽器 filter 色彩空間不同、
    算死的暗化色對不準。套同一 filter 則任何瀏覽器都同色。）
-   OL 單 canvas、圖示同畫，夜間圖示也微暗（夜間美学可接受、未退件）。
+   OL 單 canvas、圖示同畫，夜間圖示也微暗（夜間美學可接受、未退件）。
    亮度／飽和另有 build 期處理 tile（scripts/enhance_tiles.py）。 */
 html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.9); }
 #attrib {
@@ -465,7 +465,7 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 .quest-row .qun { color: var(--muted); font-size: 10px; border: 1px solid var(--border); border-radius: 4px; padding: 0 3px; }
 
 /* 地標資訊卡版面（2026-12-09 裁示）：標題＋分類徽章＋meta 列＋標籤 chips＋monospace 附註；
-   id 與 tile 降為小字附註、無名稱／無照片不显佔位行。 */
+   id 與 tile 降為小字附註、無名稱／無照片不顯佔位行。 */
 #info .pp { white-space: normal; }
 .pp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pp-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
@@ -593,7 +593,7 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
   opacity: 0; transition: opacity 0.25s ease;
 }
 #lightbox.show { opacity: 1; }
-#lightbox[hidden] { display: none; } /* 关＝display none，地圖恢復可操作 */
+#lightbox[hidden] { display: none; } /* 關＝display none，地圖恢復可操作 */
 #lightbox img {
   max-width: 92vw; max-height: 92vh; object-fit: contain;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); border-radius: 4px; background: #000;
@@ -681,5 +681,5 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 .io-row textarea { flex: 1; font-family: monospace; font-size: 11.5px; padding: 6px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--code-bg); color: var(--fg); resize: vertical; }
 .io-row button { font-size: 12.5px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); color: var(--fg); cursor: pointer; white-space: nowrap; }
 
-/* 地图版本号（2026-12-09）：brand 下小字 */
+/* 地圖版本號（2026-12-09）：brand 下小字 */
 #brand .ver { font-size: 10px; color: var(--muted); letter-spacing: .05em; margin-top: 2px; }

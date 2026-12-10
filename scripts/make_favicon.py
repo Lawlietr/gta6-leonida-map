@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """產出 favicon PNG（32／180）：深梅底＋日落漸層 G。
-svg 版手写（src/favicon.svg）；PNG 用 DejaVu Sans Bold Raster，
+svg 版手寫（src/favicon.svg）；PNG 用 DejaVu Sans Bold Raster，
 兩者同一設計（粗 sans VI＋日落漸層＋深梅圓角底）。2026-12-09 裁示 VI 不用 G）。
 重跑：python3 scripts/make_favicon.py
 """
@@ -16,7 +16,7 @@ def lerp(a, b, t):
 
 
 def gradient(size):
-    """对角渐层：沿 (x+y) 方向在色标间插值。"""
+    """對角漸層：沿 (x+y) 方向在色標間插值。"""
     img = Image.new("RGB", size)
     px = img.load()
     n = size[0] + size[1] - 1
@@ -30,11 +30,11 @@ def gradient(size):
 
 
 def main():
-    # 圆角底
+    # 圓角底
     base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(base)
     d.rounded_rectangle([0, 0, S - 1, S - 1], radius=112, fill=BG)
-    # VI 遮罩（DejaVu Sans Bold）：两字符、字号略小于单字 G 以维持同视觉重量
+    # VI 遮罩（DejaVu Sans Bold）：两字符、字號略小于單字 G 以維持同視覺重量
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 340)
     mask = Image.new("L", (S, S), 0)
     md = ImageDraw.Draw(mask)

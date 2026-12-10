@@ -2,11 +2,11 @@
 """tile 底圖亮度／飽和修正（build 期、一次性）。
 
  why：對照站底圖是 Rockstar 官方地圖美術（自帶鮮艷）；gtadb 日間 tile
- 是遊戲內選單地圖、本色偏灰。官方美術是紅線不可用，改在本機处理 tile
+ 是遊戲內選單地圖、本色偏灰。官方美術是紅線不可用，改在本機處理 tile
  拉近差距。CSS filter 做不了「只影響底圖」：OL 全圖只有一張 canvas
- （tile＋圖示同畫），CSS 会連圖示一起改（2026-12-09 實測 nCanvas=1）。
- 参数：BRIGHT=1.16（亮度）、SAT=1.10（飽和）；2026-12-09 使用者微調裁示。
- 增量：dst 比 src 新就跳過；要重跑删 .cache/tiles-enhanced 即可。
+ （tile＋圖示同畫），CSS 會連圖示一起改（2026-12-09 實測 nCanvas=1）。
+ 參數：BRIGHT=1.16（亮度）、SAT=1.10（飽和）；2026-12-09 使用者微調裁示。
+ 增量：dst 比 src 新就跳過；要重跑刪 .cache/tiles-enhanced 即可。
 """
 import os
 import sys

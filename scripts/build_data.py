@@ -22,7 +22,7 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 def clean_en_segs(segs):
     """area_en 只留拉丁段：oplay 的 s 欄 1,979 段夾帶簡體／繁體地區名（如
-    '海滨银行(沃森湾)'），繁中地區以 a 欄（area_zh）為準、這裡一律丟。"""
+    '海濱銀行(沃森灣)'），繁中地區以 a 欄（area_zh）為準、這裡一律丟。"""
     return [s for s in segs if not CJK_RE.search(s)]
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +33,7 @@ TRANSLATIONS = ROOT / "data/translations/names-zh.json"
 TRANSLATIONS_MT9B = ROOT / "data/translations/names-zh-mt9b.json"
 PHOTO_DIR = ROOT / ".cache/gtadb-up/gtadb/map/photos/6"
 # oplay 快照：本機 .cache 優先（上游原樣），沒有則退回 repo 內的衍生彙整檔
-# （scripts/export_oplay_derived.py 產生；換機器重建不丢 oplay 層，2026-12-06）
+# （scripts/export_oplay_derived.py 產生；換機器重建不丟 oplay 層，2026-12-06）
 OPLAY_CANDIDATES = [
     ROOT / ".cache/oplay/points.json",
     ROOT / "data/upstream/oplay-derived/points.json",
@@ -435,16 +435,16 @@ def main():
     except Exception:
         audit_results = {}
     n_cat_accept = apply_cat_accept(out, audit_results)
-    # 佔位中文名複核（2026-12-09）：name_zh 以「未命名」開頭＝佔位譯名（oplay 带来），
-    # 视同 unnamed（顯示層走未命名規則：不进搜索／清單標 [未命名] id）。
-    # 必须在 apply_oplay 之后跑（name_zh 那时才填进来）。
+    # 佔位中文名複核（2026-12-09）：name_zh 以「未命名」開頭＝佔位譯名（oplay 帶來），
+    # 視同 unnamed（顯示層走未命名規則：不進搜索／清單標 [未命名] id）。
+    # 必须在 apply_oplay 之後跑（name_zh 那時才填進來）。
     n_zhph = 0
     for r in out:
         if (r.get("name_zh") or "").startswith("未命名") and not r["unnamed"]:
             r["unnamed"] = True
             n_zhph += 1
-    # 細地区繁中草稿（2026-12-09）：只填 area_zh 缺的點（避免与既有 141 地区冲突）；
-    # 草稿档＝data/translations/area-zh.json（机翻＋Normalization、未核対）。
+    # 細地区繁中草稿（2026-12-09）：只填 area_zh 缺的點（避免與既有 141 地区衝突）；
+    # 草稿檔＝data/translations/area-zh.json（機翻＋Normalization、未核對）。
     AREA_ZH_DRAFT = ROOT / "data/translations/area-zh.json"
     if AREA_ZH_DRAFT.exists():
         amap = json.loads(AREA_ZH_DRAFT.read_text(encoding="utf-8")).get("translations", {})
