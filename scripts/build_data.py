@@ -52,6 +52,21 @@ CAT_OPLAY = {
     "public": "service", "weapon": "weapon", "property": "building",
 }
 
+# Tag 別名整併（2026-12-10）：上游同一物兩種寫法——curiosity（單數、舊資料）與
+# curiosities（複數、新 pin 12a297d）；側欄皆譯「奇物」、出現兩個同名 chip。
+# 整併到單數 curiosity（寫法較舊、點數較多），chip 變單條「奇物 6」。
+# 複數寫法僅 L3844（Halloween House）一點。tags-zh.json 兩個 slug 都保留（無害）。
+TAG_ALIAS = {"curiosities": "curiosity"}
+
+
+def norm_tags(raw):
+    """tag 解析：# 前綴正規化＋別名整併（見 TAG_ALIAS）。"""
+    out = []
+    for t in (raw or []):
+        t = t.lstrip("#")
+        out.append(TAG_ALIAS.get(t, t))
+    return out
+
 
 def apply_oplay(out):
     """併 oplay 點位（2026-12-06 使用者裁定：其名稱與遊戲內官方繁中一致→可用，
@@ -95,7 +110,7 @@ def apply_oplay(out):
             # oplay 與 gtadb 同一座標空間（in-game），實測 L1 兩者一致
             "x": p.get("x"),
             "y": p.get("y"),
-            "tags": [t.lstrip("#") for t in (p.get("t") or [])],
+            "tags": norm_tags(p.get("t")),
             "reallife": None,
             "photo_ig": False,
             "photo_rl": False,
@@ -333,7 +348,7 @@ def main():
         if not is_pair(coords):
             skipped_no_coords += 1
 
-        tags = [t.lstrip("#") for t in (get(row, F_TAGS) or [])]  # 正規化 # 前綴（#airbase 與 airbase 同義）
+        tags = norm_tags(get(row, F_TAGS))  # 正規化 # 前綴＋別名整併（#airbase 與 airbase 同義）
         for t in tags:
             tag_count[t] = tag_count.get(t, 0) + 1
 
