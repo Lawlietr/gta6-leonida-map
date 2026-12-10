@@ -1,18 +1,19 @@
 {
   "source": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "upstream_commit": "a361c4dc5552a7946f305715b2bea71b09895929",
-  "upstream_commit_date": "2026-12-08T09:42:40Z",
+  "upstream_commit": "12a297d7fabe492437eb124c4fb9388a9ca7b432",
+  "upstream_commit_date": "2026-12-09T06:29:37Z",
   "upstream_commit_message": "update map data",
-  "fetched_at": "2026-12-09T01:30:00Z",
-  "bytes": 1006865,
-  "sha256": "f49c1a346f0fb6961cbb0767e06602dfccfd1f22de0b9a8a9f7631bca79547ac",
+  "fetched_at": "2026-12-10T04:35:58Z",
+  "bytes": 1040050,
+  "sha256": "143c0e5a32386a6a038211b0d7b096b30b4024b0037023371eb4c6874c2d2faa",
   "license": "CC BY 4.0 (see LICENSE-DATA in upstream repo)",
   "attribution": [
     "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org",
-    "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org"
+    "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org",
+    "GTA VI Landmark Photos (CC BY 4.0) — https://map.gtadb.org"
   ],
   "note": "上游建議用 git 取。本專案只需 landmarks.json，改用 raw 取一次並記 SHA；避免把 4 GB 的 tile 全包下來。相應的區間用 git sparse-checkout 時，把 upstream_commit 改為 checkout 的 SHA。渲染腳本 maps.js 另見 MANIFEST-maps.json。",
   "tile_commit": "ab8ea601dbdd5ff508eabf9d54e5f336aa244d00",
-  "tile_note": "本地 tile（.cache/gtadb-up maps/tiles/6/day z0-z5）是 2026-12-03 依 ab8ea601 抓的旧 tileset（4 px/m）。上游 HEAD 已换 map v2 tileset（2 px/m、解析度减半）；是否换 v2 待使用者裁定（C1＝维持旧 tile、C2＝升级）。在裁定前 fetch_assets.sh --tiles 不要跑（MANIFEST 主钉选已升 a361c4dc）。"
+  "tile_note": "本地 tile（.cache/gtadb-up maps/tiles/6/day z0-z5）是 2026-12-03 依 ab8ea601 抓的旧 tileset（4 px/m）。上游 HEAD 已换 map v2 tileset（2 px/m、解析度减半）；是否换 v2 待使用者裁定（C1＝维持旧 tile、C2＝升级）。在裁定前 fetch_assets.sh --tiles 不要跑（MANIFEST 主钉选已升 12a297d，tile 仍钉 ab8ea601）。"
 }
