@@ -96,7 +96,7 @@ const UI_ZH = {
   'gd.s6': '審核（座標／截圖／授權）後併入 data/mark/results.json 與 data/mark/img/，下次部署進所有地圖。',
   'gd.note': '提交即視為授予站方 CC BY 4.0 使用權（截圖與紀錄）。',
   'ctx.share': '分享此座標', 'ctx.add': '建立自訂景點', 'ctx.near': '附近地標 100 公尺', 'ctx.measure': '量距離這裡',
-  'lang.auto': '語言：自動（跟隨瀏覽器）', 'lang.enNow': 'Language: English (manual)', 'lang.zhNow': '語言：繁體中文（手動）', 'lang.hansNow': '語言：簡體中文（手動）', 'lang.autoMenu': '跟隨系統',
+  'lang.auto': '語言：自動（跟隨瀏覽器）', 'lang.enNow': 'Language: English', 'lang.zhNow': '語言：繁體中文', 'lang.hansNow': '語言：簡體中文',
   'meta.title': 'GTAVI-MAPS — GTA 6 Leonida 互動地圖（繁中）',
   'meta.desc': 'GTA 6（雷歐奈達州 Leonida）互動地圖：12,587 個地點、繁體中文名稱、任務／收集品／商店／餐飲／地名路名，免登入、可搜尋。資料 CC BY 4.0（gtadb.org）。',
 };
@@ -144,7 +144,7 @@ const UI_EN = {
   'gd.s6': 'After review (coordinates / screenshot / license) it is merged into data/mark/results.json and data/mark/img/, and appears on every map at the next deploy.',
   'gd.note': 'Submitting grants the site a CC BY 4.0 licence for your screenshots and records.',
   'ctx.share': 'Share these coordinates', 'ctx.add': 'Create custom place', 'ctx.near': 'Nearby landmarks (100 m)', 'ctx.measure': 'Measure from here',
-  'lang.auto': 'Language: auto (follows browser)', 'lang.enNow': 'Language: English (manual)', 'lang.zhNow': 'Language: Traditional Chinese (manual)', 'lang.hansNow': 'Language: Simplified Chinese (manual)', 'lang.autoMenu': 'Auto (follow browser)',
+  'lang.auto': 'Language: auto (follows browser)', 'lang.enNow': 'Language: English', 'lang.zhNow': 'Language: Traditional Chinese', 'lang.hansNow': 'Language: Simplified Chinese',
   'meta.title': 'GTAVI-MAPS — GTA 6 Leonida interactive map',
   'meta.desc': 'Interactive GTA 6 (Leonida) map: 12,587 places, quests, collectibles, shops, food, roads and place names. Free, no login. Data CC BY 4.0 (gtadb.org).',
 };
@@ -156,7 +156,9 @@ if (typeof window !== 'undefined' && window.GT_I18N_ZHCN) addDict('zh-cn', windo
 
 function syncLangBtns() {
   const m = getManual();
-  const sel = m === null ? 'auto' : m;
+  // 選單沒有「自動」選項（2026-12-31 使用者裁示）：auto 只在首次生效，
+  // 選過就固定。未選過時選單高光目前偵測到的語言；钮上標籤四態 A/EN/繁/简。
+  const sel = m === null ? getLang() : m;
   for (const id of ['lang-btn', 'lang-btn-m']) {
     const b = document.getElementById(id);
     if (!b) continue;
@@ -232,8 +234,7 @@ if (typeof document !== 'undefined' && document.getElementById) {
     });
     for (const b of drop.querySelectorAll('button')) {
       b.addEventListener('click', () => {
-        const v = b.dataset.langVal;
-        setManual(v === 'auto' ? null : v);
+        setManual(b.dataset.langVal);
         applyUI();
         closeLangDrops();
       });
