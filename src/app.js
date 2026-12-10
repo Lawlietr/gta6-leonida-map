@@ -397,14 +397,19 @@ const nearLayer = new ol.layer.Vector({
   zIndex: 4,
 });
 
-// 未命名點 tạm pin（2026-12-09 UX）：未命名點預設不進地圖層（3,878 個、太杂）；
-// 但附近清單会列它們、点了会平移開卡——這裡補一個「 Temporary pin」：
-// 被選取時顯示問號 pin、取消選取即消失（地圖與清單不再互相矛盾）。
+// 隐藏点暂定 pin（2026-12-09 UX；2026-12-10 延伸到被过滤掉的有名地点）：
+// 未命名点默认不进地图层（3,878 个、太杂）；被分类过滤或 master 隐藏的点
+// 也不会画——但附近清单仍列它们、点了会开卡。这里补一个暂定 pin：
+// 未命名＝问号、有名＝它自己的分类图标（pointStyle 同款）；取消选取即消失，
+// 地图与清单不再互相矛盾。
 const peekSource = new ol.source.Vector();
 const peekLayer = new ol.layer.Vector({
   source: peekSource,
-  style: (feat, resolution) =>
-    new ol.style.Style({ image: new ol.style.Icon({ src: unknownPin(), scale: iconScale(resolution), anchor: [0.5, 0.95] }) }),
+  style: (feat, resolution) => {
+    const p = feat.get("p");
+    if (p && !p.unnamed) return pointStyle(p, iconScale(resolution));
+    return new ol.style.Style({ image: new ol.style.Icon({ src: unknownPin(), scale: iconScale(resolution), anchor: [0.5, 0.95] }) });
+  },
   zIndex: 5,
 });
 
@@ -1910,7 +1915,11 @@ function select(f) {
   popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
   peekSource.clear();
   const pp = f.get("p");
-  if (pp && pp.unnamed) peekSource.addFeature(f); // 未命名點被選＝顯暫定 pin
+  // 未命名点被选＝显暂定 pin；被隐藏的有名地标被选＝显它的图标
+  // （2026-12-10 使用者回报：附近 100 公尺清单点被隐藏的景点只平移、不显图示。
+  // 隐藏＝分类过滤或 master 关→地图不画它，但卡开了、清单仍列它，
+  // 补暂定 pin 维持「地图与清单不互相矛盾」）。
+  if (pp && (pp.unnamed || !(markersVisible && passFilter(pp)))) peekSource.addFeature(f);
   const u = new URL(location.href);
   if (f.get("custom")) {
     // 自訂點：?c=<id>、卡片走自訂版
