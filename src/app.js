@@ -221,9 +221,10 @@ const unnamedLayer = new ol.layer.Vector({
 // 獨立圖層（紫色 pin）、使用者自建；隨 master 開關＋自己的 checkbox 顯示；
 // 併進同一份匯出匯入快照（v3，總共只做一個匯出匯入）。
 const CUSTOM_KEY = "gtavi-maps-custom-v1";
-// 快照格式版本契約（2026-12-09 裁示）：匯入收 v≤SNAP_VER（v1–v3 逐欄 migrate、
-// 最低收 hiện行格式）；v>SNAP_VER＝未來版→明確拒收。改格式時此數＋1 並加 migrate。
-const SNAP_VER = 4;
+// 快照格式版本契約（2026-12-09 裁示）：匯入收 v≤SNAP_VER（v1–v4 逐欄 migrate、
+// 最低收現行格式）；v>SNAP_VER＝未來版→明確拒收。改格式時此數＋1 並加 migrate。
+// v5（2026-12-10 i18n S1）：settings.lang——v<5 無此欄＝不動本機語言；v5 含 null＝恢復 auto。
+const SNAP_VER = 5;
 // 輸入上限（2026-12-09 裁示）：名稱／備註字數＋自訂點上限；超出＝紅字警告＋擋儲存。
 // 放這裡（不能放 modal 區）：renderCustom() 啟動時就會讀 CUSTOM_MAX（TDZ）。
 const NAME_MAX = 60;
@@ -1800,6 +1801,7 @@ document.getElementById("btn-export").addEventListener("click", () => {
       theme: themePref,
       cats: (() => { try { return JSON.parse(localStorage.getItem(CATS_KEY)); } catch { return null; } })(),
       yanis: yanisLayer.getVisible(),
+      lang: window.GT_I18N.getManual(), // v5+：手動語言選擇（null＝auto、跟瀏覽器）
     },
     custom: customRecords, // 自訂景點同一份快照（2026-12-07 裁定：只做一個匯出匯入）
   };
@@ -1825,7 +1827,7 @@ document.getElementById("btn-import").addEventListener("click", () => {
   runImport(snap);
 });
 function runImport(snap) {
-  if (!snap || !snap.records || !(snap.v >= 1 && snap.v <= 4)) {
+  if (!snap || !snap.records || !(snap.v >= 1 && snap.v <= SNAP_VER)) {
     alert("匯入失敗：不是本站的登記快照");
     return;
   }
@@ -1895,6 +1897,10 @@ function runImport(snap) {
       applyFilter();
     }
     if (typeof snap.settings.yanis === "boolean") setYanis(snap.settings.yanis);
+  }
+  // 語言（v5+）：快照帶 lang 欄位才動本機——null＝恢復 auto；v<5 無欄位＝不動（migrate 契約）
+  if (snap.v >= 5 && snap.settings && "lang" in snap.settings) {
+    window.GT_I18N.setManual(snap.settings.lang);
   }
   refreshRegUI();
   // 重開當前卡（核對狀態可能變）
