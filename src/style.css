@@ -404,6 +404,8 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 
 /* ---- 圖示按鈕（日夜切換等）---- */
 .theme-menu { position: relative; flex: none; }
+/* 語言選單（S6）：選單結構與日夜同款，.drop 樣式共用 */
+.lang-menu { position: relative; flex: none; }
 .icon-btn {
   width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--border-strong); border-radius: 8px;
