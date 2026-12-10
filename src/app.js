@@ -397,14 +397,19 @@ const nearLayer = new ol.layer.Vector({
   zIndex: 4,
 });
 
-// 未命名點 tạm pin（2026-12-09 UX）：未命名點預設不進地圖層（3,878 個、太杂）；
-// 但附近清單会列它們、点了会平移開卡——這裡補一個「 Temporary pin」：
-// 被選取時顯示問號 pin、取消選取即消失（地圖與清單不再互相矛盾）。
+// 隐藏点暂定 pin（2026-12-09 UX；2026-12-10 延伸到被過濾掉的有名地點）：
+// 未命名點預設不進地圖層（3,878 個、太雜）；被分類過濾或 master 隱藏的點
+// 也不會畫——但附近清單仍列它們、點了會開卡。這裡補一個暫定 pin：
+// 未命名＝問號、有名＝它自己的分類圖示（pointStyle 同款）；取消選取即消失，
+// 地圖與清單不再互相矛盾。
 const peekSource = new ol.source.Vector();
 const peekLayer = new ol.layer.Vector({
   source: peekSource,
-  style: (feat, resolution) =>
-    new ol.style.Style({ image: new ol.style.Icon({ src: unknownPin(), scale: iconScale(resolution), anchor: [0.5, 0.95] }) }),
+  style: (feat, resolution) => {
+    const p = feat.get("p");
+    if (p && !p.unnamed) return pointStyle(p, iconScale(resolution));
+    return new ol.style.Style({ image: new ol.style.Icon({ src: unknownPin(), scale: iconScale(resolution), anchor: [0.5, 0.95] }) });
+  },
   zIndex: 5,
 });
 
@@ -1910,7 +1915,11 @@ function select(f) {
   popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
   peekSource.clear();
   const pp = f.get("p");
-  if (pp && pp.unnamed) peekSource.addFeature(f); // 未命名點被選＝顯暫定 pin
+  // 未命名點被選＝顯暫定 pin；被隱藏的有名地標被選＝顯它的圖示
+  // （2026-12-10 使用者回報：附近 100 公尺清單點被隱藏的景點只平移、不顯圖示。
+  // 隱藏＝分類過濾或 master 關→地圖不畫它，但卡開了、清單仍列它，
+  // 補暫定 pin 維持「地圖與清單不互相矛盾」）。
+  if (pp && (pp.unnamed || !(markersVisible && passFilter(pp)))) peekSource.addFeature(f);
   const u = new URL(location.href);
   if (f.get("custom")) {
     // 自訂點：?c=<id>、卡片走自訂版
@@ -2040,8 +2049,11 @@ function appendNearList(coord, host, excludeId) {
     b.className = "near-row";
     b.textContent = `${nameOf(p)}　${Math.round(d(p))} 公尺`;
     b.addEventListener("click", () => {
+      // 2026-12-10：有名地標也平移置中（比照點地圖地標「每次都平移置中」（013d505）
+      // 與自訂點路徑）；原本只跳卡不平移，遠處候選（100 公尺內無點的最近 3 個）
+      // 會把卡 clamp 在螢幕外、點不到。
       if (p.custom) { flyTo({ x: p.custom.x, y: p.custom.y }); select(findCustomFeature(p.custom.id)); }
-      else select(toFeature(p));
+      else flyTo(p);
     });
     list.appendChild(b);
   }
@@ -2289,12 +2301,16 @@ function buildCats() {
           // 從「全隱藏」态点单一项目＝只显该项（2026-12-09 逻辑修）
           selectedTags = new Set([t]);
           markersVisible = true;
-        } else if (selectedTags.has(t)) {
-          selectedTags.delete(t);
-          // 2026-12-10 使用者回報：取消勾选最后一个分类时，selectedTags 变空，
-          // 而 passFilter 把空集合当成「全部显示」→ 原本隐藏的地点了全部冒出来。
-          // 取消到空＝隐藏全部（与群組 checkbox 的 markersVisible=cur.size>0 一致）；
-          // 要重新全显按「顯示全部」按钮。
+        } else if (visOf(t)) {
+          // 2026-12-10 修正（使用者回報）：chip 亮著＝點它只藏它，與群組 checkbox 同語意。
+          // 舊條件 selectedTags.has(t) 在「全顯」態（空集合）是 false → 走 add 分支
+          // ＝isolated 只顯該項，與視覺狀態（全亮）相反。改看 visOf；全顯態先物化
+          // 全部 tag 再扣掉該項（與群組 handler 的 cur 演算法一致）。
+          const cur = selectedTags.size === 0 ? new Set(Object.keys(count)) : new Set(selectedTags);
+          cur.delete(t);
+          selectedTags = cur;
+          // 取消到空＝隱藏全部（與群組 checkbox 的 markersVisible=cur.size>0 一致）；
+          // 要重新全顯按「顯示全部」按鈕。（2026-12-10 使用者回報的相鄰 bug，保留修法）
           if (selectedTags.size === 0) markersVisible = false;
         } else {
           selectedTags.add(t);
