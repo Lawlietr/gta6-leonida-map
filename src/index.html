@@ -105,23 +105,23 @@
     <!-- 量距結果列（2026-12-10）：點地圖加點、右鍵結束、Esc 清除 -->
     <div id="measure-bar" hidden data-i18n-aria="measure.aria" aria-label="量距結果"></div>
     <div id="map-ctl-tr" role="group" data-i18n-aria="layers.group" aria-label="地圖圖層">
-      <button id="btn-yanis" class="ctl-btn" data-i18n-aria="yanis.aria" data-i18n-title="yanis.title" aria-label="疊上社群樣式底圖（只到 z4）" title="疊上社群樣式 yanis（只到 z4）：地名、道路、公路盾牌燒在 tile 裡。z5 以上一律用 gtadb 原圖 day。" aria-pressed="false">
+      <button id="btn-yanis" class="ctl-btn" data-i18n-aria="yanis.aria" data-i18n-tip="yanis.title" aria-label="疊上社群樣式底圖（只到 z4）" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg>
       </button>
-      <button id="btn-mark" class="ctl-btn" data-i18n-aria="mark.aria" data-i18n-title="mark.title" aria-label="切換標記模式（點地圖加玩法點）" title="標記模式（點地圖加玩法點）" aria-pressed="false">
+      <button id="btn-mark" class="ctl-btn" data-i18n-aria="mark.aria" data-i18n-tip="mark.title" aria-label="切換標記模式（點地圖加玩法點）" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       </button>
-      <button id="btn-user" class="ctl-btn" data-i18n-aria="user.aria" data-i18n-title="user.title" aria-label="我的自訂景點與標記草稿" title="我的自訂景點與標記草稿：列出你自己建立的地點，點選跳到該點" hidden>0</button>
+      <button id="btn-user" class="ctl-btn" data-i18n-aria="user.aria" data-i18n-tip="user.title" aria-label="我的自訂景點與標記草稿" hidden>0</button>
     </div>
     <div id="map-ctl" role="group" data-i18n-aria="ctl.group" aria-label="地圖控制">
-      <button id="btn-zin" class="ctl-btn" data-i18n-aria="ctl.in" data-i18n-title="ctl.in" aria-label="放大" title="放大">
+      <button id="btn-zin" class="ctl-btn" data-i18n-aria="ctl.in" data-i18n-tip="ctl.in" aria-label="放大">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
-      <button id="btn-zout" class="ctl-btn" data-i18n-aria="ctl.out" data-i18n-title="ctl.out" aria-label="縮小" title="縮小">
+      <button id="btn-zout" class="ctl-btn" data-i18n-aria="ctl.out" data-i18n-tip="ctl.out" aria-label="縮小">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
       </button>
       <div id="zoom-readout" class="zoom-readout" data-i18n-title="ctl.zoomTitle" title="縮放階級 z：z0＝全州、z3～z4＝區域、z5＝街道級、z6–z8 為 z5 圖格的自動放大">z?</div>
-      <button id="btn-fullscreen" class="ctl-btn" data-i18n-aria="ctl.fsAria" data-i18n-title="ctl.fs" aria-label="地圖全螢幕" title="全螢幕（Esc 離開）">
+      <button id="btn-fullscreen" class="ctl-btn" data-i18n-aria="ctl.fsAria" data-i18n-tip="ctl.fs" aria-label="地圖全螢幕">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       </button>
     </div>

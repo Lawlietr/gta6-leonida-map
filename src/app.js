@@ -1495,10 +1495,9 @@ document.getElementById("mm-submit").addEventListener("click", () => {
 document.getElementById("gd-close").addEventListener("click", () => {
   document.getElementById("guide-modal").hidden = true;
 });
-// 懸停提示（2026-12-09）：右上控制鈕 hover 顯示作用（title 轉 data-tip 給 CSS tooltip）
-for (const b of document.querySelectorAll(".ctl-btn")) {
-  b.dataset.tip = b.title || b.getAttribute("aria-label") || "";
-}
+// 控制鈕 hover tooltip：資料源是 index.html 的 data-i18n-tip，由 GT_I18N.applyUI()
+// 寫 data-tip（見 i18n.js）。舊版曾在這裡把 title 轉 data-tip，但那是單一次性質、
+// 語言切換不會重跑——2026-12-10 已移除，改由 applyUI 統一維護。
 function updateMarkCount() {
   const el = document.getElementById("mark-count");
   if (el) el.textContent = String(places.filter((p) => p.src === "mark").length);

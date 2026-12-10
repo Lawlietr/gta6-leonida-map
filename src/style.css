@@ -531,17 +531,20 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 .mark-row img { width: 44px; height: 30px; object-fit: cover; border-radius: 4px; flex: none; }
 .mark-row span { flex: 1; font-size: 12px; }
 .mark-preview { max-width: 100%; max-height: 140px; object-fit: contain; margin-top: 8px; border-radius: 6px; }
-/* 懸停 tooltip（2026-12-09）：右上控制鈕 hover 顯示作用 */
+/* 懸停 tooltip：右上控制鈕 hover 顯示作用。文字存在 data-tip，由 GT_I18N.applyUI()
+   依語言寫入（2026-12-10：改自繪層解，原生 title 提示受瀏覽器顯示行為影響、
+   語言切換後不會即时重繪）。長文字換行、鍵盤 focus 也顯示。 */
 .ctl-btn { position: relative; }
-.ctl-btn:hover::after {
+.ctl-btn:hover::after, .ctl-btn:focus-visible::after {
   content: attr(data-tip);
   position: absolute; top: 50%; right: calc(100% + 8px);
   transform: translateY(-50%);
   background: rgba(20, 16, 12, .92); color: #fff;
   padding: 4px 8px; border-radius: 6px;
-  font-size: 12px; white-space: nowrap;
+  font-size: 12px; white-space: normal; width: max-content; max-width: min(340px, 72vw);
   pointer-events: none; z-index: 600;
 }
+.ctl-btn:not([data-tip]):hover::after { content: none; }
 .mm-license { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; margin-top: 8px; line-height: 1.4; }
 .gd-steps { margin: 8px 0 0 18px; padding: 0; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
 .gd-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
