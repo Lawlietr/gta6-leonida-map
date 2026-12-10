@@ -316,6 +316,173 @@ def split_title(title):
     return parts[0], ", ".join(parts[1:])
 
 
+
+G6_DERIVED = ROOT / "data/upstream/gta6map-derived"
+
+
+def _grid(recs):
+    """把點放進 64 單位格線，最近鄰查詢 O(1) 格。"""
+    g = {}
+    for r in recs:
+        if r.get("x") is None:
+            continue
+        g.setdefault((int(r["x"] // 64), int(r["y"] // 64)), []).append(r)
+    return g
+
+
+def _near(grid, x, y, rad):
+    best, bd = None, rad + 1.0
+    cx, cy = int(x // 64), int(y // 64)
+    span = int(rad // 64) + 1
+    for dx in range(-span, span + 1):
+        for dy in range(-span, span + 1):
+            for r in grid.get((cx + dx, cy + dy), ()):
+                d = ((r["x"] - x) ** 2 + (r["y"] - y) ** 2) ** 0.5
+                if d < bd:
+                    best, bd = r, d
+    return best
+
+
+
+def zh_cross_kind(tw, name_zh, area=""):
+    """oplays 繁中 vs gta6map 繁中 的交叉判定（見 apply_g6cn 註解）。
+    兩家命名模板不同：gta6map 帶「玩法：本體」前綴、oplays 帶「本體・地區」尾綴。
+    先剝模板再比；核心互含＝弱互證 ok_core。"""
+    a, b = norm_cmp(tw), norm_cmp(name_zh)
+    if a == b:
+        return "ok"
+    zhchar = lambda x: any("\u4e00" <= c <= "\u9fff" for c in x)
+    if not zhchar(a) or not zhchar(b):
+        return "na"          # 其中一家保留英文原名
+    if b in TAGZH_WORDS or name_zh.startswith("未命名"):
+        return "na"          # oplays 以分類詞／佔位名代無名點
+    core = re.sub(r"^[^：:]{1,24}[：:]", "", tw)          # 剝 g6 玩法／組名前綴
+    coreb = name_zh
+    if area and coreb.endswith("・" + area):
+        coreb = coreb[: -len(area) - 1]                   # 剝 oplays 地區尾綴
+    na_, nb_ = norm_cmp(core), norm_cmp(coreb)
+    if na_ == nb_:
+        return "ok"
+    if min(len(na_), len(nb_)) >= 3 and (na_ in nb_ or nb_ in na_):
+        return "ok_core"
+    return "diff"
+
+
+TAGZH_WORDS = set()
+
+
+def load_tagzh_words():
+    f = ROOT / "data/translations/tags-zh.json"
+    if f.is_file():
+        TAGZH_WORDS.update(json.loads(f.read_text(encoding="utf-8")).values())
+
+
+def apply_g6cn(out):
+    """gta6map id→官方簡體短名 配到我方點，填 rec['zh_cn']（＋rec['g6'] 溯源）。
+    配對（2026-12-10 樣板實測 bus-stop 287/287）：
+      1) name_en 全等且唯一；2) 同名多筆→座標最近（≤40）；
+      3) 同 tag 最近鄰（≤40）；4) 跨 tag 全點≤12 且英文名兼容。
+    兩邊座標系相同（gtadb 系，fit 殘差中位數 ~4）。"""
+    loc_f = G6_DERIVED / "locations.json"
+    if not loc_f.is_file():
+        return 0
+    g6 = json.loads(loc_f.read_text(encoding="utf-8"))
+    by_en = {}
+    by_tag = {}
+    for r in out:
+        if r.get("name_en"):
+            by_en.setdefault(norm_cmp(r["name_en"]), []).append(r)
+        for t in (r.get("tags") or []):
+            by_tag.setdefault(t, []).append(r)
+    grid = _grid(out)
+
+    def name_ok(a, b):
+        a, b = norm_cmp(a or ""), norm_cmp(b or "")
+        return bool(a) and bool(b) and (a == b or a in b or b in a)
+
+    n = 0
+    for gid, g in sorted(g6.items()):
+        zh = g.get("zh_cn")
+        if not zh or not g.get("x"):
+            continue
+        cands = by_en.get(norm_cmp(g["en"]), [])
+        hit = None
+        if len(cands) == 1:
+            hit = cands[0]
+        elif cands:
+            c2 = [r for r in cands if r.get("x") is not None]
+            if c2:
+                hit = min(c2, key=lambda r: ((r["x"] - g["x"]) ** 2 + (r["y"] - g["y"]) ** 2) ** 0.5)
+                if ((hit["x"] - g["x"]) ** 2 + (hit["y"] - g["y"]) ** 2) ** 0.5 > 40:
+                    hit = None
+        if hit is None:
+            pool = by_tag.get(g.get("cat") or "")
+            if pool:
+                bd = 40.1
+                for r in pool:
+                    if r.get("x") is None:
+                        continue
+                    d = ((r["x"] - g["x"]) ** 2 + (r["y"] - g["y"]) ** 2) ** 0.5
+                    if d < bd:
+                        hit, bd = r, d
+                if bd > 40:
+                    hit = None
+        if hit is None:
+            r2 = _near(grid, g["x"], g["y"], 12)
+            if r2 is not None and name_ok(r2.get("name_en"), g["en"]):
+                hit = r2
+        if hit is not None:
+            if not hit.get("zh_cn"):
+                hit["zh_cn"] = zh
+                hit["g6"] = gid
+                n += 1
+            tw = g.get("zh_tw")
+            if tw:
+                hit["zh_tw"] = tw
+                # 交叉核對：我方 name_zh（oplays）vs gta6map 繁中——兩家獨立人工整理。
+                # ok＝相同互證；diff＝兩邊都是譯名却不符（真疑點，人工優先抽查）；
+                # na＝結構性不同（一邊保留英文原名／oplays 用分類詞或佔位名），非錯。
+                if hit.get("name_zh"):
+                    hit["zh_cross"] = zh_cross_kind(tw, hit["name_zh"], hit.get("area_zh") or "")
+    return n
+
+
+def apply_g6_missions(qd):
+    """gta6map 任務官方簡體名 → quests zh_cn。配對＝id 尾段正規化全等，
+    其次英文名正規化包含。配不上留繁體（顯示層退回）。"""
+    mf = G6_DERIVED / "missions.json"
+    if not mf.is_file():
+        return qd
+    g6m = json.loads(mf.read_text(encoding="utf-8"))
+    by_tail = {}
+    for mid, v in g6m.items():
+        by_tail.setdefault(norm_cmp(mid), []).append(v)
+    by_en = {}
+    for mid, v in g6m.items():
+        if v.get("en"):
+            by_en.setdefault(norm_cmp(v["en"]), v)
+    n = 0
+    for qz in qd.get("quests", []):
+        tail = norm_cmp((qz.get("id") or "").split(".")[-1])
+        cands = by_tail.get(tail, [])
+        hit = cands[0] if len(cands) == 1 else None
+        if hit is None and qz.get("en"):
+            hit = by_en.get(norm_cmp(qz["en"]))
+        if hit is None and len(tail) >= 5:  # 太短的 id 尾段不做包含配（防誤配）
+            for enk, v in by_en.items():
+                if len(enk) >= 5 and (tail in enk or enk in tail):
+                    hit = v
+                    break
+        if hit is not None:
+            qz["zh_cn"] = hit["zh"]
+            qz["zh_cn_src"] = "gta6map"
+            if hit.get("zh_tw"):
+                qz["zh_tw"] = hit["zh_tw"]
+                qz["zh_cross"] = ("ok" if norm_cmp(hit["zh_tw"]) == norm_cmp(qz.get("zh") or "") else "diff")
+            n += 1
+    return qd
+
+
 def norm_key(name):
     """把名稱化成可比對的鍵：小寫、去變音、壓縮空白。"""
     s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
@@ -455,6 +622,13 @@ def main():
     print(f"mark points merged: {n_mark}")
     # 機器初篩（zh_suspect，只對高品質自譯）＋機器互證（zh_xmatch）＋抽樣驗收推導（zh_sampled）
     n_suspect = mark_zh_suspect(out, zh_map)
+    # 兩家獨立繁中整理不符（gta6map zh_cross=diff）也是有效疑點信號：
+    # 併入 audit ⚠ 清單（結構性差異已在 zh_cross_kind 排除）。
+    n_g6diff = 0
+    for r in out:
+        if r.get("zh_cross") == "diff" and not r.get("zh_suspect"):
+            r["zh_suspect"] = True
+            n_g6diff += 1
     mt9b = {}
     if TRANSLATIONS_MT9B.exists():
         mt9b = json.loads(TRANSLATIONS_MT9B.read_text(encoding="utf-8")).get("translations", {})
@@ -464,6 +638,8 @@ def main():
     except Exception:
         audit_results = {}
     n_cat_accept = apply_cat_accept(out, audit_results)
+    load_tagzh_words()
+    n_g6 = apply_g6cn(out)  # gta6map 官方簡體名層（S6c，來源見 derived MANIFEST）
     # 佔位中文名複核（2026-12-09）：name_zh 以「未命名」開頭＝佔位譯名（oplay 帶來），
     # 視同 unnamed（顯示層走未命名規則：不進搜索／清單標 [未命名] id）。
     # 必须在 apply_oplay 之後跑（name_zh 那時才填進來）。
@@ -540,7 +716,9 @@ def main():
     # 任務清單（主線／支線）直通：oplay-derived/quests.json → build/quests.json
     quests_src = ROOT / "data/upstream/oplay-derived/quests.json"
     if quests_src.is_file():
-        (BUILD / "quests.json").write_text(quests_src.read_text(encoding="utf-8"), encoding="utf-8")
+        qd = json.loads(quests_src.read_text(encoding="utf-8"))
+        qd = apply_g6_missions(qd)
+        (BUILD / "quests.json").write_text(json.dumps(qd, ensure_ascii=False), encoding="utf-8")
 
     dup = {}
     for r in out:
@@ -566,6 +744,7 @@ def main():
         "oplay_source": str(OPLAY.relative_to(ROOT)) if OPLAY.is_file() else None,
         "audit": audit_stats,
         "zh_suspect": n_suspect,
+        "zh_cross_diff_added": n_g6diff,
         "zh_xmatch": n_xmatch,
         "zh_sampled_cats": n_cat_accept,
         "with_cat": sum(1 for r in out if r.get("cat")),

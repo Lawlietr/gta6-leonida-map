@@ -940,6 +940,33 @@ def main():
         "count": len(recs),
         "names": recs,
     }
+    # 地名 zh_cn（i18n S6c）：gta6map 主陣列英文名全等注入官方簡體（如 Vice City→罪恶城）。
+    import re as _re
+    def _nc(x):
+        return _re.sub(r"[^0-9a-z\u4e00-\u9fff]", "", (x or "").lower())
+    g6f = ROOT / "data/upstream/gta6map-derived/locations.json"
+    if g6f.is_file():
+        by_en, by_en_tw = {}, {}
+        for v in json.loads(g6f.read_text(encoding="utf-8")).values():
+            if v.get("en") and v.get("zh_cn"):
+                by_en.setdefault(_nc(v["en"]), set()).add(v["zh_cn"])
+            if v.get("en") and v.get("zh_tw"):
+                by_en_tw.setdefault(_nc(v["en"]), set()).add(v["zh_tw"])
+        n = k = 0
+        for r in out["names"]:
+            if not r.get("en"):
+                continue
+            got = by_en.get(_nc(r["en"]))
+            if got and len(got) == 1:
+                r["zh_cn"] = got.pop()
+                n += 1
+            got2 = by_en_tw.get(_nc(r["en"]))
+            if got2 and len(got2) == 1:
+                r["zh_tw"] = got2.pop()
+                if r.get("zh"):
+                    r["zh_cross"] = ("ok" if _nc(r["zh_tw"]) == _nc(r["zh"]) else "diff")
+                k += 1
+        print("地名 zh_cn 注入:", n, "| zh_tw 注入:", k)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     lv = Counter(r["level"] for r in recs)
