@@ -1,0 +1,20 @@
+# GTAVI-MAPS guides
+
+> 模組化 llms.txt：機制區域子檔（譯名核對、用戶紀錄、自訂景點）。
+
+## 譯名核對
+
+- `zh_src`：`oplay`（暫用對照值）／`game`（已核對）；`verified` 布林。
+- 核對頁 `/audit.html`：一致→match、不一致→可填正確名稱。
+- 抽樣驗收：某類 judged ≥10 且 match ≥95% → 標 `zh_sampled`。
+- 機器疑點：`zh_mismatch`／`zh_suspect` 優先人工裁定。
+
+## 用戶紀錄（免登入）
+
+- localStorage＋匯出／匯入代碼（快照 v3：records＋settings＋custom、djb2 checksum）。
+- 跨瀏覽器完全恢復；舊版代碼逐欄 migrate。
+
+## 自訂景點
+
+- 紫色 pin 獨立圖層；新增／編輯／刪除／搜尋；`?c=<id>` deep link。
+- 與用戶紀錄共用同一份匯出匯入快照。

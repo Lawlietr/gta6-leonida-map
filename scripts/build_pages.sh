@@ -43,6 +43,10 @@ cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/styl
 cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
 cp "$ROOT/src/credits.html" "$OUT/credits.html"
 cp "$ROOT/src/llms.txt" "$ROOT/src/llms-full.txt" "$ROOT/src/llms-data.txt" "$ROOT/src/llms-audit.txt" "$ROOT/src/pricing.md" "$OUT/"
+mkdir -p "$OUT/docs" "$OUT/api" "$OUT/guides"
+cp "$ROOT/src/docs/llms.txt" "$OUT/docs/"
+cp "$ROOT/src/api/llms.txt" "$OUT/api/"
+cp "$ROOT/src/guides/llms.txt" "$OUT/guides/"
 # _headers（2026-12-09）：index.html 不快取（entry 檔快取會讓用戶拿到舊 ?v= 指向舊 app.js）
 cat > "$OUT/_headers" <<'EOF'
 /index.html

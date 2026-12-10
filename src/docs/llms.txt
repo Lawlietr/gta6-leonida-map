@@ -1,0 +1,11 @@
+# GTAVI-MAPS docs
+
+> 模組化 llms.txt：全站文件索引（docs 區域）。
+
+## 區域
+
+- [api/llms.txt](/api/llms.txt)：資料介面與點位記錄 schema
+- [guides/llms.txt](/guides/llms.txt)：譯名核對、用戶紀錄與自訂景點機制
+- [pricing.md](/pricing.md)：定價聲明（免費、非商業）
+- [credits.html](/credits.html)：出處與授權（CC BY 4.0 署名文字）
+- [llms.txt](/llms.txt)：根索引（站點概覽與 agent 指示）
