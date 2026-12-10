@@ -1,0 +1,18 @@
+# GTAVI-MAPS 譯名核對機制（llms-audit.txt）
+
+> 模組化 llms.txt 的譯名核對區域子檔：核對流程與標記語意。
+
+## 機制
+
+- `zh_src`：`oplay`（暫用對照值）／`game`（已核對遊戲內名稱）；`verified` 布林。
+- 核對頁 `/audit.html`：左我方譯名、右填遊戲內名稱；一致→match、不一致→可填正確名稱。
+- 抽樣驗收：某類 judged ≥10 筆且 match ≥95% → 該類標 `zh_sampled`（卡片不再標未核對）。
+- 機器疑點：`zh_mismatch`／`zh_suspect`（我方自譯與 oplay 名差異大、優先人工裁定）。
+
+## 路名
+
+遊戲內路名即英文；道路記錄的中文名＝英文名、不標 `zh_pending`。
+
+## 核對結果回 repo
+
+匯出代碼經 `scripts/audit_merge.py` 併入 `data/audit/results.json`（我們自己的記錄、入 repo）。

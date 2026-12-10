@@ -1,0 +1,30 @@
+# GTAVI-MAPS 資料文件（llms-data.txt）
+
+> 模組化 llms.txt 的資料區域子檔：資料介面、記錄欄位、座標系、快取與署名。
+
+## 介面
+
+- `/data/landmarks.json`：12,587 筆點位記錄＋attribution／license／upstream／crs／count。
+- `/data/tags-zh.json`：160 分類 slug→繁中名。
+- `/data/quests.json`：任務資料（generatedAt／source／counts 等）。
+- `/data/names.json`：1,452 條地名標籤（kind／min_zoom／pri／anchors／azoom／rot）。
+
+## 點位記錄欄位
+
+`id`、`name_en`、`name_key`、`area_en`、`area_zh`、`x`、`y`、`tags`、`reallife`、
+`photo_ig`、`photo_rl`、`image_source`、`name_zh`、`zh_src`、`verified`、`cat`、`src`、
+`ts`、`unnamed`、`uncertain`。
+
+## 座標系
+
+遊戲內固定格線座標（**非經緯度**）；tile 檔名 `{z}-{y}-{x}.jpg`（y 軸翻轉）；
+CRS 自洽檢查＝`scripts/check_crs.py`。
+
+## 快取
+
+資料 URL 帶 `?v=` 雜湊；HTTP `Cache-Control: no-cache`（304 再驗證、不重傳位元組）。
+
+## 署名
+
+GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org；
+地點照片 ig／rl 共 4,637 張同授權；上游 repo github.com/rolux/gtadb.org。
