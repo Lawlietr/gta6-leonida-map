@@ -63,9 +63,9 @@ const UI_ZH = {
   'ctl.zoomTitle': '縮放階級 z：z0＝全州、z3～z4＝區域、z5＝街道級、z6–z8 為 z5 圖格的自動放大',
   'ctl.fsAria': '地圖全螢幕', 'ctl.fs': '全螢幕（Esc 離開）',
   'popup.closeAria': '關閉資訊卡', 'popup.close': '關閉',
-  'footer.attrib': '資料、地圖 tile 與地點照片：GTA VI Landmarks Data／Map Tiles／Photos © gtadb.org（CC BY 4.0）。',
-  'footer.credits': '出處與授權', 'footer.dataDocs': '資料文件', 'footer.audit': '譯名核對頁',
-  'footer.pricing': '定價聲明', 'footer.gh': 'GitHub 專案庫', 'lb.alt': '遊戲截圖',
+  'footer.attrib': '© gtadb.org（CC BY 4.0）',
+  'footer.credits': '出處與授權', 'footer.gh': 'GitHub 專案庫', 'lb.alt': '遊戲截圖',
+  'lang.aria': '語言',
   'cm.titleAdd': '新增自訂景點', 'f.name': '名稱', 'f.cat': '分類', 'f.icon': '圖示', 'f.color': '顏色', 'f.note': '備註',
   'cm.namePh': '例：我的秘密基地', 'cm.notePh': '記幾筆（存本瀏覽器）',
   'cm.help': '此卡只存私有自訂景點。玩法點＋截圖請改用右上「標記模式」（先儲存本卡輸入）。',
@@ -111,9 +111,9 @@ const UI_EN = {
   'ctl.zoomTitle': 'Zoom level: z0 = whole state, z3–z4 = regions, z5 = street level, z6–z8 = upscaled from z5 tiles',
   'ctl.fsAria': 'Full-screen map', 'ctl.fs': 'Full screen (Esc to exit)',
   'popup.closeAria': 'Close info card', 'popup.close': 'Close',
-  'footer.attrib': 'Data, map tiles and photos: GTA VI Landmarks Data / Map Tiles / Photos © gtadb.org (CC BY 4.0).',
-  'footer.credits': 'Credits & license', 'footer.dataDocs': 'Data docs', 'footer.audit': 'Name audit',
-  'footer.pricing': 'Pricing', 'footer.gh': 'GitHub repository', 'lb.alt': 'In-game screenshot',
+  'footer.attrib': '© gtadb.org (CC BY 4.0)',
+  'footer.credits': 'Attribution & license', 'footer.gh': 'GitHub repository', 'lb.alt': 'In-game screenshot',
+  'lang.aria': 'Language',
   'cm.titleAdd': 'Add custom place', 'f.name': 'Name', 'f.cat': 'Category', 'f.icon': 'Icon', 'f.color': 'Color', 'f.note': 'Note',
   'cm.namePh': 'e.g. My hideout', 'cm.notePh': 'Notes (saved in this browser)',
   'cm.help': 'This form only saves private custom places. For gameplay points plus screenshots use “Mark mode” at the top right (save this form first).',
@@ -179,7 +179,12 @@ function applyUI() {
 }
 function setAttrKeep(el, attr, keyName) {
   const v = t(el.getAttribute(keyName));
-  if (v !== el.getAttribute(keyName)) el.setAttribute(attr, v);
+  if (v !== el.getAttribute(keyName)) {
+    // 先清再設：Chromium 對元素 tooltip 有顯示快取，直接改 title 可能繼續顯示舊文字
+    // （2026-12-10 使用者回報地圖右側鈕切語言後提示未變，此為最可信成因）。
+    el.removeAttribute(attr);
+    el.setAttribute(attr, v);
+  }
 }
 function cycleLang() {
   const m = getManual();
