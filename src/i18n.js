@@ -30,12 +30,15 @@ window.GT_I18N = (() => {
   function addDict(lang, obj) {
     Object.assign(dict[lang] || (dict[lang] = {}), obj);
   }
-  function t(key) {
+  function t(key, params) {
     const hit = dict[cur] && dict[cur][key];
-    if (hit != null) return hit;
-    const zh = dict.zh && dict.zh[key];
-    return zh != null ? zh : key;
+    let s = hit != null ? hit : (dict.zh && dict.zh[key] != null ? dict.zh[key] : key);
+    if (params) s = String(s).replace(/\{(\w+)\}/g, (mm, k) => (params[k] != null ? params[k] : mm));
+    return s;
   }
+  // 語言變更訂閱（S3）：app.js 註冊動態區塊重渲；cycleLang／外部 setManual 後都走 applyUI
+  const subs = [];
+  function onChange(fn) { subs.push(fn); }
 
 // ---------- S2：index.html 靜態文案（audit.html 不載入本檔）＋語言鈕 ----------
 // zh 值＝HTML 原文照錄；en＝翻譯。含內嵌標記的 key（gd.s*）用 innerHTML：
@@ -171,6 +174,7 @@ function applyUI() {
   const md = document.querySelector('meta[name="description"]');
   const mv = t('meta.desc');
   if (md && mv !== 'meta.desc') md.setAttribute('content', mv);
+  for (const fn of subs) { try { fn(); } catch { /* 重渲失敗不阻斷其他區塊 */ } }
   syncLangBtns();
 }
 function setAttrKeep(el, attr, keyName) {
@@ -190,5 +194,5 @@ if (typeof document !== 'undefined' && document.getElementById) {
   applyUI();
 }
 
-  return { getLang, getManual, setManual, addDict, t, applyUI, cycleLang };
+  return { getLang, getManual, setManual, addDict, t, applyUI, cycleLang, onChange };
 })();
