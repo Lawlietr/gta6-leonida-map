@@ -128,21 +128,27 @@ function catOf(p) {
 }
 // 只 glyph、無水滴外殼（2026-12-11）：側欄分類 chip 用——去掉 pin 外殼只留分類圖形（分類色）。
 // 地圖 pin 仍用 makePin（水滴）；chip 只是清單圖示、不需要外殼。
-function glyphIcon(name, color) {
-  const key = "gl|" + name + "|" + color;
+function glyphIcon(name, color, size) {
+  size = size || 20;
+  const key = "gl|" + name + "|" + color + "|" + size;
   if (svgCache[key]) return svgCache[key];
   const inner = NAME2INNER[name];
   if (!inner) return null;
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 256 256">` +
     `<g color="${color}" stroke-width="20">${inner}</g></svg>`;
   svgCache[key] = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   return svgCache[key];
+}
+// 地圖 marker 用只 glyph（無水滴）：比 chip 大、錨點=center（app.js pointStyle 改 [0.5,0.5]）。
+function mapGlyph(cat) {
+  const g = window.PHOSPHOR_GLYPH[cat];
+  return g ? glyphIcon(g.name, CAT_COLOR[cat] || "#64748b", 28) : null;
 }
 function chipGlyph(tag, catHint) {
   const cat = TAGCAT_OVERRIDE[tag] || TAG2CAT[tag] || catHint || null;
   const name = TAG_ICON[tag] || (cat && window.PHOSPHOR_GLYPH[cat] ? window.PHOSPHOR_GLYPH[cat].name : null);
   return name ? glyphIcon(name, cat ? CAT_COLOR[cat] : "#475569") : null;
 }
-  return { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon, chipGlyph, glyphIcon, makePin, unknownPin };
+  return { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, TAG_ICON, catOf, catIcon, chipIcon, chipGlyph, glyphIcon, mapGlyph, makePin, unknownPin };
 })();

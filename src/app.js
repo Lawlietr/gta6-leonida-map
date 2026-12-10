@@ -171,7 +171,7 @@ const ringStyle = (color, radius, width) =>
     }),
   });
 
-const { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, chipGlyph, glyphIcon, makePin, unknownPin } =
+const { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, chipGlyph, glyphIcon, mapGlyph, makePin, unknownPin } =
   window.GT_LABELS;
 
 // i18n 動態層（S3）：tt(key, params) 取 UI 字串（字典在 i18n-app.js）。
@@ -203,7 +203,7 @@ function pointStyle(p, scale = 1) {
   const styles = [];
   // 選取不再畫環／光暈（2026-12-09 裁示：圈圈多餘）；選取態只供卡片錨定與 URL。
   if (v) styles.push(ringStyle("#2e7d32", 12 * scale, 2));
-  if (cat) styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: catIcon(cat), scale, anchor: [0.5, 0.95] }) }));
+  if (cat) styles.push(new ol.style.Style({ image: new ol.style.Icon({ src: mapGlyph(cat) || catIcon(cat), scale, anchor: [0.5, 0.5] }) }));
   else styles.push(circleStyle(v ? "#2e7d32" : "#6b5a47", 4 * scale)); // 未命名未核對＝啞棕灰（2026-12-08：紅點太刺）
   return styles;
 }
