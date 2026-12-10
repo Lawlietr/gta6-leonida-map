@@ -174,6 +174,16 @@ const ringStyle = (color, radius, width) =>
 const { CAT_COLOR, CAT_ZH, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin, unknownPin } =
   window.GT_LABELS;
 
+// i18n 動態層（S3）：tt(key, params) 取 UI 字串（字典在 i18n-app.js）。
+// 叫 tt 不叫 t：app.js 大量局部變數/參數叫 t，全域函式叫 t 會被遮蔽。
+const tt = (k, p) => window.GT_I18N.t(k, p);
+// 分類顯示名：zh 用 CAT_ZH（labels.js）；en 用 CAT_EN（S4 補，缺時退回 slug）。
+function catLabel(c) {
+  if (!c) return "";
+  if (window.GT_I18N.getLang() === "en") { const ce = window.CAT_EN; return (ce && ce[c]) || c; }
+  return CAT_ZH[c] || c;
+}
+
 // 一個地點的基礎樣式：有分類＝圖示；無分類＝圓點。已核對加綠環。
 // z6–z8 是 z5 tile 的自動放大層：點距地圖線性變大，圖示也隨之放大（上限 2×），
 // 否則深放大時圖示相對地圖過小、且與主流地圖站體驗不一致。
@@ -258,26 +268,26 @@ function plainPin(color) {
 const CUSTOM_ICON = plainPin("#8a2eff");
 // 自訂點顏色可選（2026-12-09）：10 色；預設紫＝識別色
 const CUSTOM_COLORS = [
-  ["#8a2eff", "紫"], ["#ff2e88", "粉"], ["#ff954c", "橘"], ["#ffc24b", "琥珀"],
-  ["#43a047", "綠"], ["#00897b", "青"], ["#1e88e5", "藍"], ["#5c6bc0", "靛"],
-  ["#ef5350", "紅"], ["#8d6e63", "棕"],
+  ["#8a2eff", "color.purple"], ["#ff2e88", "color.pink"], ["#ff954c", "color.orange"], ["#ffc24b", "color.amber"],
+  ["#43a047", "color.green"], ["#00897b", "color.teal"], ["#1e88e5", "color.blue"], ["#5c6bc0", "color.indigo"],
+  ["#ef5350", "color.red"], ["#8d6e63", "color.brown"],
   // 2026-12-09 裁示：10→20 色
-  ["#fdd835", "亮黃"], ["#c0ca33", "莱姆"], ["#26c6da", "亮青"], ["#3949ab", "深靨"],
-  ["#d81b60", "深粉"], ["#7e57c2", "深紫"], ["#fb8c00", "深橘"], ["#546e7a", "蓝灰"],
-  ["#eceff1", "白"], ["#37474f", "深灰"],
+  ["#fdd835", "color.brightyellow"], ["#c0ca33", "color.lime"], ["#26c6da", "color.brightteal"], ["#3949ab", "color.deepindigo"],
+  ["#d81b60", "color.deeppink"], ["#7e57c2", "color.deeppurple"], ["#fb8c00", "color.deeporange"], ["#546e7a", "color.bluegrey"],
+  ["#eceff1", "color.white"], ["#37474f", "color.darkgrey"],
   // 2026-12-09 裁示：20→27 色（末排不單調）
-  ["#4db6ac", "茶青"], ["#e040fb", "磁紫"], ["#689f38", "橄榄綠"], ["#4fc3f7", "天蓝"],
-  ["#f06292", "玫瑰粉"], ["#455a64", "蓝灰深"], ["#00e5ff", "電光青"],
+  ["#4db6ac", "color.teagreen"], ["#e040fb", "color.magenta"], ["#689f38", "color.olive"], ["#4fc3f7", "color.skyblue"],
+  ["#f06292", "color.rosepink"], ["#455a64", "color.bluegreydark"], ["#00e5ff", "color.electricteal"],
 ];
 let cmColorSel = "";
 // 自訂點圖示可選（2026-12-09 裁示）：19 個 Phosphor 圖示＋純 pin＝20 種；
 // 紫色 pin＝自訂點識別色、圖示區分用途（例如刷車點用 car）。
 const CUSTOM_ICON_OPTS = [
-  ["car", "載具"], ["bus", "公車"], ["gas-pump", "加油站"], ["bed", "住宿"],
-  ["city", "政府"], ["first-aid-kit", "醫療"], ["storefront", "商店"], ["fork-knife", "餐飲"],
-  ["wine", "夜生活"], ["sneaker", "購物"], ["tree", "自然"], ["camera", "地標"],
-  ["buildings", "住宅"], ["wrench", "服務"], ["sword", "武裝"], ["star", "收集"],
-  ["trophy", "特技挑戰"], ["bank", "銀行"], ["flag", "任務"], ["", "自訂點"],
+  ["car", "ico.car"], ["bus", "ico.bus"], ["gas-pump", "ico.gas"], ["bed", "ico.bed"],
+  ["city", "ico.gov"], ["first-aid-kit", "ico.med"], ["storefront", "ico.shop"], ["fork-knife", "ico.dining"],
+  ["wine", "ico.nightlife"], ["sneaker", "ico.shopping"], ["tree", "ico.nature"], ["camera", "ico.landmark"],
+  ["buildings", "ico.residential"], ["wrench", "ico.services"], ["sword", "ico.armed"], ["star", "ico.collect"],
+  ["trophy", "ico.stunt"], ["bank", "ico.bank"], ["flag", "ico.mission"], ["", "ico.custom"],
 ];
 let cmIconSel = "";
 const customSource = new ol.source.Vector();
@@ -323,7 +333,7 @@ function renderCustomList() {
     if (!recs.length) {
       const hint = document.createElement("span");
       hint.className = "hint";
-      hint.textContent = "尚無自訂景點（右鍵地圖可就地建立）";
+      hint.textContent = tt('app.noCustom');
       list.appendChild(hint);
       continue;
     }
@@ -344,7 +354,7 @@ function customItemButton(rec) {
   nm.textContent = rec.name;
   const bg = document.createElement("span");
   bg.className = "cat-badge";
-  bg.textContent = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "自訂";
+  bg.textContent = rec.cat && CAT_ZH[rec.cat] ? catLabel(rec.cat) : tt('app.catCustomBadge');
   b.append(ic, nm, bg);
   b.onclick = () => {
     // 該層被關著時點列表＝意圖要看這個點：先把它開起來，否則跳過去看不到 pin（2026-12-30）
@@ -768,7 +778,7 @@ function loadUnnamed() {
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = lightbox.querySelector("img");
 function openLightbox(url, alt) {
-  lightboxImg.alt = alt || "遊戲截圖";
+  lightboxImg.alt = alt || tt('lb.alt');
   lightboxImg.src = url;
   lightbox.hidden = false;
   // 兩層 rAF：先讓 display:flex 生效再改 opacity，否則 transition 不跑
@@ -801,7 +811,7 @@ const btnSearch = document.getElementById("btn-search");
 // 簡述（E 資料契約）：資料無 desc 欄；用分類＋地區合成一行（不編造文字）。
 function briefOf(p) {
   const c = catOf(p);
-  const cz = c ? CAT_ZH[c] || c : "其他";
+  const cz = c ? catLabel(c) : tt('app.other');
   const area = p.area_zh || p.area_en || "";
   return area ? `${cz}・${area}` : cz;
 }
@@ -809,8 +819,8 @@ function briefOf(p) {
 // 這些不是「地點記錄」，沒有 pin 也沒有卡片，點結果＝移到那個座標並閃一下。
 // poi 級的名字不進搜尋：那些就是地點本身，已經由 places 搜到了。
 const NAME_KIND_ZH = {
-  state: "州", county: "郡", water: "水域", district: "地區", park: "公園",
-  neighborhood: "街區", ground: "地形／場域", street: "道路", road: "公路",
+  state: "kind.state", county: "kind.county", water: "kind.water", district: "kind.district", park: "kind.park",
+  neighborhood: "kind.neighborhood", ground: "kind.ground", street: "kind.street", road: "kind.road",
 };
 function searchNames(q) {
   const out = [];
@@ -857,11 +867,11 @@ function runSearch() {
   results.innerHTML = "";
   const n = hitsAll.length + cust.length + nameHits.length;
   searchResults.hidden = false;
-  searchCount.textContent = n ? `${n} 個結果` : "";
+  searchCount.textContent = n ? tt('app.searchN', { n }) : '';
   if (!n) {
     const li = document.createElement("li");
     li.className = "res-empty";
-    li.textContent = "找不到符合的地標、地名或自訂景點";
+    li.textContent = tt('app.noResults');
     results.appendChild(li);
     return;
   }
@@ -900,8 +910,8 @@ function runSearch() {
     nm.textContent = r.zh;
     const br = document.createElement("div");
     br.className = "res-br";
-    const bits = [NAME_KIND_ZH[r.kind]];
-    if (r.sh && r.sh.num) bits.push("公路 " + r.sh.num);
+    const bits = [tt(NAME_KIND_ZH[r.kind])];
+    if (r.sh && r.sh.num) bits.push(tt('app.roadWord', { n: r.sh.num }));
     if (r.en && r.en !== r.zh) bits.push(r.en);
     br.textContent = bits.join("・");
     txt.append(nm, br);
@@ -921,10 +931,10 @@ function runSearch() {
     txt.className = "res-txt";
     const nm = document.createElement("div");
     nm.className = "res-nm";
-    nm.textContent = `［自訂］${rec.name}`;
+    nm.textContent = tt('app.customPrefix', { name: rec.name });
     const br = document.createElement("div");
     br.className = "res-br";
-    br.textContent = rec.note || "自訂景點";
+    br.textContent = rec.note || tt('app.customPlace');
     txt.append(nm, br);
     li.append(ic, txt);
     li.onclick = () => {
@@ -1024,22 +1034,22 @@ function showInfo(p) {
     p.verified || rec.verified
       ? ""
       : p.zh_mismatch
-        ? "⚠ 名稱與遊戲內不符（待重譯）"
+        ? tt('card.mismatch')
         : p.zh_suspect
-          ? "⚠ 名稱待複核（兩處來源不一致）"
+          ? tt('card.suspect')
           : "";
   // 版面重組（2026-12-09 裁示）：標題列（繁中優先、英文副行）＋分類徽章＋
   // meta 列（地區／座標）＋標籤 chips；id 與 tile 降為 monospace 附註；
   // 無名稱不顯「（未命名）」佔位行、無照片不顯文字行（有照片時thumbnail 自己說話）。
   const cat = catOf(p);
-  const catZh = cat ? CAT_ZH[cat] : "";
+  const catZh = cat ? catLabel(cat) : "";
   const zh = p.unnamed ? "" : p.name_zh || ""; // 佔位譯名不進標題（2026-12-09）
   const en = p.label_en || "";
   const head = document.createElement("div");
   head.className = "pp-head";
   const t = document.createElement("div");
   t.className = "pp-title";
-  t.textContent = zh || en || (p.unnamed ? "未命名點" : catZh);
+  t.textContent = zh || en || (p.unnamed ? tt('app.unnamed') : catZh);
   head.appendChild(t);
   if (cat) {
     const cb = document.createElement("span");
@@ -1079,7 +1089,7 @@ function showInfo(p) {
     return d2;
   };
   if (p.area_zh || p.area_en) {
-    const dd = mkRow("地區");
+    const dd = mkRow(tt('card.area'));
     dd.textContent = p.area_zh || p.area_en;
     if (p.area_zh && p.area_en && p.area_en !== p.area_zh) {
       const m = document.createElement("span");
@@ -1088,7 +1098,7 @@ function showInfo(p) {
       dd.appendChild(m);
     }
   }
-  const ddc = mkRow("座標");
+  const ddc = mkRow(tt('card.coord'));
   ddc.textContent = `${p.x.toFixed(0)}, ${p.y.toFixed(0)}`;
   ddc.classList.add("mono");
   fields.appendChild(meta);
@@ -1112,19 +1122,19 @@ function showInfo(p) {
   // 分享連結：?p=<id> 直開該點（其他網站的分享按鈕同款功能）
   const share = document.createElement("button");
   share.className = "btn";
-  share.textContent = "複製連結";
+  share.textContent = tt('card.copyLink');
   share.addEventListener("click", () => {
     const u = new URL(location.href);
     u.searchParams.set("p", p.id);
     copyText(u.toString()).then(
       () => {
-        share.textContent = "已複製";
-        setTimeout(() => (share.textContent = "複製連結"), 1500);
+        share.textContent = tt('app.copied');
+        setTimeout(() => (share.textContent = tt('card.copyLink')), 1500);
       },
       () => {
         // 複製失敗：把網址顯示在按鈕上讓使用者手動選取
         share.textContent = u.toString();
-        setTimeout(() => (share.textContent = "複製連結"), 4000);
+        setTimeout(() => (share.textContent = tt('card.copyLink')), 4000);
       }
     );
   });
@@ -1141,7 +1151,7 @@ function showInfo(p) {
     const img = document.createElement("img");
     img.className = "card-img";
     img.src = url;
-    img.alt = `${p.id} ${igUrl ? "in-game 照片（gtadb.org）" : rlUrl ? "實景照片（gtadb.org）" : "遊戲截圖（使用者提供）"}`;
+    img.alt = tt('app.photoAlt', { id: p.id, kind: igUrl ? tt('app.photoIg') : rlUrl ? tt('app.photoRl') : tt('app.photoUser') });
     img.loading = "lazy";
     img.addEventListener("error", () => img.remove());
     img.addEventListener("click", () => openLightbox(url, img.alt));
@@ -1155,11 +1165,11 @@ function showInfo(p) {
   cb.type = "checkbox";
   cb.checked = !!rec.verified;
   cbLabel.appendChild(cb);
-  cbLabel.appendChild(document.createTextNode(" 已核對"));
+  cbLabel.appendChild(document.createTextNode(tt('card.verified')));
   cb.addEventListener("change", () => saveRecord(p.id, { verified: cb.checked }));
   const ta = document.createElement("textarea");
   ta.value = rec.note || "";
-  ta.placeholder = "備註（存本瀏覽器）";
+  ta.placeholder = tt('card.notePh');
   let deb;
   ta.addEventListener("input", () => {
     clearTimeout(deb);
@@ -1178,38 +1188,38 @@ function showCustomInfo(rec) {
   const fields = document.createElement("div");
   const catZh = rec.cat && CAT_ZH[rec.cat] ? CAT_ZH[rec.cat] : "—";
   fields.textContent =
-    `我的自訂景點\n` +
+    tt('up.tabCustom') + "\n" +
     `${rec.name}\n` +
-    `分類：${catZh}\n` +
-    `座標：X ${Math.round(rec.x)}　Y ${Math.round(rec.y)}\n` +
-    `備註：${rec.note || "—"}\n` +
-    `更新：${new Date(rec.updatedAt || rec.createdAt).toLocaleString("zh-TW")}`;
+    tt('card.catLine', { cat: catZh }) + "\n" +
+    tt('card.coordLine', { x: Math.round(rec.x), y: Math.round(rec.y) }) + "\n" +
+    tt('card.noteLine', { note: rec.note || "—" }) + "\n" +
+    tt('card.updated', { when: new Date(rec.updatedAt || rec.createdAt).toLocaleString(window.GT_I18N.getLang() === "en" ? "en-GB" : "zh-TW") });
   info.appendChild(fields);
   const row = document.createElement("div");
   row.className = "cm-actions";
   const edit = document.createElement("button");
   edit.className = "btn";
-  edit.textContent = "編輯";
+  edit.textContent = tt('f.edit');
   edit.addEventListener("click", () => openCustomModal(rec, null));
   const del = document.createElement("button");
   del.className = "btn danger";
-  del.textContent = "刪除";
+  del.textContent = tt('f.del');
   del.addEventListener("click", () => {
-    if (!confirm(`確定刪除「${rec.name}」？無法復原。`)) return;
+    if (!confirm(tt('app.confirmDel', { name: rec.name }))) return;
     delete customRecords[rec.id];
     saveCustomStore();
     renderCustom();
     refreshRegUI();
     selected = null;
     peekSource.clear();
-    info.textContent = "點一個地標看卡片";
+    info.textContent = tt('app.emptyCard');
     const u = new URL(location.href);
     u.searchParams.delete("c");
     history.replaceState(null, "", u.toString());
   });
   const share = document.createElement("button");
   share.className = "btn";
-  share.textContent = "複製連結";
+  share.textContent = tt('card.copyLink');
   share.addEventListener("click", async () => {
     const u = new URL(location.href);
     // ?cs= 携完整卡片內容：新視窗／無痕開啟也還原（2026-12-09）
@@ -1224,12 +1234,12 @@ function showCustomInfo(rec) {
     );
     copyText(u.toString()).then(
       () => {
-        share.textContent = "已複製";
-        setTimeout(() => (share.textContent = "複製連結"), 1500);
+        share.textContent = tt('app.copied');
+        setTimeout(() => (share.textContent = tt('card.copyLink')), 1500);
       },
       () => {
         share.textContent = u.toString();
-        setTimeout(() => (share.textContent = "複製連結"), 4000);
+        setTimeout(() => (share.textContent = tt('card.copyLink')), 4000);
       }
     );
   });
@@ -1239,8 +1249,8 @@ function showCustomInfo(rec) {
   // 加入標記草稿（2026-12-09）：自訂點複製進草稿供提交／共享
   const toMark = document.createElement("button");
   toMark.className = "btn";
-  toMark.textContent = "加入標記草稿";
-  toMark.title = "把這個景點複製進標記草稿（供提交 PR／共享）";
+  toMark.textContent = tt('app.toMark');
+  toMark.title = tt('app.toMarkTitle');
   toMark.addEventListener("click", () => {
     markDraft.push({
       id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -1254,7 +1264,7 @@ function showCustomInfo(rec) {
     });
     saveMarkDraft();
     renderMarkPanel();
-    alert(`已加入標記草稿（共 ${markDraft.length} 筆）。`);
+    alert(tt('app.addedMark', { n: markDraft.length }));
   });
   row.appendChild(toMark);
   info.appendChild(row);
@@ -1284,14 +1294,14 @@ const mmPreview = document.getElementById("mm-preview");
 for (const c of MARK_CATS) {
   const o = document.createElement("option");
   o.value = c;
-  o.textContent = CAT_ZH[c] || c;
+  o.textContent = catLabel(c);
   mmCat.appendChild(o);
 }
 function saveMarkDraft() {
   try {
     localStorage.setItem(MARK_DRAFT_KEY, JSON.stringify(markDraft));
   } catch {
-    alert("草稿太大（截圖 base64 超過 localStorage 上限）：請先匯出再清除草稿");
+    alert(tt('app.draftTooBig'));
   }
   refreshUserBadge();
 }
@@ -1335,11 +1345,11 @@ function renderMarkPanel() {
       row.appendChild(im);
     }
     const sp = document.createElement("span");
-    sp.textContent = `${rec.name_zh}（${CAT_ZH[rec.cat] || rec.cat}）`;
+    sp.textContent = `${rec.name_zh}（${catLabel(rec.cat)}）`;
     row.appendChild(sp);
     const del = document.createElement("button");
     del.className = "btn danger";
-    del.textContent = "刪除";
+    del.textContent = tt('f.del');
     del.addEventListener("click", () => {
       markDraft = markDraft.filter((r) => r.id !== rec.id);
       saveMarkDraft();
@@ -1390,7 +1400,7 @@ document.addEventListener("keydown", (e) => {
 document.getElementById("mm-add").addEventListener("click", () => {
   const name = mmName.value.trim().slice(0, 60);
   if (!name) {
-    alert("請填名稱");
+    alert(tt('app.needName'));
     return;
   }
   markDraft.push({
@@ -1406,11 +1416,11 @@ document.getElementById("mm-add").addEventListener("click", () => {
   saveMarkDraft();
   renderMarkPanel();
   markModal.hidden = true;
-  alert(`已加入草稿（共 ${markDraft.length} 筆）；用右上的草稿鈕匯出檔案。`);
+  alert(tt('app.draftAdded', { n: markDraft.length }));
 });
 document.getElementById("mm-export").addEventListener("click", async () => {
   if (!document.getElementById("mm-license").checked) {
-    alert("請先勾選授權確認");
+    alert(tt('app.needLicense'));
     return;
   }
   const points = markDraft.map(({ id, x, y, name_zh, cat, note, img_b64 }) => ({
@@ -1446,18 +1456,18 @@ function buildMarkSubmission() {
 }
 document.getElementById("mm-copy").addEventListener("click", async () => {
   if (!markDraft.length) {
-    alert("草稿是空的");
+    alert(tt('app.draftEmpty'));
     return;
   }
   try {
     await navigator.clipboard.writeText(buildMarkSubmission());
-    alert("已複製；貼進你 fork 的 data/mark/inbox/submission.txt。提交即授予站方 CC BY 4.0。");
+    alert(tt('app.copiedSubmit'));
   } catch {
-    alert("複製失敗：請改用匯出檔案，或手動選取面板內容");
+    alert(tt('app.copyFailed'));
   }
 });
 document.getElementById("mm-clear").addEventListener("click", () => {
-  if (!confirm("清除草稿？需要時請先匯出。")) return;
+  if (!confirm(tt('app.confirmClear'))) return;
   markDraft = [];
   saveMarkDraft();
   renderMarkPanel();
@@ -1527,10 +1537,10 @@ function updateCmCounts() {
   cmNameCount.classList.toggle("over", n > NAME_MAX);
   cmNoteCount.classList.toggle("over", t > NOTE_MAX);
   const msgs = [];
-  if (n > NAME_MAX) msgs.push(`名稱超過 ${NAME_MAX} 字，無法儲存`);
-  if (t > NOTE_MAX) msgs.push(`備註超過 ${NOTE_MAX} 字，無法儲存`);
+  if (n > NAME_MAX) msgs.push(tt('app.nameTooLong', { n: NAME_MAX }));
+  if (t > NOTE_MAX) msgs.push(tt('app.noteTooLong', { n: NOTE_MAX }));
   if (!cmEditing && Object.keys(customRecords).length >= CUSTOM_MAX) {
-    msgs.push(`自訂景點已達上限 ${CUSTOM_MAX} 個，無法新增`);
+    msgs.push(tt('app.customLimit', { n: CUSTOM_MAX }));
   }
   cmWarn.textContent = msgs.join("；");
   cmWarn.hidden = !msgs.length;
@@ -1555,7 +1565,7 @@ function refreshIconPreviews() {
 {
   const opt0 = document.createElement("option");
   opt0.value = "";
-  opt0.textContent = "未分類";
+  opt0.textContent = tt('app.uncat');
   cmCat.appendChild(opt0);
   for (const [k, zh] of Object.entries(CAT_ZH)) {
     const o = document.createElement("option");
@@ -1568,7 +1578,7 @@ function setPlacing(on) {
   if (on && markMode) setMark(false);
   placingMode = on;
   addCustomBtn.classList.toggle("on", on);
-  addCustomBtn.textContent = on ? "✕ 取消放點（點地圖放置）" : "＋ 新增自訂景點";
+  addCustomBtn.textContent = on ? tt('app.cancelPlace') : tt('custom.add');
   map.getTargetElement().style.cursor = on ? "crosshair" : "";
 }
 function exitPlacing() {
@@ -1584,14 +1594,14 @@ addCustomBtn.addEventListener("click", () => {
 });
 function openCustomModal(rec, coord) {
   cmEditing = rec;
-  cmTitle.textContent = rec ? "編輯自訂景點" : "新增自訂景點";
+  cmTitle.textContent = rec ? tt('app.editCustom') : tt('cm.titleAdd');
   cmName.value = rec ? rec.name : "";
   cmCat.value = rec && rec.cat ? rec.cat : "";
   cmNote.value = rec ? rec.note || "" : "";
   const x = rec ? rec.x : coord[0];
   const y = rec ? rec.y : coord[1];
   if (!rec && coord) pendingCoord = coord; // 新增座標單一來源（2026-12-09 修：直接呼叫不設會 null 炸 save）
-  cmCoord.textContent = `座標：X ${Math.round(x)}　Y ${Math.round(y)}`;
+  cmCoord.textContent = tt('card.coordLine', { x: Math.round(x), y: Math.round(y) });
   // 圖示picker（2026-12-09 裁示）：20 種可選、選取＝橘框
   cmIconSel = rec && rec.icon ? rec.icon : "";
   cmColorSel = rec && rec.color ? rec.color : ""; // 預覽用選取色（2026-12-09）
@@ -1601,8 +1611,8 @@ function openCustomModal(rec, coord) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "cm-icon" + (cmIconSel === g ? " on" : "");
-    b.title = zh;
-    b.setAttribute("aria-label", zh);
+    b.title = tt(zh);
+    b.setAttribute("aria-label", tt(zh));
     b.dataset.g = g;
     const img = document.createElement("img");
     img.src = g ? makePin(g, cmColorSel || "#8a2eff") || plainPin(cmColorSel || "#8a2eff") : plainPin(cmColorSel || "#8a2eff");
@@ -1624,8 +1634,8 @@ function openCustomModal(rec, coord) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "cm-color" + (cmColorSel === hex ? " on" : "");
-    b.title = zh;
-    b.setAttribute("aria-label", zh);
+    b.title = tt(zh);
+    b.setAttribute("aria-label", tt(zh));
     b.style.background = hex;
     b.addEventListener("click", () => {
       cmColorSel = hex;
@@ -1738,8 +1748,8 @@ function refreshRegUI() {
   const el = document.getElementById("regcount");
   if (el) {
     const parts = [];
-    if (n) parts.push(`已核對 ${n} 筆`);
-    if (nc) parts.push(`自訂 ${nc} 個`);
+    if (n) parts.push(tt('app.regVerifiedN', { n }));
+    if (nc) parts.push(tt('app.regCustomN', { n: nc }));
     el.textContent = parts.join(" · ");
   }
   pointSource.changed();
@@ -1816,19 +1826,19 @@ document.getElementById("btn-import").addEventListener("click", () => {
   try {
     snap = decodeCode(inp.value);
   } catch {
-    alert("匯入失敗：代碼格式不對（要base64快照）");
+    alert(tt('app.impBadFmt'));
     return;
   }
   if (snap.v > SNAP_VER) {
     // 向下相容契約（2026-12-09）：舊版必收、未來版不收（避免半懂狀態）
-    alert(`匯入失敗：代碼版本 v${snap.v} 比本站 v${SNAP_VER} 新。請更新網站後再匯入。`);
+    alert(tt('app.impNewVer', { v: snap.v, s: SNAP_VER }));
     return;
   }
   runImport(snap);
 });
 function runImport(snap) {
   if (!snap || !snap.records || !(snap.v >= 1 && snap.v <= SNAP_VER)) {
-    alert("匯入失敗：不是本站的登記快照");
+    alert(tt('app.impNotSnap'));
     return;
   }
   // v1 checksum 只涵蓋 records；v2 涵蓋 records＋settings；v3 再涵蓋 custom
@@ -1839,7 +1849,7 @@ function runImport(snap) {
         ? JSON.stringify({ records: snap.records, settings: snap.settings })
         : JSON.stringify(snap.records);
   if (djb2(sumTarget) !== snap.checksum) {
-    alert("匯入失敗：checksum 不符（代碼被截斷或改過）");
+    alert(tt('app.impChecksum'));
     return;
   }
   // 彙整語意：verified 取聯集（任一來源核對過就保持核對）；
@@ -1901,6 +1911,7 @@ function runImport(snap) {
   // 語言（v5+）：快照帶 lang 欄位才動本機——null＝恢復 auto；v<5 無欄位＝不動（migrate 契約）
   if (snap.v >= 5 && snap.settings && "lang" in snap.settings) {
     window.GT_I18N.setManual(snap.settings.lang);
+    window.GT_I18N.applyUI(); // 匯入改語言 → 靜態＋動態都重渲
   }
   refreshRegUI();
   // 重開當前卡（核對狀態可能變）
@@ -1909,9 +1920,9 @@ function runImport(snap) {
     else showInfo(selected.get("p"));
   }
   const parts = [];
-  if (merged) parts.push(`登記 ${merged} 筆`);
-  if (cMerged) parts.push(`自訂景點 ${cMerged} 個`);
-  alert(parts.length ? `匯入完成：彙整 ${parts.join("、")}` : "匯入完成：與本機相同，無變更");
+  if (merged) parts.push(tt('app.mergedRegN', { n: merged }));
+  if (cMerged) parts.push(tt('app.mergedCustomN', { n: cMerged }));
+  alert(parts.length ? tt('app.importDone', { parts: parts.join(window.GT_I18N.getLang() === 'en' ? ', ' : '、') }) : tt('app.importNoChange'));
 }
 
 
@@ -1986,24 +1997,24 @@ function showSharedInfo(coord) {
   info.textContent = "";
   const fields = document.createElement("div");
   fields.className = "pp";
-  fields.textContent = `分享座標（此處無地標）\nX ${Math.round(coord[0])}　Y ${Math.round(coord[1])}`;
+  fields.textContent = tt('app.shareNoLandmark') + '\n' + tt('card.coordLine', { x: Math.round(coord[0]), y: Math.round(coord[1]) });
   info.appendChild(fields);
   const row = document.createElement("div");
   row.className = "cm-actions";
   const copy = document.createElement("button");
   copy.className = "btn";
-  copy.textContent = "複製分享連結";
+  copy.textContent = tt('app.copyShare');
   copy.addEventListener("click", () => {
     const u = new URL(location.href);
     u.searchParams.set("at", Math.round(coord[0]) + "," + Math.round(coord[1]));
     copyText(u.toString()).then(() => {
-      copy.textContent = "已複製";
-      setTimeout(() => (copy.textContent = "複製分享連結"), 700);
+      copy.textContent = tt('app.copied');
+      setTimeout(() => (copy.textContent = tt('app.copyShare')), 700);
     });
   });
   const mk = document.createElement("button");
   mk.className = "btn";
-  mk.textContent = "在此建立自訂景點";
+  mk.textContent = tt('ctx.add');
   mk.addEventListener("click", () => {
     pendingCoord = coord;
     openCustomModal(null, coord);
@@ -2032,7 +2043,7 @@ function showNearby(coord) {
   info.textContent = "";
   const fields = document.createElement("div");
   fields.className = "pp";
-  fields.textContent = `中心：X ${Math.round(coord[0])}　Y ${Math.round(coord[1])}`;
+  fields.textContent = tt('app.centerLine', { x: Math.round(coord[0]), y: Math.round(coord[1]) });
   info.appendChild(fields);
   appendNearList(coord, info);
   placePopup();
@@ -2048,30 +2059,30 @@ function appendNearList(coord, host, excludeId) {
   const others = (p) => p.id !== excludeId;
   const nameOf = (p) =>
     p.custom
-      ? `[自訂]${p.custom.name || "自訂點"}`
+      ? tt('app.customTag', { name: p.custom.name || tt('ico.custom') })
       : p.unnamed
-        ? `[未命名] ${p.id}`
+        ? tt('app.unnamedTag', { id: p.id })
         : p.name_zh || p.name_en || p.label_en || p.id;
   const hits = cands.filter((p) => others(p) && d(p) <= 100).sort((a, b) => d(a) - d(b));
   const wrap = document.createElement("div");
   wrap.className = "near-wrap";
   const head = document.createElement("div");
   head.className = "near-head";
-  head.textContent = "附近地標（100 公尺）";
+  head.textContent = tt('app.nearHead');
   const list = document.createElement("div");
   list.className = "near-list";
   const rows = hits.length ? hits : cands.filter(others).slice().sort((a, b) => d(a) - d(b)).slice(0, 3);
   if (!hits.length) {
     const none = document.createElement("div");
     none.className = "near-none";
-    none.textContent = "100 公尺內無其他地標。最近：";
+    none.textContent = tt('app.nearNone');
     list.appendChild(none);
   }
   for (const p of rows) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "near-row";
-    b.textContent = `${nameOf(p)}　${Math.round(d(p))} 公尺`;
+    b.textContent = tt('app.nearItem', { name: nameOf(p), d: Math.round(d(p)) });
     b.addEventListener("click", () => {
       // 2026-12-10：有名地標也平移置中（比照點地圖地標「每次都平移置中」（013d505）
       // 與自訂點路徑）；原本只跳卡不平移，遠處候選（100 公尺內無點的最近 3 個）
@@ -2148,8 +2159,8 @@ const cbRemember = document.getElementById("cb-remember");
 const CATS_KEY = "gtavi.cats.v1";
 let collapsedSecs = new Set();
 const SECTIONS = [
-  ["places", "地點"], ["collectible", "收藏"], ["vehicle", "載具"],
-  ["crime", "犯罪"], ["activity", "活動"], ["weapon", "武器"],
+  ["places", "sec.places"], ["collectible", "sec.collectible"], ["vehicle", "sec.vehicle"],
+  ["crime", "sec.crime"], ["activity", "sec.activity"], ["weapon", "sec.weapon"],
 ];
 const SEC_OF_CAT = {
   collectible: "collectible", vehicle: "vehicle", robbery: "crime",
@@ -2196,12 +2207,12 @@ function buildCats() {
     head.className = "cat-sec-head";
     head.innerHTML =
       '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
-      '<span>我的自訂景點</span>' +
+      '<span>' + tt('up.tabCustom') + '</span>' +
       `<span class="sec-n" id="custom-count"></span>`;
     const gcb = document.createElement("input");
     gcb.type = "checkbox";
     gcb.className = "sec-check";
-    gcb.title = "顯示／隱藏「我的自訂景點」";
+    gcb.title = tt('app.toggleCustomSec');
     gcb.checked = customEnabled;
     gcb.addEventListener("click", (e) => e.stopPropagation());
     gcb.addEventListener("change", () => {
@@ -2245,7 +2256,7 @@ function buildCats() {
     if (best && SEC_OF_CAT[best]) SEC_OF_DOM[t] = SEC_OF_CAT[best];
     if (best) domCat[t] = best;
   }
-  const bySec = new Map(SECTIONS.map(([id, zh]) => [id, { zh, tags: [] }]));
+  const bySec = new Map(SECTIONS.map(([id, zh]) => [id, { zh: tt(zh), tags: [] }]));
   for (const [t, n] of Object.entries(count)) {
     const sec = bySec.get(SEC_OF_DOM[t] || secOfTag(t));
     if (sec) sec.tags.push([t, n]);
@@ -2266,7 +2277,7 @@ function buildCats() {
     const gcb = document.createElement("input");
     gcb.type = "checkbox";
     gcb.className = "sec-check";
-    gcb.title = `顯示／隱藏「${sec.zh}」整組`;
+    gcb.title = tt('app.secToggle', { sec: sec.zh });
     const allVis = sec.tags.every(([t]) => visOf(t));
     const anyVis = sec.tags.some(([t]) => visOf(t));
     gcb.checked = allVis;
@@ -2360,12 +2371,12 @@ function buildCats() {
     head.className = "cat-sec-head";
     head.innerHTML =
       '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
-      '<span>標記點（使用者提交）</span>' +
+      '<span>' + tt('app.markSec') + '</span>' +
       '<span class="sec-n" id="mark-count"></span>';
     const gcb = document.createElement("input");
     gcb.type = "checkbox";
     gcb.className = "sec-check";
-    gcb.title = "顯示／隱藏標記點（使用者提交）";
+    gcb.title = tt('app.markSecTitle');
     gcb.checked = markEnabled;
     gcb.addEventListener("click", (e) => e.stopPropagation());
     gcb.addEventListener("change", () => {
@@ -2492,8 +2503,8 @@ ctxShare.addEventListener("click", () => {
   const u = new URL(location.href);
   u.searchParams.set("at", Math.round(x) + "," + Math.round(y));
   copyText(u.toString()).then(() => {
-    ctxShare.textContent = "已複製";
-    setTimeout(() => { ctxShare.textContent = "分享此座標"; closeCtx(); }, 700);
+    ctxShare.textContent = tt('app.copied');
+    setTimeout(() => { ctxShare.textContent = tt('ctx.share'); closeCtx(); }, 700);
   });
 });
 ctxAdd.addEventListener("click", () => {
@@ -2564,13 +2575,10 @@ const zoomReadout = document.getElementById("zoom-readout");
 const updZoomReadout = () => {
   const z = Math.round(map.getView().getZoom());
   zoomReadout.textContent = "z" + z;
-  zoomReadout.title = `縮放階級 z${z}（${ZNOTE[z] || ""}）`;
+  zoomReadout.title = tt("app.zoomTitle", { z, note: ZNOTE[z] ? tt(ZNOTE[z]) : "" });
 };
 const ZNOTE = {
-  0: "全州（可疊社群樣式 yanis）", 1: "全州（可疊 yanis）", 2: "半島（可疊 yanis）",
-  3: "區域（可疊 yanis）", 4: "區域（可疊 yanis）",
-  5: "街道級（底圖＝gtadb 原圖 day）", 6: "z5 圖格自動放大（day）",
-  7: "z5 圖格自動放大（day）", 8: "z5 圖格自動放大（day）",
+  0: "zn.0", 1: "zn.1", 2: "zn.2", 3: "zn.3", 4: "zn.4", 5: "zn.5", 6: "zn.6", 7: "zn.7", 8: "zn.8",
 };
 map.on("moveend", updZoomReadout);
 updZoomReadout();
@@ -2652,15 +2660,15 @@ function measurePaintBar() {
   measureBar.textContent = "";
   const span = document.createElement("span");
   if (measureDone) {
-    span.textContent = `量距 ${fmtMeters(total)}（${measurePts.length - 1} 段，直線段、不沿道路）`;
+    span.textContent = tt('app.measureDone', { m: fmtMeters(total), n: measurePts.length - 1 });
   } else {
     span.textContent =
-      `量距 ${fmtMeters(total)}｜點地圖加下一段，右鍵結束、Esc 清除（直線段、不沿道路）`;
+      tt('app.measureGo', { m: fmtMeters(total) });
   }
   const x = document.createElement("button");
   x.type = "button";
   x.textContent = "✕";
-  x.setAttribute("aria-label", "清除量距");
+  x.setAttribute("aria-label", tt("app.measureClear"));
   x.onclick = measureCancel;
   measureBar.append(span, x);
 }
@@ -2829,7 +2837,7 @@ function renderQuests() {
   const list = document.getElementById("quest-list");
   list.textContent = "";
   if (!QUESTS.length) return;
-  for (const [t, zh] of [["main", "主線"], ["side", "支線"]]) {
+  for (const [t, zh] of [["main", "q.main"], ["side", "q.side"]]) {
     const qs = QUESTS.filter((q) => q.type === t);
     if (!qs.length) continue;
     const done = qs.filter((q) => {
@@ -2862,7 +2870,7 @@ function renderQuests() {
       if (!q.verified) {
         const u = document.createElement("span");
         u.className = "qun";
-        u.textContent = "未核對";
+        u.textContent = tt('q.unverified');
         label.appendChild(u);
       }
       list.appendChild(label);
@@ -2902,3 +2910,20 @@ fetch(CFG.questsUrl)
   }
   runImport(snap);
 })();
+
+// ---- 語言切換重渲（S3）：applyUI 後重跑動態區塊（buildCats/renderCustom/任務/卡片…）----
+function rerenderLang() {
+  buildCats();
+  renderCustom();
+  refreshRegUI();
+  renderQuests();
+  if (measureBar && !measureBar.hidden) measurePaintBar();
+  updZoomReadout();
+  if (selected) {
+    if (selected.get("custom")) showCustomInfo(selected.get("custom"));
+    else showInfo(selected.get("p"));
+  } else {
+    info.textContent = tt("app.emptyCard");
+  }
+}
+window.GT_I18N.onChange(rerenderLang);

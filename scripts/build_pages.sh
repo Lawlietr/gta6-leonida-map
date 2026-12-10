@@ -17,7 +17,7 @@ SHA=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)
 # 雜湊要含資料檔：只有 names.json／landmarks.json 變（前端碼沒動）時，版號也要變。
 # 2026-12-10 踩過：只改地名表就部署，瀏覽器拿 ?v= 沒變的 data/names.json →
 # 拿到上一版（實測：改了錨點層級，線上還是舊的重複行為）。
-DIRTY=$( { git -C "$ROOT" status --porcelain -- src scripts data 2>/dev/null; cat "$ROOT"/src/app.js "$ROOT"/src/i18n.js "$ROOT"/src/labels.js "$ROOT"/src/style.css 2>/dev/null; md5sum "$ROOT"/data/build/*.json 2>/dev/null; } | md5sum | cut -c1-8)
+DIRTY=$( { git -C "$ROOT" status --porcelain -- src scripts data 2>/dev/null; cat "$ROOT"/src/app.js "$ROOT"/src/i18n.js "$ROOT"/src/i18n-app.js "$ROOT"/src/labels.js "$ROOT"/src/style.css 2>/dev/null; md5sum "$ROOT"/data/build/*.json 2>/dev/null; } | md5sum | cut -c1-8)
 V="${SHA}-${DIRTY}"
 # 地圖版本（2026-12-09 裁示修订）：0.1.0＋編譯日期 mmddhhmmyy（含時分、去秒、yy 最後）
 BVER="0.1.0+$(date +%m%d%H%M%y)"
@@ -29,6 +29,7 @@ sed \
   -e "s|src=\"config.js\"|src=\"config.js?v=$V\"|" \
   -e "s|src=\"icons-data.js\"|src=\"icons-data.js?v=$V\"|" \
   -e "s|src=\"i18n.js\"|src=\"i18n.js?v=$V\"|" \
+  -e "s|src=\"i18n-app.js\"|src=\"i18n-app.js?v=$V\"|" \
   -e "s|src=\"labels.js\"|src=\"labels.js?v=$V\"|" \
   -e "s|src=\"vendor/ol.js\"|src=\"vendor/ol.js?v=$V\"|" \
   -e "s|src=\"app.js\"|src=\"app.js?v=$V\"|" \
@@ -40,7 +41,7 @@ sed \
   -e "s|src=\"labels.js\"|src=\"labels.js?v=$V\"|" \
   -e "s|src=\"audit.js\"|src=\"audit.js?v=$V\"|" \
   "$ROOT/src/audit.html" > "$OUT/audit.html"
-cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/i18n.js" "$ROOT/src/style.css" "$ROOT/src/icons-data.js" "$OUT/"
+cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/i18n.js" "$ROOT/src/i18n-app.js" "$ROOT/src/style.css" "$ROOT/src/icons-data.js" "$OUT/"
 cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
 cp "$ROOT/src/credits.html" "$OUT/credits.html"
 cp "$ROOT/src/llms.txt" "$ROOT/src/llms-full.txt" "$ROOT/src/llms-data.txt" "$ROOT/src/llms-audit.txt" "$ROOT/src/pricing.md" "$OUT/"
