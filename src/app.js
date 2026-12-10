@@ -463,7 +463,7 @@ function labelStyleFor(feat, resolution) {
   if (z < minZ) return [];
   const kind = feat.get("kind");
   // 分類過濾要連同 POI 文字標籤一起生效（2026-12-30 修正）：之前勾了「火車站」
-  // 其他分類的 pin 不见了但它們的文字標籤還在，地圖上看起來就是 filter 沒作用。
+  // 其他分類的 pin 不見了但它們的文字標籤還在，地圖上看起來就是 filter 沒作用。
   // 只管 POI 級標籤（帶 tags 的）；地區／水域／郡名是底圖級地名，不受分類影響。
   // 注意：不能改 feature 的 visible——vendor 裡的 OL bundle 沒有 Feature.setVisible
   // （實測 typeof undefined），在這裡直接回傳空樣式。
@@ -574,7 +574,7 @@ function labelPinPass() {
   const size = map.getSize();
   const res = map.getView().getResolution();
   const z = zoomOfRes(res);
-  // 1) 畫面內可见 pin 的像素框，塞進 64 px 的網格（查表用）
+  // 1) 畫面內可見 pin 的像素框，塞進 64 px 的網格（查表用）
   const grid = new Map();
   const put = (b) => {
     const k0 = Math.floor(b[0] / 64), k1 = Math.floor(b[2] / 64);
@@ -945,7 +945,7 @@ function placePopup() {
   const size = map.getSize();
   const pw = popup.offsetWidth; let ph = popup.offsetHeight;
   // 左界避开浮島側欄（2026-12-09 bug：卡被面板蓋住一半）：
-  // 面板可见時左界＝面板右緣＋8；否則 8。
+  // 面板可見時左界＝面板右緣＋8；否則 8。
   const sideRect = sideEl.getBoundingClientRect();
   const sideVisible = getComputedStyle(sideEl).display !== "none" && sideRect.right > 0 && sideRect.left < size[0];
   const bound = sideVisible ? Math.min(sideRect.right + 8, size[0] - 8) : 8;

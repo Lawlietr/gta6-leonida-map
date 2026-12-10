@@ -458,7 +458,7 @@ def main():
         if (r.get("name_zh") or "").startswith("未命名") and not r["unnamed"]:
             r["unnamed"] = True
             n_zhph += 1
-    # 細地区繁中草稿（2026-12-09）：只填 area_zh 缺的點（避免與既有 141 地区衝突）；
+    # 細地區繁中草稿（2026-12-09）：只填 area_zh 缺的點（避免與既有 141 地區衝突）；
     # 草稿檔＝data/translations/area-zh.json（機翻＋Normalization、未核對）。
     AREA_ZH_DRAFT = ROOT / "data/translations/area-zh.json"
     if AREA_ZH_DRAFT.exists():
