@@ -2749,7 +2749,7 @@ document.addEventListener("keydown", (e) => {
 const coordReadout = document.getElementById("coord-readout");
 map.on("pointermove", (evt) => {
   coordReadout.hidden = false;
-  coordReadout.textContent = `X ${Math.round(evt.coordinate[0])}  Y ${Math.round(evt.coordinate[1])}`;
+  coordReadout.textContent = `X ${evt.coordinate[0].toFixed(3)}  Y ${evt.coordinate[1].toFixed(3)}`;
 });
 // target 是字串 id（OL getTarget() 回傳字串、沒有 addEventListener）——
 // 2026-12-09 bug 修：這行拋錯會炸掉後續初始化（側欄分類／地標全消失）。

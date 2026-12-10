@@ -34,6 +34,12 @@
   --primary: #e8437a; /* 主動作色（primary 按鈕、致動態）；GTA6 Vice City 粉 */
   --danger: #c62828;
   --grad-sunset: linear-gradient(100deg, #ffb020, #ff5a36 45%, #e8437a 80%, #8a2eff);
+  /* 毛玻璃（2026-12-11）：参考 stateofleonida 的 iOS frosted glass。無色透明版＝中性半透底＋blur、
+     不帶色相（紫版使用者打槍）。套地圖浮動控制／座標／zoom／頁尾；濃淡由 --glass-bg alpha 調。 */
+  --glass-bg: rgba(255, 255, 255, .50);
+  --glass-bg-hover: rgba(255, 255, 255, .68);
+  --glass-border: rgba(0, 0, 0, .10);
+  --glass-blur: blur(20px) saturate(180%);
   /* 字體：系統繁中堆疊（2026-12-07 定案）。西文 fallback 在前、繁中在後，
      中英混排各自用系統最佳字形。 */
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
@@ -65,6 +71,9 @@ html[data-theme="dark"] {
   --primary: #ff2e88;
   --danger: #ef5350;
   --grad-sunset: linear-gradient(100deg, #ffc24b, #ff7a45 45%, #ff2e88 80%, #8a2eff);
+  --glass-bg: rgba(22, 17, 30, .50);
+  --glass-bg-hover: rgba(34, 27, 46, .68);
+  --glass-border: rgba(255, 255, 255, .14);
 }
 
 html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg); }
@@ -162,9 +171,11 @@ body { display: block; }
 .cat-sec-head {
   display: flex; align-items: center; gap: 6px; width: 100%;
   background: none; border: none; padding: 7px 4px; cursor: pointer;
-  font: inherit; font-size: 13px; font-weight: 700; color: var(--fg);
+  /* 群組標題（2026-12-11）：18px 粗體；日主題深色字、夜主題白字（使用者裁示）。 */
+  font: inherit; font-size: 18px; font-weight: 700; color: var(--fg);
 }
 .cat-sec-head .chev { transition: transform .15s ease; flex: none; }
+html[data-theme="dark"] .cat-sec-head { color: #fff; }
 /* 群組開關（2026-12-09）：標題列右側 checkbox（三態） */
 .cat-sec-head .sec-check { margin-left: 8px; flex: none; cursor: pointer; }
 /* 右鍵選單（2026-12-09） */
@@ -204,12 +215,12 @@ body { display: block; }
 /* 分類項目：兩列格線（2026-12-09 比照 MapGenie：同 y 兩欄、單列高度縮半，
    捲軸距離減半）；名稱過長 ellipsis、徽章靠右。 */
 .cat-items {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
 }
 .cat-item {
   display: flex; align-items: center; gap: 6px; min-width: 0;
   padding: 6px 8px; border: none; border-radius: 8px; cursor: pointer;
-  background: none; font: inherit; font-size: 12.5px; color: var(--fg); text-align: left;
+  background: none; font: inherit; font-size: 14px; color: var(--fg); text-align: left;
 }
 .cat-item:hover { background: var(--hover); }
 .cat-item .cat-nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -326,7 +337,7 @@ body.side-closed #btn-close-side { display: none; }
   z-index: 40; display: flex; flex-direction: column; gap: 8px;
 }
 /* 圖層切換（2026-12-09 裁示：右上角）： yanis 社群底圖開關 */
-#map-ctl-tr { position: absolute; right: 14px; top: 14px; z-index: 40; }
+#map-ctl-tr { position: absolute; right: 14px; top: 14px; z-index: 40; display: flex; flex-direction: column; gap: 8px; }
 #btn-yanis.on {
   border-color: var(--orange); background: var(--orange-soft);
   box-shadow: inset 0 0 0 1px var(--orange);
@@ -335,13 +346,13 @@ body.side-closed #btn-close-side { display: none; }
 #coord-readout {
   position: absolute; right: 64px; bottom: 14px; z-index: 40;
   padding: 10px 12px; border-radius: 12px;
-  background: var(--panel); color: var(--fg);
-  border: 1px solid rgba(74, 52, 35, 0.18);
+  background: var(--glass-bg); color: var(--fg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: 0 2px 10px rgba(30, 18, 8, 0.18);
   font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.02em; pointer-events: none; white-space: nowrap;
 }
-html[data-theme="dark"] #coord-readout { border-color: rgba(255, 255, 255, 0.16); }
 
 /* 量距結果列（2026-12-10）：與座標讀數同一區，但要能按裡面的 ✕ */
 #measure-bar {
@@ -362,28 +373,29 @@ html[data-theme="dark"] #measure-bar { border-color: rgba(255, 255, 255, 0.16); 
 #measure-bar button:hover { background: var(--hover); }
 .ctl-btn {
   width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(74, 52, 35, 0.18); border-radius: 12px;
-  background: var(--panel); color: var(--fg); cursor: pointer;
+  border: 1px solid var(--glass-border); border-radius: 12px;
+  background: var(--glass-bg); color: var(--fg); cursor: pointer;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: 0 2px 10px rgba(30, 18, 8, 0.18);
   transition: background 0.15s, transform 0.08s;
 }
-.ctl-btn:hover { background: var(--hover); }
+.ctl-btn:hover { background: var(--glass-bg-hover); }
 .ctl-btn:active { transform: scale(0.94); }
 .ctl-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 html[data-theme="dark"] .ctl-btn {
-  border-color: rgba(255, 255, 255, 0.16);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 /* 縮放階級讀數（2026-12-30）：縮在縮放鈕下面，尺寸跟 ctl-btn 對齊 */
 .zoom-readout {
   width: 42px; height: 22px; margin: 2px 0; display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(74, 52, 35, 0.18); border-radius: 10px;
-  background: var(--panel); color: var(--fg);
+  border: 1px solid var(--glass-border); border-radius: 10px;
+  background: var(--glass-bg); color: var(--fg);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: 0 2px 10px rgba(30, 18, 8, 0.18);
   font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   pointer-events: none;
 }
-html[data-theme="dark"] .zoom-readout { border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+html[data-theme="dark"] .zoom-readout { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
 /* 夜模式暗化：filter 套在 .ol-viewport（OL canvas 的容器）、不單靠 canvas——
    讓海域背景（.ol-viewport 的 background）與 canvas 套同一 filter 一起暗化、維持同色無縫。
    （背景若留 #map（filter 外）只有自己沒暗化→邊界色差；且各瀏覽器 filter 色彩空間不同、
@@ -395,7 +407,8 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
   position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 110;
   max-width: 92vw; text-align: center;
   padding: 4px 14px; font-size: 11.5px; color: var(--muted-2);
-  border: 1px solid var(--border); border-radius: 999px; background: var(--panel);
+  border: 1px solid var(--glass-border); border-radius: 999px; background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: 0 4px 14px rgba(0, 0, 0, .10);
 }
 #attrib a { color: var(--muted-2); }
