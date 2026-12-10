@@ -43,7 +43,7 @@ cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/styl
 cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
 cp "$ROOT/src/credits.html" "$OUT/credits.html"
 cp "$ROOT/src/llms.txt" "$ROOT/src/llms-full.txt" "$OUT/"
-# _headers（2026-12-09）：index.html 不快取（entry 檔快取會讓用户拿到舊 ?v= 指向舊 app.js）
+# _headers（2026-12-09）：index.html 不快取（entry 檔快取會讓用戶拿到舊 ?v= 指向舊 app.js）
 cat > "$OUT/_headers" <<'EOF'
 /index.html
   Cache-Control: no-cache
@@ -59,6 +59,14 @@ cat > "$OUT/_headers" <<'EOF'
 # If-None-Match 往復（沒變就是 304，不重傳位元組）。
 /data/*
   Cache-Control: no-cache
+
+# llms 檔明確標 charset：Pages 預設 text/plain 不帶 charset、瀏覽器猜編碼會亂碼
+# （2026-12-11 使用者實測 avpclub.uk/llms.txt 亂碼）。
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
 EOF
 cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png" "$ROOT/src/favicon-512.png" "$ROOT/src/favicon.ico" "$OUT/"
 # config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
