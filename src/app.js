@@ -171,7 +171,7 @@ const ringStyle = (color, radius, width) =>
     }),
   });
 
-const { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, chipGlyph, glyphIcon, makePin, unknownPin } =
+const { CAT_COLOR, CAT_ZH, CAT_CN, TAG2CAT, CAT_PRIORITY, TAGCAT_OVERRIDE, catOf, catIcon, chipIcon, makePin, unknownPin } =
   window.GT_LABELS;
 
 // i18n 動態層（S3）：tt(key, params) 取 UI 字串（字典在 i18n-app.js）。
@@ -348,9 +348,9 @@ function customItemButton(rec) {
   b.className = "cat-item";
   const col = rec.color || "#8a2eff";
   const ic = document.createElement("img");
-  ic.className = "chip-ic sq";
+  ic.className = "chip-ic";
   ic.alt = "";
-  ic.src = rec.icon ? (glyphIcon(rec.icon, col) || plainPin(col)) : plainPin(col);
+  ic.src = rec.icon ? makePin(rec.icon, col) || plainPin(col) : plainPin(col);
   const nm = document.createElement("span");
   nm.className = "cat-nm";
   nm.textContent = rec.name;
@@ -2363,9 +2363,9 @@ function buildCats() {
       b.type = "button";
       b.title = t; // 原文留 title，核對時對得上 gtadb
       const ic = document.createElement("img");
-      ic.className = "chip-ic sq";
+      ic.className = "chip-ic";
       ic.alt = "";
-      ic.src = chipGlyph(t, domCat[t]) || NEUTRAL_CHIP_ICON;
+      ic.src = chipIcon(t, domCat[t]) || NEUTRAL_CHIP_ICON;
       const nm = document.createElement("span");
       nm.className = "cat-nm";
       nm.textContent = tagLabel(t);

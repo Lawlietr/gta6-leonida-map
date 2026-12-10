@@ -636,8 +636,6 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 }
 #search:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
 .chip-ic { width: 10px; height: 14px; flex: none; }
-/* 無水滴外殼的純 glyph（側欄分類 chip）：方形、稍大一點補償去掉外殼後的視覺重量 */
-.chip-ic.sq { width: 16px; height: 16px; }
 @media (max-width: 820px) {
   #topbar-m {
     display: flex; justify-content: space-between; align-items: flex-start;
