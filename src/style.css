@@ -171,11 +171,11 @@ body { display: block; }
 .cat-sec-head {
   display: flex; align-items: center; gap: 6px; width: 100%;
   background: none; border: none; padding: 7px 4px; cursor: pointer;
-  /* 群組標題（2026-12-11）：18px 白色粗體（使用者指定）。注意：淺色側欄米色底、
-     白字對比近零＝看不到；夜主題白字才讀得到。淺色修法待使用者裁（見回貼）。 */
-  font: inherit; font-size: 18px; font-weight: 700; color: #fff;
+  /* 群組標題（2026-12-11）：18px 粗體；日主題深色字、夜主題白字（使用者裁示）。 */
+  font: inherit; font-size: 18px; font-weight: 700; color: var(--fg);
 }
 .cat-sec-head .chev { transition: transform .15s ease; flex: none; }
+html[data-theme="dark"] .cat-sec-head { color: #fff; }
 /* 群組開關（2026-12-09）：標題列右側 checkbox（三態） */
 .cat-sec-head .sec-check { margin-left: 8px; flex: none; cursor: pointer; }
 /* 右鍵選單（2026-12-09） */
