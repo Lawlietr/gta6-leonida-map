@@ -36,9 +36,9 @@
   --grad-sunset: linear-gradient(100deg, #ffb020, #ff5a36 45%, #e8437a 80%, #8a2eff);
   /* 紫色毛玻璃（2026-12-11）：参考 stateofleonida 的 iOS frosted glass、配色改 GTA6 紫 #8a2eff。
      地圖浮動控制／座標／頁尾用 backdrop-filter 模糊＋半透紫底，地圖內容透出成磨砂紫。 */
-  --glass-purple: rgba(138, 46, 255, .22);
-  --glass-purple-hover: rgba(138, 46, 255, .34);
-  --glass-border: rgba(138, 46, 255, .45);
+  --glass-purple: rgba(138, 46, 255, .38);
+  --glass-purple-hover: rgba(138, 46, 255, .50);
+  --glass-border: rgba(138, 46, 255, .58);
   --glass-blur: blur(20px) saturate(180%);
   /* 字體：系統繁中堆疊（2026-12-07 定案）。西文 fallback 在前、繁中在後，
      中英混排各自用系統最佳字形。 */
@@ -71,9 +71,9 @@ html[data-theme="dark"] {
   --primary: #ff2e88;
   --danger: #ef5350;
   --grad-sunset: linear-gradient(100deg, #ffc24b, #ff7a45 45%, #ff2e88 80%, #8a2eff);
-  --glass-purple: rgba(138, 46, 255, .30);
-  --glass-purple-hover: rgba(138, 46, 255, .44);
-  --glass-border: rgba(138, 46, 255, .55);
+  --glass-purple: rgba(138, 46, 255, .48);
+  --glass-purple-hover: rgba(138, 46, 255, .60);
+  --glass-border: rgba(138, 46, 255, .66);
 }
 
 html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg); }
