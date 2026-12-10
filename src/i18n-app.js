@@ -158,6 +158,27 @@ window.GT_I18N.addDict("zh", {
   'zn.6': 'z5 圖格自動放大（day）',
   'zn.7': 'z5 圖格自動放大（day）',
   'zn.8': 'z5 圖格自動放大（day）',
+
+  // —— cat（分類徽章名；en 名稱待實機核對遊戲圖例）——
+  'cat.transit': '交通',
+  'cat.fuel': '加油／車輛服務',
+  'cat.lodging': '住宿',
+  'cat.gov': '政府／警察',
+  'cat.medical': '醫療',
+  'cat.shop': '購物',
+  'cat.food': '餐飲',
+  'cat.nightlife': '夜生活',
+  'cat.leisure': '休閒運動',
+  'cat.nature': '自然',
+  'cat.landmark': '地標',
+  'cat.building': '建築／住宅',
+  'cat.service': '公共服務',
+  'cat.vehicle': '載具',
+  'cat.weapon': '武器',
+  'cat.collectible': '收集品',
+  'cat.stunt': '特技挑戰',
+  'cat.robbery': '犯罪與搶劫',
+  'cat.mission': '任務',
 });
 window.GT_I18N.addDict("en", {
   // —— app ——
@@ -315,4 +336,25 @@ window.GT_I18N.addDict("en", {
   'zn.6': 'Upscaled from z5 tiles (day)',
   'zn.7': 'Upscaled from z5 tiles (day)',
   'zn.8': 'Upscaled from z5 tiles (day)',
+
+  // —— cat（自建英譯：與我方中文分類名對應，非上游資料）——
+  'cat.transit': 'Transit',
+  'cat.fuel': 'Fuel & Vehicle Services',
+  'cat.lodging': 'Lodging',
+  'cat.gov': 'Government & Police',
+  'cat.medical': 'Medical',
+  'cat.shop': 'Shopping',
+  'cat.food': 'Food & Drink',
+  'cat.nightlife': 'Nightlife',
+  'cat.leisure': 'Leisure & Sports',
+  'cat.nature': 'Nature',
+  'cat.landmark': 'Landmarks',
+  'cat.building': 'Buildings & Residences',
+  'cat.service': 'Public Services',
+  'cat.vehicle': 'Vehicles',
+  'cat.weapon': 'Weapons',
+  'cat.collectible': 'Collectibles',
+  'cat.stunt': 'Stunt Challenges',
+  'cat.robbery': 'Crime & Heists',
+  'cat.mission': 'Missions',
 });

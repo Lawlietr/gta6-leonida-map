@@ -180,7 +180,7 @@ const tt = (k, p) => window.GT_I18N.t(k, p);
 // 分類顯示名：zh 用 CAT_ZH（labels.js）；en 用 CAT_EN（S4 補，缺時退回 slug）。
 function catLabel(c) {
   if (!c) return "";
-  if (window.GT_I18N.getLang() === "en") { const ce = window.CAT_EN; return (ce && ce[c]) || c; }
+  if (window.GT_I18N.getLang() === "en") { const v = tt("cat." + c); return v === "cat." + c ? c : v; }
   return CAT_ZH[c] || c;
 }
 
@@ -707,7 +707,7 @@ function buildAreaLabels() {
 }
 function addNameFeature(r, x, y, minZoom, pri, rot) {
   const f = new ol.Feature({ geometry: new ol.geom.Point([x, y]) });
-  f.set("label", r.zh);
+  f.set("label", window.GT_I18N.getLang() === "en" ? r.en || r.zh : r.zh);
   f.set("level", r.level);
   f.set("kind", r.kind);
   f.set("min_zoom", minZoom);
@@ -809,10 +809,15 @@ const btnSearchClear = document.getElementById("btn-search-clear");
 const btnSearch = document.getElementById("btn-search");
 
 // 簡述（E 資料契約）：資料無 desc 欄；用分類＋地區合成一行（不編造文字）。
+// S4：顯示名依語言——en 優先英文原名（gtadb name_en／label_en），缺退繁中。
+function dispName(p) {
+  if (window.GT_I18N.getLang() === "en") return p.name_en || p.label_en || p.name_zh || p.id;
+  return p.name_zh || p.name_en || p.label_en || p.id;
+}
 function briefOf(p) {
   const c = catOf(p);
   const cz = c ? catLabel(c) : tt('app.other');
-  const area = p.area_zh || p.area_en || "";
+  const area = window.GT_I18N.getLang() === "en" ? p.area_en || p.area_zh || "" : p.area_zh || p.area_en || "";
   return area ? `${cz}・${area}` : cz;
 }
 // 地名層（names.json）也能搜（2026-12-30 使用者裁示）：路名、地區名、水域名。
@@ -887,7 +892,7 @@ function runSearch() {
     txt.className = "res-txt";
     const nm = document.createElement("div");
     nm.className = "res-nm";
-    nm.textContent = p.name_zh || p.name_en || p.label_en || p.id;
+    nm.textContent = dispName(p);
     const br = document.createElement("div");
     br.className = "res-br";
     br.textContent = briefOf(p);
@@ -907,12 +912,13 @@ function runSearch() {
     txt.className = "res-txt";
     const nm = document.createElement("div");
     nm.className = "res-nm";
-    nm.textContent = r.zh;
+    nm.textContent = window.GT_I18N.getLang() === 'en' ? r.en || r.zh : r.zh;
     const br = document.createElement("div");
     br.className = "res-br";
     const bits = [tt(NAME_KIND_ZH[r.kind])];
     if (r.sh && r.sh.num) bits.push(tt('app.roadWord', { n: r.sh.num }));
-    if (r.en && r.en !== r.zh) bits.push(r.en);
+    const alt = window.GT_I18N.getLang() === 'en' ? r.zh : r.en;
+    if (alt && alt !== nm.textContent) bits.push(alt);
     br.textContent = bits.join("・");
     txt.append(nm, br);
     li.append(ic, txt);
@@ -1004,7 +1010,7 @@ function visTags(p) {
   return (p.tags || []).filter(isVisTag);
 }
 function tagLabel(t) {
-  return TAGS_ZH[t] || t;
+  return window.GT_I18N.getLang() === "en" ? t : TAGS_ZH[t] || t;
 }
 
 // 複製文字：secure context 用 clipboard API；http（dev 的 IP 位置）退回 execCommand
@@ -1044,12 +1050,15 @@ function showInfo(p) {
   const cat = catOf(p);
   const catZh = cat ? catLabel(cat) : "";
   const zh = p.unnamed ? "" : p.name_zh || ""; // 佔位譯名不進標題（2026-12-09）
-  const en = p.label_en || "";
+  const en = p.label_en || p.name_en || "";
+  // S4：en 模式鏡像版面——英文主名＋繁中副行
+  const mainNm = window.GT_I18N.getLang() === "en" ? en || zh : zh;
+  const subNm = window.GT_I18N.getLang() === "en" ? zh : en;
   const head = document.createElement("div");
   head.className = "pp-head";
   const t = document.createElement("div");
   t.className = "pp-title";
-  t.textContent = zh || en || (p.unnamed ? tt('app.unnamed') : catZh);
+  t.textContent = mainNm || subNm || (p.unnamed ? tt('app.unnamed') : catZh);
   head.appendChild(t);
   if (cat) {
     const cb = document.createElement("span");
@@ -1062,10 +1071,10 @@ function showInfo(p) {
     head.appendChild(cb);
   }
   fields.appendChild(head);
-  if (zh && en && zh !== en) {
+  if (mainNm && subNm && mainNm !== subNm) {
     const sub = document.createElement("div");
     sub.className = "pp-sub";
-    sub.textContent = en;
+    sub.textContent = subNm;
     fields.appendChild(sub);
   }
   if (zhNote) {
@@ -1090,11 +1099,14 @@ function showInfo(p) {
   };
   if (p.area_zh || p.area_en) {
     const dd = mkRow(tt('card.area'));
-    dd.textContent = p.area_zh || p.area_en;
-    if (p.area_zh && p.area_en && p.area_en !== p.area_zh) {
+    const aEn = window.GT_I18N.getLang() === "en";
+    const aMain = aEn ? p.area_en || p.area_zh : p.area_zh || p.area_en;
+    const aSub = aEn ? p.area_zh : p.area_en;
+    dd.textContent = aMain;
+    if (aSub && aSub !== aMain) {
       const m = document.createElement("span");
       m.className = "pp-muted";
-      m.textContent = " " + p.area_en;
+      m.textContent = " " + aSub;
       dd.appendChild(m);
     }
   }
@@ -2062,7 +2074,7 @@ function appendNearList(coord, host, excludeId) {
       ? tt('app.customTag', { name: p.custom.name || tt('ico.custom') })
       : p.unnamed
         ? tt('app.unnamedTag', { id: p.id })
-        : p.name_zh || p.name_en || p.label_en || p.id;
+        : dispName(p);
   const hits = cands.filter((p) => others(p) && d(p) <= 100).sort((a, b) => d(a) - d(b));
   const wrap = document.createElement("div");
   wrap.className = "near-wrap";
@@ -2846,7 +2858,7 @@ function renderQuests() {
     }).length;
     const head = document.createElement("div");
     head.className = "quest-head";
-    head.textContent = `${zh} ${done}/${qs.length}`;
+    head.textContent = `${tt(zh)} ${done}/${qs.length}`;
     list.appendChild(head);
     for (const q of qs) {
       const r = records[questKey(q.id)];
@@ -2914,6 +2926,7 @@ fetch(CFG.questsUrl)
 // ---- 語言切換重渲（S3）：applyUI 後重跑動態區塊（buildCats/renderCustom/任務/卡片…）----
 function rerenderLang() {
   buildCats();
+  buildAreaLabels(); // 地名層文字換語言（重宣告＋重跑 declutter）
   renderCustom();
   refreshRegUI();
   renderQuests();
