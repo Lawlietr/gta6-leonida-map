@@ -213,12 +213,12 @@ body { display: block; }
 /* 分類項目：兩列格線（2026-12-09 比照 MapGenie：同 y 兩欄、單列高度縮半，
    捲軸距離減半）；名稱過長 ellipsis、徽章靠右。 */
 .cat-items {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
 }
 .cat-item {
   display: flex; align-items: center; gap: 6px; min-width: 0;
   padding: 6px 8px; border: none; border-radius: 8px; cursor: pointer;
-  background: none; font: inherit; font-size: 12.5px; color: var(--fg); text-align: left;
+  background: none; font: inherit; font-size: 14px; color: var(--fg); text-align: left;
 }
 .cat-item:hover { background: var(--hover); }
 .cat-item .cat-nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
