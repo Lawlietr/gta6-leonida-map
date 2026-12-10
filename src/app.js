@@ -709,7 +709,8 @@ function buildAreaLabels() {
 }
 function addNameFeature(r, x, y, minZoom, pri, rot) {
   const f = new ol.Feature({ geometry: new ol.geom.Point([x, y]) });
-  f.set("label", window.GT_I18N.getLang() === "en" ? r.en || r.zh : r.zh);
+  const gl = window.GT_I18N.getLang();
+  f.set("label", gl === "en" ? r.en || r.zh : gl === "zh-cn" ? r.zh_cn || r.zh : r.zh);
   f.set("level", r.level);
   f.set("kind", r.kind);
   f.set("min_zoom", minZoom);
@@ -813,13 +814,20 @@ const btnSearch = document.getElementById("btn-search");
 // 簡述（E 資料契約）：資料無 desc 欄；用分類＋地區合成一行（不編造文字）。
 // S4：顯示名依語言——en 優先英文原名（gtadb name_en／label_en），缺退繁中。
 function dispName(p) {
-  if (window.GT_I18N.getLang() === "en") return p.name_en || p.label_en || p.name_zh || p.id;
+  const gl = window.GT_I18N.getLang();
+  if (gl === "en") return p.name_en || p.label_en || p.name_zh || p.id;
+  if (gl === "zh-cn") return p.zh_cn || p.name_zh || p.name_en || p.label_en || p.id;
   return p.name_zh || p.name_en || p.label_en || p.id;
+}
+// zh-cn 地區詞換官方簡體（映射來自 names 層，缺則保留繁體）。
+function areaOf(p, gl) {
+  const a = gl === "en" ? p.area_en || p.area_zh || "" : p.area_zh || p.area_en || "";
+  return gl === "zh-cn" ? AREA_CN[a] || a : a;
 }
 function briefOf(p) {
   const c = catOf(p);
   const cz = c ? catLabel(c) : tt('app.other');
-  const area = window.GT_I18N.getLang() === "en" ? p.area_en || p.area_zh || "" : p.area_zh || p.area_en || "";
+  const area = areaOf(p, window.GT_I18N.getLang());
   return area ? `${cz}・${area}` : cz;
 }
 // 地名層（names.json）也能搜（2026-12-30 使用者裁示）：路名、地區名、水域名。
@@ -844,8 +852,8 @@ function searchNames(q) {
 
 function searchHay(p) {
   return [
-    p.name_zh || "", p.name_en || "", p.label_en || "",
-    p.area_zh || "", p.area_en || "",
+    p.name_zh || "", p.zh_cn || "", p.name_en || "", p.label_en || "",
+    p.area_zh || "", AREA_CN[p.area_zh] || "", p.area_en || "",
     ...(p.tags || []).map((t) => tagLabel(t)),
   ].join(" ").toLowerCase();
 }
@@ -914,12 +922,14 @@ function runSearch() {
     txt.className = "res-txt";
     const nm = document.createElement("div");
     nm.className = "res-nm";
-    nm.textContent = window.GT_I18N.getLang() === 'en' ? r.en || r.zh : r.zh;
+    const gl = window.GT_I18N.getLang();
+    nm.textContent = gl === 'en' ? r.en || r.zh : gl === 'zh-cn' ? r.zh_cn || r.zh : r.zh;
     const br = document.createElement("div");
     br.className = "res-br";
     const bits = [tt(NAME_KIND_ZH[r.kind])];
     if (r.sh && r.sh.num) bits.push(tt('app.roadWord', { n: r.sh.num }));
-    const alt = window.GT_I18N.getLang() === 'en' ? r.zh : r.en;
+    // 副行顯示「主名以外」的另一個名字：en→繁中；zh-cn→簡體名與繁體名不同時标繁體；zh→英文
+    const alt = gl === 'en' ? r.zh : gl === 'zh-cn' ? (r.zh_cn !== r.zh ? r.zh : r.en) : r.en;
     if (alt && alt !== nm.textContent) bits.push(alt);
     br.textContent = bits.join("・");
     txt.append(nm, br);
@@ -1109,7 +1119,8 @@ function showInfo(p) {
   if (p.area_zh || p.area_en) {
     const dd = mkRow(tt('card.area'));
     const aEn = window.GT_I18N.getLang() === "en";
-    const aMain = aEn ? p.area_en || p.area_zh : p.area_zh || p.area_en;
+    const aCn = window.GT_I18N.getLang() === "zh-cn";
+    const aMain = aEn ? p.area_en || p.area_zh : (aCn ? AREA_CN[p.area_zh] || p.area_zh : p.area_zh) || p.area_en;
     const aSub = aEn ? p.area_zh : p.area_en;
     dd.textContent = aMain;
     if (aSub && aSub !== aMain) {
@@ -2757,10 +2768,14 @@ document.addEventListener("keydown", (e) => {
 applyMarkerVisibility();
 
 // ---- 載入 ----
+let AREA_CN = {};
 fetch(CFG.namesUrl)
   .then((r) => r.json())
   .then((j) => {
     mapNames = j.names || [];
+    // zh-cn 地區欄映射（S6c）：地區詞與地名表同字時換官方簡體（names.zh_cn 帶）。
+    AREA_CN = {};
+    for (const r of mapNames) if (r.zh_cn && r.zh) AREA_CN[r.zh] = r.zh_cn;
     buildAreaLabels();
   })
   .catch(() => {});
@@ -2893,7 +2908,7 @@ function renderQuests() {
       label.appendChild(cb);
       const zhSpan = document.createElement("span");
       zhSpan.className = "qzh";
-      zhSpan.textContent = q.zh;
+      zhSpan.textContent = q.zh_cn || q.zh;
       label.appendChild(zhSpan);
       if (q.char) {
         const c = document.createElement("span");
