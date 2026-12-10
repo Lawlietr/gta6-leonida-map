@@ -688,6 +688,46 @@ def principal_rotation(pts, max_deg=35, min_pts=8, min_span=600):
     return -math.radians(deg)
 
 
+def merge_extra(recs):
+    """策展補標籤（data/labels-extra.json，2026-12-11）：挖掘管線未收的具名
+    landmark＋水域名＋場域群深層錨點。add 以 zh 去重（已存在則跳過）、
+    override 依 zh 改欄位。寫表前合併、不影響挖掘邏輯本身。"""
+    p = ROOT / "data/labels-extra.json"
+    if not p.is_file():
+        return recs
+    extra = json.loads(p.read_text(encoding="utf-8"))
+    have = {r["zh"] for r in recs}
+    n_add = 0
+    for a in extra.get("add", []):
+        zh = a["zh"]
+        if zh in have:
+            continue
+        recs.append({
+            "id": f"{zh}@{a['x']},{a['y']}",
+            "zh": zh,
+            "en": a.get("en", zh),
+            "kind": a.get("kind", "poi"),
+            "level": a.get("level", 5),
+            "x": a["x"], "y": a["y"], "n": 1,
+            "cat": a.get("cat"), "tags": [],
+            "bbox": [a["x"], a["y"], a["x"], a["y"]],
+            "zh_src": "self", "verified": False,
+            "min_zoom": a.get("min_zoom", 5), "max_zoom": 9,
+            "pri": a.get("pri", 40),
+        })
+        have.add(zh)
+        n_add += 1
+    n_ovr = 0
+    for zh, fields in extra.get("override", {}).items():
+        for r in recs:
+            if r["zh"] == zh:
+                r.update(fields)
+                n_ovr += 1
+    if n_add or n_ovr:
+        print(f"策展補標籤：+{n_add} 筆新增、{n_ovr} 筆覆蓋（labels-extra.json）")
+    return recs
+
+
 def main():
     d = json.loads(IN.read_text(encoding="utf-8"))
     places = [p for p in d["places"] if p.get("x") is not None]
@@ -890,6 +930,7 @@ def main():
             # 只有幾個點落在短短一段上的路：等視窗小到街口層級（z7）再出現
             r["min_zoom"] = max(r["min_zoom"], 7)
             r.pop("short", None)
+    recs = merge_extra(recs)
     out = {
         "attribution": d["attribution"],
         "license": d["license"],
