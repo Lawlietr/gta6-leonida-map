@@ -63,7 +63,7 @@ TAG_ALIAS = {"curiosities": "curiosity"}
 # raw snapshot（.cache 優先、derived 為換機 fallback）。
 OPLAY_ZH_OVERRIDE = {
     "Bvehicle-spawn-003": "Pfister 跑車（載具刷新點）",
-    "L1920": "卡拉加河",  # oplay 點名只有類型字「河」、蓋掉自譯卡拉加河（2026-12-11）
+    "L1920": "卡拉加河",  # oplay 點名只有類型字「河」、蓋掉自譯卡拉加河（2026-12-10）
 }
 
 

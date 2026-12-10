@@ -10,7 +10,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/vendor" "$OUT/data" "$OUT/tiles/day"
 
 # 版號：asset 引用帶 ?v=，避免瀏覽器快取舊 JS（preview 踩過）。
-# 2026-12-30 改：原本用 date，但同一次建置（或短時間內兩次）會產生同一個 URL，
+#  改：原本用 date，但同一次建置（或短時間內兩次）會產生同一個 URL，
 # 結果是邊緣／瀏覽器把上一版的 app.js 當新的送來（實測：新代碼沒執行、又沒報錯）。
 # 現在用 commit SHA ＋ 未提交改動的雜湊：內容變就變號，內容不變就不變（省重複下載）。
 SHA=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)
@@ -61,7 +61,7 @@ cat > "$OUT/_headers" <<'EOF'
   Cache-Control: no-cache
 
 # llms 檔明確標 charset：Pages 預設 text/plain 不帶 charset、瀏覽器猜編碼會亂碼
-# （2026-12-11 使用者實測 avpclub.uk/llms.txt 亂碼）。
+# （2026-12-10 使用者實測 avpclub.uk/llms.txt 亂碼）。
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 
@@ -95,8 +95,9 @@ python3 "$ROOT/scripts/enhance_tiles.py" \
   "$ROOT/.cache/gtadb-up/gtadb/maps/tiles/6/day" \
   "$ROOT/.cache/tiles-enhanced/day"
 # yanis,18 不做亮度修正（社群圖本身鮮艷）；只改檔名逗號→連字號進包。
-# 2026-12-30（A+B 裁定）：yanis 全收 z0–z5＝8,830 檔，z4 不再跳（跳 z4 會讓該層
-# 掉回 day 樣式，盾牌與燒入名稱不見）。檔案額度由 day 吸收（見下面「缺口補底」）。
+# A+B 裁定：z4 進包（跳 z4 會讓該層掉回 day 樣式、盾牌與燒入名稱不見）；z5 仍跳
+# （下面 SKIP={'5'}）。原註解誤寫「全收 z0–z5＝8,830 檔」與日期，依程式碼實際
+# 行為修正：yanis 進包 z0–z4＝2,273 檔。
 # BUILD_SKIP_YANIS=1（測試站 R2 接入）：yanis 完全不進包，改由 R2 桶供給（含 z4）。
 if [ "${BUILD_SKIP_YANIS:-0}" = "1" ]; then
   echo "yanis tiles skipped (R2 bucket serves them)"
@@ -134,7 +135,7 @@ fi
 python3 - "$ROOT" "$OUT" <<'PY'
 import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]
-# day = 預設底圖，必須完整 z0–z5（7,840 檔）。2026-12-30 第二次修正：
+# day = 預設底圖，必須完整 z0–z5（7,840 檔）。 第二次修正：
 # 上一版把 day 被 yanis 蓋住的格子拿掉（省 6,676 檔），後果是 yanis 一關掉（使用者本機偏好
 # 本來就是關的）那些格子就 404，OL 改用上一層 tile 放大補 →「zoom in 沒幾級就糊」。
 # 兩套樣式都完整是 21,328 檔，爆 Pages 20,000 上限，所以改由 yanis 退 z5（見上面的 SKIP）。
