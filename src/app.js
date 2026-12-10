@@ -1068,11 +1068,14 @@ function showInfo(p) {
   // 無名稱不顯「（未命名）」佔位行、無照片不顯文字行（有照片時thumbnail 自己說話）。
   const cat = catOf(p);
   const catZh = cat ? catLabel(cat) : "";
-  const zh = p.unnamed ? "" : p.name_zh || ""; // 佔位譯名不進標題（2026-12-09）
+  // S6c-2：zh-cn 模式卡片標題優先官方簡體名（zh_cn），缺才退回繁中——
+  // 先前只接了搜尋結果與地图標籤，卡片標題漏接（使用者實測回報）。
+  const glCard = window.GT_I18N.getLang();
+  const zh = p.unnamed ? "" : (glCard === "zh-cn" ? (p.zh_cn || p.name_zh || "") : p.name_zh || "");
   const en = p.label_en || p.name_en || "";
   // S4：en 模式鏡像版面——英文主名＋繁中副行
-  const mainNm = window.GT_I18N.getLang() === "en" ? en || zh : zh;
-  const subNm = window.GT_I18N.getLang() === "en" ? zh : en;
+  const mainNm = glCard === "en" ? en || zh : zh;
+  const subNm = glCard === "en" ? zh : en;
   const head = document.createElement("div");
   head.className = "pp-head";
   const t = document.createElement("div");
