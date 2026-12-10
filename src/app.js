@@ -58,6 +58,24 @@ const EXTENT = [-16384, -16384, 16384, 16384];
 // 用放大層換取「繼續放大、圖示散開」的體驗（見 doc/crs-and-tiles.md 二）。
 const TILE_RESOLUTIONS = [32, 16, 8, 4, 2, 1]; // z0…z5；一格 256px：z5 一格 256 m
 const RESOLUTIONS = [...TILE_RESOLUTIONS, 0.5, 0.25, 0.125]; // +z6/z7/z8（放大）
+
+// 預設視圖（2026-12-11 使用者裁示）：重刷時預設 z0 呈現完整地圖，
+// 並往右移半個側欄寬，讓陸地不被左側浮動側欄遮住。
+// 陸地中心實測自 build 資料（x −9832…3147 → 中心 −3342；y −8325…9417 → 中心 546）；
+// 側欄 #side＝left 19px＋寬 400px（浮動卡片、地圖全螢幕在它下面）。
+const LAND_CX = -3342;
+const LAND_CY = 546;
+function defaultViewCenter() {
+  const side = document.getElementById("side");
+  let shiftPx = 0;
+  if (side) {
+    const r = side.getBoundingClientRect();
+    if (r.width > 0 && r.right > 0) shiftPx = r.right / 2; // 側欄隱藏時 right≤0 → 不移
+  }
+  // view 中心落在 canvas 中心；要讓陸地落在側欄右側可見區的中心，
+  // 中心需向西移半個側欄寬（z0＝32 單位/px）。
+  return [LAND_CX - shiftPx * RESOLUTIONS[0], LAND_CY];
+}
 const GTADB = new ol.proj.Projection({ code: "GTADB", units: "m", extent: EXTENT });
 ol.proj.addProjection(GTADB);
 
@@ -700,8 +718,8 @@ const map = new ol.Map({
   controls: [new ol.control.Attribution()],
   view: new ol.View({
     projection: GTADB,
-    center: [0, 0],
-    zoom: 1,
+    center: defaultViewCenter(),
+    zoom: 0,
     minZoom: 0,
     maxZoom: RESOLUTIONS.length - 1, // 8：z6–z8 為 z5 tile 的自動放大層
     resolutions: RESOLUTIONS,
