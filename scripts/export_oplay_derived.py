@@ -3,7 +3,7 @@
 
 動機：.cache/ 與 data/build/ 都 gitignore，oplay 層（6,467 點）只活在 .cache——
 換機器重建會丟 oplay 層與名称覆蓋。衍生檔＝build 實際讀到的字段（id,n,x,y,c,t,z,a,s），
-不是上游 raw snapshot（snapshot 仍只留 .cache、永不 commit，见 AGENTS.md）。
+不是上游 raw snapshot（snapshot 仍只留 .cache、永不 commit，見 AGENTS.md）。
 
 用法：python3 scripts/export_oplay_derived.py
 """
@@ -60,8 +60,8 @@ def main() -> int:
                     "c": "分类 slug（build 经 CAT_OPLAY 映射）",
                     "t": "tags（# 前缀已去除）",
                     "z": "繁體中文名称（暫定對照值，未核對）",
-                    "a": "地区繁中",
-                    "s": "地区英文段（部分點沒有）",
+                    "a": "地區繁中",
+                    "s": "地區英文段（部分點沒有）",
                 },
                 "count": len(derived),
                 "sha256": sha,

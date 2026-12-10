@@ -1,5 +1,5 @@
 {
- "note": "neighborhood／街名級細地区繁中草稿（2026-12-09）：Index-Translate-35B 機翻＋Normalization 對齊既有 oplay 用字（罪惡市／蓋爾霍恩／沙灘／礁島／雷歐納達）；未核對（verified=false），待 audit 抽查。只用于 area_zh 缺失的細地区標签層。",
+ "note": "neighborhood／街名級細地區繁中草稿（2026-12-09）：Index-Translate-35B 機翻＋Normalization 對齊既有 oplay 用字（罪惡市／蓋爾霍恩／沙灘／礁島／雷歐納達）；未核對（verified=false），待 audit 抽查。只用于 area_zh 缺失的細地區標签層。",
  "verified": false,
  "translations": {
   "Ocean Beach, Vice Beach": "海洋沙灘，罪惡沙灘",
