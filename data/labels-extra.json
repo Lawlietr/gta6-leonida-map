@@ -1,0 +1,23 @@
+{
+ "note": "策展補標籤（2026-12-11）：挖掘管線未收的具名 landmark＋水域名＋場域群深層錨點。build_names.py 在寫表前合併：add 以 zh 去重（已存在則跳過）、override 依 zh 改欄位。來源與理由見 TODO「地名層補標籤」段。",
+ "add": [
+  {"zh": "罪惡市摩天輪", "en": "Vice City Ferris Wheel", "kind": "poi", "level": 5, "x": 20, "y": 113, "cat": "landmark", "min_zoom": 5},
+  {"zh": "冒險佬泥地俱樂部", "en": "Thrillbilly Mud Club", "kind": "poi", "level": 5, "x": -4181, "y": 4511, "cat": "landmark", "min_zoom": 5},
+  {"zh": "卡普里音樂廳", "en": "Capri Concert Hall", "kind": "poi", "level": 5, "x": -6947, "y": 266, "cat": "landmark", "min_zoom": 5},
+  {"zh": "罪惡市 Y 飯店", "en": "Y Vice City Hotel", "kind": "poi", "level": 5, "x": 1962, "y": 1590, "cat": "landmark", "min_zoom": 5},
+  {"zh": "回到 2002 年罪惡都市的傳送門", "en": "Vice City portal (Kent Paul / Tommy's shirt)", "kind": "poi", "level": 5, "x": -2651, "y": -6033, "cat": "landmark", "min_zoom": 5},
+  {"zh": "蓋爾霍恩", "en": "Gellhorn", "kind": "poi", "level": 5, "x": -6805, "y": 1929, "cat": "landmark", "min_zoom": 5},
+  {"zh": "理查・貝爾邦國家公園", "en": "Richard Barebone National Park", "kind": "poi", "level": 5, "x": -244, "y": 5746, "cat": "landmark", "min_zoom": 5},
+  {"zh": "歡迎來到哈姆雷特招牌", "en": "\"Welcome to Hamlet\" Sign", "kind": "poi", "level": 5, "x": -2221, "y": -3215, "cat": "landmark", "min_zoom": 5},
+  {"zh": "「歡迎來到蓋爾霍恩港」招牌", "en": "Welcome to Port Gellhorn Sign", "kind": "poi", "level": 5, "x": -6293, "y": 2851, "cat": "landmark", "min_zoom": 5},
+  {"zh": "蘭托礁島橋", "en": "蘭托礁島橋", "kind": "poi", "level": 5, "x": -3741, "y": -6973, "cat": "landmark", "min_zoom": 5},
+  {"zh": "佛羅里達角燈塔", "en": "佛羅里達角燈塔", "kind": "poi", "level": 5, "x": -413, "y": -2850, "cat": "landmark", "min_zoom": 5},
+  {"zh": "罪惡市海洋館", "en": "罪惡市海洋館", "kind": "poi", "level": 5, "x": 140, "y": -1698, "cat": "landmark", "min_zoom": 5},
+  {"zh": "綠茵河區遊客中心", "en": "綠茵河區遊客中心", "kind": "poi", "level": 5, "x": -2681, "y": -4748, "cat": "landmark", "min_zoom": 5},
+  {"zh": "州立監獄主樓", "en": "州立監獄主樓", "kind": "poi", "level": 5, "x": -2979, "y": -2865, "cat": "landmark", "min_zoom": 5},
+  {"zh": "卡拉加河", "en": "Kalaga River", "kind": "water", "level": 2, "x": -2436, "y": 7531, "cat": null, "min_zoom": 4}
+ ],
+ "override": {
+  "第 35 彎": {"min_zoom": 4}
+ }
+}
