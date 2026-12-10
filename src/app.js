@@ -2289,12 +2289,16 @@ function buildCats() {
           // 從「全隱藏」态点单一项目＝只显该项（2026-12-09 逻辑修）
           selectedTags = new Set([t]);
           markersVisible = true;
-        } else if (selectedTags.has(t)) {
-          selectedTags.delete(t);
-          // 2026-12-10 使用者回報：取消勾选最后一个分类时，selectedTags 变空，
-          // 而 passFilter 把空集合当成「全部显示」→ 原本隐藏的地点了全部冒出来。
+        } else if (visOf(t)) {
+          // 2026-12-10 修正（使用者回報）：chip 亮著＝點它只藏它，與群組 checkbox 同語意。
+          // 舊條件 selectedTags.has(t) 在「全顯」态（空集合）是 false → 走 add 分支
+          // ＝isolated 只显该项，與視覺狀態（全亮）相反。改看 visOf；全顯態先物化
+          // 全部 tag 再扣掉该项（與群組 handler 的 cur 算法一致）。
+          const cur = selectedTags.size === 0 ? new Set(Object.keys(count)) : new Set(selectedTags);
+          cur.delete(t);
+          selectedTags = cur;
           // 取消到空＝隐藏全部（与群組 checkbox 的 markersVisible=cur.size>0 一致）；
-          // 要重新全显按「顯示全部」按钮。
+          // 要重新全显按「顯示全部」按钮。（2026-12-10 使用者回報的相鄰 bug，保留修法）
           if (selectedTags.size === 0) markersVisible = false;
         } else {
           selectedTags.add(t);
