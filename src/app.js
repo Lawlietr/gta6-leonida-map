@@ -397,11 +397,11 @@ const nearLayer = new ol.layer.Vector({
   zIndex: 4,
 });
 
-// 隐藏点暂定 pin（2026-12-09 UX；2026-12-10 延伸到被过滤掉的有名地点）：
-// 未命名点默认不进地图层（3,878 个、太杂）；被分类过滤或 master 隐藏的点
-// 也不会画——但附近清单仍列它们、点了会开卡。这里补一个暂定 pin：
-// 未命名＝问号、有名＝它自己的分类图标（pointStyle 同款）；取消选取即消失，
-// 地图与清单不再互相矛盾。
+// 隐藏点暂定 pin（2026-12-09 UX；2026-12-10 延伸到被過濾掉的有名地點）：
+// 未命名點預設不進地圖層（3,878 個、太雜）；被分類過濾或 master 隱藏的點
+// 也不會畫——但附近清單仍列它們、點了會開卡。這裡補一個暫定 pin：
+// 未命名＝問號、有名＝它自己的分類圖示（pointStyle 同款）；取消選取即消失，
+// 地圖與清單不再互相矛盾。
 const peekSource = new ol.source.Vector();
 const peekLayer = new ol.layer.Vector({
   source: peekSource,
@@ -1915,10 +1915,10 @@ function select(f) {
   popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
   peekSource.clear();
   const pp = f.get("p");
-  // 未命名点被选＝显暂定 pin；被隐藏的有名地标被选＝显它的图标
-  // （2026-12-10 使用者回报：附近 100 公尺清单点被隐藏的景点只平移、不显图示。
-  // 隐藏＝分类过滤或 master 关→地图不画它，但卡开了、清单仍列它，
-  // 补暂定 pin 维持「地图与清单不互相矛盾」）。
+  // 未命名點被選＝顯暫定 pin；被隱藏的有名地標被選＝顯它的圖示
+  // （2026-12-10 使用者回報：附近 100 公尺清單點被隱藏的景點只平移、不顯圖示。
+  // 隱藏＝分類過濾或 master 關→地圖不畫它，但卡開了、清單仍列它，
+  // 補暫定 pin 維持「地圖與清單不互相矛盾」）。
   if (pp && (pp.unnamed || !(markersVisible && passFilter(pp)))) peekSource.addFeature(f);
   const u = new URL(location.href);
   if (f.get("custom")) {
@@ -2049,8 +2049,9 @@ function appendNearList(coord, host, excludeId) {
     b.className = "near-row";
     b.textContent = `${nameOf(p)}　${Math.round(d(p))} 公尺`;
     b.addEventListener("click", () => {
-      // 2026-12-10：有名地標也平移置中（比照地图点地标 013d505 与自订点路径）；
-      // 原本只跳卡不平移，远处候选（100 公尺内无点的最近 3 个）会跳到萤幕外。
+      // 2026-12-10：有名地標也平移置中（比照點地圖地標「每次都平移置中」（013d505）
+      // 與自訂點路徑）；原本只跳卡不平移，遠處候選（100 公尺內無點的最近 3 個）
+      // 會把卡 clamp 在螢幕外、點不到。
       if (p.custom) { flyTo({ x: p.custom.x, y: p.custom.y }); select(findCustomFeature(p.custom.id)); }
       else flyTo(p);
     });
@@ -2302,14 +2303,14 @@ function buildCats() {
           markersVisible = true;
         } else if (visOf(t)) {
           // 2026-12-10 修正（使用者回報）：chip 亮著＝點它只藏它，與群組 checkbox 同語意。
-          // 舊條件 selectedTags.has(t) 在「全顯」态（空集合）是 false → 走 add 分支
-          // ＝isolated 只显该项，與視覺狀態（全亮）相反。改看 visOf；全顯態先物化
-          // 全部 tag 再扣掉该项（與群組 handler 的 cur 算法一致）。
+          // 舊條件 selectedTags.has(t) 在「全顯」態（空集合）是 false → 走 add 分支
+          // ＝isolated 只顯該項，與視覺狀態（全亮）相反。改看 visOf；全顯態先物化
+          // 全部 tag 再扣掉該項（與群組 handler 的 cur 演算法一致）。
           const cur = selectedTags.size === 0 ? new Set(Object.keys(count)) : new Set(selectedTags);
           cur.delete(t);
           selectedTags = cur;
-          // 取消到空＝隐藏全部（与群組 checkbox 的 markersVisible=cur.size>0 一致）；
-          // 要重新全显按「顯示全部」按钮。（2026-12-10 使用者回報的相鄰 bug，保留修法）
+          // 取消到空＝隱藏全部（與群組 checkbox 的 markersVisible=cur.size>0 一致）；
+          // 要重新全顯按「顯示全部」按鈕。（2026-12-10 使用者回報的相鄰 bug，保留修法）
           if (selectedTags.size === 0) markersVisible = false;
         } else {
           selectedTags.add(t);
