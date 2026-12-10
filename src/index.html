@@ -12,7 +12,7 @@
   "name": "GTAVI-MAPS",
   "alternateName": "GTA 6 Leonida 互動地圖",
   "url": "https://maps-gtavi.lawatch.dpdns.org/",
-  "inLanguage": "zh-Hant",
+  "inLanguage": ["zh-Hant", "en"],
   "description": "GTA 6（雷歐奈達州 Leonida）互動地圖：12,587 個地點、繁體中文名稱、任務／收集品／商店／餐飲／地名路名。",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -31,37 +31,38 @@
     <div id="side-head">
       <div id="brand">
         <div class="word">GTAVI-MAPS</div>
-        <div class="sub">LEONIDA 互動地圖</div>
+        <div class="sub" data-i18n="brand.sub">LEONIDA 互動地圖</div>
         <div class="ver">__BUILD_VERSION__</div>
       </div>
       <div id="theme-menu" class="theme-menu">
-        <button id="theme-btn" class="icon-btn" aria-label="日夜模式" aria-expanded="false">
+        <button id="theme-btn" class="icon-btn" data-i18n-aria="theme.aria" aria-label="日夜模式" aria-expanded="false">
           <svg class="ic-auto" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
           <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
           <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
         </button>
         <div id="theme-drop" class="drop" hidden>
-          <button data-theme="auto">跟隨系統</button>
-          <button data-theme="light">日</button>
-          <button data-theme="dark">夜</button>
+          <button data-theme="auto" data-i18n="theme.auto">跟隨系統</button>
+          <button data-theme="light" data-i18n="theme.light">日</button>
+          <button data-theme="dark" data-i18n="theme.dark">夜</button>
         </div>
       </div>
-      <button id="btn-close-side" class="icon-btn edge-btn" aria-label="收合側欄" title="收合側欄">
+      <button id="lang-btn" class="icon-btn" aria-label="語言 Language">A</button>
+      <button id="btn-close-side" class="icon-btn edge-btn" data-i18n-aria="side.close" data-i18n-title="side.close" aria-label="收合側欄" title="收合側欄">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
     </div>
     <!-- 工具列：全顯／全隱（MapGenie 順序：標題→工具列→搜尋→結果→分類） -->
-    <div id="marker-ctl" role="group" aria-label="地圖標記開關">
-      <button data-mv="show">顯示全部標記</button>
-      <button data-mv="hide">隱藏全部標記</button>
+    <div id="marker-ctl" role="group" data-i18n-aria="mk.group" aria-label="地圖標記開關">
+      <button data-mv="show" data-i18n="mk.show">顯示全部標記</button>
+      <button data-mv="hide" data-i18n="mk.hide">隱藏全部標記</button>
     </div>
     <!-- 搜尋：X 清除＋輸入框＋搜尋鈕（2026-12-09 MapGenie 佈局） -->
     <div id="search-row" class="search-row">
-      <button id="btn-search-clear" class="icon-btn" aria-label="清除搜尋" hidden>
+      <button id="btn-search-clear" class="icon-btn" data-i18n-aria="search.clear" aria-label="清除搜尋" hidden>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-      <input id="search" type="search" placeholder="搜尋：中文／英文／地區" autocomplete="off">
-      <button id="btn-search" class="btn" aria-label="搜尋">搜尋</button>
+      <input id="search" type="search" data-i18n-ph="search.ph" placeholder="搜尋：中文／英文／地區" autocomplete="off">
+      <button id="btn-search" class="btn" data-i18n-aria="search.go" data-i18n="search.go" aria-label="搜尋">搜尋</button>
     </div>
     </div>
     <div id="side-scroll">
@@ -72,61 +73,61 @@
     </div>
     <!-- 分類過濾：大分類 section 可摺疊；項目＝圖示＋名＋數徽章 -->
     <div id="filters">
-      <div class="hint">分類過濾（點擊項目toggle顯示／隱藏）</div>
+      <div class="hint" data-i18n="cats.hint">分類過濾（點擊項目toggle顯示／隱藏）</div>
       <div id="cat-secs"></div>
-      <label class="toggle"><input type="checkbox" id="cb-remember"> 記住我的分類設定</label>
+      <label class="toggle"><input type="checkbox" id="cb-remember"> <span data-i18n="cats.remember">記住我的分類設定</span></label>
     </div>
     <details id="quest-details">
-      <summary>任務清單（主線／支線進度）</summary>
+      <summary data-i18n="quests.summary">任務清單（主線／支線進度）</summary>
       <div id="quest-list"></div>
     </details>
-    <button id="btn-add-custom" class="btn primary block">＋ 新增自訂景點</button>
-    <label class="toggle"><input type="checkbox" id="cb-unnamed"> 顯示未命名點</label>
+    <button id="btn-add-custom" class="btn primary block" data-i18n="custom.add">＋ 新增自訂景點</button>
+    <label class="toggle"><input type="checkbox" id="cb-unnamed"> <span data-i18n="unnamed.show">顯示未命名點</span></label>
     <details id="reg-details">
-      <summary>我的登記（核對／匯出匯入代碼）</summary>
+      <summary data-i18n="reg.summary">我的登記（核對／匯出匯入代碼）</summary>
       <span id="regcount" class="hint"></span>
       <div class="reg-exp">
-        <button id="btn-export" class="btn">匯出登記代碼</button>
-        <textarea id="exp-out" readonly placeholder="按左鍵產生代碼（自動複製）"></textarea>
-        <textarea id="imp-in" placeholder="貼上代碼後按匯入"></textarea>
-        <button id="btn-import" class="btn">匯入</button>
+        <button id="btn-export" class="btn" data-i18n="reg.export">匯出登記代碼</button>
+        <textarea id="exp-out" readonly data-i18n-ph="reg.expPh" placeholder="按左鍵產生代碼（自動複製）"></textarea>
+        <textarea id="imp-in" data-i18n-ph="reg.impPh" placeholder="貼上代碼後按匯入"></textarea>
+        <button id="btn-import" class="btn" data-i18n="reg.import">匯入</button>
       </div>
     </details>
     </div>
   </aside>
-  <!-- 浮動開欄鈕：必须在 #side 外（2026-12-09 bug：收合時 #side 加 transform，
+  <!-- 浮動開欄鈕：必須在 #side 外（2026-12-09 bug：收合時 #side 加 transform，
        祖先 transform 會讓內部 fixed 失效、鈕跟著面板移出畫面） -->
-  <button id="btn-side-open" class="icon-btn edge-open" aria-label="開啟側欄" title="開啟側欄" hidden>
+  <button id="btn-side-open" class="icon-btn edge-open" data-i18n-aria="side.open" data-i18n-title="side.open" aria-label="開啟側欄" title="開啟側欄" hidden>
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
   </button>
   <div id="map">
-    <div id="coord-readout" hidden aria-label="滑鼠位置座標"></div>
+    <div id="coord-readout" hidden data-i18n-aria="coord.aria" aria-label="滑鼠位置座標"></div>
     <!-- 量距結果列（2026-12-10）：點地圖加點、右鍵結束、Esc 清除 -->
-    <div id="measure-bar" hidden aria-label="量距結果"></div>
-    <div id="map-ctl-tr" role="group" aria-label="地圖圖層">
-      <button id="btn-yanis" class="ctl-btn" aria-label="疊上社群樣式底圖（只到 z4）" title="疊上社群樣式 yanis（只到 z4）：地名、道路、公路盾牌燒在 tile 裡。z5 以上一律用 gtadb 原圖 day。" aria-pressed="false">
+    <div id="measure-bar" hidden data-i18n-aria="measure.aria" aria-label="量距結果"></div>
+    <div id="map-ctl-tr" role="group" data-i18n-aria="layers.group" aria-label="地圖圖層">
+      <button id="btn-yanis" class="ctl-btn" data-i18n-aria="yanis.aria" data-i18n-title="yanis.title" aria-label="疊上社群樣式底圖（只到 z4）" title="疊上社群樣式 yanis（只到 z4）：地名、道路、公路盾牌燒在 tile 裡。z5 以上一律用 gtadb 原圖 day。" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></svg>
       </button>
-      <button id="btn-mark" class="ctl-btn" aria-label="切換標記模式（點地圖加玩法點）" title="標記模式（點地圖加玩法點）" aria-pressed="false">
+      <button id="btn-mark" class="ctl-btn" data-i18n-aria="mark.aria" data-i18n-title="mark.title" aria-label="切換標記模式（點地圖加玩法點）" title="標記模式（點地圖加玩法點）" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       </button>
-      <button id="btn-user" class="ctl-btn" aria-label="我的自訂景點與標記草稿" title="我的自訂景點與標記草稿：列出你自己建立的地點，點選跳到該點" hidden>0</button>
+      <button id="btn-user" class="ctl-btn" data-i18n-aria="user.aria" data-i18n-title="user.title" aria-label="我的自訂景點與標記草稿" title="我的自訂景點與標記草稿：列出你自己建立的地點，點選跳到該點" hidden>0</button>
     </div>
-    <div id="map-ctl" role="group" aria-label="地圖控制">
-      <button id="btn-zin" class="ctl-btn" aria-label="放大" title="放大">
+    <div id="map-ctl" role="group" data-i18n-aria="ctl.group" aria-label="地圖控制">
+      <button id="btn-zin" class="ctl-btn" data-i18n-aria="ctl.in" data-i18n-title="ctl.in" aria-label="放大" title="放大">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
-      <button id="btn-zout" class="ctl-btn" aria-label="縮小" title="縮小">
+      <button id="btn-zout" class="ctl-btn" data-i18n-aria="ctl.out" data-i18n-title="ctl.out" aria-label="縮小" title="縮小">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
       </button>
-      <div id="zoom-readout" class="zoom-readout" title="縮放階級 z：z0＝全州、z3～z4＝區域、z5＝街道級、z6–z8 為 z5 圖格的自動放大">z?</div>
-      <button id="btn-fullscreen" class="ctl-btn" aria-label="地圖全螢幕" title="全螢幕（Esc 離開）">
+      <div id="zoom-readout" class="zoom-readout" data-i18n-title="ctl.zoomTitle" title="縮放階級 z：z0＝全州、z3～z4＝區域、z5＝街道級、z6–z8 為 z5 圖格的自動放大">z?</div>
+      <button id="btn-fullscreen" class="ctl-btn" data-i18n-aria="ctl.fsAria" data-i18n-title="ctl.fs" aria-label="地圖全螢幕" title="全螢幕（Esc 離開）">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       </button>
     </div>
     <!-- 地圖資訊卡（2026-12-09）：點地標浮出圓角卡、右上、內捲 -->
     <div id="map-popup" hidden>
-      <button id="btn-popup-close" class="icon-btn" aria-label="關閉資訊卡" title="關閉">
+      <button id="btn-popup-close" class="icon-btn" data-i18n-aria="popup.closeAria" data-i18n-title="popup.close" aria-label="關閉資訊卡" title="關閉">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <div id="info"></div>
@@ -134,34 +135,35 @@
   </div>
 </div>
 <footer id="attrib">
-  資料、地圖 tile 與地點照片：GTA VI Landmarks Data／Map Tiles／Photos © gtadb.org（CC BY 4.0）。
-  <a href="credits.html">出處與授權</a>。
+  <span data-i18n="footer.attrib">資料、地圖 tile 與地點照片：GTA VI Landmarks Data／Map Tiles／Photos © gtadb.org（CC BY 4.0）。</span>
+  <a href="credits.html" data-i18n="footer.credits">出處與授權</a>。
   <a href="docs/">Docs</a> ·
-  <a href="llms-data.txt">資料文件</a> ·
-  <a href="audit.html">譯名核對頁</a> ·
-  <a href="pricing.html">定價聲明</a>。
+  <a href="llms-data.txt" data-i18n="footer.dataDocs">資料文件</a> ·
+  <a href="audit.html" data-i18n="footer.audit">譯名核對頁</a> ·
+  <a href="pricing.html" data-i18n="footer.pricing">定價聲明</a>。
   <a id="ghLink" href="https://github.com/Lawlietr/gta6-leonida-map" target="_blank" rel="noopener"
-     aria-label="GitHub 專案庫" title="GitHub 專案庫">
+     data-i18n-aria="footer.gh" aria-label="GitHub 專案庫" data-i18n-title="footer.gh" title="GitHub 專案庫">
     <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.08.58.63 1.09 1.63.78 2.03.59.07-.46.25-.94.46-1.16-1.75-.23-3.58-.88-3.58-3.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.13 3 .4c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 3.06-1.84 3.7-3.59 3.92.28.24.53.71.53 1.44 0 1.04-.01 1.88-.01 2.14 0 .21.15.46.55.38A7.99 7.99 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
   </a>
 </footer>
-<div id="lightbox" hidden><img src="" alt="遊戲截圖" /></div>
+<div id="lightbox" hidden><img src="" data-i18n-alt="lb.alt" alt="遊戲截圖" /></div>
 
 <!-- 手機頂欄（僅窄螢幕顯示）：左＝開側欄、右＝日夜切換 -->
 <div id="topbar-m">
-  <button id="btn-menu" class="icon-btn" aria-label="開啟側欄">
+  <button id="btn-menu" class="icon-btn" data-i18n-aria="side.open" aria-label="開啟側欄">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
+  <button id="lang-btn-m" class="icon-btn" aria-label="語言 Language">A</button>
   <div id="theme-menu-m" class="theme-menu">
-    <button id="theme-btn-m" class="icon-btn" aria-label="日夜模式" aria-expanded="false">
+    <button id="theme-btn-m" class="icon-btn" data-i18n-aria="theme.aria" aria-label="日夜模式" aria-expanded="false">
       <svg class="ic-auto" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
       <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
       <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
     </button>
     <div id="theme-drop-m" class="drop" hidden>
-      <button data-theme="auto">跟隨系統</button>
-      <button data-theme="light">日</button>
-      <button data-theme="dark">夜</button>
+      <button data-theme="auto" data-i18n="theme.auto">跟隨系統</button>
+      <button data-theme="light" data-i18n="theme.light">日</button>
+      <button data-theme="dark" data-i18n="theme.dark">夜</button>
     </div>
   </div>
 </div>
@@ -169,20 +171,20 @@
 <!-- 自訂景點表單（新增／編輯共用） -->
 <div id="custom-modal" hidden>
   <div class="cm-box" role="dialog" aria-modal="true" aria-labelledby="cm-title">
-    <div id="cm-title" class="cm-title">新增自訂景點</div>
-    <label>名稱<input id="cm-name" type="text" autocomplete="off" placeholder="例：我的秘密基地"><span id="cm-name-count" class="cm-count"></span></label>
-    <label>分類<select id="cm-cat"></select></label>
-    <div class="cm-icon-lb">圖示</div>
+    <div id="cm-title" class="cm-title" data-i18n="cm.titleAdd">新增自訂景點</div>
+    <label><span data-i18n="f.name">名稱</span><input id="cm-name" type="text" autocomplete="off" data-i18n-ph="cm.namePh" placeholder="例：我的秘密基地"><span id="cm-name-count" class="cm-count"></span></label>
+    <label><span data-i18n="f.cat">分類</span><select id="cm-cat"></select></label>
+    <div class="cm-icon-lb" data-i18n="f.icon">圖示</div>
     <div id="cm-icons" class="cm-icons"></div>
-    <div class="cm-icon-lb">顏色</div>
+    <div class="cm-icon-lb" data-i18n="f.color">顏色</div>
     <div id="cm-colors" class="cm-colors"></div>
-    <label>備註<textarea id="cm-note" rows="2" placeholder="記幾筆（存本瀏覽器）"></textarea><span id="cm-note-count" class="cm-count"></span></label>
+    <label><span data-i18n="f.note">備註</span><textarea id="cm-note" rows="2" data-i18n-ph="cm.notePh" placeholder="記幾筆（存本瀏覽器）"></textarea><span id="cm-note-count" class="cm-count"></span></label>
     <div id="cm-coord" class="cm-coord"></div>
     <div id="cm-warn" class="cm-warn" hidden></div>
-    <p class="mk-help">此卡只存私有自訂景點。玩法點＋截圖請改用右上「標記模式」（先儲存本卡輸入）。</p>
+    <p class="mk-help" data-i18n="cm.help">此卡只存私有自訂景點。玩法點＋截圖請改用右上「標記模式」（先儲存本卡輸入）。</p>
     <div class="cm-btns">
-      <button id="cm-cancel" class="btn">取消</button>
-      <button id="cm-save" class="btn primary">儲存</button>
+      <button id="cm-cancel" class="btn" data-i18n="f.cancel">取消</button>
+      <button id="cm-save" class="btn primary" data-i18n="f.save">儲存</button>
     </div>
   </div>
 </div>
@@ -190,38 +192,38 @@
 <!-- 標記模式 dialog（2026-12-09 v1）：點地圖加玩法點＋遊戲截圖草稿 -->
 <div id="mark-modal" hidden>
   <div class="cm-box" role="dialog" aria-modal="true" aria-labelledby="mm-title">
-    <div id="mm-title" class="cm-title">新增標記點</div>
-    <p class="mk-help">給玩法點（任務／收集品／特技／犯罪／載具／武器）＋遊戲截圖。自己的景點請用左側「建立自訂景點」。</p>
-    <label>名稱<input id="mm-name" type="text" autocomplete="off" placeholder="例：刷車點"><span id="mm-name-count" class="cm-count"></span></label>
-    <label>分類<select id="mm-cat"></select></label>
-    <label>備註<textarea id="mm-note" rows="2" placeholder="選填"></textarea></label>
-    <label>遊戲截圖<input id="mm-file" type="file" accept="image/*"></label>
-    <img id="mm-preview" class="mark-preview" hidden alt="截圖預覽" />
-    <label class="mm-license"><input id="mm-license" type="checkbox" /> 我確認截圖與紀錄為我自行創作，並授權站方以 CC BY 4.0 使用</label>
+    <div id="mm-title" class="cm-title" data-i18n="mm.title">新增標記點</div>
+    <p class="mk-help" data-i18n="mm.help">給玩法點（任務／收集品／特技／犯罪／載具／武器）＋遊戲截圖。自己的景點請用左側「建立自訂景點」。</p>
+    <label><span data-i18n="f.name">名稱</span><input id="mm-name" type="text" autocomplete="off" data-i18n-ph="mm.namePh" placeholder="例：刷車點"><span id="mm-name-count" class="cm-count"></span></label>
+    <label><span data-i18n="f.cat">分類</span><select id="mm-cat"></select></label>
+    <label><span data-i18n="f.note">備註</span><textarea id="mm-note" rows="2" data-i18n-ph="mm.notePh" placeholder="選填"></textarea></label>
+    <label><span data-i18n="mm.shot">遊戲截圖</span><input id="mm-file" type="file" accept="image/*"></label>
+    <img id="mm-preview" class="mark-preview" hidden data-i18n-alt="mm.previewAlt" alt="截圖預覽" />
+    <label class="mm-license"><input id="mm-license" type="checkbox" /> <span data-i18n="mm.license">我確認截圖與紀錄為我自行創作，並授權站方以 CC BY 4.0 使用</span></label>
     <div class="cm-btns">
-      <button id="mm-add" class="btn primary">加入草稿</button>
-      <button id="mm-cancel" class="btn">取消</button>
+      <button id="mm-add" class="btn primary" data-i18n="mm.add">加入草稿</button>
+      <button id="mm-cancel" class="btn" data-i18n="f.cancel">取消</button>
     </div>
   </div>
 </div>
 <div id="user-panel" hidden>
   <div class="up-tabs" role="tablist">
-    <button id="up-tab-custom" class="up-tab" role="tab">我的自訂景點 <span id="up-n-custom" class="up-n"></span></button>
-    <button id="up-tab-mark" class="up-tab" role="tab">標記草稿 <span id="up-n-mark" class="up-n"></span></button>
+    <button id="up-tab-custom" class="up-tab" role="tab"><span data-i18n="up.tabCustom">我的自訂景點</span> <span id="up-n-custom" class="up-n"></span></button>
+    <button id="up-tab-mark" class="up-tab" role="tab"><span data-i18n="up.tabMark">標記草稿</span> <span id="up-n-mark" class="up-n"></span></button>
   </div>
   <div id="up-body-custom">
-    <p class="mk-help">私有景點：存本瀏覽器、隨快照匯出匯入。點列跳到該點。</p>
+    <p class="mk-help" data-i18n="up.helpCustom">私有景點：存本瀏覽器、隨快照匯出匯入。點列跳到該點。</p>
     <div id="custom-list" class="custom-list"></div>
-    <div class="cm-btns"><button id="up-add-custom" class="btn primary">＋ 新增自訂景點</button></div>
+    <div class="cm-btns"><button id="up-add-custom" class="btn primary" data-i18n="custom.add">＋ 新增自訂景點</button></div>
   </div>
   <div id="up-body-mark" hidden>
-    <p class="mk-help">草稿只存本瀏覽器。匯出檔案＝給部署機併入；提交到 repo＝共享給所有玩家（需 GitHub 帳號）。</p>
+    <p class="mk-help" data-i18n="up.helpMark">草稿只存本瀏覽器。匯出檔案＝給部署機併入；提交到 repo＝共享給所有玩家（需 GitHub 帳號）。</p>
     <div id="mark-list"></div>
     <div class="cm-btns">
-      <button id="mm-copy" class="btn">複製提交內容</button>
-      <button id="mm-export" class="btn primary">匯出檔案</button>
-      <button id="mm-submit" class="btn">提交到 repo（PR）</button>
-      <button id="mm-clear" class="btn danger">清除草稿</button>
+      <button id="mm-copy" class="btn" data-i18n="up.copy">複製提交內容</button>
+      <button id="mm-export" class="btn primary" data-i18n="up.export">匯出檔案</button>
+      <button id="mm-submit" class="btn" data-i18n="up.submit">提交到 repo（PR）</button>
+      <button id="mm-clear" class="btn danger" data-i18n="up.clear">清除草稿</button>
     </div>
   </div>
 </div>
@@ -229,27 +231,27 @@
 <!-- 提交引導 modal（2026-12-09）：fork＋upload＋PR 五步 -->
 <div id="guide-modal" hidden>
   <div class="cm-box" role="dialog" aria-modal="true" aria-labelledby="gd-title">
-    <div id="gd-title" class="cm-title">提交標記到 repo（PR 流程）</div>
+    <div id="gd-title" class="cm-title" data-i18n="gd.title">提交標記到 repo（PR 流程）</div>
     <ol class="gd-steps">
-      <li>註冊免費 GitHub 帳號。</li>
-      <li><a href="https://github.com/Lawlietr/gta6-leonida-map/fork" target="_blank" rel="noopener">fork 本 repo</a>，建立你的副本。</li>
-      <li>在你的 fork 頁：Add file → Create new file，路徑填 <code>data/mark/inbox/submission.txt</code>。</li>
-      <li>回到本站草稿面板按「複製提交內容」、貼進該檔案；若點有 <code>img:</code> 行，用 Upload files 把**原始檔名**的截圖檔上傳到同目錄（名字要與提交內容一致；圖選填）。</li>
-      <li>Commit，然後 Contribute → Open pull request。</li>
-      <li>審核（座標／截圖／授權）後併入 data/mark/results.json 與 data/mark/img/，下次部署進所有地圖。</li>
+      <li data-i18n-html="gd.s1">註冊免費 GitHub 帳號。</li>
+      <li data-i18n-html="gd.s2"><a href="https://github.com/Lawlietr/gta6-leonida-map/fork" target="_blank" rel="noopener">fork 本 repo</a>，建立你的副本。</li>
+      <li data-i18n-html="gd.s3">在你的 fork 頁：Add file → Create new file，路徑填 <code>data/mark/inbox/submission.txt</code>。</li>
+      <li data-i18n-html="gd.s4">回到本站草稿面板按「複製提交內容」、貼進該檔案；若點有 <code>img:</code> 行，用 Upload files 把<strong>原始檔名</strong>的截圖檔上傳到同目錄（名字要與提交內容一致；圖選填）。</li>
+      <li data-i18n-html="gd.s5">Commit，然後 Contribute → Open pull request。</li>
+      <li data-i18n-html="gd.s6">審核（座標／截圖／授權）後併入 data/mark/results.json 與 data/mark/img/，下次部署進所有地圖。</li>
     </ol>
-    <p class="gd-note">提交即視為授予站方 CC BY 4.0 使用權（截圖與紀錄）。</p>
-    <div class="cm-btns"><button id="gd-close" class="btn">關閉</button></div>
+    <p class="gd-note" data-i18n="gd.note">提交即視為授予站方 CC BY 4.0 使用權（截圖與紀錄）。</p>
+    <div class="cm-btns"><button id="gd-close" class="btn" data-i18n="f.close">關閉</button></div>
   </div>
 </div>
 
   <!-- 右鍵選單（2026-12-09 需求）：分享座標／在此建立自訂景點。
        放 script 前：app.js 評估時就要 getElement 得到它（放 body 尾會 null 炸掉初始化）。 -->
   <div id="map-ctx" hidden>
-    <button id="ctx-share" type="button">分享此座標</button>
-    <button id="ctx-add" type="button">建立自訂景點</button>
-    <button id="ctx-near" type="button">附近地標 100 公尺</button>
-    <button id="ctx-measure" type="button">量距離這裡</button>
+    <button id="ctx-share" type="button" data-i18n="ctx.share">分享此座標</button>
+    <button id="ctx-add" type="button" data-i18n="ctx.add">建立自訂景點</button>
+    <button id="ctx-near" type="button" data-i18n="ctx.near">附近地標 100 公尺</button>
+    <button id="ctx-measure" type="button" data-i18n="ctx.measure">量距離這裡</button>
   </div>
 <script src="config.js"></script>
 <script src="i18n.js"></script>
