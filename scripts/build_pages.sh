@@ -51,9 +51,19 @@ cp "$ROOT/src/docs/index.html" "$OUT/docs/index.html"
 cp "$ROOT/src/pricing.html" "$OUT/pricing.html"
 # _headers（2026-12-09）：index.html 不快取（entry 檔快取會讓用戶拿到舊 ?v= 指向舊 app.js）
 cat > "$OUT/_headers" <<'EOF'
+# / 与 /index.html 要分开写：Pages 的 _headers 按请求路径匹配，/ 不会
+# 命中 /index.html 规则（实测 / 拿到默认 cache-control、Link 也不送）。
+/
+  Cache-Control: no-cache
+  Link: </llms.txt>; rel="alternate"; type="text/plain"
+  Link: </docs/>; rel="section"
+  Link: </sitemap.xml>; rel="sitemap"
+
 /index.html
   Cache-Control: no-cache
-  Link: </llms.txt>; rel="alternate"; type="text/plain", </docs/>; rel="section", </sitemap.xml>; rel="sitemap"
+  Link: </llms.txt>; rel="alternate"; type="text/plain"
+  Link: </docs/>; rel="section"
+  Link: </sitemap.xml>; rel="sitemap"
 
 /app.js
   Cache-Control: no-cache
