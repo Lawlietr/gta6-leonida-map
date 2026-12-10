@@ -2049,8 +2049,10 @@ function appendNearList(coord, host, excludeId) {
     b.className = "near-row";
     b.textContent = `${nameOf(p)}　${Math.round(d(p))} 公尺`;
     b.addEventListener("click", () => {
+      // 2026-12-10：有名地標也平移置中（比照地图点地标 013d505 与自订点路径）；
+      // 原本只跳卡不平移，远处候选（100 公尺内无点的最近 3 个）会跳到萤幕外。
       if (p.custom) { flyTo({ x: p.custom.x, y: p.custom.y }); select(findCustomFeature(p.custom.id)); }
-      else select(toFeature(p));
+      else flyTo(p);
     });
     list.appendChild(b);
   }
