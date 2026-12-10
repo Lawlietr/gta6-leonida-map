@@ -77,7 +77,7 @@ cat > "$OUT/_headers" <<'EOF'
 EOF
 
 # Link headers（發現性）：爬蟲/agent 第一次訪問首頁就被指到 llms.txt、docs、sitemap。
-# （同一 path 不重复块，Link 合并进上面的 /index.html 块（Cache-Control 同一块））
+# （同一 path 不重复块，Link 合并进上方的 /index.html 块（Cache-Control 同一块））
 
 # sitemap.xml＋robots.txt（搜尋發現）：canonical 用主域名 lawatch。
 SITE="https://maps-gtavi.lawatch.dpdns.org"
