@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""地名標籤的「密度體檢」：在几个固定取样的視窗裡，数一屏能看到幾個地名。
+"""地名標籤的「密度體檢」：在幾個固定取樣的視窗裡，數一屏能看到幾個地名。
 
-為什麼要有這個檔案：地名表的品質問題（少、重複、深 zoom 空白）光靠看圖举例会漏。
+為什麼要有這個檔案：地名表的品質問題（少、重複、深 zoom 空白）光靠看圖举例會漏。
 這裡把「一屏幾個名字」變成可重覆計量的數字，改動前後跑同一支腳本就能量出差多少。
 
 用法：
@@ -44,7 +44,7 @@ def font_px(kind, z):
 
 def flatten(names):
     """前端實際畫的東西：主標籤＋沿岸／沿路重複的錨點（錨點的開始層級是 azoom）。
-    數密度不數錨點會低估：同一個名字在屏幕上可能出现 2–4 次。"""
+    數密度不數錨點會低估：同一個名字在屏幕上可能出現 2–4 次。"""
     out = []
     for r in names:
         out.append({"r": r, "x": r["x"], "y": r["y"], "mz": r.get("min_zoom") or 0})
@@ -55,9 +55,9 @@ def flatten(names):
 
 
 def avail(names, cx, cy, z, box=None, rad=None):
-    """這個視窗／這個半徑内「有資格出现」的地名（min_zoom 到了）。
-    box＝一屏範圍（能看到幾個）；rad＝方圓多少公尺内有名字（放大時周圍有没有名字）。
-    兩個口徑都要：z7 一屏只有 320x160 m，只用一屏會把「這一带有沒有名字」誤判成 0。"""
+    """這個視窗／這個半徑內「有資格出現」的地名（min_zoom 到了）。
+    box＝一屏範圍（能看到幾個）；rad＝方圓多少公尺內有名字（放大時周圍有沒有名字）。
+    兩個口徑都要：z7 一屏只有 320x160 m，只用一屏會把「這一帶有沒有名字」誤判成 0。"""
     out = []
     for it in flatten(names):
         r = it["r"]
@@ -79,7 +79,7 @@ def candidates(names, cx, cy, z):
 
 
 def fit_count(cands, cx, cy, z):
-    """近似前端 declutter：依 pri 高→低放文字矩形，撞到就丢。回傳放得下的筆數。"""
+    """近似前端 declutter：依 pri 高→低放文字矩形，撞到就丟。回傳放得下的筆數。"""
     placed = []
     for r in sorted(cands, key=lambda r: -(r.get("pri") or 0)):
         p = font_px(r["kind"], z)
@@ -137,7 +137,7 @@ def main():
         a, b, c3 = tot[z]
         print("  z%d 一屏候選 %4d → 放得下 %4d ｜ 方圓 750 m 有名字 %4d（平均 %.1f / %.1f / %.1f）"
               % (z, a, b, c3, a / len(spots), b / len(spots), c3 / len(spots)))
-    # 深 zoom 完全沒地名的密格：這一带有沒有名字（方圓 750 m，不是只看一屏）
+    # 深 zoom 完全沒地名的密格：這一帶有沒有名字（方圓 750 m，不是只看一屏）
     for z in (5, 6, 7, 8):
         bad = []
         for k, n in ranked[:40]:

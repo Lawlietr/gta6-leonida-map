@@ -4,7 +4,7 @@ window.GT_CONFIG = {
   // 檔名含 z：{z},{ty},{tx}.jpg（與 tile 目錄下的實際檔名一致）
   tileUrl: "../.cache/gtadb-up/gtadb/maps/tiles/6/day/{z}/{z},{y},{x}.jpg",
   // yanis,18 社群底圖（2026-12-09 裁示：切換層）；ranges 同源 maps.js @ ab8ea60。
-  // 覆蓋範圍與 day 不同：yanis 缺檔处透出 day（透明＝不遮底圖）。
+  // 覆蓋範圍與 day 不同：yanis 缺檔處透出 day（透明＝不遮底圖）。
   yanisUrl: "../.cache/gtadb-up/gtadb/maps/tiles/6/yanis,18/{z}/{z},{y},{x}.jpg",
   yanisRanges: {
     0: [[0, 0], [3, 3]],
@@ -15,8 +15,8 @@ window.GT_CONFIG = {
     5: [[21, 21], [103, 99]],
   },
   // yanis 跳過的層：z5 不進包也不請求（z5 一律用 day——day 完整且清晰）。
-  // 缘由：兩套樣式都完整是 21,328 檔，爆 Pages 20,000 上限；但掏空 day 会让缺 tile 的格子
-  // 被上一層放大補，結果 zoom in 没幾級就糊（2026-12-30 使用者退件）。
+  // 緣由：兩套樣式都完整是 21,328 檔，爆 Pages 20,000 上限；但掏空 day 會讓缺 tile 的格子
+  // 被上一層放大補，結果 zoom in 沒幾級就糊（2026-12-30 使用者退件）。
   yanisSkipZ: [5],
   // 照片路徑模板（上游檔名含逗號：{id},ig.jpg；組包時改連字號，見 build_pages.sh）
   photoUrl: "../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg",
@@ -25,7 +25,7 @@ window.GT_CONFIG = {
   // 標籤繁中譯名（自建譯，見 data/translations/tags-zh.json）
   tagsZhUrl: "../data/build/tags-zh.json",
   dataUrl: "../data/build/landmarks.json",
-  // 地名表（2026-12-10）：一个地名一笔 record，带层级／min_zoom／标签点
+  // 地名表（2026-12-10）：一個地名一笔 record，帶層級／min_zoom／標签點
   namesUrl: "../data/build/names.json",
   // 任務清單（主線／支線，oplay 衍生暫用層；2026-12-09）
   questsUrl: "../data/build/quests.json",

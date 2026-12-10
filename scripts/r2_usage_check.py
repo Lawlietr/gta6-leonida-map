@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# R2 桶用量检查（2026-12-09）：列物件加总储存量、对 10 GB-month 免费层报 margin。
-# List 呼叫每次约 9 回（1000／页）＝Class A 操作；每月跑一次可忽略（免费层 100 万／月）。
-# 用法：python3 scripts/r2_usage_check.py　（阈值 80% 时 exit 1 供 CI／cron 警报）
+# R2 桶用量檢查（2026-12-09）：列物件加总储存量、對 10 GB-month 免費層報 margin。
+# List 呼叫每次约 9 回（1000／頁）＝Class A 操作；每月跑一次可忽略（免費層 100 萬／月）。
+# 用法：python3 scripts/r2_usage_check.py　（阈值 80% 時 exit 1 供 CI／cron 警報）
 import os, sys, json, urllib.request, urllib.error, urllib.parse
 
 AID = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
@@ -45,6 +45,6 @@ gb = total / 1024 ** 3
 pct = gb / FREE_GB
 print(f"objects={count} storage={gb:.3f} GB / {FREE_GB} GB free = {pct*100:.2f}%")
 if pct >= WARN_AT:
-    print(f"警告：已用免费层 {pct*100:.0f}%（阈值 {WARN_AT*100:.0f}%）——考虑清桶或升级")
+    print(f"警告：已用免費層 {pct*100:.0f}%（阈值 {WARN_AT*100:.0f}%）——考虑清桶或升級")
     sys.exit(1)
 print("margin ok")

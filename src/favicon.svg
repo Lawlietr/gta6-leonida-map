@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- favicon：深梅圆角底＋日落渐层 VI（与 favicon-*.png 同设计，
-       PNG 由 scripts/make_favicon.py 产出；2026-12-09 裁示 VI 不用 G） -->
+  <!-- favicon：深梅圓角底＋日落漸層 VI（與 favicon-*.png 同設計，
+       PNG 由 scripts/make_favicon.py 產出；2026-12-09 裁示 VI 不用 G） -->
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffb020"/>

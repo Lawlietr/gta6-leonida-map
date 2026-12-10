@@ -17,7 +17,7 @@ const CAT_ZH = {
   stunt: "特技挑戰", robbery: "犯罪與搶劫", mission: "任務",
 };
 // 圖示：pin 徽章（2026-12-08 v2，使用者裁示參考 oplay／gta6map.io 視覺語言）：
-// 分類色泪滴 pin＋白色 Phosphor 圖示（MIT，src/icons-data.js）。
+// 分類色淚滴 pin＋白色 Phosphor 圖示（MIT，src/icons-data.js）。
 // pin 形體自建；不複製那兩站的圖示資產（自有美術、無授權）。
 // 錨點＝pin 尖端（app.js pointStyle 的 anchor）。
 const svgCache = {};
@@ -29,7 +29,7 @@ function makePin(name, color) {
   if (svgCache[key]) return svgCache[key];
   const inner = NAME2INNER[name];
   if (!inner) return null;
-  // 256 空間圖示缩到 17px、置中於 pin 頭 (15,12)
+  // 256 空間圖示縮到 17px、置中於 pin 頭 (15,12)
   const icon =
     `<g color="#fff" stroke-width="20" transform="translate(6.5 3.5) scale(0.0664)">${inner}</g>`;
   const pin =
@@ -71,8 +71,8 @@ const TAG_ICON = {
   race: "checkered-flag", racetrack: "checkered-flag",
 };
 // chip 圖示：tag 圖示名＋分類色（無分類＝深石板灰）；無圖示名回 null
-// catHint：tag 不在 TAG2CAT 时的主分类（来自资料实计，2026-12-09）：
-// 侧栏图标与地图 pin 一致（pin 用 catOf(p) 含 p.cat）。
+// catHint：tag 不在 TAG2CAT 時的主分类（來自資料實計，2026-12-09）：
+// 側欄圖標與地圖 pin 一致（pin 用 catOf(p) 含 p.cat）。
 function chipIcon(tag, catHint) {
   const cat = TAGCAT_OVERRIDE[tag] || TAG2CAT[tag] || catHint || null;
   const name = TAG_ICON[tag] || (cat && window.PHOSPHOR_GLYPH[cat] ? window.PHOSPHOR_GLYPH[cat].name : null);

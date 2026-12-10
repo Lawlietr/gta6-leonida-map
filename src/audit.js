@@ -1,7 +1,7 @@
 // 名稱核對工具（抽查對照頁，2026-12-06）。
 // 目的：核對「我方目前顯示名稱」與「遊戲內繁中 UI 名稱」。
 // 結果存 localStorage；匯出代碼→scripts/audit_merge.py 併入 data/audit/results.json
-// →build_data.py 套 verified／名稱蓋掉。本頁不写回任何 server 資料。
+// →build_data.py 套 verified／名稱蓋掉。本頁不寫回任何 server 資料。
 "use strict";
 
 const CFG = window.GT_CONFIG;
@@ -54,7 +54,7 @@ function saveAudit() {
     try {
       localStorage.setItem(AUDIT_KEY, JSON.stringify(audit));
     } catch (e) {
-      alert("存不下（localStorage 滿或隐私模式）：" + e);
+      alert("存不下（localStorage 滿或隱私模式）：" + e);
     }
   }, 350);
 }

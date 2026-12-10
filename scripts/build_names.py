@@ -79,9 +79,9 @@ EN_OF_ZH = {
 }
 # POI 層（重要地標級別，不是行政區）：明確清單
 POI_ZH = {"罪惡市國際機場", "港口", "火車站"}
-# 通用名詞（不是地名）：单独出現時不進表（landmark 點名會帶來這類）
+# 通用名詞（不是地名）：單獨出現時不進表（landmark 點名會帶來這類）
 GENERIC_DENY = {"游泳池", "監獄", "燈塔", "賭場", "公園", "廣場", "碼頭", "機場", "車站", "海灘"}
-# 即使上游區域欄位有這個段也不配当地名的通用词
+# 即使上游區域欄位有這個段也不配当地名的通用詞
 GENERIC_AREA_DENY = {"游泳池", "廣場", "海灘", "碼頭", "車站", "機場"}
 # 同一地點的不同譯名變體 → 正規名（把筆數與點彙併到正規名，避免同屏雙名）。
 # 根據 bbox 重疊判定為同一區（實測：凱利縣⊂凱利郡、盧莫克斯縣⊂路莫斯郡 等）。
@@ -98,11 +98,11 @@ ALIAS_ZH = {
     "雷歐奈達": STATE_ZH,
     "雷歐納達": STATE_ZH,
 }
-# 街道／道路（不是行政區）：另归 street 層，只在深 zoom 显
+# 街道／道路（不是行政區）：另归 street 層，只在深 zoom 顯
 STREET_EN = re.compile(r"(^|\s)(St|Ave|Blvd|Dr|Rd|Hwy|Pkwy|Way|Ter|Ln|Ct|Cir|Expy)\b|\b(Route|Interstate|Hwy)\s?\d")
 STREET_ZH = re.compile(r"(號州際公路|公路|大道|大街|街|路|橋|陸橋|隧道|大橋)$")
 
-# 水域／自然體詞尾（只在「單獨一段」的名字上使用；複合路徑已先切段，街名不会命中）
+# 水域／自然體詞尾（只在「單獨一段」的名字上使用；複合路徑已先切段，街名不會命中）
 WATER_TAIL = re.compile(r"(海灣|海峽|大洋|群島|礁島群|礁島|礁|灣|島|湖|河|池|州立公園|公園)$")
 # 明顯不是自然體的後綴（沙滩／大道／街／橋 等）就算含「灣」也不進此層
 NOT_WATER = re.compile(r"(沙灘|海灘|大道|路|街|區|港邊|棧橋|碼頭|橋)$")
@@ -110,8 +110,8 @@ SEP = re.compile(r"[・，,、/]")
 
 
 def nk(s):
-    """正規化鍵：去變音（只對拉丁字母）、小寫、只留英数字與中文。
-    注意順序：不能先編成 ASCII——中文会被整批丢光（實測踩過：所有中文名
+    """正規化鍵：去變音（只對拉丁字母）、小寫、只留英數字與中文。
+    注意順序：不能先編成 ASCII——中文會被整批丟光（實測踩過：所有中文名
     共用空字串鍵，彼此「同名去重」，結果只剩 29 筆）。"""
     s = unicodedata.normalize("NFKD", s or "")
     s = "".join(ch for ch in s if not unicodedata.combining(ch))
@@ -120,13 +120,13 @@ def nk(s):
 
 
 def segments(v):
-    """把一個區域字串切成由外到内的段（去掉空白段）。"""
+    """把一個區域字串切成由外到內的段（去掉空白段）。"""
     if not v:
         return []
     return [s.strip() for s in SEP.split(v) if s.strip()]
 
 
-# 設施類（不是行政區）：归 POI 層，只在深 zoom 显。區域級公園（國家／州立）例外。
+# 設施類（不是行政區）：归 POI 層，只在深 zoom 顯。區域級公園（國家／州立）例外。
 FACILITY_TAIL = re.compile(r"(賽道|動物園|球場|體育館|劇院|大學|學院|市場|商場|機場|火車站|燈塔|監獄|渡假村|度假區|遊樂場|墓園|公園)$")
 REGIONAL_PARK = re.compile(r"(國家公園|州立公園)$")
 
@@ -189,7 +189,7 @@ def mine(places):
         # a. area_zh 路徑的每一段
         for seg in segments(p.get("area_zh")):
             add(ALIAS_ZH.get(seg, seg), x, y, p.get("zh_src") or "area")
-        # b. 機翻細地區（只取單獨段；複合段留给 a 處理）
+        # b. 機翻細地區（只取單獨段；複合段留給 a 處理）
         fz = p.get("area_zh_fine")
         if fz and not SEP.search(fz):
             add(ALIAS_ZH.get(fz, fz), x, y, "mt")
@@ -201,7 +201,7 @@ def mine(places):
 
 def label_point(pts):
     """標籤點＝medoid：離質心最近的那個真實點。
-    用平均座標会把水域／不規則區的標籤放到區外（這是舊實作的錯位來源）。
+    用平均座標會把水域／不規則區的標籤放到區外（這是舊實作的錯位來源）。
     沒有點時回傳 None（該筆不進表，前端就不會畫一個亂放的標籤）。
     """
     if not pts:
@@ -213,7 +213,7 @@ def label_point(pts):
     w = max(bx) - min(bx)
     h = max(by) - min(by)
     if w > 0 and h > 0:
-        # 加權：偏好外框中心（geometric center），權重随距離遞減
+        # 加權：偏好外框中心（geometric center），權重隨距離遞減
         gx, gy = (min(bx) + max(bx)) / 2, (min(by) + max(by)) / 2
         sx, sy = max(w, 1), max(h, 1)
         best = min(pts, key=lambda q: ((q[0] - gx) / sx) ** 2 + ((q[1] - gy) / sy) ** 2)
@@ -225,10 +225,10 @@ def label_point(pts):
 def expand_footprints(cand, places):
     """用「點名稱裡提到這個地方」扩大外框。
     例：州立監獄的建築、瞭望塔、警長辦公室在區域欄位上常被標成周達的地區
-    （哈姆雷特／凱利郡），只用區域欄位会让外框只剩一小塊 → 範圍規則把它推到
-    很深 zoom，看上去就是「一整片區域没地名」。
-    只接受：名字来自區域欄位的候选（上游 area_en 有這個段）、長度>=2、
-    且新點在既有外框放大 800 m 内（避免拉到同名的遠處）。"""
+    （哈姆雷特／凱利郡），只用區域欄位會讓外框只剩一小塊 → 範圍規則把它推到
+    很深 zoom，看上去就是「一整片區域沒地名」。
+    只接受：名字來自區域欄位的候選（上游 area_en 有這個段）、長度>=2、
+    且新點在既有外框放大 800 m 內（避免拉到同名的遠處）。"""
     from_area = {n: bool(c["srcs"].get("oplay") or c["srcs"].get("area") or c["srcs"].get("mt"))
                  for n, c in cand.items()}
     keys = [n for n, ok in from_area.items() if ok and len(n) >= 2]
@@ -258,8 +258,8 @@ def expand_footprints(cand, places):
 
 
 KEEP_POI_CATS = {"landmark", "building", "service", "shop", "food", "leisure", "transit"}
-# 標籤優先序：OL 的 declutter 按画序取捨，画序由 style zIndex 决定。
-# 没這個時同屏取捨就是插入序 → 隨機小店可能把重要地標顶掉。
+# 標籤優先序：OL 的 declutter 按畫序取捨，畫序由 style zIndex 決定。
+# 沒這個時同屏取捨就是插入序 → 隨機小店可能把重要地標頂掉。
 # 優先序＝標籤互相閃避（declutter）時誰留下。路名比小型店名重要：
 # 實測 street 34 低於 poi 40–58，z6 的「SW 4th St」被一圈店名挤掉、屏上完全看不到路名。
 KIND_PRI = {"state": 100, "county": 95, "water": 90, "district": 80, "park": 78,
@@ -267,15 +267,15 @@ KIND_PRI = {"state": 100, "county": 95, "water": 90, "district": 80, "park": 78,
 POI_CAT_PRI = {"landmark": 58, "building": 50, "transit": 46, "leisure": 44,
                "shop": 42, "food": 40, "service": 38}
 CHAIN_CELL = 1456  # 連鎖判定格子邊（m）
-CHAIN_MAX = 4      # 同一名字出现在超过 CHAIN_MAX 個格子 → 連鎖／通用設施，不標
+CHAIN_MAX = 4      # 同一名字出現在超過 CHAIN_MAX 個格子 → 連鎖／通用設施，不標
 
 
 def brand_of(nm):
     """取品牌段：去掉「（附註）」與「・分店」尾巴。
     上游很多店名是「希羅食品超市・鹿皮沼澤」這種形。之前整串含「・」就排除
-    → 市中心幾乎沒商店與餐飲標籤（587 個點被丢）。
+    → 市中心幾乎沒商店與餐飲標籤（587 個點被丟）。
     尾端編號也要去掉（「籃球框 63」）：不去的话每個變體看起來都是獨立名字，
-    連鎖判定数不到它（實測：100 個籃球框全進了標籤，變成一片雜訊）。"""
+    連鎖判定數不到它（實測：100 個籃球框全進了標籤，變成一片雜訊）。"""
     n = re.sub(r"（[^）]*）", "", nm)
     n = SEP.split(n)[0].strip()
     n = re.sub(r"\s*[#\-]?\s*\d{1,3}\s*$", "", n)   # 尾巴的 63 / #3
@@ -286,11 +286,11 @@ def brand_of(nm):
 def mine_pois(places):
     """具名場所（商店／設施／地標／車站）進地名表，填補 z5+ 的空白。
     **按地點進，不按名字全域去重**：同一名字在不同地點各自一條 record。
-    之前按名字去重→標籤只留在被留的那一點，其他地點就變成「應該出现的地名没出现」
-    （實測：機場 1.46 km 視窗内 37 個具名場所，表内只剩 9 筆）。
-    同一地點（200 m 格）内的同名點只留一條。
-    排除：未命名；收集品／特技／载具／任務／搶劫（不是地名）；
-    出现在超过 CHAIN_MAX 個格子的連鎖名（公車站／加油站／停車場／倉庫／街頭小吃攤…）。"""
+    之前按名字去重→標籤只留在被留的那一點，其他地點就變成「應該出現的地名沒出現」
+    （實測：機場 1.46 km 視窗內 37 個具名場所，表內只剩 9 筆）。
+    同一地點（200 m 格）內的同名點只留一條。
+    排除：未命名；收集品／特技／載具／任務／搶劫（不是地名）；
+    出現在超過 CHAIN_MAX 個格子的連鎖名（公車站／加油站／停車場／倉庫／街頭小吃攤…）。"""
     cells = defaultdict(set)
     hits = defaultdict(int)
     rows = []
@@ -303,8 +303,8 @@ def mine_pois(places):
         b = brand_of(nm)
         if not (2 <= len(b) <= 16):
             continue
-        # 連鎖/通用判定用「所有類別」來数格子：加油站常被判成 vehicle、倉庫常被判成
-        # building，只看保留類別会让它们看起来不像連鎖。
+        # 連鎖/通用判定用「所有類別」來數格子：加油站常被判成 vehicle、倉庫常被判成
+        # building，只看保留類別會讓它們看起來不像連鎖。
         cells[b].add((int(p["x"] // CHAIN_CELL), int(p["y"] // CHAIN_CELL)))
         hits[b] += 1
         if p.get("cat") not in KEEP_POI_CATS:
@@ -312,7 +312,7 @@ def mine_pois(places):
         rows.append((b, p))
     out = {}
     for b, p in rows:
-        # 兩條都算連鎖/通用：点多（倉庫、加油站、公車站這種通用词在地圖上讲不出一個地方）
+        # 兩條都算連鎖/通用：點多（倉庫、加油站、公車站這種通用詞在地圖上讲不出一個地方）
         # 或地名分佈廣（同一個名字散落各處）。
         if len(cells[b]) > CHAIN_MAX or hits[b] > CHAIN_MAX:
             continue
@@ -324,17 +324,17 @@ def mine_pois(places):
     return out
 
 
-# 部分名（場域内的次級構造）：這些名字不该单独進標籤，用場域名盖住它們
+# 部分名（場域內的次級構造）：這些名字不該單獨進標籤，用場域名蓋住它們
 PART_WORD = re.compile(r"(建築|主樓|塔|正門|大門|入口|圍牆|崗|哨|瞭望|辦公室|倉庫|車庫|停車場|入口處)")
 
 
 def suppress_sub_buildings(pois, regions):
-    """同一場域内的次建築不单独標（作圖常規：監獄不會標出「監獄塔 1」、
-    「監獄建築」這種部分名）。两条都成立才丢：
-      1. 點落在某個較大記錄的外框（放 300 m）内；
-      2. 名字是部分名（含 PART_WORD）且词干（前三/前兩字）出現在該記錄名裡，
+    """同一場域內的次建築不單獨標（作圖常規：監獄不會標出「監獄塔 1」、
+    「監獄建築」這種部分名）。两條都成立才丟：
+      1. 點落在某個較大記錄的外框（放 300 m）內；
+      2. 名字是部分名（含 PART_WORD）且詞幹（前三/前兩字）出現在該記錄名裡，
          或一方包含另一方。
-    只在同塊地上判，所以不會误删另一塊地上的同名词，也不会砍掉獨立的重要場所。"""
+    只在同塊地上判，所以不會误刪另一塊地上的同名詞，也不會砍掉獨立的重要場所。"""
     dropped = 0
     for key in list(pois.keys()):
         c = pois[key]
@@ -346,7 +346,7 @@ def suppress_sub_buildings(pois, regions):
                 continue
             hit = nm in rz or rz in nm
             if not hit and is_part:
-                # 共享一個 2 字词干（例：州立監獄主樓 / 雷歐奈達監獄 → 「監獄」）
+                # 共享一個 2 字詞幹（例：州立監獄主樓 / 雷歐奈達監獄 → 「監獄」）
                 grams = {nm[i:i + 2] for i in range(len(nm) - 1)}
                 hit = any(g in rz for g in grams)
             if hit:
@@ -360,7 +360,7 @@ def merge_short_variants(cand):
     """區域欄位裡的短通用名（例：監獄）彙併到同一塊地上較長的官方名
     （例：雷歐奈達監獄，name_en Leonida Penitentiary）。
     兩邊指同一個地方：上游 area_en 就叫 "Prison, Hamlet"，遊戲內標題是長名。
-    不彙併的结果：短名被當通用词踢掉後，整個場域没標籤。"""
+    不彙併的结果：短名被當通用詞踢掉後，整個場域沒標籤。"""
     lm = {n: c for n, c in cand.items() if c["srcs"].get("landmark") and len(n) >= 3}
     merged = 0
     for name in list(cand):
@@ -391,7 +391,7 @@ def merge_short_variants(cand):
 
 
 def extent_min_zoom(bbox, target_px=200):
-    """外框範圍 → 開始该显的 zoom（標準作圖規：一個地方要大到螢幕上约占
+    """外框範圍 → 開始該顯的 zoom（標準作圖規：一個地方要大到螢幕上约占
     target_px 像素才配得上地區標籤）。我們 res(z) = 32/2^z m/px，
     所以 z >= log2(target_px*32/W)。"""
     w = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
@@ -401,7 +401,7 @@ def extent_min_zoom(bbox, target_px=200):
 
 
 # 地形／場域級詞尾（中文）：這些名字是「一塊地」，不是一間店。
-# 之前它們被當成 poi → 要 z5 才出现，結果鄉野在 z4 一整片沒名字（audit [4] 那幾格）。
+# 之前它們被當成 poi → 要 z5 才出現，結果鄉野在 z4 一整片沒名字（audit [4] 那幾格）。
 TERRAIN_ZH = re.compile(r"(山|嶺|峰|谷|峽谷|沼澤|平原|草原|森林|丘陵|高原|濕地|崖|瀑布|岬|"
                         r"莊園|海灘|沙洲|湖|池|河|島|礁|角|灣|港)$")
 TERRAIN_CATS = {None, "landmark", "building", "nature", "leisure", "agriculture", "service"}
@@ -409,10 +409,10 @@ TERRAIN_CATS = {None, "landmark", "building", "nature", "leisure", "agriculture"
 MIN_N = 3  # 沒有明確層級的地區名：點數少於此不進表（避免上千個街名）
 
 # 大範圍地名（灣、礁島群、大地區、道路）沿岸／沿路重複：一個點撐不住一個視窗。
-# 参考站與上游燒入樣式都是同一個名字出現多次。
-# GAP_BY_KIND = 同一名字兩個標籤之间的最小距離（m）。
+# 參考站與上游燒入樣式都是同一個名字出現多次。
+# GAP_BY_KIND = 同一名字兩個標籤之間的最小距離（m）。
 # 我們的 res(z5)=1 m/px，1280 px 視窗＝1.28 km：gap 設 1.1 km 時 z5 拖曳
-# 會看到名字出现 1–2 次（不會一片重複）。道路要更疏，否则一条街满屏名字。
+# 會看到名字出現 1–2 次（不會一片重複）。道路要更疏，否則一條街满屏名字。
 # 同一個名字兩個標籤之間的最小間距（m）。實測定的：1.2 km 的格子內要保證有一個名字，
 # 所以基礎間距不能超過 1.2 km；再靠 ANCHOR_TIERS 的深度分層在 z6/z7 排得更密。
 GAP_BY_KIND = {"water": 1000, "state": 1800, "county": 1500, "district": 1100,
@@ -422,28 +422,28 @@ ANCHOR_MAX = 6
 # z7 每隔兩三百公尺再看得到同一個名字）。tier0 用 GAP_BY_KIND 的間距，
 # tier1 是半距、tier2 是 1/4 距，每層各自帶自己的開始層級（azooms）。
 ANCHOR_TIERS = 3
-# 每個名字最多幾個錨點：道路要能一路重複（一条 3 km 的路在 z7 每隔兩三百公尺
+# 每個名字最多幾個錨點：道路要能一路重複（一條 3 km 的路在 z7 每隔兩三百公尺
 # 就要再看一次路名），地區／水域不需要那麼密。
 ANCHOR_CAP = {"road": 16, "street": 14}
 ANCHOR_CAP_DEFAULT = int(os.environ.get("NAME_CAP", "16"))
 VIEW_W_PX = 1280  # 桌面視窗寬（px）。res(z)=32/2^z → 視窗寬 = 1280*32/2^z 公尺
 MAX_VIEW_ZOOM = 8  # 前端 view 最深到 z8
-# 重複要出現的时机：看「同名兩標籤的間距」對上「視窗寬」，不是看這個地方有多大。
-# 只用跳度會出包：蓋爾霍恩港跳度 3.07 km、gap 1.1 km → base z4，結果 z4 一屏画了
-# 3 個同名、z5 画 4 個（使用者回報「z3、z4 都有重複名稱」；z3 的元兇是凱利郡画 3 次）。
-# 規則：視窗寬 <= 該層間距時才准出现 → 一屏最多兩個同名（主標籤算在內）。
-REPEAT_F = float(os.environ.get("NAME_REPEAT_F", "1.0"))  # 視窗寬 <= F×間距 時才准出现重複
+# 重複要出現的時機：看「同名兩標籤的間距」對上「視窗寬」，不是看這個地方有多大。
+# 只用跳度會出包：蓋爾霍恩港跳度 3.07 km、gap 1.1 km → base z4，結果 z4 一屏畫了
+# 3 個同名、z5 畫 4 個（使用者回報「z3、z4 都有重複名稱」；z3 的元兇是凱利郡畫 3 次）。
+# 規則：視窗寬 <= 該層間距時才準出現 → 一屏最多兩個同名（主標籤算在內）。
+REPEAT_F = float(os.environ.get("NAME_REPEAT_F", "1.0"))  # 視窗寬 <= F×間距 時才準出現重複
 
 
 def repeat_azoom(gap_m):
-    """這個間距的重複從第幾層 zoom 才开始出现（視窗寬 <= gap_m）。"""
+    """這個間距的重複從第幾層 zoom 才开始出現（視窗寬 <= gap_m）。"""
     z = math.log2(VIEW_W_PX * 32.0 * REPEAT_F / max(gap_m, 1.0))
     return max(3, min(MAX_VIEW_ZOOM, int(math.ceil(z))))
 
 
 def _axis(pts):
     """支撐點的主軸：回傳 (角度 rad, 單位向量 ux/uy, 軸上的跨度, 長寬比)。
-    用協方差主軸，不用 bbox 對角線（bbox 對角線会被離群點拉歪）。"""
+    用協方差主軸，不用 bbox 對角線（bbox 對角線會被離群點拉歪）。"""
     n = len(pts)
     mx = sum(p[0] for p in pts) / n
     my = sum(p[1] for p in pts) / n
@@ -464,8 +464,8 @@ SEP_F = float(os.environ.get("NAME_SEP", "0.8"))
 
 def area_anchors(pts, primary, kind):
     """大範圍地名的額外錨點（同一個名字沿岸／沿路重複）。
-    做法：把支撐點投到主軸上，在主軸上等距设幾個目標位置，每個位置選「離該位置
-    最近的真實支撐點」當錨點。為什麼不用 bbox 幾何位置：那会把「灣」的名字放到
+    做法：把支撐點投到主軸上，在主軸上等距設幾個目標位置，每個位置選「離該位置
+    最近的真實支撐點」當錨點。為什麼不用 bbox 幾何位置：那會把「灣」的名字放到
     陸地上、把路名放到路外。為什麼不直接挑最遠的點：主標籤在外框中心，最遠的支撐點
     只有半徑距離（半徑 < 跳度），用「離已選點 >= gap」的條件大地區永遠拿不到錨點
     （實測踩過：哈姆雷特跳度 1.5 km、341 個支撐點，錨點 0 個）。
@@ -503,8 +503,8 @@ def area_anchors(pts, primary, kind):
     by1 = max(p[1] for p in pts) + 120
 
     if kind in ("road", "street"):
-        # 道路：直接沿主軸等距放點。為什麼不贴真實支撐點：三層都會贴到同一個點，
-        # 第二、三層就被「兩個標籤要隔開」的條件丢掉 → 一條路一屏只出现一次名字
+        # 道路：直接沿主軸等距放點。為什麼不貼真實支撐點：三層都會貼到同一個點，
+        # 第二、三層就被「兩個標籤要隔開」的條件丟掉 → 一條路一屏只出現一次名字
         # （實測踩過）。道路的主軸就是那條路的方向，插點不會跑到路外。
         def snap(tgt, g):
             px, py = mx + ux * tgt, my + uy * tgt
@@ -514,7 +514,7 @@ def area_anchors(pts, primary, kind):
     else:
         def snap(tgt, g):
             """主軸上 tgt 位置的標籤點：先取最近的真實支撐點（灣名要在水中、
-            地區名要在地上）；真的離太远時才退到主軸上的插值點。"""
+            地區名要在地上）；真的離太遠時才退到主軸上的插值點。"""
             best, bd = None, None
             for t, p in proj:
                 if abs(t - tgt) > g * 0.6 or abs((p[0] - mx) * -uy + (p[1] - my) * ux) > max(g * 0.6, 500):
@@ -531,10 +531,10 @@ def area_anchors(pts, primary, kind):
                 return None
             return (px, py)
 
-    # 候選順序：先内側的分點（這樣新標籤會插在「主標籤與兩端之间」，而不是把整個
+    # 候選順序：先內側的分點（這樣新標籤會插在「主標籤與兩端之間」，而不是把整個
     # 跳度切成兩大塊）。實測對比：華森灣跳度 2.5 km，先取兩端 → 3 個標籤間距 1.25 km，
     # z5 一屏常常只有 1 個；先取四分點 → 間距 600–1250 m，一屏 2–3 個。
-    # 回傳 [(點, tier)]：tier 決定這個錨點從第幾層 zoom 開始出现（見 azooms）。
+    # 回傳 [(點, tier)]：tier 決定這個錨點從第幾層 zoom 開始出現（見 azooms）。
     sel = []
     if kind in ("road", "street"):
         # 道路：沿主軸等距放點（路本來就是一維）。見上面註解。
@@ -656,8 +656,8 @@ def dedupe_street_variants(recs):
 
 
 def mark_short_streets(recs):
-    """只有少數點落在短短一段上的路：不丟，但延後到 z7 才出现。
-    丢掉的後果是「放大到街口卻完全沒有路名」（使用者要的正是這一層）；
+    """只有少數點落在短短一段上的路：不丟，但延後到 z7 才出現。
+    丟掉的後果是「放大到街口卻完全沒有路名」（使用者要的正是這一層）；
     留著但延後＝z5／z6 不擠，z7 街口讀得到。"""
     n = 0
     for r in recs:
@@ -670,9 +670,9 @@ def mark_short_streets(recs):
 
 def principal_rotation(pts, max_deg=35, min_pts=8, min_span=600):
     """狹長區域（礁島群、海峽、長條灣）與道路的標籤旋轉角（rad，OL canvas 座標系）。
-    只在兩條件都成立時才旋：長寬比 >= 2、與水平夹角 <= max_deg（文字近垂直很难讀）。
-    道路放寬到 60°：我们的路網转了 ≒45°（SW 4th St 的主軸 46°），不旋就和路斜交。
-    我们的 CRS y 軸朝上、canvas y 軸朝下 → 取負號。回傳 0 表示不旋。"""
+    只在兩條件都成立時才旋：長寬比 >= 2、與水平夹角 <= max_deg（文字近垂直很難讀）。
+    道路放寬到 60°：我們的路網轉了 ≒45°（SW 4th St 的主軸 46°），不旋就和路斜交。
+    我們的 CRS y 軸朝上、canvas y 軸朝下 → 取負號。回傳 0 表示不旋。"""
     if len(pts) < min_pts:
         return 0.0
     th, _ux, _uy, span_along, ratio = _axis(pts)
@@ -703,19 +703,19 @@ def main():
     dropped = Counter()
     for zh, c in cand.items():
         srcs = c["srcs"]
-        # 地區／細地區只承認「從區域欄位來」的名字：landmark 點名不能单独造出
-        # 一個行政區（否則 燈塔、游泳池、賭場 這種 POI 名会變成地區標籤）。
+        # 地區／細地區只承認「從區域欄位來」的名字：landmark 點名不能單獨造出
+        # 一個行政區（否則 燈塔、游泳池、賭場 這種 POI 名會變成地區標籤）。
         from_area = bool(srcs.get("oplay") or srcs.get("area") or srcs.get("mt"))
         lvl, kind = classify(zh)
         if kind == "deny":
             # 區域欄位真的把它當成一個區塊（上游 area_en 有這個段）時不踢：
-            # 踢掉的結果是整個場域（例：州立監獄）在中間 zoom 完全没標籤。
+            # 踢掉的結果是整個場域（例：州立監獄）在中間 zoom 完全沒標籤。
             if not (from_area and c["n"] >= MIN_N) or zh in GENERIC_AREA_DENY:
                 dropped["通用名詞與設施名"] += 1
                 continue
             lvl, kind = (3, "district") if c["n"] >= 40 else (4, "ground")
         # 兩字名：只有「不是從區域欄位來」的才當通用名挡掉
-        # （實測踩過：无条件挡兩字會误删 珍珠、岩脊、灣濱、索頓 這些真地區名）
+        # （實測踩過：無條件挡兩字會误刪 珍珠、岩脊、灣濱、索頓 這些真地區名）
         if len(zh) <= 2 and not from_area:
             dropped["通用名詞與設施名"] += 1
             continue
@@ -770,7 +770,7 @@ def main():
 
     recs = list(by_key.values())
     # 道路名：地區那輪已收過的名字不重複收。之前 street 只有 31 筆（只有 classify()
-    # 认得的幾條），這一輪補齊，並沿路重複（一條路在深 zoom 要出现多次才讀得到）。
+    # 认得的幾條），這一輪補齊，並沿路重複（一條路在深 zoom 要出現多次才讀得到）。
     n_road_dup = 0
     for key, c in mine_roads(places).items():
         if key in by_key:
@@ -844,13 +844,13 @@ def main():
             r["level"] = 4
             r["terrain"] = True
         kind_min = KIND_MINZ.get(r["kind"], 5)
-        # 單點的具名場所外框為 0 → extent_min_zoom 给 9 → 结果就是 kind 預設值；
-        # 大的場域（機場、賽道、監獄）则会被外框提前。
-        # 外框大的地方可以比 kind 預設更早出现（但不会更晚）：修正
+        # 單點的具名場所外框為 0 → extent_min_zoom 給 9 → 结果就是 kind 預設值；
+        # 大的場域（機場、賽道、監獄）則會被外框提前。
+        # 外框大的地方可以比 kind 預設更早出現（但不會更晚）：修正
         # 「佔地 1–2 km 的場域被當成小 POI、要 z6 才看得到」。
         if r["kind"] in ("street", "road"):
-            # 路名的顯示層級＝這條路在螢幕上估多少像素，但有条地板：
-            # 小巷不该在 z3 就出現（整屏只剩幾條路名）。編號道路是區域級設施，
+            # 路名的顯示層級＝這條路在螢幕上估多少像素，但有條地板：
+            # 小巷不該在 z3 就出現（整屏只剩幾條路名）。編號道路是區域級設施，
             # 地板放到 z3。
             ez = extent_min_zoom(r["bbox"], 200)
             floor_z = 5 if r["kind"] == "street" else 3
@@ -862,8 +862,8 @@ def main():
         r["pri"] = (POI_CAT_PRI.get(r.get("cat"), KIND_PRI["poi"]) if r["kind"] == "poi"
                     else KIND_PRI.get(r["kind"], 50))
         # 未譯（上游中文名就是英文）：降低優先序，讓同屏的中文標籤贏過它。
-        # 不踢掉：這些确实是上游给的名字，踢了那個地方就完全沒標籤。
-        # 路名在遊戲内就是英文（路牌没有中文版）→ 不算「未譯」，不扣優先序。
+        # 不踢掉：這些確實是上游給的名字，踢了那個地方就完全沒標籤。
+        # 路名在遊戲內就是英文（路牌沒有中文版）→ 不算「未譯」，不扣優先序。
         if any(ch.isascii() and ch.isalpha() for ch in r["zh"]) and r.get("zh_src") != "road" and r["kind"] not in ("street", "road"):
             r["zh_pending"] = True
             r["pri"] = max(20, r["pri"] - 15)
@@ -872,7 +872,7 @@ def main():
             tiers = r.pop("anchorTiers", [0] * len(r["anchors"]))
             r.pop("aspan", None)
             gap = GAP_BY_KIND.get(r["kind"], 1200)
-            # 每個錨點按「它那一層的間距」決定何時出现：tier t 的間距是 gap/2^t，
+            # 每個錨點按「它那一層的間距」決定何時出現：tier t 的間距是 gap/2^t，
             # 間距越小代表要放到越深的 zoom（見 repeat_azoom 註解）。
             azs = []
             for t in tiers:
@@ -887,7 +887,7 @@ def main():
         if not r.get("rot"):
             r.pop("rot", None)
         if r.get("short"):
-            # 只有幾個點落在短短一段上的路：等視窗小到街口層級（z7）再出现
+            # 只有幾個點落在短短一段上的路：等視窗小到街口層級（z7）再出現
             r["min_zoom"] = max(r["min_zoom"], 7)
             r.pop("short", None)
     out = {
@@ -909,7 +909,7 @@ def main():
     print("丟棄:", dict(dropped))
     print("短名彙併到官方長名:", n_merged, "| 外框擴展點數:", n_grew)
     print("具名場所筆數:", sum(1 for r in recs if r["kind"] == "poi"), "| 場域級 ground:",
-          sum(1 for r in recs if r["kind"] == "ground"), "| 次建築丢:", n_sub)
+          sum(1 for r in recs if r["kind"] == "ground"), "| 次建築丟:", n_sub)
     print("機翻草稿筆數:", sum(1 for r in recs if r["zh_src"] == "mt"))
     na = sum(len(r["anchors"]) for r in recs if r.get("anchors"))
     ndeep = sum(1 for r in recs if r.get("anchors") for z in r.get("azooms", []) if z >= 6)
@@ -918,7 +918,7 @@ def main():
           "| 拼寫變體合掉:", n_street_var, "| 短路延後到 z7:", n_street_short)
     print("地形名升成場域級（z4 可見）:", sum(1 for r in recs if r.get("terrain")),
           "筆｜場域級 ground 共:", sum(1 for r in recs if r["kind"] == "ground"))
-    print(f"沿岸/沿路重複錨點: {sum(1 for r in recs if r.get('anchors'))} 個地名、共 {na} 個额外錨點（其中 z6+ 才出现的深層錨點 {ndeep} 個）"
+    print(f"沿岸/沿路重複錨點: {sum(1 for r in recs if r.get('anchors'))} 個地名、共 {na} 個额外錨點（其中 z6+ 才出現的深層錨點 {ndeep} 個）"
           f"| 旋轉標籤: {sum(1 for r in recs if r.get('rot'))} 個")
     print("未譯（上游中文名就是英文）:", sum(1 for r in recs if r.get("zh_pending")),
           "→ 優先序已降 15")
