@@ -47,6 +47,8 @@ mkdir -p "$OUT/docs" "$OUT/api" "$OUT/guides"
 cp "$ROOT/src/docs/llms.txt" "$OUT/docs/"
 cp "$ROOT/src/api/llms.txt" "$OUT/api/"
 cp "$ROOT/src/guides/llms.txt" "$OUT/guides/"
+cp "$ROOT/src/docs/index.html" "$OUT/docs/index.html"
+cp "$ROOT/src/pricing.html" "$OUT/pricing.html"
 # _headers（2026-12-09）：index.html 不快取（entry 檔快取會讓用戶拿到舊 ?v= 指向舊 app.js）
 cat > "$OUT/_headers" <<'EOF'
 /index.html

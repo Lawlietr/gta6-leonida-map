@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTAVI-MAPS 資料文件（Docs）</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+  code, pre { background: #f4f4f4; border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.9em; }
+  pre { padding: 0.7rem; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92em; }
+  th, td { border: 1px solid #ddd; padding: 0.35rem 0.5rem; text-align: left; }
+  a { color: #0b62c9; }
+</style>
+</head>
+<body>
+<h1>GTAVI-MAPS 資料文件</h1>
+<p>GTA 6（雷歐奈達州 Leonida）互動地圖站的公開資料介面文件。本站免登入、無後端；所有資料為靜態 JSON、可直接 fetch，不需要 JavaScript。</p>
+
+<h2>資料介面</h2>
+<table>
+  <tr><th>URL</th><th>內容</th></tr>
+  <tr><td><code>/data/landmarks.json</code></td><td>12,587 筆點位記錄＋attribution／license／upstream／crs／count</td></tr>
+  <tr><td><code>/data/tags-zh.json</code></td><td>160 分類 slug→繁中名</td></tr>
+  <tr><td><code>/data/quests.json</code></td><td>任務資料（generatedAt／source／counts）</td></tr>
+  <tr><td><code>/data/names.json</code></td><td>1,452 條地名標籤（kind／min_zoom／pri／anchors／azoom／rot）</td></tr>
+</table>
+
+<h2>範例請求</h2>
+<pre>curl -s "https://maps-gtavi.lawatch.dpdns.org/data/tags-zh.json" | head -c 400</pre>
+<p>認證：不需要（全站公開、無 auth）。快取：資料 URL 帶 <code>?v=</code> 雜湊、HTTP <code>Cache-Control: no-cache</code>（304 再驗證）。</p>
+
+<h2>點位記錄欄位</h2>
+<p><code>id</code>、<code>name_en</code>、<code>name_key</code>、<code>area_en</code>、<code>area_zh</code>、<code>x</code>、<code>y</code>、<code>tags</code>、<code>reallife</code>、<code>photo_ig</code>、<code>photo_rl</code>、<code>image_source</code>、<code>name_zh</code>、<code>zh_src</code>、<code>verified</code>、<code>cat</code>、<code>src</code>、<code>ts</code>、<code>unnamed</code>、<code>uncertain</code>。</p>
+
+<h2>座標系</h2>
+<p>遊戲內固定格線座標（<strong>非經緯度</strong>）；tile 檔名 <code>{z}-{y}-{x}.jpg</code>（y 軸翻轉）。CRS 自洽檢查＝<code>scripts/check_crs.py</code>。</p>
+
+<h2>相關頁面</h2>
+<ul>
+  <li><a href="/llms.txt">llms.txt</a>（agent 索引）・<a href="/llms-full.txt">llms-full.txt</a>（全文）</li>
+  <li><a href="/docs/llms.txt">docs/llms.txt</a>・<a href="/api/llms.txt">api/llms.txt</a>・<a href="/guides/llms.txt">guides/llms.txt</a>（模組化索引）</li>
+  <li><a href="/pricing.html">定價聲明</a>・<a href="credits.html">出處與授權</a>・<a href="audit.html">譯名核對頁</a></li>
+</ul>
+
+<h2>署名</h2>
+<p>GTA VI Landmarks Data (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gtadb.org</a>；地點照片 ig／rl 共 4,637 張同授權；上游 repo <a href="https://github.com/rolux/gtadb.org">github.com/rolux/gtadb.org</a>。</p>
+</body>
+</html>
