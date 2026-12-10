@@ -166,6 +166,10 @@ function applyUI() {
   }
   for (const el of document.querySelectorAll('[data-i18n-html]')) { const k = el.getAttribute('data-i18n-html'); const v = t(k); if (v !== k) el.innerHTML = v; }
   for (const el of document.querySelectorAll('[data-i18n-title]')) setAttrKeep(el, 'title', 'data-i18n-title');
+  // 地圖右側控制鈕的 tooltip 是頁面自繪（style.css .ctl-btn::after 讀 data-tip）：
+  // 那些鈕沒有 title 屬性，語言切換要直接寫 data-tip，否則提示永遠停在初始語言
+  // （2026-12-10 使用者實測：切語言後按鈕提示不換，重新整理才對）。
+  for (const el of document.querySelectorAll('[data-i18n-tip]')) setAttrKeep(el, 'data-tip', 'data-i18n-tip');
   for (const el of document.querySelectorAll('[data-i18n-aria]')) setAttrKeep(el, 'aria-label', 'data-i18n-aria');
   for (const el of document.querySelectorAll('[data-i18n-ph]')) setAttrKeep(el, 'placeholder', 'data-i18n-ph');
   for (const el of document.querySelectorAll('[data-i18n-alt]')) setAttrKeep(el, 'alt', 'data-i18n-alt');
@@ -179,16 +183,7 @@ function applyUI() {
 }
 function setAttrKeep(el, attr, keyName) {
   const v = t(el.getAttribute(keyName));
-  if (v === el.getAttribute(keyName)) return;
-  if (attr === "title") {
-    // Chromium 的 title tooltip 有 per-element 快取：同一渲染幀內清掉再設**仍顯示舊文字**
-    // （2026-12-10 使用者實測）。改成跨兩幀清→設，强制重建 tooltip 來源；
-    // 兩幀延遲对人眼不可見，對自動化則在 applyUI 後稍等即可讀到新值。
-    el.removeAttribute(attr);
-    requestAnimationFrame(() => requestAnimationFrame(() => { el.setAttribute(attr, v); }));
-  } else {
-    el.setAttribute(attr, v);
-  }
+  if (v !== el.getAttribute(keyName)) el.setAttribute(attr, v);
 }
 function cycleLang() {
   const m = getManual();
