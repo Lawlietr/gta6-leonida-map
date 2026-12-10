@@ -179,10 +179,14 @@ function applyUI() {
 }
 function setAttrKeep(el, attr, keyName) {
   const v = t(el.getAttribute(keyName));
-  if (v !== el.getAttribute(keyName)) {
-    // 先清再設：Chromium 對元素 tooltip 有顯示快取，直接改 title 可能繼續顯示舊文字
-    // （2026-12-10 使用者回報地圖右側鈕切語言後提示未變，此為最可信成因）。
+  if (v === el.getAttribute(keyName)) return;
+  if (attr === "title") {
+    // Chromium 的 title tooltip 有 per-element 快取：同一渲染幀內清掉再設**仍顯示舊文字**
+    // （2026-12-10 使用者實測）。改成跨兩幀清→設，强制重建 tooltip 來源；
+    // 兩幀延遲对人眼不可見，對自動化則在 applyUI 後稍等即可讀到新值。
     el.removeAttribute(attr);
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.setAttribute(attr, v); }));
+  } else {
     el.setAttribute(attr, v);
   }
 }
