@@ -2594,13 +2594,29 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".theme-menu")) closeAllThemeDrops();
 });
 
-// ---- 手機抽屜（2026-12-07 手機相容）----
+// ---- 手機抽屜（2026-12-07 手機相容；2026-12-31 關閉路徑修正）----
 const side = document.getElementById("side");
+function closeDrawer() {
+  side.classList.remove("open");
+  document.body.classList.remove("drawer-open");
+}
 document.getElementById("btn-menu").addEventListener("click", () => {
   side.classList.add("open");
   document.body.classList.add("drawer-open");
 });
-document.getElementById("btn-close-side").addEventListener("click", () => side.classList.remove("open"));
+// 關閉路徑（2026-12-31 fix）：標題列內的關閉鈕（桌面 edge 鈕在手機視窗外）、
+// 點抽屜外、Esc。原本只有 edge 鈕（手機上點不到）與「新增自訂景點」會收抽屜，
+// 抽屜一開就把使用者困住。
+document.getElementById("btn-close-side").addEventListener("click", closeDrawer);
+document.addEventListener("click", (e) => {
+  if (!document.body.classList.contains("drawer-open")) return;
+  if (e.target.closest("#side")) return;
+  if (e.target.closest("#topbar-m")) return; // ☰ 同一個 click 會bubble到這裡、不能剛開就關
+  closeDrawer();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.body.classList.contains("drawer-open")) closeDrawer();
+});
 
 // ---- 地圖縮放鈕（2026-12-08 控制欄：右中直向一欄）----
 const stepZoom = (d) => {

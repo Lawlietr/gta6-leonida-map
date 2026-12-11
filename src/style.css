@@ -643,6 +643,10 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
     pointer-events: none;
   }
   #topbar-m > * { pointer-events: auto; }
+  /* 抽屜開啟時隱藏頂欄（2026-12-31 fix）：頂欄 z-120 在根堆疊脈絡、#side 的 z-150 被
+     #layout（fixed）困在自己的堆疊脈絡裡→實測頂欄按鈕浮在抽屜標題列上面（☰ 與語言鈕
+     蓋住 brand）。抽屜自帶語言／日夜鈕與關閉鈕，隱藏頂欄不減功能。 */
+  body.drawer-open #topbar-m { display: none; }
   #side {
     position: fixed; left: 12px; top: 12px; bottom: 12px; z-index: 150;
     width: min(360px, 86vw); border-radius: 20px;
@@ -651,13 +655,23 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
   #side-scroll { padding: 20px; }
   #side-top { padding: 16px 20px 10px; }
   #side.open { transform: none; }
-  #btn-close-side { display: none; left: calc(min(360px, 86vw) + 12px); }
+  /* 抽屜關閉鈕＝標題列內按鈕（2026-12-31 fix）：桌面 edge 浮鈕的 left:421px 寫在
+     #btn-close-side.edge-btn（specificity 較高），在手機視窗外→抽屜開了關不掉。
+     改 static 放 #side-head 尾端、隨抽屜進出；觸控目標 40px。 */
+  #btn-close-side { display: none; }
+  #btn-close-side.edge-btn { position: static; transform: none; width: 40px; height: 40px; }
   body.drawer-open #btn-close-side { display: flex; }
   #map-ctl { bottom: 56px; }
+  /* 右上圖層鈕下移避頂欄（2026-12-31 fix）：實測日夜鈕（y10–46、fixed z-120）
+     蓋住 yanis 鈕（y14–56、z-40）→手機上點不到圖層切換。 */
+  #map-ctl-tr { top: 56px; }
   #coord-readout { bottom: 56px; }
   .btn, #marker-ctl button, .cat-item, .drop button { min-height: 40px; }
   .cat-item { padding: 8px 10px; }
-  #search { padding: 10px 12px; font-size: 15px; }
+  #search { padding: 10px 12px; font-size: 16px; }
+  /* iOS Safari 聚焦小於 16px 的 input 會自動放大整頁、fixed 元素跟著錯位；
+     行動輸入框一律 ≥16px。 */
+  .cm-box input, .cm-box select, .cm-box textarea, .reg-exp textarea { font-size: 16px; }
   .toggle { padding: 8px 2px; }
   .toggle input { width: 18px; height: 18px; }
   .res-card { padding: 9px 8px; }
