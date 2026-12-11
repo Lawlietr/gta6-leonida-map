@@ -65,14 +65,14 @@ const RESOLUTIONS = [...TILE_RESOLUTIONS, 0.5, 0.25, 0.125]; // +z6/z7/z8（放�
 const LAND_CX = -3342;
 const LAND_CY = 546;
 function defaultViewCenter() {
-  const side = document.getElementById("side");
+  // 以「最終開合狀態」算：side-closed 時不移（面板已收、可見區＝全 canvas）；
+  // 展開時中心向西移半個側欄寬，讓陸地落在側欄右側可見區的中心。
   let shiftPx = 0;
-  if (side) {
-    const r = side.getBoundingClientRect();
-    if (r.width > 0 && r.right > 0) shiftPx = r.right / 2; // 側欄隱藏時 right≤0 → 不移
+  if (!document.body.classList.contains("side-closed")) {
+    const side = document.getElementById("side");
+    const r = side ? side.getBoundingClientRect() : null;
+    if (r && r.width > 0 && r.right > 0) shiftPx = r.right / 2; // z0＝32 單位/px
   }
-  // view 中心落在 canvas 中心；要讓陸地落在側欄右側可見區的中心，
-  // 中心需向西移半個側欄寬（z0＝32 單位/px）。
   return [LAND_CX - shiftPx * RESOLUTIONS[0], LAND_CY];
 }
 const GTADB = new ol.proj.Projection({ code: "GTADB", units: "m", extent: EXTENT });
@@ -2004,6 +2004,9 @@ btnSideOpen.addEventListener("click", () => { setSideClosed(false); saveSide(fal
   try { saved = localStorage.getItem(SIDE_KEY); } catch {}
   if (saved !== null) setSideClosed(saved === "1");
   else if (isMobile()) setSideClosed(true);
+  // 最終狀態定案後重定中心（2026-12-31 使用者回饋「地圖歪一邊」）：map 建立時
+  // 側欄還沒收合／展開、舊中心用展開面板算→收合狀態下陸地偏東。
+  map.getView().setCenter(defaultViewCenter());
 })();
 function select(f) {
   selected = f;
