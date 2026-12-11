@@ -65,15 +65,9 @@ const RESOLUTIONS = [...TILE_RESOLUTIONS, 0.5, 0.25, 0.125]; // +z6/z7/z8（放�
 const LAND_CX = -3342;
 const LAND_CY = 546;
 function defaultViewCenter() {
-  // 以「最終開合狀態」算：side-closed 時不移（面板已收、可見區＝全 canvas）；
-  // 展開時中心向西移半個側欄寬，讓陸地落在側欄右側可見區的中心。
-  let shiftPx = 0;
-  if (!document.body.classList.contains("side-closed")) {
-    const side = document.getElementById("side");
-    const r = side ? side.getBoundingClientRect() : null;
-    if (r && r.width > 0 && r.right > 0) shiftPx = r.right / 2; // z0＝32 單位/px
-  }
-  return [LAND_CX - shiftPx * RESOLUTIONS[0], LAND_CY];
+  // 中心固定陸地中心（2026-12-31）：側欄是浮動覆蓋、不移視圖中心。
+  // 舊版依側欄寬移中心→開合狀態變化時地圖滑动＝使用者感知「被推一邊」。
+  return [LAND_CX, LAND_CY];
 }
 const GTADB = new ol.proj.Projection({ code: "GTADB", units: "m", extent: EXTENT });
 ol.proj.addProjection(GTADB);
@@ -1546,9 +1540,10 @@ refreshUserBadge();
 // 統一面板頁籤（2026-12-09 B 案）：自訂景點／標記草稿
 const upTabCustom = document.getElementById("up-tab-custom");
 const upTabMark = document.getElementById("up-tab-mark");
-// 玩家提交 PR 功能＝測試站限定（2026-12-09 使用者裁示：目前不合進 main、
-// 正式站不暴露）。用 domain gate：dev-／localhost 才顯示入口。
-if (!/^(dev-|localhost|127\.)/.test(location.hostname)) {
+// 標記模式入口預設隱藏（2026-12-31 使用者裁示：功能未完全做完）：
+// dev 與正式站都不暴露；要開放時把 MARK_ENTRY_OPEN 改 true。
+const MARK_ENTRY_OPEN = false;
+if (!MARK_ENTRY_OPEN) {
   btnMark.hidden = true;
   upTabMark.hidden = true;
 }
@@ -2004,9 +1999,6 @@ btnSideOpen.addEventListener("click", () => { setSideClosed(false); saveSide(fal
   try { saved = localStorage.getItem(SIDE_KEY); } catch {}
   if (saved !== null) setSideClosed(saved === "1");
   else if (isMobile()) setSideClosed(true);
-  // 最終狀態定案後重定中心（2026-12-31 使用者回饋「地圖歪一邊」）：map 建立時
-  // 側欄還沒收合／展開、舊中心用展開面板算→收合狀態下陸地偏東。
-  map.getView().setCenter(defaultViewCenter());
 })();
 // 行動版：側欄展開時點地圖第一下＝收合（單鍵出口）；capture 相先於 OL 選點、
 // stopPropagation 避免那一下誤選點或開始平移。
@@ -2574,18 +2566,21 @@ mapTarget.addEventListener("contextmenu", (e) => { e.preventDefault(); openCtxAt
 // 長按＝行動版右鍵（2026-12-31 使用者要求）：單指按住 ~550ms 開同一個選單
 // （分享座標／建立自訂景點／附近）；指頭移 >10px 或第二指落地就取消（平移／捏合接手）。
 let lpTimer = 0, lpPos = null;
-mapTarget.addEventListener("pointerdown", (e) => {
-  if (e.pointerType !== "touch") return;
-  if (lpPos) { lpPos = null; clearTimeout(lpTimer); return; } // 第二指：捏合等接手、放弃長按
-  lpPos = { x: e.clientX, y: e.clientY };
-  lpTimer = setTimeout(() => { lpPos = null; openCtxAt(e.clientX, e.clientY); }, 550);
-});
-mapTarget.addEventListener("pointermove", (e) => {
-  if (lpPos && Math.hypot(e.clientX - lpPos.x, e.clientY - lpPos.y) > 10) { lpPos = null; clearTimeout(lpTimer); }
-});
+// 用 touch 事件計時（iOS Safari 比 pointer 事件穩定）：單指按住 ~550ms 開選單；
+// 指頭移 >10px 或第二指落地就取消（平移／捏合接手）。
+mapTarget.addEventListener("touchstart", (e) => {
+  if (e.touches.length !== 1) { lpPos = null; clearTimeout(lpTimer); return; }
+  const t = e.touches[0];
+  lpPos = { x: t.clientX, y: t.clientY };
+  lpTimer = setTimeout(() => { lpPos = null; openCtxAt(t.clientX, t.clientY); }, 550);
+}, { passive: true });
+mapTarget.addEventListener("touchmove", (e) => {
+  const t = e.touches[0];
+  if (lpPos && t && Math.hypot(t.clientX - lpPos.x, t.clientY - lpPos.y) > 10) { lpPos = null; clearTimeout(lpTimer); }
+}, { passive: true });
 const lpEnd = () => { lpPos = null; clearTimeout(lpTimer); };
-mapTarget.addEventListener("pointerup", lpEnd);
-mapTarget.addEventListener("pointercancel", lpEnd);
+mapTarget.addEventListener("touchend", lpEnd);
+mapTarget.addEventListener("touchcancel", lpEnd);
 document.addEventListener("click", (e) => { if (Date.now() < ctxSuppressClick) return; closeCtx(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCtx(); });
 window.addEventListener("wheel", closeCtx, { passive: true });
