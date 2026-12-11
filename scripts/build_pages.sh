@@ -19,8 +19,8 @@ SHA=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)
 # 拿到上一版（實測：改了錨點層級，線上還是舊的重複行為）。
 DIRTY=$( { git -C "$ROOT" status --porcelain -- src scripts data 2>/dev/null; cat "$ROOT"/src/app.js "$ROOT"/src/i18n-zhcn.js "$ROOT"/src/i18n.js "$ROOT"/src/i18n-app.js "$ROOT"/src/labels.js "$ROOT"/src/style.css 2>/dev/null; md5sum "$ROOT"/data/build/*.json 2>/dev/null; } | md5sum | cut -c1-8)
 V="${SHA}-${DIRTY}"
-# 地圖版本（2026-12-09 裁示修订）：0.1.0＋編譯日期 mmddhhmmyy（含時分、去秒、yy 最後）
-BVER="0.1.0+$(date +%m%d%H%M%y)"
+# 地圖版本（2026-12-09 裁示修訂；2026-12-31 升 0.1.2）：版本＋編譯日期 mmddhhmmyy
+BVER="0.1.2+$(date +%m%d%H%M%y)"
 sed \
   -e "s|__BUILD_VERSION__|$BVER|g" \
   -e "s|href=\"style.css\"|href=\"style.css?v=$V\"|" \
