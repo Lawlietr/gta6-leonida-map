@@ -1992,8 +1992,19 @@ function setSideClosed(closed) {
   document.body.classList.toggle("side-closed", closed);
   btnSideOpen.hidden = !closed;
 }
-btnCloseSide.addEventListener("click", () => setSideClosed(true));
-btnSideOpen.addEventListener("click", () => setSideClosed(false));
+// 记住開合狀態（2026-12-31 使用者要求）：只記使用者按鈕的選擇；
+// 進入放置模式的收合（addCustomBtn）不寫入、不盖掉偏好。
+const SIDE_KEY = "gtavi-side-closed";
+const saveSide = (closed) => { try { localStorage.setItem(SIDE_KEY, closed ? "1" : "0"); } catch {} };
+btnCloseSide.addEventListener("click", () => { setSideClosed(true); saveSide(true); });
+btnSideOpen.addEventListener("click", () => { setSideClosed(false); saveSide(false); });
+// 載入時：有存值照存值、無存值用預設（行動收合、桌面展開）。
+(function initSide() {
+  let saved = null;
+  try { saved = localStorage.getItem(SIDE_KEY); } catch {}
+  if (saved !== null) setSideClosed(saved === "1");
+  else if (isMobile()) setSideClosed(true);
+})();
 function select(f) {
   selected = f;
   popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
@@ -2535,16 +2546,36 @@ const ctxAdd = document.getElementById("ctx-add");
 const ctxNear = document.getElementById("ctx-near");
 function closeCtx() { ctxMenu.hidden = true; }
 ctxMenu.addEventListener("click", (e) => e.stopPropagation());
-map.getTargetElement().addEventListener("contextmenu", (e) => {
-  e.preventDefault();
+// 長按開選單後手指合成的 click 会立刻关掉選單：suppress 400ms。
+let ctxSuppressClick = 0;
+function openCtxAt(cx, cy) {
   if (measurePts.length >= 2) { measureFinish(); return; } // 量距中：右鍵＝結束
-  const coord = map.getCoordinateFromPixel(map.getEventPixel(e));
+  const rect = map.getTargetElement().getBoundingClientRect();
+  const coord = map.getCoordinateFromPixel([cx - rect.left, cy - rect.top]);
   ctxMenu.dataset.coord = coord[0] + "," + coord[1];
   ctxMenu.hidden = false;
-  ctxMenu.style.left = Math.min(e.clientX, window.innerWidth - 170) + "px";
-  ctxMenu.style.top = Math.min(e.clientY, window.innerHeight - 100) + "px";
+  ctxMenu.style.left = Math.min(cx, window.innerWidth - 170) + "px";
+  ctxMenu.style.top = Math.min(cy, window.innerHeight - 100) + "px";
+  ctxSuppressClick = Date.now() + 400;
+}
+const mapTarget = map.getTargetElement();
+mapTarget.addEventListener("contextmenu", (e) => { e.preventDefault(); openCtxAt(e.clientX, e.clientY); });
+// 長按＝行動版右鍵（2026-12-31 使用者要求）：單指按住 ~550ms 開同一個選單
+// （分享座標／建立自訂景點／附近）；指頭移 >10px 或第二指落地就取消（平移／捏合接手）。
+let lpTimer = 0, lpPos = null;
+mapTarget.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "touch") return;
+  if (lpPos) { lpPos = null; clearTimeout(lpTimer); return; } // 第二指：捏合等接手、放弃長按
+  lpPos = { x: e.clientX, y: e.clientY };
+  lpTimer = setTimeout(() => { lpPos = null; openCtxAt(e.clientX, e.clientY); }, 550);
 });
-document.addEventListener("click", closeCtx);
+mapTarget.addEventListener("pointermove", (e) => {
+  if (lpPos && Math.hypot(e.clientX - lpPos.x, e.clientY - lpPos.y) > 10) { lpPos = null; clearTimeout(lpTimer); }
+});
+const lpEnd = () => { lpPos = null; clearTimeout(lpTimer); };
+mapTarget.addEventListener("pointerup", lpEnd);
+mapTarget.addEventListener("pointercancel", lpEnd);
+document.addEventListener("click", (e) => { if (Date.now() < ctxSuppressClick) return; closeCtx(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCtx(); });
 window.addEventListener("wheel", closeCtx, { passive: true });
 ctxShare.addEventListener("click", () => {
