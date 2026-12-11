@@ -76,7 +76,8 @@ html[data-theme="dark"] {
   --glass-border: rgba(255, 255, 255, .14);
 }
 
-html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg); }
+html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg);
+  touch-action: manipulation; /* 挡頁面級雙擊縮放＋300ms tap 延遲（2026-12-31） */ }
 /* 浮島式版面（2026-12-09，MapGenie）：地圖鋪滿視窗、側欄浮在地圖上；
    頁尾出處改浮動膠囊（不佔版面、地圖高度＝視窗高度）。 */
 body { display: block; }
@@ -528,13 +529,6 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
   background: rgba(0, 0, 0, .45);
 }
 #guide-modal[hidden] { display: none; }
-/* 全螢幕引導 modal（2026-12-31）：overlay 同款 */
-#fs-modal {
-  position: fixed; inset: 0; z-index: 330;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(0, 0, 0, .45);
-}
-#fs-modal[hidden] { display: none; }
 .mk-help { font-size: 12px; color: var(--muted); margin: 6px 0; line-height: 1.5; }
 #user-panel {
   position: fixed; right: 12px; bottom: 64px; z-index: 290;
@@ -665,7 +659,7 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
   .toggle { padding: 8px 2px; }
   .toggle input { width: 18px; height: 18px; }
   .res-card { padding: 9px 8px; }
-  #attrib { font-size: 10.5px; padding: 3px 8px; }
+  #attrib { font-size: 10px; padding: 3px 8px; white-space: nowrap; }
 }
 
 /* credits.html：單欄文頁 */
