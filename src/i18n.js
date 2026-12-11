@@ -157,9 +157,9 @@ if (typeof window !== 'undefined' && window.GT_I18N_ZHCN) addDict('zh-cn', windo
 function syncLangBtns() {
   const m = getManual();
   // 選單沒有「自動」選項（2026-12-31 使用者裁示）：auto 只在首次生效，
-  // 選過就固定。未選過時選單高光目前偵測到的語言；钮上標籤四態 A/EN/繁/简。
+  // 選過就固定。未選過時選單高光目前偵測到的語言；鈕上標籤四態 A/EN/繁/简。
   const sel = m === null ? getLang() : m;
-  for (const id of ['lang-btn', 'lang-btn-m']) {
+  for (const id of ['lang-btn']) {
     const b = document.getElementById(id);
     if (!b) continue;
     // 鈕上文字＝目前語言的短標籤；四態：A（auto）／EN／繁／简

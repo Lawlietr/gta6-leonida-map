@@ -76,7 +76,8 @@ html[data-theme="dark"] {
   --glass-border: rgba(255, 255, 255, .14);
 }
 
-html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg); }
+html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg);
+  touch-action: manipulation; /* 擋頁面級雙擊縮放＋300ms tap 延遲（2026-12-31） */ }
 /* 浮島式版面（2026-12-09，MapGenie）：地圖鋪滿視窗、側欄浮在地圖上；
    頁尾出處改浮動膠囊（不佔版面、地圖高度＝視窗高度）。 */
 body { display: block; }
@@ -548,7 +549,7 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 .mark-preview { max-width: 100%; max-height: 140px; object-fit: contain; margin-top: 8px; border-radius: 6px; }
 /* 懸停 tooltip：右上控制鈕 hover 顯示作用。文字存在 data-tip，由 GT_I18N.applyUI()
    依語言寫入（2026-12-10：改自繪層解，原生 title 提示受瀏覽器顯示行為影響、
-   語言切換後不會即时重繪）。長文字換行、鍵盤 focus 也顯示。 */
+   語言切換後不會即時重繪）。長文字換行、鍵盤 focus 也顯示。 */
 .ctl-btn { position: relative; }
 .ctl-btn:hover::after, .ctl-btn:focus-visible::after {
   content: attr(data-tip);
@@ -628,8 +629,8 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); border-radius: 4px; background: #000;
 }
 
-/* ---- 手機（2026-12-07）：頂欄浮動、側欄抽屜、觸控目標 ≥40px ---- */
-#topbar-m { display: none; }
+/* ---- 手機（2026-12-07；2026-12-31 統一）：側欄＝浮動面板（與桌面同一套收合／展開鈕）、
+   觸控目標 ≥40px；語言／日夜切換只留側欄標題列一份 ---- */
 #search {
   width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 8px;
   background: var(--panel); color: var(--fg); font: inherit; font-size: 14px;
@@ -637,31 +638,28 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 #search:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
 .chip-ic { width: 10px; height: 14px; flex: none; }
 @media (max-width: 820px) {
-  #topbar-m {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    position: fixed; top: 10px; left: 10px; right: 10px; z-index: 120;
-    pointer-events: none;
-  }
-  #topbar-m > * { pointer-events: auto; }
+  /* 手機與桌面同一套側欄互動（2026-12-31 裁示）：無抽屜、無☰頂欄；
+     側欄＝浮動面板，收合用邊緣隱藏鈕、展開用浮動顯現鈕。 */
   #side {
-    position: fixed; left: 12px; top: 12px; bottom: 12px; z-index: 150;
+    left: 12px; top: 12px; bottom: 12px;
     width: min(360px, 86vw); border-radius: 20px;
-    transform: translateX(-115%);
   }
   #side-scroll { padding: 20px; }
   #side-top { padding: 16px 20px 10px; }
-  #side.open { transform: none; }
-  #btn-close-side { display: none; left: calc(min(360px, 86vw) + 12px); }
-  body.drawer-open #btn-close-side { display: flex; }
+  /* 邊緣收合鈕跟著手機面板寬（桌面 left:421px 是給 400px 面板的）；加寬觸控目標 */
+  #btn-close-side.edge-btn { left: calc(min(360px, 86vw) + 14px); width: 30px; }
   #map-ctl { bottom: 56px; }
   #coord-readout { bottom: 56px; }
   .btn, #marker-ctl button, .cat-item, .drop button { min-height: 40px; }
   .cat-item { padding: 8px 10px; }
-  #search { padding: 10px 12px; font-size: 15px; }
+  #search { padding: 10px 12px; font-size: 16px; }
+  /* iOS Safari 聚焦小於 16px 的 input 會自動放大整頁、fixed 元素跟著錯位；
+     行動輸入框一律 ≥16px。 */
+  .cm-box input, .cm-box select, .cm-box textarea, .reg-exp textarea { font-size: 16px; }
   .toggle { padding: 8px 2px; }
   .toggle input { width: 18px; height: 18px; }
   .res-card { padding: 9px 8px; }
-  #attrib { font-size: 10.5px; padding: 3px 8px; }
+  #attrib { font-size: 10px; padding: 3px 8px; white-space: nowrap; }
 }
 
 /* credits.html：單欄文頁 */

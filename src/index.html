@@ -25,6 +25,15 @@
 <link rel="apple-touch-icon" href="favicon-180.png">
 </head>
 <body>
+<script>
+  // 側欄開合狀態在首次 paint 前套用（2026-12-31）：行動版第一次開啟時
+  // 面板會先被 paint 出來、再由 app.js 滑走＝「預設顯示導航欄」的閃現。
+  try {
+    var s = localStorage.getItem("gtavi-side-closed");
+    var mob = matchMedia("(max-width: 820px)").matches;
+    if (s !== null ? s === "1" : mob) document.body.classList.add("side-closed");
+  } catch (e) {}
+</script>
 <div id="layout">
   <aside id="side">
     <div id="side-top">
@@ -151,32 +160,8 @@
 </footer>
 <div id="lightbox" hidden><img src="" data-i18n-alt="lb.alt" alt="遊戲截圖" /></div>
 
-<!-- 手機頂欄（僅窄螢幕顯示）：左＝開側欄、右＝日夜切換 -->
-<div id="topbar-m">
-  <button id="btn-menu" class="icon-btn" data-i18n-aria="side.open" aria-label="開啟側欄">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-  <div id="lang-menu-m" class="lang-menu">
-    <button id="lang-btn-m" class="icon-btn" data-i18n-aria="lang.aria" aria-label="語言" aria-expanded="false">A</button>
-    <div id="lang-drop-m" class="drop" hidden>
-      <button data-lang-val="en">English</button>
-      <button data-lang-val="zh">繁體中文</button>
-      <button data-lang-val="zh-cn">简体中文</button>
-    </div>
-  </div>
-  <div id="theme-menu-m" class="theme-menu">
-    <button id="theme-btn-m" class="icon-btn" data-i18n-aria="theme.aria" aria-label="日夜模式" aria-expanded="false">
-      <svg class="ic-auto" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
-      <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
-      <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-    </button>
-    <div id="theme-drop-m" class="drop" hidden>
-      <button data-theme="auto" data-i18n="theme.auto">跟隨系統</button>
-      <button data-theme="light" data-i18n="theme.light">日</button>
-      <button data-theme="dark" data-i18n="theme.dark">夜</button>
-    </div>
-  </div>
-</div>
+<!-- 手機頂欄已移除（2026-12-31 裁示）：語言／日夜切換只留側欄標題列一份；
+     側欄收合／展開與桌面同一套邊緣鈕＋浮動鈕，不再用☰抽屜。 -->
 
 <!-- 自訂景點表單（新增／編輯共用） -->
 <div id="custom-modal" hidden>

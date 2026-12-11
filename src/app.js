@@ -30,8 +30,7 @@ function applyTheme() {
   for (const b of document.querySelectorAll(".theme-menu .drop button")) {
     b.classList.toggle("on", b.dataset.theme === themePref);
   }
-  // icon 跟 themePref：跟隨系統＝半日半月、日＝太陽、夜＝月亮
-  //（桌面側欄與手機頂欄兩個實例一起更新）
+  // icon 跟 themePref：跟隨系統＝半日半月、日＝太陽、夜＝月亮（實例＝側欄標題列）
   for (const tb of document.querySelectorAll(".theme-menu .icon-btn")) {
     tb.classList.toggle("eff-auto", themePref === "auto");
     tb.classList.toggle("eff-light", themePref === "light");
@@ -66,15 +65,9 @@ const RESOLUTIONS = [...TILE_RESOLUTIONS, 0.5, 0.25, 0.125]; // +z6/z7/z8（放�
 const LAND_CX = -3342;
 const LAND_CY = 546;
 function defaultViewCenter() {
-  const side = document.getElementById("side");
-  let shiftPx = 0;
-  if (side) {
-    const r = side.getBoundingClientRect();
-    if (r.width > 0 && r.right > 0) shiftPx = r.right / 2; // 側欄隱藏時 right≤0 → 不移
-  }
-  // view 中心落在 canvas 中心；要讓陸地落在側欄右側可見區的中心，
-  // 中心需向西移半個側欄寬（z0＝32 單位/px）。
-  return [LAND_CX - shiftPx * RESOLUTIONS[0], LAND_CY];
+  // 中心固定陸地中心（2026-12-31）：側欄是浮動覆蓋、不移視圖中心。
+  // 舊版依側欄寬移中心→開合狀態變化時地圖滑动＝使用者感知「被推一邊」。
+  return [LAND_CX, LAND_CY];
 }
 const GTADB = new ol.proj.Projection({ code: "GTADB", units: "m", extent: EXTENT });
 ol.proj.addProjection(GTADB);
@@ -739,6 +732,19 @@ const map = new ol.Map({
     resolutions: RESOLUTIONS,
   }),
 });
+// 觸控禁旋轉（2026-12-31 使用者要求）：OL 預設 interactions 含 PinchRotate
+// （雙指扭轉轉地圖）；本 CRS 無旋轉意義、停用它。
+for (const inter of map.getInteractions().getArray()) {
+  if (inter instanceof ol.interaction.PinchRotate) inter.setActive(false);
+}
+// 行動版禁雙擊／雙點縮放（2026-12-31 使用者要求）：連點按鈕或地圖會觸發 OL
+// DoubleClickZoom（#map-ctl 的鈕在 #map 內、雙擊會 bubble 到 OL）→意外多跳一階縮放；頁面級雙擊縮放另由 body 的 touch-action: manipulation 擋。
+// 桌面保留雙擊縮放。
+if (isMobile()) {
+  for (const inter of map.getInteractions().getArray()) {
+    if (inter instanceof ol.interaction.DoubleClickZoom) inter.setActive(false);
+  }
+}
 mapReady = true;
 window.__map = map; // 測試/除錯把手（正式站無害：僅供 console 與自動化檢查）
 window.__select = select; // 同上：自動化驗證資訊卡錨定用
@@ -1534,9 +1540,10 @@ refreshUserBadge();
 // 統一面板頁籤（2026-12-09 B 案）：自訂景點／標記草稿
 const upTabCustom = document.getElementById("up-tab-custom");
 const upTabMark = document.getElementById("up-tab-mark");
-// 玩家提交 PR 功能＝測試站限定（2026-12-09 使用者裁示：目前不合進 main、
-// 正式站不暴露）。用 domain gate：dev-／localhost 才顯示入口。
-if (!/^(dev-|localhost|127\.)/.test(location.hostname)) {
+// 標記模式入口預設隱藏（2026-12-31 使用者裁示：功能未完全做完）：
+// dev 與正式站都不暴露；要開放時把 MARK_ENTRY_OPEN 改 true。
+const MARK_ENTRY_OPEN = false;
+if (!MARK_ENTRY_OPEN) {
   btnMark.hidden = true;
   upTabMark.hidden = true;
 }
@@ -1632,7 +1639,7 @@ addCustomBtn.addEventListener("click", () => {
     return;
   }
   setPlacing(true);
-  if (isMobile()) document.getElementById("side").classList.remove("open"); // 收合抽屜讓使用者點地圖
+  if (isMobile()) setSideClosed(true); // 收合面板讓使用者點地圖
 });
 function openCustomModal(rec, coord) {
   cmEditing = rec;
@@ -1971,22 +1978,36 @@ function runImport(snap) {
 function isMobile() {
   return matchMedia("(max-width: 820px)").matches;
 }
-// ---- 側欄收合（2026-12-09）：桌面＝面板邊緣鈕收合＋浮動鈕叫回；
-//      窄屏＝抽屜（頂欄鈕叫出），收合鈕關抽屜 ----
+// ---- 側欄收合（2026-12-09；2026-12-31 行動版統一）：桌面與窄屏同一套＝
+//      面板邊緣鈕收合＋浮動鈕叫回 ----
 const btnCloseSide = document.getElementById("btn-close-side");
 const btnSideOpen = document.getElementById("btn-side-open");
 const sideEl = document.getElementById("side");
 function setSideClosed(closed) {
   document.body.classList.toggle("side-closed", closed);
-  btnSideOpen.hidden = !closed || isMobile();
+  btnSideOpen.hidden = !closed;
 }
-btnCloseSide.addEventListener("click", () => {
-  if (isMobile()) {
-    sideEl.classList.remove("open");
-    document.body.classList.remove("drawer-open");
-  } else setSideClosed(true);
-});
-btnSideOpen.addEventListener("click", () => setSideClosed(false));
+// 记住開合狀態（2026-12-31 使用者要求）：只記使用者按鈕的選擇；
+// 進入放置模式的收合（addCustomBtn）不寫入、不盖掉偏好。
+const SIDE_KEY = "gtavi-side-closed";
+const saveSide = (closed) => { try { localStorage.setItem(SIDE_KEY, closed ? "1" : "0"); } catch {} };
+btnCloseSide.addEventListener("click", () => { setSideClosed(true); saveSide(true); });
+btnSideOpen.addEventListener("click", () => { setSideClosed(false); saveSide(false); });
+// 載入時：有存值照存值、無存值用預設（行動收合、桌面展開）。
+(function initSide() {
+  let saved = null;
+  try { saved = localStorage.getItem(SIDE_KEY); } catch {}
+  if (saved !== null) setSideClosed(saved === "1");
+  else if (isMobile()) setSideClosed(true);
+})();
+// 行動版：側欄展開時點地圖第一下＝收合（單鍵出口）；capture 相先於 OL 選點、
+// stopPropagation 避免那一下誤選點或開始平移。
+map.getTargetElement().addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "touch") return;
+  if (document.body.classList.contains("side-closed")) return;
+  e.stopPropagation();
+  setSideClosed(true); saveSide(true);
+}, true);
 function select(f) {
   selected = f;
   popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
@@ -2528,16 +2549,39 @@ const ctxAdd = document.getElementById("ctx-add");
 const ctxNear = document.getElementById("ctx-near");
 function closeCtx() { ctxMenu.hidden = true; }
 ctxMenu.addEventListener("click", (e) => e.stopPropagation());
-map.getTargetElement().addEventListener("contextmenu", (e) => {
-  e.preventDefault();
+// 長按開選單後手指合成的 click 会立刻关掉選單：suppress 400ms。
+let ctxSuppressClick = 0;
+function openCtxAt(cx, cy) {
   if (measurePts.length >= 2) { measureFinish(); return; } // 量距中：右鍵＝結束
-  const coord = map.getCoordinateFromPixel(map.getEventPixel(e));
+  const rect = map.getTargetElement().getBoundingClientRect();
+  const coord = map.getCoordinateFromPixel([cx - rect.left, cy - rect.top]);
   ctxMenu.dataset.coord = coord[0] + "," + coord[1];
   ctxMenu.hidden = false;
-  ctxMenu.style.left = Math.min(e.clientX, window.innerWidth - 170) + "px";
-  ctxMenu.style.top = Math.min(e.clientY, window.innerHeight - 100) + "px";
-});
-document.addEventListener("click", closeCtx);
+  ctxMenu.style.left = Math.min(cx, window.innerWidth - 170) + "px";
+  ctxMenu.style.top = Math.min(cy, window.innerHeight - 100) + "px";
+  ctxSuppressClick = Date.now() + 400;
+}
+const mapTarget = map.getTargetElement();
+mapTarget.addEventListener("contextmenu", (e) => { e.preventDefault(); openCtxAt(e.clientX, e.clientY); });
+// 長按＝行動版右鍵（2026-12-31 使用者要求）：單指按住 ~550ms 開同一個選單
+// （分享座標／建立自訂景點／附近）；指頭移 >10px 或第二指落地就取消（平移／捏合接手）。
+let lpTimer = 0, lpPos = null;
+// 用 touch 事件計時（iOS Safari 比 pointer 事件穩定）：單指按住 ~550ms 開選單；
+// 指頭移 >10px 或第二指落地就取消（平移／捏合接手）。
+mapTarget.addEventListener("touchstart", (e) => {
+  if (e.touches.length !== 1) { lpPos = null; clearTimeout(lpTimer); return; }
+  const t = e.touches[0];
+  lpPos = { x: t.clientX, y: t.clientY };
+  lpTimer = setTimeout(() => { lpPos = null; openCtxAt(t.clientX, t.clientY); }, 550);
+}, { passive: true });
+mapTarget.addEventListener("touchmove", (e) => {
+  const t = e.touches[0];
+  if (lpPos && t && Math.hypot(t.clientX - lpPos.x, t.clientY - lpPos.y) > 10) { lpPos = null; clearTimeout(lpTimer); }
+}, { passive: true });
+const lpEnd = () => { lpPos = null; clearTimeout(lpTimer); };
+mapTarget.addEventListener("touchend", lpEnd);
+mapTarget.addEventListener("touchcancel", lpEnd);
+document.addEventListener("click", (e) => { if (Date.now() < ctxSuppressClick) return; closeCtx(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCtx(); });
 window.addEventListener("wheel", closeCtx, { passive: true });
 ctxShare.addEventListener("click", () => {
@@ -2561,8 +2605,7 @@ ctxNear.addEventListener("click", () => {
   closeCtx();
 });
 // 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
-// 點按鈕 toggle、點外面／Esc 收合。
-// 桌面側欄與手機頂欄兩個實例共用同一套邏輯（2026-12-07 手機相容）。
+// 點按鈕 toggle、點外面／Esc 收合。實例＝側欄標題列（2026-12-31：手機頂欄移除）。
 function closeAllThemeDrops() {
   for (const m of document.querySelectorAll(".theme-menu")) {
     const d = m.querySelector(".drop");
@@ -2594,20 +2637,30 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".theme-menu")) closeAllThemeDrops();
 });
 
-// ---- 手機抽屜（2026-12-07 手機相容）----
-const side = document.getElementById("side");
-document.getElementById("btn-menu").addEventListener("click", () => {
-  side.classList.add("open");
-  document.body.classList.add("drawer-open");
-});
-document.getElementById("btn-close-side").addEventListener("click", () => side.classList.remove("open"));
-
 // ---- 地圖縮放鈕（2026-12-08 控制欄：右中直向一欄）----
-const stepZoom = (d) => {
+// 平滑縮放（2026-12-31 使用者要求）：原本 setZoom 瞬移；要滑鼠滾輪那種 fade 感，
+// 桌面與 iOS 同一套。rAF 插值 zoom 值（easeOutCubic、~260ms）；連點時
+// 從當前插值值續接、不中斷。prefers-reduced-motion 直達目標值。
+let zoomAnimRaf = 0;
+const cancelZoomAnim = () => { if (zoomAnimRaf) { cancelAnimationFrame(zoomAnimRaf); zoomAnimRaf = 0; } };
+const smoothZoom = (target) => {
   const v = map.getView();
-  const z = Math.round(v.getZoom());
-  v.setZoom(Math.max(v.getMinZoom(), Math.min(v.getMaxZoom(), z + d)));
+  const to = Math.max(v.getMinZoom(), Math.min(v.getMaxZoom(), target));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.setZoom(to); return; }
+  cancelZoomAnim();
+  const from = v.getZoom(), t0 = performance.now(), dur = 260;
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / dur);
+    v.setZoom(from + (to - from) * ease(t));
+    zoomAnimRaf = t < 1 ? requestAnimationFrame(step) : 0;
+  };
+  zoomAnimRaf = requestAnimationFrame(step);
 };
+// 使用者接手（滾輪／指頭碰地圖）時停掉動畫、不跟動畫 fight。
+map.getViewport().addEventListener("wheel", cancelZoomAnim, { passive: true });
+map.getViewport().addEventListener("pointerdown", cancelZoomAnim);
+const stepZoom = (d) => smoothZoom(Math.round(map.getView().getZoom() + d));
 document.getElementById("btn-zin").addEventListener("click", () => stepZoom(1));
 document.getElementById("btn-zout").addEventListener("click", () => stepZoom(-1));
 
@@ -2759,6 +2812,16 @@ document.getElementById("map").addEventListener("pointerleave", () => { coordRea
 // 全屏整個 document（側欄／modal／lightbox 都在 body 層，
 // 只全屏 #map 會把這些 overlay 遮掉）；Esc 原生離开。
 const btnFs = document.getElementById("btn-fullscreen");
+// iOS Safari UA 黑名單（2026-12-31 使用者裁示：不做引導、直接藏鈕）：
+// WebKit 對非 video 元素無 Fullscreen API，iOS 上按了沒作用。
+// UA 例（iOS 18 iPhone Safari）：Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)
+// AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1
+// 排除條件：iPhone／iPad／iPod＋Safari、且非其他 iOS 瀏覽器（CriOS／FxiOS／EdgiOS／OPiOS）。
+const IOS_SAFARI =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) &&
+  /Safari/.test(navigator.userAgent) &&
+  !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+if (IOS_SAFARI) btnFs.hidden = true;
 btnFs.addEventListener("click", () => {
   const p = document.fullscreenElement
     ? document.exitFullscreen()
