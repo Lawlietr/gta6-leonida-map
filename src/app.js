@@ -743,8 +743,8 @@ const map = new ol.Map({
 for (const inter of map.getInteractions().getArray()) {
   if (inter instanceof ol.interaction.PinchRotate) inter.setActive(false);
 }
-// 行動版禁雙擊／雙點縮放（2026-12-31 使用者要求）：連点按钮或地圖会触发 OL
-// DoubleClickZoom（#map-ctl 的钮在 #map 內、雙擊会 bubble 到 OL）→意外多跳一階縮放；頁面級雙擊縮放另由 body 的 touch-action: manipulation 挡。
+// 行動版禁雙擊／雙點縮放（2026-12-31 使用者要求）：連點按鈕或地圖會觸發 OL
+// DoubleClickZoom（#map-ctl 的鈕在 #map 內、雙擊會 bubble 到 OL）→意外多跳一階縮放；頁面級雙擊縮放另由 body 的 touch-action: manipulation 擋。
 // 桌面保留雙擊縮放。
 if (isMobile()) {
   for (const inter of map.getInteractions().getArray()) {
@@ -2601,11 +2601,29 @@ document.addEventListener("click", (e) => {
 });
 
 // ---- 地圖縮放鈕（2026-12-08 控制欄：右中直向一欄）----
-const stepZoom = (d) => {
+// 平滑縮放（2026-12-31 使用者要求）：原本 setZoom 瞬移；要滑鼠滾輪那種 fade 感，
+// 桌面與 iOS 同一套。rAF 插值 zoom 值（easeOutCubic、~260ms）；連點時
+// 從當前插值值續接、不中斷。prefers-reduced-motion 直達目標值。
+let zoomAnimRaf = 0;
+const cancelZoomAnim = () => { if (zoomAnimRaf) { cancelAnimationFrame(zoomAnimRaf); zoomAnimRaf = 0; } };
+const smoothZoom = (target) => {
   const v = map.getView();
-  const z = Math.round(v.getZoom());
-  v.setZoom(Math.max(v.getMinZoom(), Math.min(v.getMaxZoom(), z + d)));
+  const to = Math.max(v.getMinZoom(), Math.min(v.getMaxZoom(), target));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.setZoom(to); return; }
+  cancelZoomAnim();
+  const from = v.getZoom(), t0 = performance.now(), dur = 260;
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / dur);
+    v.setZoom(from + (to - from) * ease(t));
+    zoomAnimRaf = t < 1 ? requestAnimationFrame(step) : 0;
+  };
+  zoomAnimRaf = requestAnimationFrame(step);
 };
+// 使用者接手（滾輪／指頭碰地圖）時停掉動畫、不跟動畫 fight。
+map.getViewport().addEventListener("wheel", cancelZoomAnim, { passive: true });
+map.getViewport().addEventListener("pointerdown", cancelZoomAnim);
+const stepZoom = (d) => smoothZoom(Math.round(map.getView().getZoom() + d));
 document.getElementById("btn-zin").addEventListener("click", () => stepZoom(1));
 document.getElementById("btn-zout").addEventListener("click", () => stepZoom(-1));
 
@@ -2757,7 +2775,7 @@ document.getElementById("map").addEventListener("pointerleave", () => { coordRea
 // 全屏整個 document（側欄／modal／lightbox 都在 body 層，
 // 只全屏 #map 會把這些 overlay 遮掉）；Esc 原生離开。
 const btnFs = document.getElementById("btn-fullscreen");
-// iOS Safari UA 黑名單（2026-12-31 使用者裁示：不做引導、直接藏钮）：
+// iOS Safari UA 黑名單（2026-12-31 使用者裁示：不做引導、直接藏鈕）：
 // WebKit 對非 video 元素無 Fullscreen API，iOS 上按了沒作用。
 // UA 例（iOS 18 iPhone Safari）：Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)
 // AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1

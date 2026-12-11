@@ -77,7 +77,7 @@ html[data-theme="dark"] {
 }
 
 html, body { margin: 0; height: 100%; font-family: var(--font-ui); font-size: 14px; color: var(--fg); background: var(--bg);
-  touch-action: manipulation; /* 挡頁面級雙擊縮放＋300ms tap 延遲（2026-12-31） */ }
+  touch-action: manipulation; /* 擋頁面級雙擊縮放＋300ms tap 延遲（2026-12-31） */ }
 /* 浮島式版面（2026-12-09，MapGenie）：地圖鋪滿視窗、側欄浮在地圖上；
    頁尾出處改浮動膠囊（不佔版面、地圖高度＝視窗高度）。 */
 body { display: block; }
@@ -549,7 +549,7 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 .mark-preview { max-width: 100%; max-height: 140px; object-fit: contain; margin-top: 8px; border-radius: 6px; }
 /* 懸停 tooltip：右上控制鈕 hover 顯示作用。文字存在 data-tip，由 GT_I18N.applyUI()
    依語言寫入（2026-12-10：改自繪層解，原生 title 提示受瀏覽器顯示行為影響、
-   語言切換後不會即时重繪）。長文字換行、鍵盤 focus 也顯示。 */
+   語言切換後不會即時重繪）。長文字換行、鍵盤 focus 也顯示。 */
 .ctl-btn { position: relative; }
 .ctl-btn:hover::after, .ctl-btn:focus-visible::after {
   content: attr(data-tip);
