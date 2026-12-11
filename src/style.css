@@ -528,6 +528,13 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
   background: rgba(0, 0, 0, .45);
 }
 #guide-modal[hidden] { display: none; }
+/* 全螢幕引導 modal（2026-12-31）：overlay 同款 */
+#fs-modal {
+  position: fixed; inset: 0; z-index: 330;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .45);
+}
+#fs-modal[hidden] { display: none; }
 .mk-help { font-size: 12px; color: var(--muted); margin: 6px 0; line-height: 1.5; }
 #user-panel {
   position: fixed; right: 12px; bottom: 64px; z-index: 290;

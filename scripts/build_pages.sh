@@ -127,7 +127,7 @@ Allow: /
 
 Sitemap: $SITE/sitemap.xml
 EOF
-cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png" "$ROOT/src/favicon-512.png" "$ROOT/src/favicon.ico" "$OUT/"
+cp "$ROOT/src/favicon.svg" "$ROOT/src/favicon-32.png" "$ROOT/src/favicon-180.png" "$ROOT/src/favicon-512.png" "$ROOT/src/favicon.ico" "$ROOT/src/manifest.json" "$OUT/"
 # config.js：tile／data 路徑改站內；tile 檔名逗號改連字號（見下）
 sed \
   -e 's|../.cache/gtadb-up/gtadb/maps/tiles/6/day/|tiles/day/|' \

@@ -738,6 +738,11 @@ const map = new ol.Map({
     resolutions: RESOLUTIONS,
   }),
 });
+// 觸控禁旋轉（2026-12-31 使用者要求）：OL 預設 interactions 含 PinchRotate
+// （雙指扭轉轉地圖）；本 CRS 無旋轉意義、停用它。
+for (const inter of map.getInteractions().getArray()) {
+  if (inter instanceof ol.interaction.PinchRotate) inter.setActive(false);
+}
 mapReady = true;
 window.__map = map; // 測試/除錯把手（正式站無害：僅供 console 與自動化檢查）
 window.__select = select; // 同上：自動化驗證資訊卡錨定用
@@ -2744,12 +2749,27 @@ document.getElementById("map").addEventListener("pointerleave", () => { coordRea
 // 全屏整個 document（側欄／modal／lightbox 都在 body 層，
 // 只全屏 #map 會把這些 overlay 遮掉）；Esc 原生離开。
 const btnFs = document.getElementById("btn-fullscreen");
+const fsModal = document.getElementById("fs-modal");
+// iOS Safari 無 Fullscreen API（requestFullscreen 不存在→原 handler 拋
+// TypeError、钮看起來死掉）：先偵測支援度；不支援时引导「加入主畫面」
+// （standalone 模式無導覽列＝iOS 的全螢幕途徑）。
 btnFs.addEventListener("click", () => {
-  const p = document.fullscreenElement
-    ? document.exitFullscreen()
-    : document.documentElement.requestFullscreen();
-  if (p && p.catch) p.catch(() => {});
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+    return;
+  }
+  if (typeof document.documentElement.requestFullscreen === "function") {
+    const p = document.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(() => {});
+  } else {
+    fsModal.hidden = false;
+  }
 });
+document.getElementById("fs-close").addEventListener("click", () => { fsModal.hidden = true; });
+// standalone（主畫面 app）本來就沒有導覽列、全螢幕钮無意義：隱藏。
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) {
+  btnFs.hidden = true;
+}
 document.addEventListener("fullscreenchange", () => {
   btnFs.classList.toggle("on", !!document.fullscreenElement);
   map.updateSize();

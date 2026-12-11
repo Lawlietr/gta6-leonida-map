@@ -23,6 +23,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="favicon-180.png">
+<!-- 加入主畫面＝standalone 模式（無 Safari 導覽列；iOS 16.4+ 讀 manifest、
+     舊版讀 apple-mobile-web-app-capable）：iOS 的「全螢幕瀏覽」途徑 -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <div id="layout">
@@ -228,6 +234,21 @@
     </ol>
     <p class="gd-note" data-i18n="gd.note">提交即視為授予站方 CC BY 4.0 使用權（截圖與紀錄）。</p>
     <div class="cm-btns"><button id="gd-close" class="btn" data-i18n="f.close">關閉</button></div>
+  </div>
+</div>
+
+<!-- 全螢幕引導 modal（2026-12-31）：iOS Safari 無 Fullscreen API，
+     全螢幕钮在不支援時改引导「加入主畫面」（standalone 無導覽列） -->
+<div id="fs-modal" hidden>
+  <div class="cm-box" role="dialog" aria-modal="true" aria-labelledby="fs-title">
+    <div id="fs-title" class="cm-title" data-i18n="fs.title">iPhone 全螢幕瀏覽</div>
+    <p class="mk-help" data-i18n="fs.note">iOS Safari 不支援網站要求全螢幕。用「加入主畫面」以 app 模式開地圖，就沒有 Safari 導覽列佔空間。</p>
+    <ol class="gd-steps">
+      <li data-i18n="fs.s1">按 Safari 的分享按鈕（方形＋向上箭頭）。</li>
+      <li data-i18n="fs.s2">選「加入主畫面」。</li>
+      <li data-i18n="fs.s3">從主畫面圖示開地圖；之後沒有導覽列、等同全螢幕。</li>
+    </ol>
+    <div class="cm-btns"><button id="fs-close" class="btn" data-i18n="f.close">關閉</button></div>
   </div>
 </div>
 
