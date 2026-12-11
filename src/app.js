@@ -2008,6 +2008,14 @@ btnSideOpen.addEventListener("click", () => { setSideClosed(false); saveSide(fal
   // 側欄還沒收合／展開、舊中心用展開面板算→收合狀態下陸地偏東。
   map.getView().setCenter(defaultViewCenter());
 })();
+// 行動版：側欄展開時點地圖第一下＝收合（單鍵出口）；capture 相先於 OL 選點、
+// stopPropagation 避免那一下誤選點或開始平移。
+map.getTargetElement().addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "touch") return;
+  if (document.body.classList.contains("side-closed")) return;
+  e.stopPropagation();
+  setSideClosed(true); saveSide(true);
+}, true);
 function select(f) {
   selected = f;
   popupAnchor = f; // 資訊卡錨定這個點（2026-12-09）
