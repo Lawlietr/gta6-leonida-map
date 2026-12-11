@@ -30,8 +30,7 @@ function applyTheme() {
   for (const b of document.querySelectorAll(".theme-menu .drop button")) {
     b.classList.toggle("on", b.dataset.theme === themePref);
   }
-  // icon 跟 themePref：跟隨系統＝半日半月、日＝太陽、夜＝月亮
-  //（桌面側欄與手機頂欄兩個實例一起更新）
+  // icon 跟 themePref：跟隨系統＝半日半月、日＝太陽、夜＝月亮（實例＝側欄標題列）
   for (const tb of document.querySelectorAll(".theme-menu .icon-btn")) {
     tb.classList.toggle("eff-auto", themePref === "auto");
     tb.classList.toggle("eff-light", themePref === "light");
@@ -1632,7 +1631,7 @@ addCustomBtn.addEventListener("click", () => {
     return;
   }
   setPlacing(true);
-  if (isMobile()) document.getElementById("side").classList.remove("open"); // 收合抽屜讓使用者點地圖
+  if (isMobile()) setSideClosed(true); // 收合面板讓使用者點地圖
 });
 function openCustomModal(rec, coord) {
   cmEditing = rec;
@@ -1971,21 +1970,16 @@ function runImport(snap) {
 function isMobile() {
   return matchMedia("(max-width: 820px)").matches;
 }
-// ---- 側欄收合（2026-12-09）：桌面＝面板邊緣鈕收合＋浮動鈕叫回；
-//      窄屏＝抽屜（頂欄鈕叫出），收合鈕關抽屜 ----
+// ---- 側欄收合（2026-12-09；2026-12-31 行動版統一）：桌面與窄屏同一套＝
+//      面板邊緣鈕收合＋浮動鈕叫回 ----
 const btnCloseSide = document.getElementById("btn-close-side");
 const btnSideOpen = document.getElementById("btn-side-open");
 const sideEl = document.getElementById("side");
 function setSideClosed(closed) {
   document.body.classList.toggle("side-closed", closed);
-  btnSideOpen.hidden = !closed || isMobile();
+  btnSideOpen.hidden = !closed;
 }
-btnCloseSide.addEventListener("click", () => {
-  if (isMobile()) {
-    sideEl.classList.remove("open");
-    document.body.classList.remove("drawer-open");
-  } else setSideClosed(true);
-});
+btnCloseSide.addEventListener("click", () => setSideClosed(true));
 btnSideOpen.addEventListener("click", () => setSideClosed(false));
 function select(f) {
   selected = f;
@@ -2561,8 +2555,7 @@ ctxNear.addEventListener("click", () => {
   closeCtx();
 });
 // 日夜下拉開關（2026-12-06 使用者裁定：右上角 icon 放日夜切換）：
-// 點按鈕 toggle、點外面／Esc 收合。
-// 桌面側欄與手機頂欄兩個實例共用同一套邏輯（2026-12-07 手機相容）。
+// 點按鈕 toggle、點外面／Esc 收合。實例＝側欄標題列（2026-12-31：手機頂欄移除）。
 function closeAllThemeDrops() {
   for (const m of document.querySelectorAll(".theme-menu")) {
     const d = m.querySelector(".drop");
@@ -2592,30 +2585,6 @@ for (const menu of document.querySelectorAll(".theme-menu")) {
 }
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".theme-menu")) closeAllThemeDrops();
-});
-
-// ---- 手機抽屜（2026-12-07 手機相容；2026-12-31 關閉路徑修正）----
-const side = document.getElementById("side");
-function closeDrawer() {
-  side.classList.remove("open");
-  document.body.classList.remove("drawer-open");
-}
-document.getElementById("btn-menu").addEventListener("click", () => {
-  side.classList.add("open");
-  document.body.classList.add("drawer-open");
-});
-// 關閉路徑（2026-12-31 fix）：標題列內的關閉鈕（桌面 edge 鈕在手機視窗外）、
-// 點抽屜外、Esc。原本只有 edge 鈕（手機上點不到）與「新增自訂景點」會收抽屜，
-// 抽屜一開就把使用者困住。
-document.getElementById("btn-close-side").addEventListener("click", closeDrawer);
-document.addEventListener("click", (e) => {
-  if (!document.body.classList.contains("drawer-open")) return;
-  if (e.target.closest("#side")) return;
-  if (e.target.closest("#topbar-m")) return; // ☰ 同一個 click 會bubble到這裡、不能剛開就關
-  closeDrawer();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && document.body.classList.contains("drawer-open")) closeDrawer();
 });
 
 // ---- 地圖縮放鈕（2026-12-08 控制欄：右中直向一欄）----
