@@ -98,7 +98,7 @@ const UI_ZH = {
   'ctx.share': '分享此座標', 'ctx.add': '建立自訂景點', 'ctx.near': '附近地標 100 公尺', 'ctx.measure': '量距離這裡',
   'lang.auto': '語言：自動（跟隨瀏覽器）', 'lang.enNow': 'Language: English', 'lang.zhNow': '語言：繁體中文', 'lang.hansNow': '語言：簡體中文',
   'meta.title': 'GTAVI-MAPS — GTA 6 Leonida 互動地圖（繁中）',
-  'meta.desc': 'GTA 6（雷歐奈達州 Leonida）互動地圖：12,587 個地點、繁體中文名稱、任務／收集品／商店／餐飲／地名路名，免登入、可搜尋。資料 CC BY 4.0（gtadb.org）。',
+  'meta.desc': 'GTA 6（雷歐奈達州 Leonida）互動地圖：13,181 個地點、繁體中文名稱、任務／收集品／商店／餐飲／地名路名，免登入、可搜尋。資料 CC BY 4.0（gtadb.org）。',
 };
 const UI_EN = {
   'brand.sub': 'LEONIDA interactive map',
@@ -146,7 +146,7 @@ const UI_EN = {
   'ctx.share': 'Share these coordinates', 'ctx.add': 'Create custom place', 'ctx.near': 'Nearby landmarks (100 m)', 'ctx.measure': 'Measure from here',
   'lang.auto': 'Language: auto (follows browser)', 'lang.enNow': 'Language: English', 'lang.zhNow': 'Language: Traditional Chinese', 'lang.hansNow': 'Language: Simplified Chinese',
   'meta.title': 'GTAVI-MAPS — GTA 6 Leonida interactive map',
-  'meta.desc': 'Interactive GTA 6 (Leonida) map: 12,587 places, quests, collectibles, shops, food, roads and place names. Free, no login. Data CC BY 4.0 (gtadb.org).',
+  'meta.desc': 'Interactive GTA 6 (Leonida) map: 13,181 places, quests, collectibles, shops, food, roads and place names. Free, no login. Data CC BY 4.0 (gtadb.org).',
 };
 addDict('zh', UI_ZH);
 addDict('en', UI_EN);

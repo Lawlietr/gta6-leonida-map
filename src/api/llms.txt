@@ -4,10 +4,10 @@
 
 ## 介面
 
-- `/data/landmarks.json`：12,587 筆點位記錄＋attribution／license／upstream／crs／count。
+- `/data/landmarks.json`：13,181 筆點位記錄＋attribution／license／upstream／crs／count。
 - `/data/tags-zh.json`：160 分類 slug→繁中名。
 - `/data/quests.json`：任務資料。
-- `/data/names.json`：1,452 條地名標籤。
+- `/data/names.json`：1,464 條地名標籤。
 
 ## 點位記錄欄位
 
@@ -21,4 +21,4 @@
 
 ## 署名
 
-GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org；照片 ig／rl 共 4,637 張同授權。
+GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org；照片 ig／rl 共 4,778 張同授權。
