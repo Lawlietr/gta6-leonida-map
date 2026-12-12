@@ -97,8 +97,13 @@ const UI_ZH = {
   'gd.note': '提交即視為授予站方 CC BY 4.0 使用權（截圖與紀錄）。',
   'ctx.share': '分享此座標', 'ctx.add': '建立自訂景點', 'ctx.near': '附近地標 100 公尺', 'ctx.measure': '量距離這裡',
   'lang.auto': '語言：自動（跟隨瀏覽器）', 'lang.enNow': 'Language: English', 'lang.zhNow': '語言：繁體中文', 'lang.hansNow': '語言：簡體中文',
-  'meta.title': 'GTAVI-MAPS — GTA 6 Leonida 互動地圖（繁中）',
-  'meta.desc': 'GTA 6（雷歐奈達州 Leonida）互動地圖：13,181 個地點、繁體中文名稱、任務／收集品／商店／餐飲／地名路名，免登入、可搜尋。資料 CC BY 4.0（gtadb.org）。',
+  'meta.title': 'GTA 6 互動地圖（繁中）｜Leonida 地點・任務・收集品位置查詢 — GTAVI-MAPS',
+  'meta.desc': 'GTA 6（俠盜獵車手6、GTA6）雷歐奈達州 Leonida 繁中互動地圖：13,181 個地點，任務、收集品、特技挑戰、搶劫、商店、餐飲、武器與載具、地名路名，免登入、可搜尋、可自建景點。資料 CC BY 4.0（gtadb.org）。',
+  'seo.summary': '關於本地圖（GTA 6 繁中互動地圖）',
+  'seo.h1': 'GTA 6（俠盜獵車手6）Leonida 互動地圖',
+  'seo.p1': 'GTAVI-MAPS 是《GTA 6》（俠盜獵車手6、GTA6）舞台雷歐奈達州（Leonida）的繁體中文互動地圖：收錄 13,181 個地點——任務、收集品、特技挑戰、犯罪與搶劫、活動、據點與產業、武器、載具、商店與餐飲，以及地名與路名。',
+  'seo.p2': '免登入、可搜尋（中文／英文／地區）、可自建景點；名稱對應遊戲內官方措辭。地圖 tile 與地點資料來自 gtadb.org（CC BY 4.0），細節見出處頁。',
+  'seo.credits': '出處與授權', 'seo.docs': '資料文件', 'seo.pricing': '定價聲明',
 };
 const UI_EN = {
   'brand.sub': 'LEONIDA interactive map',
@@ -145,8 +150,13 @@ const UI_EN = {
   'gd.note': 'Submitting grants the site a CC BY 4.0 licence for your screenshots and records.',
   'ctx.share': 'Share these coordinates', 'ctx.add': 'Create custom place', 'ctx.near': 'Nearby landmarks (100 m)', 'ctx.measure': 'Measure from here',
   'lang.auto': 'Language: auto (follows browser)', 'lang.enNow': 'Language: English', 'lang.zhNow': 'Language: Traditional Chinese', 'lang.hansNow': 'Language: Simplified Chinese',
-  'meta.title': 'GTAVI-MAPS — GTA 6 Leonida interactive map',
-  'meta.desc': 'Interactive GTA 6 (Leonida) map: 13,181 places, quests, collectibles, shops, food, roads and place names. Free, no login. Data CC BY 4.0 (gtadb.org).',
+  'meta.title': 'GTA 6 Interactive Map — Leonida Quests, Collectibles & Places (Traditional Chinese) | GTAVI-MAPS',
+  'meta.desc': 'Interactive GTA 6 map of Leonida (Grand Theft Auto 6): 13,181 places — quests, collectibles, stunts, heists, shops, food, weapons, vehicles, roads and place names, with Traditional Chinese names. Free, no login. Data CC BY 4.0 (gtadb.org).',
+  'seo.summary': 'About this map (GTA 6 interactive map)',
+  'seo.h1': 'GTA 6 (Grand Theft Auto 6) Leonida Interactive Map',
+  'seo.p1': 'GTAVI-MAPS is the interactive map of Leonida, the setting of GTA 6 (Grand Theft Auto 6, GTA6): 13,181 places — quests, collectibles, stunt challenges, crimes and heists, activities, bases and businesses, weapons, vehicles, shops and food, plus place names and road names.',
+  'seo.p2': 'No login, searchable (Chinese / English / region), and you can create your own places. Names follow the official in-game wording. Map tiles and landmark data come from gtadb.org (CC BY 4.0); see the credits page for details.',
+  'seo.credits': 'Credits & license', 'seo.docs': 'Data docs', 'seo.pricing': 'Pricing',
 };
 addDict('zh', UI_ZH);
 addDict('en', UI_EN);

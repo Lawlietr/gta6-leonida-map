@@ -462,6 +462,12 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 #reg-details[open] summary { margin-bottom: 6px; }
 #reg-details[open] summary { margin-bottom: 6px; }
 .reg-exp { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+/* SEO 關於區塊（2026-12-12）：側欄底部的靜態內容，視覺重量壓低 */
+#seo-about { border-top: 1px solid var(--border); padding-top: 8px; }
+#seo-about summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+#seo-about .seo-body h1 { font-size: 15px; line-height: 1.4; margin: 8px 0 6px; color: var(--fg); }
+#seo-about .seo-body p { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin: 6px 0; }
+#seo-about .seo-links { font-size: 12.5px; }
 .reg-exp textarea {
   width: 100%; box-sizing: border-box; min-height: 56px; resize: vertical;
   font-family: var(--font-mono); font-size: 11px; padding: 6px 8px;
