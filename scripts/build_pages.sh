@@ -233,6 +233,6 @@ for fn in os.listdir(src):
 print(f"rl photos copied: {rl}")
 PY
 # 兩套目錄：gtadb（CC BY）附署名檔。gtabase 圖未採用（調查見 doc/gtabase-investigation.md），空殼目錄已移除。
-{ echo "GTA VI in-game photos — GTA VI Landmarks Data (CC BY 4.0)"; echo "Source: https://github.com/rolux/gtadb.org (map/photos/6)"; echo "Upstream commit: ab8ea601dbdd5ff508eabf9d54e5f336aa244d00"; echo "License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"; } > "$OUT/assets/img/gtadb/CREDITS.txt"
+{ echo "GTA VI in-game photos — GTA VI Landmarks Data (CC BY 4.0)"; echo "Source: https://github.com/rolux/gtadb.org (map/photos/6)"; echo "Upstream commit: d24c2e687b8b605ca5f11693baca96fdba3554d9"; echo "License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"; } > "$OUT/assets/img/gtadb/CREDITS.txt"
 
 echo "files: $(find "$OUT" -type f | wc -l)  size: $(du -sh "$OUT" | cut -f1)"
