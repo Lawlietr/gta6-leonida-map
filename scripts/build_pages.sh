@@ -45,6 +45,8 @@ sed \
 cp "$ROOT/src/app.js" "$ROOT/src/audit.js" "$ROOT/src/labels.js" "$ROOT/src/i18n-zhcn.js" "$ROOT/src/i18n.js" "$ROOT/src/i18n-app.js" "$ROOT/src/style.css" "$ROOT/src/icons-data.js" "$OUT/"
 cp "$ROOT/src/vendor/ol.js" "$OUT/vendor/ol.js"
 cp "$ROOT/src/credits.html" "$OUT/credits.html"
+# Google Search Console 驗證檔（2026-12-13）：內容是固定字串、不帶 ?v=。
+cp "$ROOT/src/google4d2693946fe3c55c.html" "$OUT/"
 cp "$ROOT/src/llms.txt" "$ROOT/src/llms-full.txt" "$ROOT/src/llms-data.txt" "$ROOT/src/llms-audit.txt" "$ROOT/src/pricing.md" "$OUT/"
 mkdir -p "$OUT/docs" "$OUT/api" "$OUT/guides"
 cp "$ROOT/src/docs/llms.txt" "$OUT/docs/"
