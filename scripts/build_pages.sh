@@ -91,6 +91,10 @@ cat > "$OUT/_headers" <<'EOF'
 /docs/index.html
   Cache-Control: no-cache
 
+# 分類 landing page（SEO P1，2026-12-13）：隨資料重建、不快取
+/category/*
+  Cache-Control: no-cache
+
 # 資料檔也要每次驗證：它們的 URL 帶 ?v=，但 v 只含到 build 當下的雜湊，
 # 邊緣/瀏覽器仍可能拿到同 URL 的舊檔（2026-12-10 踩過）。no-cache 只多一次
 # If-None-Match 往復（沒變就是 304，不重傳位元組）。
@@ -109,18 +113,10 @@ EOF
 # Link headers（發現性）：爬蟲/agent 第一次訪問首頁就被指到 llms.txt、docs、sitemap。
 # （同一 path 不重复块，Link 合并进上方的 /index.html 块（Cache-Control 同一块））
 
-# sitemap.xml＋robots.txt（搜尋發現）：canonical 用主域名 lawatch。
+# sitemap.xml 由 build_landing_pages.py 產（4 核心＋19 分類 landing，SEO P1）；
+# robots.txt 留 here。canonical 用主域名 lawatch。
 SITE="https://maps-gtavi.lawatch.dpdns.org"
-TODAY=$(date -u +%Y-%m-%d)
-cat > "$OUT/sitemap.xml" <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>$SITE/</loc><lastmod>$TODAY</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>$SITE/credits</loc><lastmod>$TODAY</lastmod><priority>0.5</priority></url>
-  <url><loc>$SITE/docs/</loc><lastmod>$TODAY</lastmod><priority>0.6</priority></url>
-  <url><loc>$SITE/pricing</loc><lastmod>$TODAY</lastmod><priority>0.3</priority></url>
-</urlset>
-EOF
+python3 "$ROOT/scripts/build_landing_pages.py" --out "$OUT" --site "$SITE"
 cat > "$OUT/robots.txt" <<EOF
 User-agent: *
 Allow: /
