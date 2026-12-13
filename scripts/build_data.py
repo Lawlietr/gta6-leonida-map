@@ -64,6 +64,10 @@ TAG_ALIAS = {"curiosities": "curiosity"}
 OPLAY_ZH_OVERRIDE = {
     "Bvehicle-spawn-003": "Pfister 跑車（載具刷新點）",
     "L1920": "卡拉加河",  # oplay 點名只有類型字「河」、蓋掉自譯卡拉加河（2026-12-10）
+    # oplay 誤譯「泥石流技師」→「泥地競速技師」：泥石流是天然災術用語、與泥地競速無關
+    # （事件語境＝調校 '67 Dominator 後帶去冒險佬泥地俱樂部跑泥地賽）。使用者指示 2026-12-14；
+    # 遊戲內繁中正式譯名待抽查核對（audit 流程），核對後以 audit 結果為準。
+    "Brandom-event-064": "泥地競速技師",
 }
 
 
