@@ -116,7 +116,7 @@ cat > "$OUT/sitemap.xml" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>$SITE/</loc><lastmod>$TODAY</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>$SITE/credits.html</loc><lastmod>$TODAY</lastmod><priority>0.5</priority></url>
+  <url><loc>$SITE/credits</loc><lastmod>$TODAY</lastmod><priority>0.5</priority></url>
   <url><loc>$SITE/docs/</loc><lastmod>$TODAY</lastmod><priority>0.6</priority></url>
   <url><loc>$SITE/pricing</loc><lastmod>$TODAY</lastmod><priority>0.3</priority></url>
 </urlset>
