@@ -11,6 +11,7 @@
 
 上游每筆是陣列，欄位順序固定。欄位語意見 doc/gtadb-source-notes.md 三。
 """
+import difflib
 import json
 import os
 import re
@@ -432,6 +433,14 @@ def apply_g6cn(out):
                         hit, bd = r, d
                 if bd > 40:
                     hit = None
+                # random-event 名稱守門（2026-12-14 交叉核對）：隨機事件座標是刷點位置、
+                # 兩家差距大，同 tag 最近鄰易錯配（實測 Swamp Monster↔Bigfoot Sighting）。
+                # 此規則對 random-event 額外要求英文名相容（全等／互含）或相似度 ≥0.5，
+                # 否則不配對（不產假 diff）。其他分類維持原樣（bus-stop 287/287 樣板不受影響）。
+                if hit is not None and g.get("cat") == "random-event":
+                    if not name_ok(hit.get("name_en"), g.get("en")) and difflib.SequenceMatcher(
+                        None, norm_cmp(hit.get("name_en")), norm_cmp(g.get("en"))).ratio() < 0.5:
+                        hit = None
         if hit is None:
             r2 = _near(grid, g["x"], g["y"], 12)
             if r2 is not None and name_ok(r2.get("name_en"), g["en"]):
@@ -732,13 +741,6 @@ def main():
     print(f"mark points merged: {n_mark}")
     # 機器初篩（zh_suspect，只對高品質自譯）＋機器互證（zh_xmatch）＋抽樣驗收推導（zh_sampled）
     n_suspect = mark_zh_suspect(out, zh_map)
-    # 兩家獨立繁中整理不符（gta6map zh_cross=diff）也是有效疑點信號：
-    # 併入 audit ⚠ 清單（結構性差異已在 zh_cross_kind 排除）。
-    n_g6diff = 0
-    for r in out:
-        if r.get("zh_cross") == "diff" and not r.get("zh_suspect"):
-            r["zh_suspect"] = True
-            n_g6diff += 1
     mt9b = {}
     if TRANSLATIONS_MT9B.exists():
         mt9b = json.loads(TRANSLATIONS_MT9B.read_text(encoding="utf-8")).get("translations", {})
@@ -750,6 +752,15 @@ def main():
     n_cat_accept = apply_cat_accept(out, audit_results)
     load_tagzh_words()
     n_g6 = apply_g6cn(out)  # gta6map 官方簡體名層（S6c，來源見 derived MANIFEST）
+    # 兩家獨立繁中整理不符（gta6map zh_cross=diff）也是有效疑點信號：
+    # 併入 audit ⚠ 清單（結構性差異已在 zh_cross_kind 排除）。
+    # 必須在 apply_g6cn 之後跑——zh_cross 由該函式首次寫入；先前置於其前、
+    # 永遠看不到值（zh_cross_diff_added 恒 0、通道死），2026-12-14 移位修正。
+    n_g6diff = 0
+    for r in out:
+        if r.get("zh_cross") == "diff" and not r.get("zh_suspect"):
+            r["zh_suspect"] = True
+            n_g6diff += 1
     n_g6add = apply_g6_add(out)  # 真缺口補點（2026-12-10 裁示，排除 random-event）
     # 佔位中文名複核（2026-12-09）：name_zh 以「未命名」開頭＝佔位譯名（oplay 帶來），
     # 視同 unnamed（顯示層走未命名規則：不進搜索／清單標 [未命名] id）。

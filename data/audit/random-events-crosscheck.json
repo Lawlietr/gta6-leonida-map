@@ -1,0 +1,868 @@
+{
+ "kind": "random-events-crosscheck",
+ "generated": "2026-12-13T17:43:47Z",
+ "sources": {
+  "ours": "data/build/landmarks.json（random-event tag；名稱＝oplay 暫用層）",
+  "g6": "data/upstream/gta6map-derived/locations.json（cat=random-event，zh_tw 繁中）"
+ },
+ "counts": {
+  "ours": 520,
+  "g6": 115,
+  "paired": 45,
+  "match": 7,
+  "diff": 37,
+  "placeholder": 1,
+  "na": 0,
+  "ours_unpaired": 475,
+  "g6_unmatched": 70
+ },
+ "pairs": [
+  {
+   "id": "Brandom-event-030",
+   "en": "Hollow Earther's Camp",
+   "zh": "空心地球論者營地",
+   "g6_id": "c8w2wtwj",
+   "g6_en": "Hollow Earther\\'s Camp",
+   "zh_tw": "地球空心論者的營地",
+   "d": 1.3,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-255",
+   "en": "Bayside Apartments Gossip",
+   "zh": "灣濱公寓八卦",
+   "g6_id": "c914xdx5",
+   "g6_en": "Bayside Apartment Gossip",
+   "zh_tw": "灣濱公寓的八卦",
+   "d": 3.9,
+   "sim": 0.98,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-017",
+   "en": "Skunk Apeology 101",
+   "zh": "基礎臭鼬猿學",
+   "g6_id": "cb23qa81",
+   "g6_en": "Skunk Apeology 101",
+   "zh_tw": "基礎臭鼬猿學",
+   "d": 3.5,
+   "sim": 1.0,
+   "status": "match"
+  },
+  {
+   "id": "Brandom-event-325",
+   "en": "Living Statue",
+   "zh": "活人雕像",
+   "g6_id": "cd5pzg8p",
+   "g6_en": "Living Statue",
+   "zh_tw": "真人雕像",
+   "d": 351.4,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-264",
+   "en": "Harper Hiding in Your Car",
+   "zh": "躲在你車裡的 Harper",
+   "g6_id": "cf57171v",
+   "g6_en": "Harper Hiding in Your Car",
+   "zh_tw": "藏在車上的哈珀",
+   "d": 71.7,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-046",
+   "en": "Kitty Drug Bust",
+   "zh": "貓砂毒品搜捕",
+   "g6_id": "d3dkrjfh",
+   "g6_en": "Kitty Drug Bust",
+   "zh_tw": "貓砂緝毒",
+   "d": 5.6,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-039",
+   "en": "Cigarette Trick",
+   "zh": "香菸把戲",
+   "g6_id": "dynapyxw",
+   "g6_en": "Cigarette Trick",
+   "zh_tw": "香菸把戲",
+   "d": 8.4,
+   "sim": 1.0,
+   "status": "match"
+  },
+  {
+   "id": "Brandom-event-250",
+   "en": "PTT Youngin$ Car Crash",
+   "zh": "扣扳機少年$ 車禍",
+   "g6_id": "dzb7m4tc",
+   "g6_en": "PTT Youngin$ Car Crash",
+   "zh_tw": "扣扳機少年$ 車禍",
+   "d": 1845.9,
+   "sim": 1.0,
+   "status": "match"
+  },
+  {
+   "id": "Brandom-event-062",
+   "en": "Iguana Target Practice",
+   "zh": "鬣蜥打靶",
+   "g6_id": "ep4rz231",
+   "g6_en": "Iguana Target Practice",
+   "zh_tw": "美洲鬣蜥射擊練習",
+   "d": 3.1,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-212",
+   "en": "Gym Bro Choke Challenge",
+   "zh": "健身猛男掐人挑戰",
+   "g6_id": "f0v2wfjh",
+   "g6_en": "Gym Bro Choke Challenge",
+   "zh_tw": "健身客勒喉挑戰",
+   "d": 854.5,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-162",
+   "en": "Zeke Pimple: Target Practice",
+   "zh": "Zeke Pimple：打靶練習",
+   "g6_id": "far7nx5b",
+   "g6_en": "Zeke and Pimple\\'s Target Practice",
+   "zh_tw": "澤克與痘仔的射擊練習",
+   "d": 9.4,
+   "sim": 0.92,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-005",
+   "en": "Tree man",
+   "zh": "樹人",
+   "g6_id": "g5tjavg3",
+   "g6_en": "Tree Man",
+   "zh_tw": "樹人",
+   "d": 3.8,
+   "sim": 1.0,
+   "status": "match"
+  },
+  {
+   "id": "Brandom-event-087",
+   "en": "Beefslap",
+   "zh": "牛拍",
+   "g6_id": "ge8b9n1p",
+   "g6_en": "Stranded Racer Beefslap",
+   "zh_tw": "拋錨的賽車手牛拍",
+   "d": 4.2,
+   "sim": 0.55,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-316",
+   "en": "High Dealers in a Hotel Room",
+   "zh": "飯店房間裡的嗨翻毒販",
+   "g6_id": "gw3m3jse",
+   "g6_en": "Stoned Dealers\\' Motel Room",
+   "zh_tw": "嗑嗨毒販的汽車旅館房間",
+   "d": 17.9,
+   "sim": 0.67,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-243",
+   "en": "Bikini Robbery",
+   "zh": "比基尼搶案",
+   "g6_id": "h3wd68rd",
+   "g6_en": "Bikini Robbery",
+   "zh_tw": "比基尼搶劫",
+   "d": 16.8,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-098",
+   "en": "Carjacker at Gunpoint",
+   "zh": "持槍劫車犯",
+   "g6_id": "j2wpbz9b",
+   "g6_en": "Carjacker at Gunpoint",
+   "zh_tw": "持槍劫車",
+   "d": 2181.5,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-315",
+   "en": "Scarlet Sun",
+   "zh": "緋紅太陽",
+   "g6_id": "js0vb562",
+   "g6_en": "Scarlet Sun",
+   "zh_tw": "緋紅太陽",
+   "d": 4450.4,
+   "sim": 1.0,
+   "status": "match"
+  },
+  {
+   "id": "Brandom-event-091",
+   "en": "Stuntman",
+   "zh": "特技演員",
+   "g6_id": "k5c37v9t",
+   "g6_en": "The Unknown Stuntman",
+   "zh_tw": "不知名特技演員",
+   "d": 23.6,
+   "sim": 0.62,
+   "status": "diff"
+  },
+  {
+   "id": "Bluxury-watch-007",
+   "en": "Luxury Watch (VR Gamer house safe)",
+   "zh": "名錶（VR 玩家家中保險箱）",
+   "g6_id": "n51pt1e2",
+   "g6_en": "VR Gamer\\'s House",
+   "zh_tw": "VR 玩家的房子",
+   "d": 8.2,
+   "sim": 0.6,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-443",
+   "en": "Voice in the Sewer",
+   "zh": "下水道裡的聲音",
+   "g6_id": "npj5ppr0",
+   "g6_en": "Voice in the Sewer",
+   "zh_tw": "下水道裡的聲音",
+   "d": 3199.7,
+   "sim": 1.0,
+   "status": "match"
+  },
+  {
+   "id": "Brandom-event-038",
+   "en": "Cool Dog on a Jet Ski",
+   "zh": "水上摩托車上的酷狗",
+   "g6_id": "nyx8nnc4",
+   "g6_en": "Cool Dog on a Jet Ski",
+   "zh_tw": "開小海鯊的酷狗",
+   "d": 6.2,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-083",
+   "en": "Farm Wife Asking for Help",
+   "zh": "求助的農家主婦",
+   "g6_id": "pcttvk3k",
+   "g6_en": "Farm Wife Asking for Help",
+   "zh_tw": "求救的農夫妻子",
+   "d": 3.2,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-192",
+   "en": "Rich Man Attacked by a Bear",
+   "zh": "富人遭熊攻擊",
+   "g6_id": "ph6hqear",
+   "g6_en": "Tourist Chased by a Bear",
+   "zh_tw": "被熊追的遊客",
+   "d": 16.7,
+   "sim": 0.67,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-407",
+   "en": "Just Cheese",
+   "zh": "只要起司",
+   "g6_id": "q8qexa6h",
+   "g6_en": "Just Cheese",
+   "zh_tw": "就只要起司",
+   "d": 3063.3,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-141",
+   "en": "Overpass Vandals (computers)",
+   "zh": "天橋破壞者（電腦）",
+   "g6_id": "qrfkp3tb",
+   "g6_en": "Overpass Vandals",
+   "zh_tw": "高架橋破壞狂",
+   "d": 2.9,
+   "sim": 0.77,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-021",
+   "en": "Van Stuck in the Mud",
+   "zh": "隨機事件",
+   "g6_id": "r2dc2nz4",
+   "g6_en": "Van Stuck in the Mud",
+   "zh_tw": "卡在泥巴裡的廂型車",
+   "d": 8.8,
+   "sim": 1.0,
+   "status": "placeholder"
+  },
+  {
+   "id": "Brandom-event-076",
+   "en": "Merman Encounter",
+   "zh": "人魚遭遇",
+   "g6_id": "r3yfwzbn",
+   "g6_en": "Merman Encounter",
+   "zh_tw": "遇見人魚男",
+   "d": 7.7,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-019",
+   "en": "Missing Wife",
+   "zh": "失蹤的妻子",
+   "g6_id": "rt7fy993",
+   "g6_en": "Missing Wife",
+   "zh_tw": "尋找失蹤的妻子",
+   "d": 501.7,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-318",
+   "en": "M7 Gang Initiation",
+   "zh": "M7 幫派入會儀式",
+   "g6_id": "s4j18kx9",
+   "g6_en": "M7 Gang Initiation",
+   "zh_tw": "M7 幫入會儀式",
+   "d": 9.1,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-246",
+   "en": "Jewelry Store Heist",
+   "zh": "珠寶店搶案",
+   "g6_id": "sxa9mvj4",
+   "g6_en": "Amateur Jewelry Store Heist",
+   "zh_tw": "業餘搶匪洗劫珠寶店",
+   "d": 10.9,
+   "sim": 0.83,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-025",
+   "en": "Drug Deal",
+   "zh": "毒品交易",
+   "g6_id": "tdz50rq5",
+   "g6_en": "Night Dockside Drug Deal",
+   "zh_tw": "深夜碼頭毒品交易",
+   "d": 9.9,
+   "sim": 0.55,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-282",
+   "en": "Jimmy Figgs Seaplane Base",
+   "zh": "Jimmy Figgs 水上飛機基地",
+   "g6_id": "tgdmpfxb",
+   "g6_en": "Jimmy Figg\\'s Seaplane Deal",
+   "zh_tw": "吉米．費葛的水上飛機交易",
+   "d": 9.0,
+   "sim": 0.86,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-191",
+   "en": "Banana Robbery",
+   "zh": "香蕉搶案",
+   "g6_id": "v36bv32n",
+   "g6_en": "Banana Robbery",
+   "zh_tw": "香蕉搶劫",
+   "d": 20.0,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-184",
+   "en": "Jumbo the Gator",
+   "zh": "短吻鱷 Jumbo",
+   "g6_id": "vb4y7dj7",
+   "g6_en": "Jumbo the Gator",
+   "zh_tw": "鱷魚金霸",
+   "d": 18.0,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-082",
+   "en": "Store Hostage Rescue",
+   "zh": "商店人質救援",
+   "g6_id": "w4ta5dz3",
+   "g6_en": "Store Hostage Rescue",
+   "zh_tw": "解救商店人質",
+   "d": 3.5,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "M1091420",
+   "en": "Jacob's Tavern",
+   "zh": "雅各酒館",
+   "g6_id": "wbhwd967",
+   "g6_en": "Jacob\\'s Tavern Robbery",
+   "zh_tw": "雅各酒館搶劫",
+   "d": 10.5,
+   "sim": 0.77,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-186",
+   "en": "Killer Clown (elevator)",
+   "zh": "殺手小丑（電梯）",
+   "g6_id": "wd2yqv7c",
+   "g6_en": "Killer Clown in the Elevator",
+   "zh_tw": "電梯裡的殺人小丑",
+   "d": 37.3,
+   "sim": 0.88,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-054",
+   "en": "Robbed at the ATM",
+   "zh": "在 ATM 被搶",
+   "g6_id": "wez8t8eg",
+   "g6_en": "Robbed at the ATM",
+   "zh_tw": "ATM 搶劫",
+   "d": 6.9,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-302",
+   "en": "Hippie AI-CEO",
+   "zh": "嬉皮 AI 執行長",
+   "g6_id": "wzp4pcs2",
+   "g6_en": "Hippie Former AI CEO",
+   "zh_tw": "嬉皮前 AI 公司執行長",
+   "d": 10.6,
+   "sim": 0.79,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-369",
+   "en": "Swamp Witch",
+   "zh": "沼澤女巫",
+   "g6_id": "x2zb8pdn",
+   "g6_en": "Swamp Witch",
+   "zh_tw": "沼澤女巫",
+   "d": 3073.8,
+   "sim": 1.0,
+   "status": "match"
+  },
+  {
+   "id": "Brandom-event-004",
+   "en": "Plane crash",
+   "zh": "墜機",
+   "g6_id": "y86mspkf",
+   "g6_en": "Swamp Drug Plane Crash",
+   "zh_tw": "沼澤毒品墜機",
+   "d": 3.8,
+   "sim": 0.69,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-011",
+   "en": "Hijack a Robbery",
+   "zh": "黑吃黑搶劫",
+   "g6_id": "yagv33sz",
+   "g6_en": "Hijack a Robbery",
+   "zh_tw": "搶劫搶匪",
+   "d": 6.8,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-094",
+   "en": "Drunk Tractor Driver",
+   "zh": "醉酒曳引機駕駛",
+   "g6_id": "za052ztm",
+   "g6_en": "Drunk Tractor Driver",
+   "zh_tw": "酒醉牽引機駕駛",
+   "d": 618.3,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-026",
+   "en": "Kingfishers Ambush on the Road",
+   "zh": "Kingfishers 路上伏擊",
+   "g6_id": "zcnf601a",
+   "g6_en": "Kingfishers Ambush on the Road",
+   "zh_tw": "獵魚王路上埋伏",
+   "d": 8.9,
+   "sim": 1.0,
+   "status": "diff"
+  },
+  {
+   "id": "Brandom-event-399",
+   "en": "Bigfoot Scare",
+   "zh": "大腳怪驚嚇",
+   "g6_id": "zqmymp8r",
+   "g6_en": "Bigfoot Scare at the Telescope",
+   "zh_tw": "望遠鏡前的大腳怪驚魂",
+   "d": 6.3,
+   "sim": 0.63,
+   "status": "diff"
+  }
+ ],
+ "g6_unmatched": [
+  {
+   "g6_id": "a87p20w7",
+   "en": "Kolts Mess with Your Car",
+   "zh_tw": "寇特幫霸占你的車"
+  },
+  {
+   "g6_id": "bc7cq71j",
+   "en": "Hunter Mistaken for a Deer",
+   "zh_tw": "被誤認成鹿的獵人"
+  },
+  {
+   "g6_id": "bw39vjxc",
+   "en": "Junkie Holds Up a Store",
+   "zh_tw": "毒蟲搶劫商店"
+  },
+  {
+   "g6_id": "c1atpsq6",
+   "en": "Bros on the Wonder Whale",
+   "zh_tw": "驚奇鯨魚上的老兄"
+  },
+  {
+   "g6_id": "c1jdg5dx",
+   "en": "Stranded Jet Ski Streamer",
+   "zh_tw": "翻覆水上摩托車的直播主"
+  },
+  {
+   "g6_id": "c40dc997",
+   "en": "Beach Influencer Photo Shoot",
+   "zh_tw": "海灘網紅拍照"
+  },
+  {
+   "g6_id": "c5yf8gcr",
+   "en": "Capri Cops Harass a Drummer",
+   "zh_tw": "卡普里警察驅趕鼓手"
+  },
+  {
+   "g6_id": "c76q0cgw",
+   "en": "Tow Truck ATM Theft",
+   "zh_tw": "拖吊車偷 ATM"
+  },
+  {
+   "g6_id": "c7cm6kav",
+   "en": "Final Chapter Highway Plane Deal",
+   "zh_tw": "終章幫高速公路飛機交易"
+  },
+  {
+   "g6_id": "ca9469pc",
+   "en": "Dirty Cops Rob a Dealer",
+   "zh_tw": "黑警搶劫毒販"
+  },
+  {
+   "g6_id": "cnxzywbb",
+   "en": "Runaway Cow Tootsie",
+   "zh_tw": "逃走的乳牛嘟滋"
+  },
+  {
+   "g6_id": "cy7ck2y9",
+   "en": "Kingfishers Attacked by a Tiger",
+   "zh_tw": "獵魚王受到老虎攻擊"
+  },
+  {
+   "g6_id": "dahrfdc6",
+   "en": "Mobility Scooter Robbery",
+   "zh_tw": "電動代步車搶劫"
+  },
+  {
+   "g6_id": "dqv6rnx5",
+   "en": "Rita the Psychic Lady",
+   "zh_tw": "靈媒麗塔"
+  },
+  {
+   "g6_id": "dvzsnmk3",
+   "en": "Cop Tortured in a Warehouse",
+   "zh_tw": "倉庫拷問警察"
+  },
+  {
+   "g6_id": "e3s96paa",
+   "en": "Meth Head\\'s Paid Advice",
+   "zh_tw": "毒蟲的付費建議"
+  },
+  {
+   "g6_id": "ee95esvc",
+   "en": "Loudspeaker Tower Warning",
+   "zh_tw": "塔上的廣播警告"
+  },
+  {
+   "g6_id": "egy5tanh",
+   "en": "Product Demo for an Investor",
+   "zh_tw": "向投資人示範產品"
+  },
+  {
+   "g6_id": "erwjgcdd",
+   "en": "Thieving Dog",
+   "zh_tw": "愛偷東西的狗"
+  },
+  {
+   "g6_id": "f5y931wa",
+   "en": "Finbuster Sales Pitch",
+   "zh_tw": "推銷爆鰭者"
+  },
+  {
+   "g6_id": "gm708xtt",
+   "en": "Backyard Wrestling with The Gentrifier",
+   "zh_tw": "與都更推手後院摔角"
+  },
+  {
+   "g6_id": "gnftbp1z",
+   "en": "Roadside Sobriety Test",
+   "zh_tw": "路邊酒測"
+  },
+  {
+   "g6_id": "hj6d97na",
+   "en": "Botched Payday Loans Robbery",
+   "zh_tw": "發薪日借貸搶劫失敗"
+  },
+  {
+   "g6_id": "j14r4wq1",
+   "en": "Deliver Packages for Sahara",
+   "zh_tw": "替撒哈拉運送包裹"
+  },
+  {
+   "g6_id": "j6yjkkh4",
+   "en": "The Final Flush",
+   "zh_tw": "最後一沖"
+  },
+  {
+   "g6_id": "js1vf62v",
+   "en": "Bert\\'s Noisy Neighbors",
+   "zh_tw": "伯特的吵鬧鄰居"
+  },
+  {
+   "g6_id": "jw7mnksk",
+   "en": "Rhyming Gangster on His Block",
+   "zh_tw": "押韻幫派分子的地盤"
+  },
+  {
+   "g6_id": "k3rcz56n",
+   "en": "Drunken Sailor at the Rusty Anchor",
+   "zh_tw": "鏽蝕船錨的醉酒老水手"
+  },
+  {
+   "g6_id": "kd7qr4m2",
+   "en": "ATV Jump Bet",
+   "zh_tw": "全地形車飛越打賭"
+  },
+  {
+   "g6_id": "kzsw2700",
+   "en": "A Favor for Shirley",
+   "zh_tw": "幫雪莉一個忙"
+  },
+  {
+   "g6_id": "m4gap3na",
+   "en": "Aerial Application",
+   "zh_tw": "空中施用"
+  },
+  {
+   "g6_id": "mrtqgrg1",
+   "en": "Drunk Steals a Police Car",
+   "zh_tw": "醉漢偷竊警車"
+  },
+  {
+   "g6_id": "mz4f84gw",
+   "en": "Gellhorn\\'s Missing Tourists",
+   "zh_tw": "蓋爾霍恩的失蹤遊客"
+  },
+  {
+   "g6_id": "n0da4zy6",
+   "en": "San4San Mugging at Tyrone\\'s",
+   "zh_tw": "泰朗交貨點的血寨搶劫"
+  },
+  {
+   "g6_id": "ncxhs4xs",
+   "en": "Naked Gene Needs a Ride",
+   "zh_tw": "載裸男吉恩回家"
+  },
+  {
+   "g6_id": "newwnzs5",
+   "en": "Ms. Sharleen\\'s Yard Sale",
+   "zh_tw": "夏琳女士的庭院拍賣"
+  },
+  {
+   "g6_id": "nh10z4w8",
+   "en": "Shark Attacks a Cocaine Boat",
+   "zh_tw": "鯊魚攻擊古柯鹼船"
+  },
+  {
+   "g6_id": "nkcskw1w",
+   "en": "Guardia Brothers Bank Robbery",
+   "zh_tw": "瓜迪亞兄弟銀行搶劫"
+  },
+  {
+   "g6_id": "p4dp1ean",
+   "en": "Downed Pilot and Bikers",
+   "zh_tw": "墜機飛行員與摩托幫"
+  },
+  {
+   "g6_id": "pgvryt28",
+   "en": "By Invitation Only",
+   "zh_tw": "僅限受邀者"
+  },
+  {
+   "g6_id": "pmrpj380",
+   "en": "Kingfishers Night Plane Drop",
+   "zh_tw": "獵魚王深夜飛機交貨"
+  },
+  {
+   "g6_id": "qbqtq4gr",
+   "en": "Influencer on the Overpass",
+   "zh_tw": "高架橋上的網紅"
+  },
+  {
+   "g6_id": "qt8emjdv",
+   "en": "Lady with a Broken Car",
+   "zh_tw": "車子拋錨的女士"
+  },
+  {
+   "g6_id": "qzg55qe0",
+   "en": "Naked Yoga on the Beach",
+   "zh_tw": "海灘裸體瑜伽"
+  },
+  {
+   "g6_id": "qzp00mg4",
+   "en": "Rookie Cop Shoots His Partner",
+   "zh_tw": "菜鳥警察誤傷搭檔"
+  },
+  {
+   "g6_id": "r4s8vn1h",
+   "en": "Polar Bear Truck Protest",
+   "zh_tw": "北極熊貨車示威"
+  },
+  {
+   "g6_id": "r5bws4g4",
+   "en": "Retest Freddie\\'s Defenses",
+   "zh_tw": "重新測試佛萊迪的防禦系統"
+  },
+  {
+   "g6_id": "r6pfnvch",
+   "en": "Paleo Bro",
+   "zh_tw": "舊石器老兄"
+  },
+  {
+   "g6_id": "r7jnyn50",
+   "en": "Bigfoot Sighting",
+   "zh_tw": "目擊大腳怪"
+  },
+  {
+   "g6_id": "r80t2c9d",
+   "en": "Parking Garage Sniper Hit",
+   "zh_tw": "停車場狙擊暗殺"
+  },
+  {
+   "g6_id": "rr5ha42q",
+   "en": "Paid to Leave the Neighborhood",
+   "zh_tw": "花錢請你離開社區"
+  },
+  {
+   "g6_id": "t48qxfj4",
+   "en": "Final Chapter Bikers Beat Ex-Member",
+   "zh_tw": "終章幫毆打前成員"
+  },
+  {
+   "g6_id": "tcmg33r2",
+   "en": "Bathtub Full of Gasoline",
+   "zh_tw": "裝滿汽油的浴缸"
+  },
+  {
+   "g6_id": "trjc8x6t",
+   "en": "Screaming Lady on the Balcony",
+   "zh_tw": "陽台上叫罵的女士"
+  },
+  {
+   "g6_id": "tyjp9brf",
+   "en": "Apartment SWAT Raid",
+   "zh_tw": "特警隊攻堅公寓"
+  },
+  {
+   "g6_id": "tyy5xaxx",
+   "en": "Burning Driver After Van Crash",
+   "zh_tw": "車禍燒傷的駕駛"
+  },
+  {
+   "g6_id": "vvpw2091",
+   "en": "Homeless Woman Stealing a Car",
+   "zh_tw": "偷車的女街友"
+  },
+  {
+   "g6_id": "vyac8ddn",
+   "en": "No Paws Clause",
+   "zh_tw": "禁爪條款"
+  },
+  {
+   "g6_id": "w7br5nay",
+   "en": "Influencer on the Antenna",
+   "zh_tw": "天線塔上的網紅"
+  },
+  {
+   "g6_id": "w8a8g368",
+   "en": "Thief Tries to Steal Your Car",
+   "zh_tw": "竊賊想偷你的車"
+  },
+  {
+   "g6_id": "w8t0y4t1",
+   "en": "Dumpster Lawyer",
+   "zh_tw": "垃圾桶律師"
+  },
+  {
+   "g6_id": "wavj5n6w",
+   "en": "Ghost Woman on Rockledge Rd",
+   "zh_tw": "岩脊路的女鬼"
+  },
+  {
+   "g6_id": "wp7v39f9",
+   "en": "Hungover Bro in Your Car",
+   "zh_tw": "車上的宿醉老兄"
+  },
+  {
+   "g6_id": "x0tef39z",
+   "en": "Cops Planting Drugs on a Man",
+   "zh_tw": "警察栽贓毒品陷害男子"
+  },
+  {
+   "g6_id": "x3wvtdtp",
+   "en": "Bridge Jump Challenge",
+   "zh_tw": "跳橋挑戰"
+  },
+  {
+   "g6_id": "xas7ay0p",
+   "en": "Productivity Rant Through the Window",
+   "zh_tw": "隔著窗戶大談工作效率"
+  },
+  {
+   "g6_id": "xj4ecf8x",
+   "en": "Old Man Bumming a Cigarette",
+   "zh_tw": "討菸的老頭"
+  },
+  {
+   "g6_id": "xm91w6gk",
+   "en": "Gun-Loving Cashier Robbery",
+   "zh_tw": "搶劫槍械迷收銀員"
+  },
+  {
+   "g6_id": "xtx2dy5d",
+   "en": "Couch Trap",
+   "zh_tw": "沙發陷阱"
+  },
+  {
+   "g6_id": "z682jbfj",
+   "en": "Kingfishers Gang Deal at Night",
+   "zh_tw": "獵魚王深夜交易"
+  }
+ ]
+}
