@@ -70,18 +70,19 @@ OPLAY_ZH_OVERRIDE = {
     # 初星汽車旅館停車場、威曼修車、專注+3%、元交入帳$50）。2026-12-14 使用者裁定；
     # 前值「泥地競速技師」（同日上半輪的語境自創名）作廢。核對仍走 audit 流程、以核對結果為準。
     "Brandom-event-064": "幫威曼發動老車",
-    # 2026-12-15 彩蛋交叉核對（/tmp/egg_diffs.csv，6 筆中取 2）：站內值是 oplay 地圖短名
-    # （英文名的直譯），oplay 條目頁的名是依實際遊玩整理→改用條目名。兩筆皆已比對
-    # 條目描述與我方條目指同一事件（依據見各列註解）。
-    # 未改的 4 筆：egg.sewer-voice 擱置（join 一對多，見 TODO）、
-    # money.frampton-bunker／egg.paul-walker-eclipse／egg.ufo-abduction 屬譯法取捨。
+    # 2026-12-15 彩蛋交叉核對（/tmp/egg_diffs.csv 6 筆）：只改 1 筆。
+    # 先決條件＝該條目是**單點條目**（頁上無刷點標記、唯一「在地圖上看」連結）。
+    # 多點條目的標題是整組事件名、不是刷點名，不能用來命名單一刷點（查法與例子
+    # 見 TODO.md 2026-12-15 段）。
     # https://oplay.cc/gta6/c/egg.marbelle-hotel —「瑪貝爾飯店的沉默之丘彩蛋」；
-    # 描述＝後門進廢棄飯店、一樓保險箱 955214 得名錶。前值留英文 Marbelle、且「彩蛋・」
-    # 前綴與分類重複。
+    # 單點（0 個刷點標記、唯一連結＝Beaster-egg-010），描述＝後門進廢棄飯店、
+    # 一樓保險箱 955214 得名錶，與我方條目指同一事件。前值留英文 Marbelle、
+    # 且「彩蛋・」前綴與分類重複。
     "Beaster-egg-010": "瑪貝爾飯店的沉默之丘彩蛋",
-    # https://oplay.cc/gta6/c/egg.tractor-revenge —「牽引機司機的糞肥復仇」；
-    # 描述＝幫醉醺醺的迦勒開牽引機、噴滿糞肥。前值留英文 Caleb。
-    "Brandom-event-047": "牽引機司機的糞肥復仇",
+    # 不改的 5 筆（見 TODO.md）：egg.sewer-voice（4 個 pin 合一）、
+    # egg.tractor-revenge（8 個刷點、連結是目的地豪氏乳品牧場 M1089685）、
+    # egg.ufo-abduction（9 個刷點）、money.frampton-bunker 與
+    # egg.paul-walker-eclipse（單點、屬譯法取捨）。
 }
 
 
