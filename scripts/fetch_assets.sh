@@ -13,12 +13,15 @@
 #   scripts/fetch_assets.sh --tiles    # 只抓 tile（day）
 #   scripts/fetch_assets.sh --yanis    # 只抓 yanis,18 社群 tile（切換層）
 #   scripts/fetch_assets.sh --photos   # 只抓照片
+#   scripts/fetch_assets.sh --tiles-z6 # 只抓 day z6（23,182 檔；只給本地 docker 部署）
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 UPSTREAM=https://github.com/rolux/gtadb.org.git
 SHA=$(python3 -c 'import json;print(json.load(open("data/upstream/gtadb/MANIFEST.json"))["upstream_commit"])')
 DEST=.cache/gtadb-up/gtadb
+# z6 的獨立落點：刻意不放在主 day 目錄裡（理由見下方 rsync 段的註解）
+DEST_Z6=.cache/gtadb-z6
 # tile 在 repo 的 maps/tiles/…（帶 s）；照片在 map/photos/…（不帶 s）——上游就是這樣
 WHAT="${1:-all}"
 
@@ -29,9 +32,11 @@ case "$WHAT" in
             # yanis 用 tile 釘選 SHA（與 day 同源），不用 upstream_commit
             SHA=$(python3 -c 'import json;print(json.load(open("data/upstream/gtadb/MANIFEST.json"))["tile_commit"])') ;;
   --photos) PAT="map/photos/6/*" ;;
+  --tiles-z6) PAT="maps/tiles/6/day/6/*"
+            SHA=$(python3 -c 'import json;print(json.load(open("data/upstream/gtadb/MANIFEST.json"))["tile_commit"])') ;;
   all)      PAT="maps/tiles/6/day/*
 map/photos/6/*" ;;
-  *) echo "用法：$0 [--tiles|--yanis|--photos]"; exit 2 ;;
+  *) echo "用法：$0 [--tiles|--yanis|--photos|--tiles-z6]"; exit 2 ;;
 esac
 
 echo "upstream commit: $SHA（MANIFEST pin）"
@@ -43,14 +48,30 @@ git -C "$WORK/repo" sparse-checkout set --no-cone $PAT >/dev/null
 echo "checkout（單次 pack 下載，tile 約 90 MB＋照片約 670 MB）…"
 git -C "$WORK/repo" checkout --quiet "$SHA"
 
+# --tiles-z6 時跳過主 loop：sparse 只有 day/6，跑主 loop 會把 z6 寫進主 day 目錄。
 mkdir -p "$DEST/map"
-for rel in maps/tiles/6/day maps/tiles/6/yanis,18 map/photos/6; do
-  if [[ -d "$WORK/repo/$rel" ]]; then
-    mkdir -p "$DEST/$rel"
-    rsync -a --delete "$WORK/repo/$rel/" "$DEST/$rel/"
-    echo "$rel → $DEST/$rel"
-  fi
-done
+if [[ "$WHAT" != "--tiles-z6" ]]; then
+  for rel in maps/tiles/6/day maps/tiles/6/yanis,18 map/photos/6; do
+    if [[ -d "$WORK/repo/$rel" ]]; then
+      mkdir -p "$DEST/$rel"
+      rsync -a --delete "$WORK/repo/$rel/" "$DEST/$rel/"
+      echo "$rel → $DEST/$rel"
+    fi
+  done
+fi
+
+# z6 只給本地 docker 部署（Pages 20,000 檔上限放不下 23,182 檔）。
+# 落點與主 day 目錄分開：build_pages.sh 的 enhance 會 walk 主 day 目錄，
+# z6 混進去會被併進 dist/、爆正式站檔案上限。
+if [[ "$WHAT" == "--tiles-z6" ]]; then
+  [[ -d "$WORK/repo/maps/tiles/6/day/6" ]] || { echo "ERROR: 上游沒有 maps/tiles/6/day/6"; exit 1; }
+  mkdir -p "$DEST_Z6/6"
+  rsync -a --delete "$WORK/repo/maps/tiles/6/day/6/" "$DEST_Z6/6/"
+  echo "maps/tiles/6/day/6 → $DEST_Z6/6"
+  Z=$(find "$DEST_Z6/6" -name '*.jpg' | wc -l)
+  echo "z6: $Z（預期 23182＝上游 tileSetRanges day z6 的 x34–167 × y34–206）"
+  [[ "$Z" -eq 23182 ]] || echo "WARN: z6 檔數與預期不符，查上游是否換版（crs-and-tiles.md 六）"
+fi
 
 # 計數驗證（預期值 2026-12-15 依上游 d9a1232 的本地快照實測）
 if [[ -d "$DEST/maps/tiles/6/day" ]]; then
