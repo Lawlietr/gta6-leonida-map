@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 重抓上游 CC BY 資產進 .cache/gtadb-up/（換機器一條命令搞定）：
 #   tile：maps/tiles/6/day 的 z0…z5（7,840 檔）
-#   照片：map/photos/6 的 ,ig（2,727）＋ ,rl（1,735）
+#   照片：map/photos/6 的 ,ig（2,947）＋ ,rl（1,842）
 #
 # 走官方 repo 的 partial clone（blob:none）＋ non-cone sparse，只拉需要的 blob、
 # 單次 pack（約 760 MB），不碰 gtadb.org 線上站（上游要求，見 doc/gtadb-source-notes.md）。
@@ -52,14 +52,16 @@ for rel in maps/tiles/6/day maps/tiles/6/yanis,18 map/photos/6; do
   fi
 done
 
-# 計數驗證（预期值 2026-12-06 實測）
+# 計數驗證（預期值 2026-12-15 依上游 d9a1232 的本地快照實測）
 if [[ -d "$DEST/maps/tiles/6/day" ]]; then
-  T=$(find "$DEST/maps/tiles/6/day" -name '*.jpg' | wc -l)  echo "tiles: $T（預期 7840：z0…z5）"
+  T=$(find "$DEST/maps/tiles/6/day" -name '*.jpg' | wc -l)
+  echo "tiles: $T（預期 7840：z0…z5）"
   [[ "$T" -eq 7840 ]] || echo "WARN: tile 數與預期不符，查上游是否換版（crs-and-tiles.md 六）"
 fi
 if [[ -d "$DEST/map/photos/6" ]]; then
-  IG=$(find "$DEST/map/photos/6" -name '* ,ig.jpg' -o -name '*,ig.jpg' | wc -l)
-  RL=$(find "$DEST/map/photos/6" -name '* ,rl.jpg' -o -name '*,rl.jpg' | wc -l)
-  echo "photos: ig=$IG（預期 2727）rl=$RL（預期 1735）"
+  # 檔名格式是 <id>,ig.jpg／<id>,rl.jpg，沒有空格
+  IG=$(find "$DEST/map/photos/6" -name '*,ig.jpg' | wc -l)
+  RL=$(find "$DEST/map/photos/6" -name '*,rl.jpg' | wc -l)
+  echo "photos: ig=$IG（預期 2947）rl=$RL（預期 1842）"
 fi
 echo "完成。接著：python3 scripts/build_data.py && ./scripts/build_pages.sh"
