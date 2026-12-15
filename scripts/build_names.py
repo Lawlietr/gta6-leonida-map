@@ -713,7 +713,11 @@ def merge_extra(recs):
             "bbox": [a["x"], a["y"], a["x"], a["y"]],
             "zh_src": "self", "verified": False,
             "min_zoom": a.get("min_zoom", 5), "max_zoom": 9,
-            "pri": a.get("pri", 40),
+            # pri 未指定時依 cat 推導（不能用死值 40）：merge_extra 在 pri 計算
+            # （KIND_PRI／POI_CAT_PRI）之後跑，吃死值會绕過那張表。
+            # 2026-12-15 實測：15 筆 add 全部沒寫 pri → 14 筆 cat=landmark
+            # 拿到 40、與 351 筆 food 并列，擁擠畫面裡地標被餐廳頂掉。
+            "pri": a.get("pri") or POI_CAT_PRI.get(a.get("cat"), KIND_PRI["poi"]),
         })
         have.add(zh)
         n_add += 1
