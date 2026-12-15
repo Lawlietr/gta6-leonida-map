@@ -65,11 +65,23 @@ TAG_ALIAS = {"curiosities": "curiosity"}
 OPLAY_ZH_OVERRIDE = {
     "Bvehicle-spawn-003": "Pfister 跑車（載具刷新點）",
     "L1920": "卡拉加河",  # oplay 點名只有類型字「河」、蓋掉自譯卡拉加河（2026-12-10）
-    # oplay 誤譯「泥石流技師」→「幫威曼發動老車」：依据＝oplay 自己的條目頁
+    # oplay 誤譯「泥石流技師」→「幫威曼發動老車」：依據＝oplay 自己的條目頁
     # https://oplay.cc/gta6/c/egg.wyman-car-trouble（名「幫威曼發動老車」、描述與我方條目完全一致：
     # 初星汽車旅館停車場、威曼修車、專注+3%、元交入帳$50）。2026-12-14 使用者裁定；
     # 前值「泥地競速技師」（同日上半輪的語境自創名）作廢。核對仍走 audit 流程、以核對結果為準。
     "Brandom-event-064": "幫威曼發動老車",
+    # 2026-12-15 彩蛋交叉核對（/tmp/egg_diffs.csv，6 筆中取 2）：站內值是 oplay 地圖短名
+    # （英文名的直譯），oplay 條目頁的名是依實際遊玩整理→改用條目名。兩筆皆已比對
+    # 條目描述與我方條目指同一事件（依據見各列註解）。
+    # 未改的 4 筆：egg.sewer-voice 擱置（join 一對多，見 TODO）、
+    # money.frampton-bunker／egg.paul-walker-eclipse／egg.ufo-abduction 屬譯法取捨。
+    # https://oplay.cc/gta6/c/egg.marbelle-hotel —「瑪貝爾飯店的沉默之丘彩蛋」；
+    # 描述＝後門進廢棄飯店、一樓保險箱 955214 得名錶。前值留英文 Marbelle、且「彩蛋・」
+    # 前綴與分類重複。
+    "Beaster-egg-010": "瑪貝爾飯店的沉默之丘彩蛋",
+    # https://oplay.cc/gta6/c/egg.tractor-revenge —「牽引機司機的糞肥復仇」；
+    # 描述＝幫醉醺醺的迦勒開牽引機、噴滿糞肥。前值留英文 Caleb。
+    "Brandom-event-047": "牽引機司機的糞肥復仇",
 }
 
 
