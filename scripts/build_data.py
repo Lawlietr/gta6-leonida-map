@@ -86,6 +86,31 @@ OPLAY_ZH_OVERRIDE = {
 }
 
 
+def strip_zh_artifacts(out):
+    """剝掉與 tag 重複的名稱 artifact（2026-12-15 使用者裁定）。
+
+    oplay 的地圖短名把「類型」寫進名稱，我方分類／tag 已經承載同一資訊。
+    只在 tag 能佐證該類型時才剝——避免把名稱本體剝掉。回傳改動筆數。
+
+    未動的同型前綴（保險箱・36／造型雜誌・26／直升機坪・33／熱點・36 等）：
+    那些的前綴常是名稱本體（例「直升機坪・凱利郡」剝掉只剩郡名），
+    需逐組判斷，見 TODO.md。
+    """
+    n = 0
+    for r in out:
+        tags = set(r.get("tags") or [])
+        name = r.get("name_zh") or ""
+        new = name
+        if "easter-egg" in tags and new.startswith("彩蛋・"):
+            new = new[len("彩蛋・"):]
+        if "standout-vehicle" in tags and new.endswith("（與眾不同載具）"):
+            new = new[: -len("（與眾不同載具）")]
+        if new != name:
+            r["name_zh"] = new
+            n += 1
+    return n
+
+
 def norm_tags(raw):
     """tag 解析：# 前綴正規化＋別名整併（見 TAG_ALIAS）。"""
     out = []
@@ -748,6 +773,8 @@ def main():
         if ov:
             r["name_zh"] = ov
             r["zh_src"] = "self"
+    n_art = strip_zh_artifacts(out)
+    print(f"name artifacts stripped: {n_art}")
     # 人工核對結果套用於所有名稱之上（最高權威：遊戲內名稱親手確認過）
     audit_stats = apply_audit(out)
     n_mark = apply_mark(out)
