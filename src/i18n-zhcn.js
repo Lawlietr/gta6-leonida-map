@@ -134,6 +134,8 @@ window.GT_I18N_ZHCN = {
   'app.nearHead': '附近地标（100 米）',
   'app.nearItem': '{name}　{d} 米',
   'app.nearNone': '100 米内无其他地标。最近：',
+  'app.nearMore': '显示其他 {n} 笔',
+  'app.nearLess': '收起清单',
   'app.needLicense': '请先勾选授权确认',
   'app.needName': '请填写名称',
   'app.noCustom': '尚无自定义景点（右键地图可就地建立）',

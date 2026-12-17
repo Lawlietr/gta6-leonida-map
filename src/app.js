@@ -972,10 +972,9 @@ function runSearch() {
     li.onclick = () => {
       const f = customSource.getFeatures().find((f) => f.get("custom").id === rec.id);
       if (!f) return;
-      const view = map.getView();
-      view.animate({ center: [rec.x, rec.y], zoom: Math.max(view.getZoom(), 5), duration: 300 });
       select(f);
       markSel(rec.id);
+      panForCard([rec.x, rec.y], 5);
     };
     results.appendChild(li);
   }
@@ -986,10 +985,9 @@ btnSearch.addEventListener("click", runSearch);
 btnSearchClear.addEventListener("click", () => { search.value = ""; runSearch(); search.focus(); });
 
 function flyTo(p) {
-  const view = map.getView();
-  // 平移＋縮放同一個動畫（不瞬移，2026-12-09）
-  view.animate({ center: [p.x, p.y], zoom: Math.max(view.getZoom(), 4), duration: 650, easing: ol.easing.inAndOut });
   select(toFeature(p));
+  // 不置中：把點推到「卡放得下」的位置（2026-12-17，見 panForCard）
+  panForCard([p.x, p.y], 4);
 }
 
 // ---- 地點卡 ----
@@ -1000,35 +998,157 @@ document.getElementById("btn-popup-close").addEventListener("click", () => { cle
 // 錨定位置（2026-12-09 裁示）：資訊卡顯示在點擊點上方、隨地圖平移縮放跟隨；
 // 上方空間不夠翻到點下方；邊界 clamp 不超出地圖。
 let popupAnchor = null;
+
+// ---- 卡的落點與安全區（2026-12-17）----
+// 問題：點地標後把點「置中」，點就跑到視窗正中，而卡只能长在點上方
+// → 卡最多只剩半屏，手機上內容被壓到看不完（實測 41–56%）。根因是置中，不是卡。
+// 做法：不再置中，而是把點推到「卡放得下」的位置（桌面＝點在卡下方、
+// 手機＝點在底部抽屜上方）。現有位置已經放得下就不動地圖。
+// 820 這個斷點與 style.css 的 @media (max-width: 820px) 是同一個值，兩邊要一起改。
+const CARD_Q = window.matchMedia("(max-width: 820px)");
+const CARD_EDGE = 8; // 卡與視窗邊緣的最小距離
+const CARD_SHELL = 34; // 卡殼 padding＋border（算自然高用）
+const BOTTOM_KEEP = 70; // 點不壓到底部控制項（#map-ctl／座標列）
+const SHEET_FRAC = 0.62; // 手機抽屜最大高＝視窗高×0.62（寫進 --sheet-max 給 CSS 讀）
+const SHEET_CAP = 520;   // 抽屜絕對上限（高螢幕手機也别吃掉整個螢幕）
+function nearRows() { return isSheet() ? 3 : 5; } // 附近清單預設列數（收著才展開）
+function isSheet() { return CARD_Q.matches; }
+function gapAbove() { return Math.round(28.5 * iconScale(map.getView().getResolution())) + 14; }
+function sheetMaxH(h) { return Math.max(240, Math.min(Math.round(h * SHEET_FRAC), SHEET_CAP)); }
+// 卡不壓縮時要多高（上限＝視窗放得下的最大值／手機＝抽屜上限）
+function cardWantH(size) {
+  const nat = info.scrollHeight + CARD_SHELL;
+  return isSheet() ? Math.min(nat, sheetMaxH(size[1])) : Math.min(nat, size[1] - CARD_EDGE * 2);
+}
+// 左界避开浮島側欄（2026-12-09 bug：卡被面板蓋住一半）：面板可見＝面板右緣＋8
+function cardLeftBound(size) {
+  const sideRect = sideEl.getBoundingClientRect();
+  const sideVisible = getComputedStyle(sideEl).display !== "none" && sideRect.right > 0 && sideRect.left < size[0];
+  return sideVisible ? Math.min(sideRect.right + 8, size[0] - 8) : CARD_EDGE;
+}
+// 點落在哪個像素，卡才完整放得下（目標落點）
+function dropPixel(size, wantH) {
+  if (isSheet()) {
+    const sheetTop = size[1] - sheetMaxH(size[1]) - CARD_EDGE;
+    return [size[0] / 2, Math.max(90, (sheetTop - CARD_EDGE) / 2)];
+  }
+  const left = cardLeftBound(size);
+  const x = left + (size[0] - left - CARD_EDGE) / 2;
+  const y = Math.min(
+    size[1] - BOTTOM_KEEP,
+    Math.max(Math.round(size[1] * 0.62), wantH + gapAbove() + CARD_EDGE)
+  );
+  return [x, y];
+}
+// 開卡時這個位置已經放得下嗎（放得下就别動地圖）
+function cardFitsAt(px, size, wantH) {
+  if (!px) return false;
+  if (isSheet()) return px[1] >= 60 && px[1] <= size[1] - sheetMaxH(size[1]) - 24;
+  return (
+    px[1] - gapAbove() - CARD_EDGE >= wantH &&
+    px[1] <= size[1] - BOTTOM_KEEP &&
+    px[0] >= cardLeftBound(size) &&
+    px[0] <= size[0] - CARD_EDGE
+  );
+}
+// 平移動畫進行中的卡高目標：placePopup 拿它撐開卡，否則動畫途中卡會被舊位置壓小再彈回
+let cardHOvr = 0;
+function panForCard(coord, minZoom) {
+  const view = map.getView();
+  const size = map.getSize();
+  const z = minZoom == null ? view.getZoom() : Math.max(view.getZoom(), minZoom);
+  if (!size) {
+    view.animate({ center: coord, zoom: z, duration: 300 });
+    return;
+  }
+  const wantH = cardWantH(size);
+  if (cardFitsAt(map.getPixelFromCoordinate(coord), size, wantH) && Math.abs(z - view.getZoom()) < 0.01) return;
+  // 把座標放到目標落點：像素差×解析度＝中心要補的位移（視圖不旋轉，直接算）
+  const res = view.getResolutionForZoom(z);
+  const drop = dropPixel(size, wantH);
+  const target = [coord[0] - (drop[0] - size[0] / 2) * res, coord[1] + (drop[1] - size[1] / 2) * res];
+  // 已經在落點上（差不到 15 px）就别再動畫：内容高度會多次觸發重算，别在那裡打轉
+  const cur = view.getCenter();
+  if (Math.hypot(target[0] - cur[0], target[1] - cur[1]) < 15 * res) return;
+  cardHOvr = wantH;
+  view.animate({ center: target, zoom: z, duration: 650, easing: ol.easing.inAndOut });
+  // 動畫結束後清掉覆蓋值、重算，必要時再推一次（照片 lazy 載入後内容會变高；
+  // moveend 對程式式動畫不可靠，見 S5 註解，故用計時）
+  setTimeout(() => { cardHOvr = 0; ensureCardFits(); }, 760);
+}
+// 卡開著但内容高度不够（照片載入、展開清單、改語言）：重算落點並把點推到新的安全區
+function ensureCardFits() {
+  if (popup.hidden || !popupAnchor) return;
+  const size = map.getSize();
+  if (!size) return;
+  const coord = popupAnchor.getGeometry().getCoordinates();
+  if (cardFitsAt(map.getPixelFromCoordinate(coord), size, cardWantH(size))) {
+    placePopup();
+    return;
+  }
+  panForCard(coord, null);
+}
+
 function placePopup() {
   if (!popupAnchor || popup.hidden) return;
-  const px = map.getPixelFromCoordinate(popupAnchor.getGeometry().getCoordinates());
+  const size = map.getSize();
+  if (!size) return;
+  const sheet = isSheet();
+  popup.classList.toggle("sheet", sheet);
+  document.body.classList.toggle("card-sheet", sheet);
+  const coord = popupAnchor.getGeometry().getCoordinates();
+  if (sheet) {
+    // 手機＝底部抽屜：水平與垂直位置交給 CSS、尾巴不畫；JS 只給高度上限，
+    // 並把上限寫進 --sheet-max，讓側欄與底部控制項跟著讓位。
+    const h = sheetMaxH(size[1]);
+    document.documentElement.style.setProperty("--sheet-max", h + "px");
+    popup.style.left = "";
+    popup.style.top = "";
+    popup.style.maxHeight = h + "px";
+    return;
+  }
+  document.documentElement.style.setProperty("--sheet-max", "0px");
+  const px = map.getPixelFromCoordinate(coord);
   // OL 在幀未就緒（載入首幀／view 尚無尺寸）會回 null：跳過本次定位，
   // 下一幀 postrender 會補上（S5 回歸實測：開卡瞬間曾拋 TypeError）。
   if (!px) return;
-  const size = map.getSize();
-  if (!size) return;
-  const pw = popup.offsetWidth; let ph = popup.offsetHeight;
-  // 左界避开浮島側欄（2026-12-09 bug：卡被面板蓋住一半）：
-  // 面板可見時左界＝面板右緣＋8；否則 8。
-  const sideRect = sideEl.getBoundingClientRect();
-  const sideVisible = getComputedStyle(sideEl).display !== "none" && sideRect.right > 0 && sideRect.left < size[0];
-  const bound = sideVisible ? Math.min(sideRect.right + 8, size[0] - 8) : 8;
-  const left = Math.max(bound, Math.min(px[0] - pw / 2, size[0] - pw - 8));
+  const pw = popup.offsetWidth;
+  const left = Math.max(cardLeftBound(size), Math.min(px[0] - pw / 2, size[0] - pw - CARD_EDGE));
   // 固定在地標上方（2026-12-09 裁示）：地標靠頂緣時允許卡超出頂界（被裁接受），
   // 不翻到下方——翻轉會遮擋使用者真正想看的地方。
-  const gap = Math.round(28.5 * iconScale(map.getView().getResolution())) + 14;
-  // 卡高受地標上方空間約束（2026-12-09 bug 修：卡太長會超出頂緣遮文字）：
-  // 壓縮後內層 #info 捲動、尾巴仍指地標
-  const avail = px[1] - gap - 8;
-  popup.style.maxHeight = Math.max(140, Math.min(avail, size[1] - 32)) + "px";
-  ph = popup.offsetHeight;
-  const top = px[1] - ph - gap;
+  const gap = gapAbove();
+  const want = Math.max(cardWantH(size), cardHOvr);
+  // 不再硬塞 140 px 下限（那樣會蓋住點與尾巴）：panForCard 已保證點上方夠高，
+  // 只有使用者手動把點拖到貼頂緣時才退到 120 px 的最小可讀高度、卡釘在頂緣內。
+  const avail = cardHOvr ? want : Math.max(px[1] - gap - CARD_EDGE, 120);
+  popup.style.maxHeight = Math.min(want, avail) + "px";
+  const ph = popup.offsetHeight;
+  const top = Math.max(CARD_EDGE, px[1] - ph - gap);
   // 尾巴水平對準地標 x、夾在卡面內（2026-12-09 裁示）
   popup.style.setProperty("--ax", Math.max(14, Math.min(px[0] - left, pw - 14)) + "px");
   popup.style.left = left + "px";
   popup.style.top = top + "px";
 }
+// 轉屏、或寬度跨過 820 斷點：重算卡的版型，並把點推到新的安全區
+CARD_Q.addEventListener("change", () => {
+  if (popup.hidden || !popupAnchor) return;
+  placePopup();
+  panForCard(popupAnchor.getGeometry().getCoordinates(), null);
+});
+// 卡的内容高度會變（照片 lazy 載入、展開附近清單、改語言、備註多行）：
+// 变了就重算落點，否则點停在偏高處、卡被舊高度鉗住（2026-12-17 實測差 100 px）。
+let infoNeedH = 0;
+function infoChanged() {
+  const h = info.scrollHeight;
+  if (Math.abs(h - infoNeedH) < 12) return;
+  infoNeedH = h;
+  if (cardHOvr || popup.hidden || !popupAnchor) return;
+  ensureCardFits();
+}
+// 内層是固定高度的捲動容器：內容長高不會改變它的盒子，ResizeObserver 觀察不到
+// （2026-12-17 踩過：照片載入後卡還是被舊高度钳住）。所以用 MutationObserver，
+// 照片載入另外由 img 的 load 事件觸發（見 showInfo）。
+new MutationObserver(infoChanged).observe(info, { childList: true, subtree: true, characterData: true });
 map.on("postrender", placePopup);
 window.addEventListener("resize", placePopup);
 // ---- 標籤顯示：UI 只看語意 tag；maintenance 標記（// 註解、@人名、l1–l9 區域代碼）不進 UI ----
@@ -1203,6 +1323,7 @@ function showInfo(p) {
     img.alt = tt('app.photoAlt', { id: p.id, kind: igUrl ? tt('app.photoIg') : rlUrl ? tt('app.photoRl') : tt('app.photoUser') });
     img.loading = "lazy";
     img.addEventListener("error", () => img.remove());
+    img.addEventListener("load", infoChanged); // 照片載入＝内容變高：重算落點（2026-12-17）
     img.addEventListener("click", () => openLightbox(url, img.alt));
     info.appendChild(img);
   }
@@ -2046,6 +2167,10 @@ function clearSelection() {
   peekSource.clear();
   popupAnchor = null;
   popup.hidden = true;
+  // 收卡同時收掉底部抽屜版型與讓位（2026-12-17）：否則收卡後底部控制項還被抬著
+  popup.classList.remove("sheet");
+  document.body.classList.remove("card-sheet");
+  document.documentElement.style.setProperty("--sheet-max", "0px");
   sharedSource.clear();
   nearSource.clear();
   const u = new URL(location.href);
@@ -2110,6 +2235,8 @@ function showNearby(coord) {
   info.appendChild(fields);
   appendNearList(coord, info);
   placePopup();
+  // 右鍵「附近」卡也要讓位（保持當前 zoom，2026-12-17）
+  panForCard(coord, null);
 }
 
 // 附近清單（2026-12-09）：分享卡／地標卡／右鍵圓圈卡共用。圈內無點列最近 3 個。
@@ -2127,6 +2254,7 @@ function appendNearList(coord, host, excludeId) {
         ? tt('app.unnamedTag', { id: p.id })
         : dispName(p);
   const hits = cands.filter((p) => others(p) && d(p) <= 100).sort((a, b) => d(a) - d(b));
+  const rows = hits.length ? hits : cands.filter(others).slice().sort((a, b) => d(a) - d(b)).slice(0, 3);
   const wrap = document.createElement("div");
   wrap.className = "near-wrap";
   const head = document.createElement("div");
@@ -2134,28 +2262,46 @@ function appendNearList(coord, host, excludeId) {
   head.textContent = tt('app.nearHead');
   const list = document.createElement("div");
   list.className = "near-list";
-  const rows = hits.length ? hits : cands.filter(others).slice().sort((a, b) => d(a) - d(b)).slice(0, 3);
-  if (!hits.length) {
-    const none = document.createElement("div");
-    none.className = "near-none";
-    none.textContent = tt('app.nearNone');
-    list.appendChild(none);
-  }
-  for (const p of rows) {
+  // 附近清單預設只列幾筆、其余收合（2026-12-17）：全部展開會把卡撑到 650 px，
+  // 手機上就看不到上面的照片與地圖。
+  let open = false;
+  const rowBtn = (p) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "near-row";
     b.textContent = tt('app.nearItem', { name: nameOf(p), d: Math.round(d(p)) });
     b.addEventListener("click", () => {
-      // 2026-12-10：有名地標也平移置中（比照點地圖地標「每次都平移置中」（013d505）
-      // 與自訂點路徑）；原本只跳卡不平移，遠處候選（100 公尺內無點的最近 3 個）
-      // 會把卡 clamp 在螢幕外、點不到。
+      // 2026-12-10：有名地標也要平移（比照點地圖地標）；原本只跳卡不平移，
+      // 遠處候選（100 公尺內無點的最近 3 個）會讓卡 clamp 在螢幕外、點不到。
       if (p.custom) { flyTo({ x: p.custom.x, y: p.custom.y }); select(findCustomFeature(p.custom.id)); }
       else flyTo(p);
     });
-    list.appendChild(b);
-  }
+    return b;
+  };
+  const render = () => {
+    list.textContent = "";
+    if (!hits.length) {
+      const none = document.createElement("div");
+      none.className = "near-none";
+      none.textContent = tt('app.nearNone');
+      list.appendChild(none);
+    }
+    const show = open || rows.length <= nearRows() ? rows : rows.slice(0, nearRows());
+    for (const p of show) list.appendChild(rowBtn(p));
+  };
+  render();
   wrap.append(head, list);
+  if (rows.length > nearRows()) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "near-more";
+    const label = () => {
+      more.textContent = open ? tt('app.nearLess') : tt('app.nearMore', { n: rows.length - nearRows() });
+    };
+    more.addEventListener("click", () => { open = !open; label(); render(); placePopup(); });
+    label();
+    wrap.appendChild(more);
+  }
   host.appendChild(wrap);
 }
 
@@ -2182,30 +2328,17 @@ map.on("singleclick", (evt) => {
       if (feat.get("custom")) {
         select(feat); // 自訂點：開自訂卡片
         hit = true;
-        // 自訂點也平移置中（2026-12-09 bug 修：原本只開卡不平移）
-        const view = map.getView();
-        view.animate({
-          center: feat.getGeometry().getCoordinates(),
-          zoom: Math.max(view.getZoom(), 5),
-          duration: 750,
-          easing: ol.easing.inAndOut,
-        });
+        // 自訂點也要讓位（2026-12-09 加了平移；2026-12-17 改成推到卡的落點）
+        panForCard(feat.getGeometry().getCoordinates(), 5);
         return true;
       }
       const p = feat.get("p");
       if (p) {
         select(feat);
         hit = true;
-        // 點地標＝平滑置中該點（2026-12-09 裁示修正：每次都平移，
-        // 不再只限 zoom<5——否則第一次 flyTo 後點其他地標就不平移）；
-        // zoom 只在低於 5 時拉高，已近時保持現有 zoom。
-        const view = map.getView();
-        view.animate({
-          center: feat.getGeometry().getCoordinates(),
-          zoom: Math.max(view.getZoom(), 5),
-          duration: 750,
-          easing: ol.easing.inAndOut,
-        });
+        // 點地標＝把點推到卡的落點（2026-12-09：每次都讓位；2026-12-17：不再置中，
+        // 改為保證卡放得下；已放得下就不動地圖）。zoom 只在低於 5 時拉高。
+        panForCard(feat.getGeometry().getCoordinates(), 5);
         return true;
       }
       return false;
@@ -2889,9 +3022,8 @@ fetch(CFG.dataUrl)
     if (at) {
       const [ax, ay] = at.split(",").map(Number);
       if (isFinite(ax) && isFinite(ay)) {
-        map.getView().setZoom(6); // 預設 zoom 太遠看不到座標所在（2026-12-09 優化）
-        map.getView().setCenter([ax, ay]);
         showSharedPoint([ax, ay]); // 藍色臨時 pin＋卡（2026-12-09 優化）
+        panForCard([ax, ay], 6); // 預設 zoom 太遠看不到座標；並讓位給卡（2026-12-17）
       }
     }
     if (cs) {
@@ -2907,20 +3039,20 @@ fetch(CFG.dataUrl)
         const fc = customSource.getFeatures().find((f) => f.get("custom").id === rec.id);
         if (fc) {
           select(fc);
-          map.getView().fit(fc.getGeometry(), { maxZoom: 6, duration: 0 });
+          panForCard(fc.getGeometry().getCoordinates(), 6);
         }
       } catch {}
     } else if (cid) {
       const fc = customSource.getFeatures().find((f) => f.get("custom").id === cid);
       if (fc) {
         select(fc);
-        map.getView().fit(fc.getGeometry(), { maxZoom: 6, duration: 0 });
+        panForCard(fc.getGeometry().getCoordinates(), 6);
       }
     } else if (pid) {
       const f = pointSource.getFeatures().find((f) => f.get("p").id === pid);
       if (f) {
         select(f);
-        map.getView().fit(f.getGeometry(), { maxZoom: 6, duration: 0 });
+        panForCard(f.getGeometry().getCoordinates(), 6);
       }
     }
   });
