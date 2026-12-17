@@ -32,6 +32,8 @@ BUILD = ROOT / "data/build"
 TRANSLATIONS = ROOT / "data/translations/names-zh.json"
 # index-mt-9b 機翻草稿（2026-12-06 批次）：只供機器互證（zh_xmatch），不作名稱依據
 TRANSLATIONS_MT9B = ROOT / "data/translations/names-zh-mt9b.json"
+# id → 譯名快照（升上游前匯出，見 scripts/export_zh_byid.py）
+ZH_BYID = ROOT / "data/translations/zh-byid.json"
 PHOTO_DIR = ROOT / ".cache/gtadb-up/gtadb/map/photos/6"
 # oplay 快照：本機 .cache 優先（上游原樣），沒有則退回 repo 內的衍生彙整檔
 # （scripts/export_oplay_derived.py 產生；換機器重建不丟 oplay 層，2026-12-06）
@@ -180,6 +182,33 @@ def apply_oplay(out):
         by_id[pid] = rec
         added += 1
     return merged, added
+
+
+def apply_zh_carryover(out):
+    """按 id 把上一版的譯名掛回去。只填 name_zh 缺的點。
+
+    為什麼需要：譯名 normally 是按 name_en 查表（zh_map）或按 name_key 配對
+    （apply_oplay）。上游改了英文名，那些查表就失敗、譯名憑空消失。
+    快照由 scripts/export_zh_byid.py 在升上游前匯出。
+    已核對過遊戲內名的點（audit）不靠這裡：那是按 id 套的，在上面已經填過。
+    回補上的筆數供 report。
+    """
+    if not ZH_BYID.is_file():
+        return 0
+    ids = json.loads(ZH_BYID.read_text(encoding="utf-8")).get("ids", {})
+    n = 0
+    for r in out:
+        if r.get("name_zh") or r.get("unnamed"):
+            continue
+        c = ids.get(r["id"])
+        if not c or not (c.get("zh") or "").strip():
+            continue
+        r["name_zh"] = c["zh"].strip()
+        r["zh_src"] = c.get("zh_src") or "carryover"
+        if c.get("verified"):
+            r["verified"] = True
+        n += 1
+    return n
 
 
 def apply_audit(out):
@@ -767,6 +796,11 @@ def main():
 
     # oplay 併入放在自建譯之後：oplay 名稱蓋草稿譯（使用者裁定）
     oplay_merged, oplay_added = apply_oplay(out)
+    # 上游改名會弄丟按 name_en／name_key 查到的譯名：按 id 補回。
+    # 必在 apply_oplay 之後（oplay 配對到的名字優先）、在佔位中文名複核之前。
+    n_carry = apply_zh_carryover(out)
+    if n_carry:
+        print(f"zh carryover by id: {n_carry}")
     # oplay 顯示名 artifact 修正（見 OPLAY_ZH_OVERRIDE；置於 audit 前——audit 若核對過遊戲內名則 audit 優先）
     for r in out:
         ov = OPLAY_ZH_OVERRIDE.get(r["id"])
@@ -910,6 +944,7 @@ def main():
         "zh_cross_diff_added": n_g6diff,
         "g6_added_points": n_g6add,
         "zh_xmatch": n_xmatch,
+        "zh_carryover": n_carry,
         "zh_sampled_cats": n_cat_accept,
         "with_cat": sum(1 for r in out if r.get("cat")),
         "uncertain": sum(1 for r in out if r["uncertain"]),
