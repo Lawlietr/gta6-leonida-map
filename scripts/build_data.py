@@ -34,6 +34,7 @@ TRANSLATIONS = ROOT / "data/translations/names-zh.json"
 TRANSLATIONS_MT9B = ROOT / "data/translations/names-zh-mt9b.json"
 # id → 譯名快照（升上游前匯出，見 scripts/export_zh_byid.py）
 ZH_BYID = ROOT / "data/translations/zh-byid.json"
+ZH_OFFICIAL = ROOT / "data/translations/zh-official-byid.json"
 PHOTO_DIR = ROOT / ".cache/gtadb-up/gtadb/map/photos/6"
 # oplay 快照：本機 .cache 優先（上游原樣），沒有則退回 repo 內的衍生彙整檔
 # （scripts/export_oplay_derived.py 產生；換機器重建不丟 oplay 層，2026-12-06）
@@ -207,6 +208,32 @@ def apply_zh_carryover(out):
         r["zh_src"] = c.get("zh_src") or "carryover"
         if c.get("verified"):
             r["verified"] = True
+        n += 1
+    return n
+
+
+def apply_zh_official(out):
+    """套採納表（data/translations/zh-official-byid.json）：上游新解出名字的點，
+    從官方來源（oplay 層，gta6map 互證）拿到的繁中名。只填 name_zh 缺的點。
+
+    來源鐵律：只用官方來源、不直譯（doc/multilingual.md 五）。這張表由
+    scripts/crosscheck_new_names.py 對照後經 scripts/export_zh_official.py 產出。
+    名稱仍標 verified：false，走 audit.html 抽查；兩家互證相同的另標 zh_xmatch_official。
+    """
+    if not ZH_OFFICIAL.is_file():
+        return 0
+    pts = json.loads(ZH_OFFICIAL.read_text(encoding="utf-8")).get("points", {})
+    n = 0
+    for r in out:
+        if r.get("name_zh") or r.get("unnamed"):
+            continue
+        c = pts.get(r["id"])
+        if not c or not (c.get("zh") or "").strip():
+            continue
+        r["name_zh"] = c["zh"].strip()
+        r["zh_src"] = c.get("src") or "oplay"
+        if c.get("cross") == "same":
+            r["zh_xmatch_official"] = True
         n += 1
     return n
 
@@ -798,6 +825,7 @@ def main():
     oplay_merged, oplay_added = apply_oplay(out)
     # 上游改名會弄丟按 name_en／name_key 查到的譯名：按 id 補回。
     # 必在 apply_oplay 之後（oplay 配對到的名字優先）、在佔位中文名複核之前。
+    n_official = apply_zh_official(out)
     n_carry = apply_zh_carryover(out)
     if n_carry:
         print(f"zh carryover by id: {n_carry}")
@@ -945,6 +973,7 @@ def main():
         "g6_added_points": n_g6add,
         "zh_xmatch": n_xmatch,
         "zh_carryover": n_carry,
+        "zh_official": n_official,
         "zh_sampled_cats": n_cat_accept,
         "with_cat": sum(1 for r in out if r.get("cat")),
         "uncertain": sum(1 for r in out if r["uncertain"]),
