@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""把對照清單裡**有官方繁中名**的點匯出成採納表（id → 名稱）。
+
+輸入＝`scripts/crosscheck_new_names.py` 產的 `data/audit/new-names-crosscheck.json`。
+輸出＝`data/translations/zh-official-byid.json`，給 `build_data.apply_zh_official()` 套。
+
+規則（2026-12-17 使用者裁定「採 28 筆、L952 與 L5271 不採」）：
+
+- 名稱一律取 oplays 衍生層的 `z`（其繁中名與遊戲內一致）；gta6map 的 `zh_tw` 只當**互證**。
+- 兩家只差分隔符（・／-）視為同一個名字。
+- `EXCLUDE` 列出不採的 id 與理由，要採就拿掉该行重跑。
+- 產物標 `zh_src:"oplay"`＋`verified:false`：仍走 `audit.html` 抽查核對，兩家互證的另標 `cross:"g6"`。
+
+用法：
+    python3 scripts/crosscheck_new_names.py     # 先產對照清單
+    python3 scripts/export_zh_official.py       # 再產採納表
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "data/audit/new-names-crosscheck.json"
+OUT = ROOT / "data/translations/zh-official-byid.json"
+
+# 不採的點（id → 理由）。採納時刪除該行、重跑本腳本。
+EXCLUDE = {
+    "L952": "一個 pin 燒了三個店名，oplays 與 gta6map 選的不是同一間店（創意亞洲廚房 vs 珍珠屋髮廊）；點已拆遷",
+    "L5271": "配對不可信：play 給「遊艇碼頭」（語意是碼頭、不是店），距離 69 單位、超過通常的 ≤40 帶",
+}
+
+SEP = re.compile(r"[・・\-–—\s]+")
+
+
+def bare(s):
+    """去掉分隔符與空白後的字面，用来判斷兩家是否同一個名字。"""
+    return SEP.sub("", s or "")
+
+
+def main():
+    if not SRC.is_file():
+        raise SystemExit(f"找不到 {SRC.relative_to(ROOT)}：先跑 scripts/crosscheck_new_names.py")
+    data = json.loads(SRC.read_text(encoding="utf-8"))
+    pts = data["points"]
+
+    table = {}
+    skipped = []
+    for pid, ent in pts.items():
+        if ent.get("status") != "official_zh":
+            continue
+        o = ent.get("oplays")
+        if not o or not (o.get("zh") or "").strip():
+            continue
+        if pid in EXCLUDE:
+            skipped.append((pid, ent.get("name_en"), EXCLUDE[pid]))
+            continue
+        g = ent.get("g6map") or {}
+        row = {"zh": o["zh"].strip(), "src": "oplay", "oplays_id": o.get("id")}
+        tw = (g.get("zh_tw") or "").strip()
+        if tw:
+            row["cross"] = "same" if bare(tw) == bare(o["zh"]) else "diff"
+            if row["cross"] == "diff":
+                row["g6_zh_tw"] = tw
+        if g.get("dist") is not None:
+            row["dist"] = g["dist"]
+        elif o.get("dist") is not None:
+            row["dist"] = o["dist"]
+        table[pid] = row
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(
+        json.dumps(
+            {
+                "note": "上游新名字的官方繁中採納表（id→名）。來源＝oplays 衍生層，gta6map 只當互證。"
+                        "生成方式見 scripts/export_zh_official.py；name 未核對，走 audit.html 抽查。",
+                "count": len(table),
+                "excluded": EXCLUDE,
+                "points": table,
+            },
+            ensure_ascii=False,
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    n_same = sum(1 for r in table.values() if r.get("cross") == "same")
+    n_diff = sum(1 for r in table.values() if r.get("cross") == "diff")
+    n_none = sum(1 for r in table.values() if "cross" not in r)
+    print(f"採納 {len(table)} 筆（gta6map 互證相同 {n_same}／不同 {n_diff}／僅 oplays {n_none}）")
+    for pid, name, why in skipped:
+        print(f"不採 {pid} {name}：{why}")
+    print(f"寫入 {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
