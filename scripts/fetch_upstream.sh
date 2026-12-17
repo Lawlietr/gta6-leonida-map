@@ -36,11 +36,17 @@ echo "sha256: $sha_new"
 if [[ "$sha_new" != "$sha_pinned" ]]; then
   echo "NOTE: sha256 differs from MANIFEST ($sha_pinned)"
   if [[ "${1:-}" == --latest ]]; then
-    python3 - "$DIR/MANIFEST.json" "$SHA" "$sha_new" <<'PY'
+    BYTES=$(wc -c <"$SRC")
+    CDATE=$(git -C "$WORK/repo" log -1 --format=%cI "$SHA")
+    CMSG=$(git -C "$WORK/repo" log -1 --format=%s "$SHA")
+    FETCHED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+    python3 - "$DIR/MANIFEST.json" "$SHA" "$sha_new" "$BYTES" "$CDATE" "$CMSG" "$FETCHED" <<'PY'
 import json, sys
-p, sha, digest = sys.argv[1:4]
+p, sha, digest, nbytes, cdate, cmsg, fetched = sys.argv[1:8]
 m = json.load(open(p, encoding="utf-8"))
 m["upstream_commit"], m["sha256"] = sha, digest
+m["upstream_commit_date"], m["upstream_commit_message"] = cdate, cmsg
+m["fetched_at"], m["bytes"] = fetched, int(nbytes)
 json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("MANIFEST.json updated")
 PY

@@ -229,6 +229,8 @@ for fn in os.listdir(src):
 print(f"rl photos copied: {rl}")
 PY
 # 兩套目錄：gtadb（CC BY）附署名檔。gtabase 圖未採用（調查見 doc/gtabase-investigation.md），空殼目錄已移除。
-{ echo "GTA VI in-game photos — GTA VI Landmarks Data (CC BY 4.0)"; echo "Source: https://github.com/rolux/gtadb.org (map/photos/6)"; echo "Upstream commit: d9a123218243bbad5d963015d9d6d5a231fe5761"; echo "License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"; } > "$OUT/assets/img/gtadb/CREDITS.txt"
+# 上游 commit 直接讀 MANIFEST 的 pin，不要在這裡寫死（寫死過一次、升 upstream 就忘了改）。
+PIN_SHA=$(python3 -c 'import json;print(json.load(open("data/upstream/gtadb/MANIFEST.json"))["upstream_commit"])')
+{ echo "GTA VI in-game photos — GTA VI Landmarks Data (CC BY 4.0)"; echo "Source: https://github.com/rolux/gtadb.org (map/photos/6)"; echo "Upstream commit: $PIN_SHA"; echo "License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"; } > "$OUT/assets/img/gtadb/CREDITS.txt"
 
 echo "files: $(find "$OUT" -type f | wc -l)  size: $(du -sh "$OUT" | cut -f1)"

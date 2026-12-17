@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 重抓上游 CC BY 資產進 .cache/gtadb-up/（換機器一條命令搞定）：
 #   tile：maps/tiles/6/day 的 z0…z5（7,840 檔）
-#   照片：map/photos/6 的 ,ig（2,947）＋ ,rl（1,842）
+#   照片：map/photos/6 的 ,ig（3,230）＋ ,rl（1,953）
 #
 # 走官方 repo 的 partial clone（blob:none）＋ non-cone sparse，只拉需要的 blob、
 # 單次 pack（約 760 MB），不碰 gtadb.org 線上站（上游要求，見 doc/gtadb-source-notes.md）。
@@ -73,7 +73,15 @@ if [[ "$WHAT" == "--tiles-z6" ]]; then
   [[ "$Z" -eq 23182 ]] || echo "WARN: z6 檔數與預期不符，查上游是否換版（crs-and-tiles.md 六）"
 fi
 
-# 計數驗證（預期值 2026-12-15 依上游 d9a1232 的本地快照實測）
+# 計數驗證（預期值 2026-12-17 依上游 cefb371 實測）
+# 照片只需增量時不要整套重抓：.cache/gtadb-up 本身就是 partial clone（blob:none），
+# 直接 fetch＋sparse 只拉缺的 blob（2026-12-17 實測：620 檔約 140 MB，不是整套 700 MB）：
+#   git -C .cache/gtadb-up fetch origin <新 SHA>
+#   printf 'map/photos/6/*\n' > .cache/gtadb-up/.git/info/sparse-checkout
+#   git -C .cache/gtadb-up checkout --force <新 SHA>
+#   rsync -a --delete .cache/gtadb-up/map/photos/6/ "$DEST/map/photos/6/"
+# --delete 會順手拿掉上游已刪的舊照（該輪有兩張：上游在 d9a1232 已删、我方 cache 還留著）。
+# 升上游的完整順序見 doc/agent-playbook.md「升上游資料層」。
 if [[ -d "$DEST/maps/tiles/6/day" ]]; then
   T=$(find "$DEST/maps/tiles/6/day" -name '*.jpg' | wc -l)
   echo "tiles: $T（預期 7840：z0…z5）"
@@ -83,6 +91,6 @@ if [[ -d "$DEST/map/photos/6" ]]; then
   # 檔名格式是 <id>,ig.jpg／<id>,rl.jpg，沒有空格
   IG=$(find "$DEST/map/photos/6" -name '*,ig.jpg' | wc -l)
   RL=$(find "$DEST/map/photos/6" -name '*,rl.jpg' | wc -l)
-  echo "photos: ig=$IG（預期 2947）rl=$RL（預期 1842）"
+  echo "photos: ig=$IG（預期 3230）rl=$RL（預期 1953）"
 fi
 echo "完成。接著：python3 scripts/build_data.py && ./scripts/build_pages.sh"
