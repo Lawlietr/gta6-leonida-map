@@ -1,6 +1,6 @@
 {
  "note": "上游新名字的官方繁中採納表（id→名）。來源＝oplays 衍生層，gta6map 只當互證。生成方式見 scripts/export_zh_official.py；name 未核對，走 audit.html 抽查。",
- "count": 28,
+ "count": 70,
  "excluded": {
   "L952": "一個 pin 燒了三個店名，oplays 與 gta6map 選的不是同一間店（創意亞洲廚房 vs 珍珠屋髮廊）；點已拆遷",
   "L5271": "配對不可信：play 給「遊艇碼頭」（語意是碼頭、不是店），距離 69 單位、超過通常的 ≤40 帶"
@@ -199,6 +199,299 @@
    "oplays_id": "M1091318",
    "cross": "same",
    "dist": 7.3
+  },
+  "L542": {
+   "zh": "克拉斯騰堡飯店",
+   "src": "oplay",
+   "oplays_id": "L3511",
+   "dist": 43.1
+  },
+  "L609": {
+   "zh": "佩利肯谷觀景塔",
+   "src": "oplay",
+   "oplays_id": "M1091678",
+   "cross": "same",
+   "dist": 2.8
+  },
+  "L735": {
+   "zh": "罪惡划船俱樂部酒吧",
+   "src": "oplay",
+   "oplays_id": "M1091517",
+   "cross": "same",
+   "dist": 18.4
+  },
+  "L762": {
+   "zh": "雷歐奈達蘭托礁島迷你超市",
+   "src": "oplay",
+   "oplays_id": "M1090248",
+   "cross": "same",
+   "dist": 9.3
+  },
+  "L823": {
+   "zh": "邊境冒險高爾夫",
+   "src": "oplay",
+   "oplays_id": "M1089559",
+   "cross": "same",
+   "dist": 8.0
+  },
+  "L871": {
+   "zh": "聖誕小屋",
+   "src": "oplay",
+   "oplays_id": "M1091666",
+   "cross": "same",
+   "dist": 11.3
+  },
+  "L1194": {
+   "zh": "巧縫島嶼服飾",
+   "src": "oplay",
+   "oplays_id": "M1091266",
+   "cross": "same",
+   "dist": 10.0
+  },
+  "L1197": {
+   "zh": "蘭托礁島島主",
+   "src": "oplay",
+   "oplays_id": "M1091258",
+   "cross": "same",
+   "dist": 5.6
+  },
+  "L1372": {
+   "zh": "莎琳娜折扣店",
+   "src": "oplay",
+   "oplays_id": "M1090178",
+   "cross": "same",
+   "dist": 3.6
+  },
+  "L1490": {
+   "zh": "露奇亞諾",
+   "src": "oplay",
+   "oplays_id": "M1091496",
+   "cross": "same",
+   "dist": 11.1
+  },
+  "L1684": {
+   "zh": "市中心當鋪",
+   "src": "oplay",
+   "oplays_id": "Bsmash-n-grab-019",
+   "cross": "same",
+   "dist": 12.6
+  },
+  "L1703": {
+   "zh": "罪惡市民中心",
+   "src": "oplay",
+   "oplays_id": "M1091068",
+   "cross": "same",
+   "dist": 51.4
+  },
+  "L2097": {
+   "zh": "布恩賽道",
+   "src": "oplay",
+   "oplays_id": "Cplace.boone-speedway",
+   "dist": 62.4
+  },
+  "L2102": {
+   "zh": "惡魔雞雞・哈姆雷特",
+   "src": "oplay",
+   "oplays_id": "M1090266",
+   "cross": "same",
+   "dist": 10.4
+  },
+  "L2199": {
+   "zh": "安吉大飯店",
+   "src": "oplay",
+   "oplays_id": "L387",
+   "dist": 91.9
+  },
+  "L2359": {
+   "zh": "手機領域",
+   "src": "oplay",
+   "oplays_id": "M1091319",
+   "cross": "same",
+   "dist": 2.9
+  },
+  "L2395": {
+   "zh": "傑克森軍火",
+   "src": "oplay",
+   "oplays_id": "M1090004",
+   "cross": "same",
+   "dist": 18.2
+  },
+  "L2583": {
+   "zh": "全球石油美食中心・跨城區",
+   "src": "oplay",
+   "oplays_id": "M1090226",
+   "cross": "same",
+   "dist": 6.7
+  },
+  "L2944": {
+   "zh": "雷歐奈達未來美術館軟糖",
+   "src": "oplay",
+   "oplays_id": "M1091686",
+   "cross": "same",
+   "dist": 10.2
+  },
+  "L2974": {
+   "zh": "厚顏背骨仔",
+   "src": "oplay",
+   "oplays_id": "M1091528",
+   "cross": "same",
+   "dist": 18.1
+  },
+  "L3169": {
+   "zh": "絕緻表哥卡洛的茜影",
+   "src": "oplay",
+   "oplays_id": "M1091102",
+   "dist": 13.0
+  },
+  "L3170": {
+   "zh": "深潛大師深海木屋",
+   "src": "oplay",
+   "oplays_id": "M1091708",
+   "cross": "same",
+   "dist": 2.3
+  },
+  "L3268": {
+   "zh": "蘭托礁島糖果貨車",
+   "src": "oplay",
+   "oplays_id": "Bcafe-takeout-107",
+   "cross": "diff",
+   "g6_zh_tw": "蘭托礁島糖果櫃",
+   "dist": 12.8
+  },
+  "L3282": {
+   "zh": "箭頭加油站・珍珠區",
+   "src": "oplay",
+   "oplays_id": "M1090662",
+   "cross": "same",
+   "dist": 10.9
+  },
+  "L6348": {
+   "zh": "絲卡拉",
+   "src": "oplay",
+   "oplays_id": "Bsmash-n-grab-031",
+   "cross": "same",
+   "dist": 7.3
+  },
+  "L6349": {
+   "zh": "保險箱（柯瓦斯基）",
+   "src": "oplay",
+   "oplays_id": "Bsafe-118",
+   "cross": "diff",
+   "g6_zh_tw": "保險箱：科瓦斯基",
+   "dist": 18.8
+  },
+  "L6350": {
+   "zh": "奧爾德尼喬氏熟食・殘沙鎮",
+   "src": "oplay",
+   "oplays_id": "M1091332",
+   "cross": "same",
+   "dist": 7.4
+  },
+  "L6730": {
+   "zh": "史納比肉霸屋",
+   "src": "oplay",
+   "oplays_id": "M1091615",
+   "cross": "same",
+   "dist": 1.0
+  },
+  "L6731": {
+   "zh": "沼地漢堡屋",
+   "src": "oplay",
+   "oplays_id": "M1091616",
+   "cross": "same",
+   "dist": 1.6
+  },
+  "L6733": {
+   "zh": "希羅食品超市・南風",
+   "src": "oplay",
+   "oplays_id": "M1090241",
+   "cross": "same",
+   "dist": 9.5
+  },
+  "L6748": {
+   "zh": "咖啡與外帶",
+   "src": "oplay",
+   "oplays_id": "Bcafe-takeout-032",
+   "cross": "diff",
+   "g6_zh_tw": "Cafe",
+   "dist": 127.1
+  },
+  "L6768": {
+   "zh": "杯杯鮮榨",
+   "src": "oplay",
+   "oplays_id": "Y915288",
+   "cross": "same",
+   "dist": 12.7
+  },
+  "L6769": {
+   "zh": "布洛迪零食吧・殘沙鎮",
+   "src": "oplay",
+   "oplays_id": "Y915286",
+   "cross": "same",
+   "dist": 9.3
+  },
+  "L6770": {
+   "zh": "思冰怪",
+   "src": "oplay",
+   "oplays_id": "Y915282",
+   "cross": "same",
+   "dist": 11.2
+  },
+  "L6771": {
+   "zh": "修梨站",
+   "src": "oplay",
+   "oplays_id": "M1096712",
+   "cross": "same",
+   "dist": 3.1
+  },
+  "L6772": {
+   "zh": "咖啡與外帶",
+   "src": "oplay",
+   "oplays_id": "Bcafe-takeout-074",
+   "cross": "diff",
+   "g6_zh_tw": "Cafe",
+   "dist": 83.8
+  },
+  "L6868": {
+   "zh": "赤膊野馬燒烤",
+   "src": "oplay",
+   "oplays_id": "Bstreet-food-161",
+   "dist": 11.1
+  },
+  "L6891": {
+   "zh": "特調咖啡屋",
+   "src": "oplay",
+   "oplays_id": "M1091402",
+   "cross": "same",
+   "dist": 6.9
+  },
+  "L6904": {
+   "zh": "特調咖啡屋",
+   "src": "oplay",
+   "oplays_id": "M1091402",
+   "cross": "same",
+   "dist": 60.2
+  },
+  "L6940": {
+   "zh": "C0-B8 殘骸",
+   "src": "oplay",
+   "oplays_id": "M1091695",
+   "cross": "same",
+   "dist": 2.7
+  },
+  "L6941": {
+   "zh": "C0-B8 整流罩",
+   "src": "oplay",
+   "oplays_id": "M1091696",
+   "cross": "same",
+   "dist": 8.9
+  },
+  "L6942": {
+   "zh": "C0-B8 引擎",
+   "src": "oplay",
+   "oplays_id": "M1091694",
+   "cross": "same",
+   "dist": 8.3
   }
  }
 }

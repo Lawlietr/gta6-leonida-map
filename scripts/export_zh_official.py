@@ -45,6 +45,15 @@ def main():
     pts = data["points"]
 
     table = {}
+    # 合併舊採納表：前輪已採的点留在表裡（名稱不隨本輪對照清單退場）；
+    # 本輪候選同 id 覆蓋（冪等）。前輪的點已由 carryover 快照保護，
+    # 這裡保留的是採納記錄本身。
+    if OUT.is_file():
+        try:
+            table = json.loads(OUT.read_text(encoding="utf-8")).get("points", {})
+        except (json.JSONDecodeError, OSError):
+            table = {}
+    n_old = len(table)
     skipped = []
     for pid, ent in pts.items():
         if ent.get("status") != "official_zh":
@@ -87,7 +96,8 @@ def main():
     n_same = sum(1 for r in table.values() if r.get("cross") == "same")
     n_diff = sum(1 for r in table.values() if r.get("cross") == "diff")
     n_none = sum(1 for r in table.values() if "cross" not in r)
-    print(f"採納 {len(table)} 筆（gta6map 互證相同 {n_same}／不同 {n_diff}／僅 oplays {n_none}）")
+    print(f"採納 {len(table)} 筆（舊表 {n_old}＋本輪新增 {len(table) - n_old}；"
+          f"gta6map 互證相同 {n_same}／不同 {n_diff}／僅 oplays {n_none}）")
     for pid, name, why in skipped:
         print(f"不採 {pid} {name}：{why}")
     print(f"寫入 {OUT.relative_to(ROOT)}")

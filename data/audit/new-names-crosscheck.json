@@ -1,29 +1,38 @@
 {
  "note": "上游新解出的英文名 × 官方來源對照（未採納、供裁定）。來源與守門見 scripts/crosscheck_new_names.py",
  "max_dist": 150.0,
- "count": 94,
- "with_official_zh": 30,
+ "count": 320,
+ "with_official_zh": 44,
  "points": {
-  "L292": {
-   "name_en": "Oyster Point Gas Stop",
+  "L128": {
+   "name_en": "Chiqueiro",
+   "area_en": "Tequesta Retreat, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L129": {
+   "name_en": "Ordure Court",
+   "area_en": "Tequesta Retreat, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L209": {
+   "name_en": "Vice-Dale County Courthouse",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "government"
+   ],
+   "status": "none"
+  },
+  "L285": {
+   "name_en": "Rank & Hank Big Wheel",
    "area_en": "Port Gellhorn",
    "tags": [
-    "convenience",
-    "enterable",
-    "retail"
+    "landmark",
+    "leisure",
+    "unconfirmed"
    ],
-   "oplays": {
-    "id": "M1090678",
-    "zh": "牡蠣角加油站",
-    "dist": 35.6
-   },
-   "g6map": {
-    "mid": "m7mtg5h2",
-    "zh_tw": "牡蠣角加油站",
-    "zh_cn": "牡蛎岬加油站",
-    "dist": 34.2
-   },
-   "status": "official_zh"
+   "status": "none"
   },
   "L333": {
    "name_en": "Down the Hatch",
@@ -43,32 +52,271 @@
    ],
    "status": "none"
   },
-  "L910": {
-   "name_en": "Pawn Stash",
-   "area_en": "NW 9th Ave & NE 13th St, La Perle, Vice City",
+  "L343": {
+   "name_en": "Key Lento Tourist Information",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L384": {
+   "name_en": "Lotus One",
+   "area_en": "Tequesta Retreat, Vice City",
    "tags": [
-    "pawn",
-    "enterable"
+    "l8"
+   ],
+   "status": "none"
+  },
+  "L385": {
+   "name_en": "Lotus Two",
+   "area_en": "Tequesta Retreat, Vice City",
+   "tags": [
+    "l8"
+   ],
+   "status": "none"
+  },
+  "L386": {
+   "name_en": "Saint Malo II",
+   "area_en": "Tequesta Retreat, Vice City",
+   "tags": [
+    "l8"
+   ],
+   "status": "none"
+  },
+  "L389": {
+   "name_en": "Bright Spring Apartments",
+   "area_en": "Tequesta Retreat, Vice City",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L407": {
+   "name_en": "Ambrosia Tractor Supply",
+   "area_en": "US-35, Ambrosia",
+   "tags": [
+    "demolished"
+   ],
+   "status": "none"
+  },
+  "L411": {
+   "name_en": "Port Gellhorn Police Department",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [
+    "public"
+   ],
+   "status": "none"
+  },
+  "L497": {
+   "name_en": "Saint Malo I",
+   "area_en": "Tequesta Retreat, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L542": {
+   "name_en": "Crastenburg Hotels & Resorts",
+   "area_en": "Sunbelt Hwy, Key Lento",
+   "tags": [
+    "residential"
    ],
    "oplays": {
-    "id": "M1090160",
-    "zh": "當品倉庫",
-    "dist": 5.7
-   },
-   "g6map": {
-    "mid": "pdkw9p02",
-    "zh_tw": "當品倉庫",
-    "zh_cn": "当品藏货",
-    "dist": 2.6
+    "id": "L3511",
+    "zh": "克拉斯騰堡飯店",
+    "dist": 43.1
    },
    "status": "official_zh"
+  },
+  "L546": {
+   "name_en": "Tiki Trader Hand Carved Art",
+   "area_en": "Sunbelt Hwy, Key Lento",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L560": {
+   "name_en": "Abandoned Warehouse",
+   "area_en": "Cavalry St, Port Gellhorn",
+   "tags": [
+    "l1",
+    "demolished"
+   ],
+   "status": "none"
+  },
+  "L561": {
+   "name_en": "Seaview Motel",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "l1",
+    "demolished"
+   ],
+   "status": "none"
+  },
+  "L592": {
+   "name_en": "Key Lento Eating-Totally Amped",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L609": {
+   "name_en": "Pelican Valley Observation Tower",
+   "area_en": "Mariana County",
+   "tags": [
+    "landmark",
+    "landmark"
+   ],
+   "oplays": {
+    "id": "M1091678",
+    "zh": "佩利肯谷觀景塔",
+    "dist": 1.3
+   },
+   "g6map": {
+    "mid": "hrqdx1y8",
+    "zh_tw": "佩利肯谷觀景塔",
+    "zh_cn": "鹈鹕谷瞭望塔",
+    "dist": 2.8
+   },
+   "status": "official_zh"
+  },
+  "L663": {
+   "name_en": "Port Gellhorn Warehouse & Storage",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "unconfirmed"
+   ],
+   "status": "none"
+  },
+  "L670": {
+   "name_en": "Isla Tropical Private Club",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L722": {
+   "name_en": "The McKinley's",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L735": {
+   "name_en": "Vice Rowing Club",
+   "area_en": "Gloriana Key",
+   "tags": [
+    "bar",
+    "enterable",
+    "leisure"
+   ],
+   "oplays": {
+    "id": "M1091517",
+    "zh": "罪惡划船俱樂部酒吧",
+    "dist": 16.0
+   },
+   "g6map": {
+    "mid": "d60ynmgv",
+    "zh_tw": "罪惡划船俱樂部酒吧",
+    "zh_cn": "罪摇俱乐部酒吧",
+    "dist": 18.4
+   },
+   "status": "official_zh"
+  },
+  "L762": {
+   "name_en": "Leonida Key Lento Mini-Mart",
+   "area_en": "Key Lento",
+   "tags": [
+    "convenience",
+    "enterable",
+    "retail"
+   ],
+   "oplays": {
+    "id": "M1090248",
+    "zh": "雷歐奈達蘭托礁島迷你超市",
+    "dist": 4.7
+   },
+   "g6map": {
+    "mid": "tdk63vw9",
+    "zh_tw": "雷歐奈達蘭托礁島迷你超市",
+    "zh_cn": "雷奥奈达兰托礁岛小超市",
+    "dist": 9.3
+   },
+   "status": "official_zh"
+  },
+  "L767": {
+   "name_en": "Wild Paths Rentals",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L823": {
+   "name_en": "Frontier Adventure Golf",
+   "area_en": "Waning Sands",
+   "tags": [
+    "golf",
+    "leisure"
+   ],
+   "oplays": {
+    "id": "M1089559",
+    "zh": "邊境冒險高爾夫",
+    "dist": 12.8
+   },
+   "g6map": {
+    "mid": "ben7f2nx",
+    "zh_tw": "邊境冒險高爾夫",
+    "zh_cn": "边疆探险高尔夫",
+    "dist": 8.0
+   },
+   "status": "official_zh"
+  },
+  "L871": {
+   "name_en": "Christmas House",
+   "area_en": "Key Lento",
+   "tags": [],
+   "oplays": {
+    "id": "M1091666",
+    "zh": "聖誕小屋",
+    "dist": 5.2
+   },
+   "g6map": {
+    "mid": "rx3b6z19",
+    "zh_tw": "聖誕小屋",
+    "zh_cn": "圣诞节之家",
+    "dist": 11.3
+   },
+   "status": "official_zh"
+  },
+  "L877": {
+   "name_en": "The Red Snapper",
+   "area_en": "Route 1, Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L878": {
+   "name_en": "Hook Haven Bait & Tackle",
+   "area_en": "Route 1, Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L930": {
+   "name_en": "Captain O'Malley Marina",
+   "area_en": "Ambrosia",
+   "tags": [],
+   "status": "none"
+  },
+  "L950": {
+   "name_en": "McCarthy's",
+   "area_en": "Crescent Ct, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L951": {
+   "name_en": "Hal Woods Divorce Lawyer",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
   },
   "L952": {
    "name_en": "Pearl House Hair Salon/Asian Fusion/Dale's Shopwell Food Store",
    "area_en": "I-404, Port Gellhorn",
    "tags": [
     "hair",
-    "//pink",
     "demolished",
     "retail"
    ],
@@ -85,23 +333,301 @@
    },
    "status": "official_zh"
   },
-  "L1723": {
-   "name_en": "Los Bollos",
+  "L957": {
+   "name_en": "Hargrove Service Co. Marine Repair",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L963": {
+   "name_en": "Henderson Medical Center",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L1040": {
+   "name_en": "Dickson Insurance Agency",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1095": {
+   "name_en": "Quality Lighting",
+   "area_en": "Salton, Vice City",
+   "tags": [
+    "leisure"
+   ],
+   "status": "none"
+  },
+  "L1131": {
+   "name_en": "Tranquil Eyes",
+   "area_en": "Hamlet",
+   "tags": [],
+   "status": "none"
+  },
+  "L1163": {
+   "name_en": "Key Lento Auto",
+   "area_en": "Route 1, Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1167": {
+   "name_en": "Quay Line Engineers",
+   "area_en": "Route 1, Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1172": {
+   "name_en": "Psychi Boutique & Garden",
+   "area_en": "Sunbelt Hwy, Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1173": {
+   "name_en": "Jakey's Cafe",
+   "area_en": "Sunbelt Hwy, Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1190": {
+   "name_en": "Key Lento Police Dept",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1194": {
+   "name_en": "Nifty Threads Island Wear",
+   "area_en": "Key Lento",
+   "tags": [],
+   "oplays": {
+    "id": "M1091266",
+    "zh": "巧縫島嶼服飾",
+    "dist": 4.8
+   },
+   "g6map": {
+    "mid": "e6gdrx88",
+    "zh_tw": "巧縫島嶼服飾",
+    "zh_cn": "巧丝岛屿服饰",
+    "dist": 10.0
+   },
+   "status": "official_zh"
+  },
+  "L1196": {
+   "name_en": "Mantra Yoga/Psychic",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1197": {
+   "name_en": "Key Lento Kahuna",
+   "area_en": "Key Lento",
+   "tags": [],
+   "oplays": {
+    "id": "M1091258",
+    "zh": "蘭托礁島島主",
+    "dist": 10.2
+   },
+   "g6map": {
+    "mid": "y72nbwsm",
+    "zh_tw": "蘭托礁島島主",
+    "zh_cn": "兰托礁岛特产店",
+    "dist": 5.6
+   },
+   "status": "official_zh"
+  },
+  "L1285": {
+   "name_en": "Manatee Bay Marina",
+   "area_en": "Gloriana Key",
+   "tags": [
+    "marina"
+   ],
+   "status": "none"
+  },
+  "L1372": {
+   "name_en": "Sarena's Bargain Store",
+   "area_en": "US-9, Port Gellhorn",
+   "tags": [
+    "bargain",
+    "reused"
+   ],
+   "oplays": {
+    "id": "M1090178",
+    "zh": "莎琳娜折扣店",
+    "dist": 5.2
+   },
+   "g6map": {
+    "mid": "gwsrx3ck",
+    "zh_tw": "莎琳娜折扣店",
+    "zh_cn": "萨雷娜平价商店",
+    "dist": 3.6
+   },
+   "status": "official_zh"
+  },
+  "L1422": {
+   "name_en": "Key Lento Comfort Services Co./Sarah Smothers Attorney at Law/Golden Deck/Power Washing/Key Lento Events",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1424": {
+   "name_en": "Ray's Watersports",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1490": {
+   "name_en": "Lucciano's",
+   "area_en": "Ocean Beach, Vice Beach",
+   "tags": [
+    "bar"
+   ],
+   "oplays": {
+    "id": "M1091496",
+    "zh": "露奇亞諾",
+    "dist": 14.7
+   },
+   "g6map": {
+    "mid": "sqc92m06",
+    "zh_tw": "露奇亞諾",
+    "zh_cn": "卢奇亚诺",
+    "dist": 11.1
+   },
+   "status": "official_zh"
+  },
+  "L1513": {
+   "name_en": "Dave Corbin's B.B.Q",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L1514": {
+   "name_en": "Newwave",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L1552": {
+   "name_en": "Mount Hailes County Club",
+   "area_en": "Leonard County",
+   "tags": [],
+   "status": "none"
+  },
+  "L1569": {
+   "name_en": "Globe Oil Gas Station",
+   "area_en": "Hamlet",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L1575": {
+   "name_en": "Bantam Boxing Gym",
+   "area_en": "Hamlet",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L1576": {
+   "name_en": "Hamlet Soup Kitchen",
+   "area_en": "Hamlet",
+   "tags": [],
+   "status": "none"
+  },
+  "L1579": {
+   "name_en": "La Vaca Loca",
+   "area_en": "Hamlet",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L1583": {
+   "name_en": "Excelsior Plaza",
+   "area_en": "Hamlet",
+   "tags": [
+    "enterable",
+    "reused"
+   ],
+   "status": "none"
+  },
+  "L1643": {
+   "name_en": "Peacock Bay Playhouse",
    "area_en": "Peacock Bay, Vice City",
    "tags": [
-    "food",
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L1684": {
+   "name_en": "Down Town Pawn",
+   "area_en": "Crosstown, Vice City",
+   "tags": [
+    "pawn"
+   ],
+   "oplays": {
+    "id": "Bsmash-n-grab-019",
+    "zh": "市中心當鋪",
+    "dist": 13.9
+   },
+   "g6map": {
+    "mid": "hmfsqkan",
+    "zh_tw": "市中心當鋪",
+    "zh_cn": "闹市典当",
+    "dist": 12.6
+   },
+   "status": "official_zh"
+  },
+  "L1703": {
+   "name_en": "Vice Civic Center",
+   "area_en": "NW 1st Ave, Downtown, Vice City",
+   "tags": [
     "l4"
    ],
    "oplays": {
-    "id": "M1091405",
-    "zh": "甜包坊・孔雀灣",
-    "dist": 5.8
+    "id": "M1091068",
+    "zh": "罪惡市民中心",
+    "dist": 52.7
    },
    "g6map": {
-    "mid": "tmen7fk4",
-    "zh_tw": "甜包坊 - 孔雀灣",
-    "zh_cn": "香酥小点（孔雀湾）",
-    "dist": 7.7
+    "mid": "ffhashap",
+    "zh_tw": "罪惡市民中心",
+    "zh_cn": "罪恶城市民中心",
+    "dist": 51.4
+   },
+   "status": "official_zh"
+  },
+  "L1991": {
+   "name_en": "Hot Skidz Go-Carting",
+   "area_en": "Waning Sands",
+   "tags": [
+    "leisure",
+    "race"
+   ],
+   "status": "none"
+  },
+  "L2093": {
+   "name_en": "The Grace Community Church",
+   "area_en": "Hamlet",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L2095": {
+   "name_en": "Metco Heating Solutions",
+   "area_en": "Hamlet",
+   "tags": [],
+   "status": "none"
+  },
+  "L2097": {
+   "name_en": "Boone Speedway Grandstands",
+   "area_en": "Hamlet",
+   "tags": [],
+   "oplays": {
+    "id": "Cplace.boone-speedway",
+    "zh": "布恩賽道",
+    "dist": 62.4
    },
    "status": "official_zh"
   },
@@ -115,43 +641,137 @@
    ],
    "status": "none"
   },
-  "L2401": {
-   "name_en": "Best Priced Electrical Supplies",
-   "area_en": "Del Rio Blvd, La Perle, Vice City",
+  "L2102": {
+   "name_en": "Pollo Diablo",
+   "area_en": "Formosa Ave, Hamlet",
+   "tags": [
+    "fastfood",
+    "enterable",
+    "l4"
+   ],
+   "oplays": {
+    "id": "M1090266",
+    "zh": "惡魔雞雞・哈姆雷特",
+    "dist": 8.0
+   },
+   "g6map": {
+    "mid": "bvr2gtmb",
+    "zh_tw": "惡魔雞雞 - 哈姆雷特",
+    "zh_cn": "恶魔鸡鸡（哈姆雷特）",
+    "dist": 10.4
+   },
+   "status": "official_zh"
+  },
+  "L2199": {
+   "name_en": "Akio Hotel Parking Garage",
+   "area_en": "Tequesta Retreat, Vice City",
+   "tags": [],
+   "oplays": {
+    "id": "L387",
+    "zh": "安吉大飯店",
+    "dist": 91.9
+   },
+   "status": "official_zh"
+  },
+  "L2259": {
+   "name_en": "Versal Marine Repairs and Modifications",
+   "area_en": "Gloriana Key",
+   "tags": [],
+   "status": "none"
+  },
+  "L2260": {
+   "name_en": "Wave Surgeon - Seashark Service & Repairs",
+   "area_en": "Gloriana Key",
+   "tags": [
+    "enterable"
+   ],
+   "status": "none"
+  },
+  "L2359": {
+   "name_en": "Cell Phone Zone",
+   "area_en": "Crosstown, Vice City",
    "tags": [
     "electronics"
    ],
    "oplays": {
-    "id": "M1091321",
-    "zh": "最划算電器行",
-    "dist": 9.7
+    "id": "M1091319",
+    "zh": "手機領域",
+    "dist": 5.1
    },
    "g6map": {
-    "mid": "ch5680mm",
-    "zh_tw": "最划算電器行",
-    "zh_cn": "好价电气用品",
-    "dist": 9.3
+    "mid": "rm3c6zqg",
+    "zh_tw": "手機領域",
+    "zh_cn": "手机国度",
+    "dist": 2.9
    },
    "status": "official_zh"
   },
-  "L2550": {
-   "name_en": "Pollo Diablo",
-   "area_en": "Salton, Vice City",
+  "L2395": {
+   "name_en": "Jackson Firearms",
+   "area_en": "Balsero, Vice City",
    "tags": [
-    "fastfood"
+    "guns"
    ],
    "oplays": {
-    "id": "M1090261",
-    "zh": "惡魔雞雞・罪惡市國際機場",
-    "dist": 15.3
+    "id": "M1090004",
+    "zh": "傑克森軍火",
+    "dist": 19.6
    },
    "g6map": {
-    "mid": "ycm503p1",
-    "zh_tw": "惡魔雞雞 - 罪惡市國際機場",
-    "zh_cn": "恶魔鸡鸡（罪恶城国际机场）",
-    "dist": 16.7
+    "mid": "hwrgggem",
+    "zh_tw": "傑克森軍火",
+    "zh_cn": "杰克逊军火",
+    "dist": 18.2
    },
    "status": "official_zh"
+  },
+  "L2583": {
+   "name_en": "Globe Oil Food Center",
+   "area_en": "Crosstown, Vice City",
+   "tags": [
+    "convenience",
+    "l4",
+    "retail"
+   ],
+   "oplays": {
+    "id": "M1090226",
+    "zh": "全球石油美食中心・跨城區",
+    "dist": 8.3
+   },
+   "g6map": {
+    "mid": "z08cmgz6",
+    "zh_tw": "全球石油美食中心 - 跨城區",
+    "zh_cn": "环球石油食品中心（穿城区）",
+    "dist": 6.7
+   },
+   "status": "official_zh"
+  },
+  "L2669": {
+   "name_en": "Hamlet Correctional Institution Administration Building",
+   "area_en": "US-82, Hamlet",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2788": {
+   "name_en": "Worn Out Warehoiuse",
+   "area_en": "Balsero, Vice City",
+   "tags": [
+    "clothes",
+    "enterable",
+    "industrial",
+    "l6"
+   ],
+   "status": "none"
+  },
+  "L2789": {
+   "name_en": "Armas Imprenta",
+   "area_en": "Balsero, Vice City",
+   "tags": [
+    "l6"
+   ],
+   "status": "none"
   },
   "L2875": {
    "name_en": "Oyster Point Gas Station",
@@ -162,9 +782,219 @@
    ],
    "status": "none"
   },
+  "L2944": {
+   "name_en": "FLAM Gummies",
+   "area_en": "Bayside, Vice City",
+   "tags": [
+    "sculpture"
+   ],
+   "oplays": {
+    "id": "M1091686",
+    "zh": "雷歐奈達未來美術館軟糖",
+    "dist": 7.6
+   },
+   "g6map": {
+    "mid": "hj26h259",
+    "zh_tw": "雷歐奈達未來美術館軟糖",
+    "zh_cn": "雷奥奈达未来艺术博物馆软糖小熊",
+    "dist": 10.2
+   },
+   "status": "official_zh"
+  },
+  "L2954": {
+   "name_en": "Sanders Salvage",
+   "area_en": "Rockridge, Vice City",
+   "tags": [
+    "l6"
+   ],
+   "status": "none"
+  },
+  "L2957": {
+   "name_en": "Cooper Scott Shipping Co.",
+   "area_en": "NW 4th Ave, Rockridge, Vice City",
+   "tags": [
+    "l6"
+   ],
+   "status": "none"
+  },
+  "L2959": {
+   "name_en": "Municipal Metals",
+   "area_en": "NW 4th Ave, Rockridge, Vice City",
+   "tags": [
+    "l6"
+   ],
+   "status": "none"
+  },
+  "L2960": {
+   "name_en": "Municipal Metals",
+   "area_en": "NW 4th Ave, Rockridge, Vice City",
+   "tags": [
+    "l6"
+   ],
+   "status": "none"
+  },
+  "L2974": {
+   "name_en": "The Cheeky Mutineer",
+   "area_en": "Key Lento",
+   "tags": [],
+   "oplays": {
+    "id": "M1091528",
+    "zh": "厚顏背骨仔",
+    "dist": 22.8
+   },
+   "g6map": {
+    "mid": "nnpkx3f5",
+    "zh_tw": "厚顏背骨仔",
+    "zh_cn": "厚颜叛徒",
+    "dist": 18.1
+   },
+   "status": "official_zh"
+  },
+  "L3162": {
+   "name_en": "Department of Human Services",
+   "area_en": "Hamlet",
+   "tags": [],
+   "status": "none"
+  },
+  "L3169": {
+   "name_en": "Cousin Carlo's",
+   "area_en": "Key Lento",
+   "tags": [],
+   "oplays": {
+    "id": "M1091102",
+    "zh": "絕緻表哥卡洛的茜影",
+    "dist": 13.0
+   },
+   "status": "official_zh"
+  },
+  "L3170": {
+   "name_en": "Plunge-Masters",
+   "area_en": "Key Lento",
+   "tags": [],
+   "oplays": {
+    "id": "M1091708",
+    "zh": "深潛大師深海木屋",
+    "dist": 7.5
+   },
+   "g6map": {
+    "mid": "bkdwy5qj",
+    "zh_tw": "深潛大師深海木屋",
+    "zh_cn": "深潜大师深海小屋",
+    "dist": 2.3
+   },
+   "status": "official_zh"
+  },
+  "L3179": {
+   "name_en": "Getaway Cafe & Deli",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3184": {
+   "name_en": "Key Lento Community Center",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3266": {
+   "name_en": "Basura Condominiums",
+   "area_en": "Tequesta Retreat, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L3268": {
+   "name_en": "Key Lento Candy",
+   "area_en": "Key Lento",
+   "tags": [],
+   "oplays": {
+    "id": "Bcafe-takeout-107",
+    "zh": "蘭托礁島糖果貨車",
+    "dist": 11.6
+   },
+   "g6map": {
+    "mid": "kzn606kd",
+    "zh_tw": "蘭托礁島糖果櫃",
+    "zh_cn": "兰托礁岛糖果坊",
+    "dist": 12.8
+   },
+   "status": "official_zh"
+  },
+  "L3282": {
+   "name_en": "Arrow Gas",
+   "area_en": "La Perle, Vice City",
+   "tags": [
+    "gas"
+   ],
+   "oplays": {
+    "id": "M1090662",
+    "zh": "箭頭加油站・珍珠區",
+    "dist": 9.6
+   },
+   "g6map": {
+    "mid": "hapr65dt",
+    "zh_tw": "箭頭加油站 - 珍珠區",
+    "zh_cn": "箭头汽油（珍珠区）",
+    "dist": 10.9
+   },
+   "status": "official_zh"
+  },
+  "L3493": {
+   "name_en": "The Pelican's Prize",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3494": {
+   "name_en": "The Red Lotus",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3496": {
+   "name_en": "McGraw Contracting",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
   "L3497": {
    "name_en": "Key Lento Marine",
    "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3514": {
+   "name_en": "Joseph Shaw Builders-Livingstone Dry Cleaners-B. Vaughn & Co. Insurance-A. Tucker Locksmith Services",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3515": {
+   "name_en": "The Trawler Restaurant & Bar",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3534": {
+   "name_en": "Key Lento Canoes & Kayaks",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3535": {
+   "name_en": "L.S. Skinner Propane",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3536": {
+   "name_en": "Out of Depth Diving",
+   "area_en": "Key Lento",
+   "tags": [],
+   "status": "none"
+  },
+  "L3573": {
+   "name_en": "June Import & Export Warehouse",
+   "area_en": "Port Gellhorn",
    "tags": [],
    "status": "none"
   },
@@ -176,6 +1006,18 @@
     "demolished",
     "enterable"
    ],
+   "status": "none"
+  },
+  "L3657": {
+   "name_en": "McCarthy's Fruit Stand",
+   "area_en": "Crescent Ct, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3763": {
+   "name_en": "Marine Engineers Supplies",
+   "area_en": "Parts & Repairs, Port Gellhorn",
+   "tags": [],
    "status": "none"
   },
   "L3778": {
@@ -193,6 +1035,12 @@
    "tags": [],
    "status": "none"
   },
+  "L3991": {
+   "name_en": "Gellhorn Redoubt Visitor Center",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
   "L4000": {
    "name_en": "Abandoned Radome Station",
    "area_en": "Mariana County",
@@ -205,47 +1053,11 @@
    "tags": [],
    "status": "none"
   },
-  "L4233": {
-   "name_en": "Ambrosia Community Hall",
-   "area_en": "Ambrosia",
-   "tags": [],
-   "oplays": {
-    "id": "Bcity-town-009",
-    "zh": "安柏希亞",
-    "dist": 66.0
-   },
-   "g6map": {
-    "mid": "z1cvtjc9",
-    "zh_tw": "安柏希亞",
-    "zh_cn": "安柏西亚",
-    "dist": 66.2
-   },
-   "status": "official_zh"
-  },
   "L4289": {
    "name_en": "Colonel Crystal Recreation Center",
    "area_en": "Ambrosia",
    "tags": [],
    "status": "none"
-  },
-  "L4356": {
-   "name_en": "Aunt Zola's Soul Food",
-   "area_en": "La Perle, Vice City",
-   "tags": [
-    "food"
-   ],
-   "oplays": {
-    "id": "M1091345",
-    "zh": "佐菈阿姨靈魂料理",
-    "dist": 8.7
-   },
-   "g6map": {
-    "mid": "bypmta55",
-    "zh_tw": "佐菈阿姨靈魂料理",
-    "zh_cn": "佐拉阿姨灵魂美食",
-    "dist": 6.8
-   },
-   "status": "official_zh"
   },
   "L4391": {
    "name_en": "Auto Repair & Collision",
@@ -261,37 +1073,11 @@
    "tags": [],
    "status": "none"
   },
-  "L4488": {
-   "name_en": "Mariana County Sheriff's Office",
-   "area_en": "Mariana County",
-   "tags": [
-    "police"
-   ],
-   "oplays": {
-    "id": "Bpolice-station-013",
-    "zh": "馬里亞納郡警長辦公室",
-    "dist": 3.7
-   },
-   "status": "official_zh"
-  },
-  "L4616": {
-   "name_en": "Fast Cash",
+  "L4614": {
+   "name_en": "Star City Rent-A-Car",
    "area_en": "Little Cuba, Vice City",
-   "tags": [
-    "pawn"
-   ],
-   "oplays": {
-    "id": "Bsmash-n-grab-014",
-    "zh": "速金貸",
-    "dist": 3.4
-   },
-   "g6map": {
-    "mid": "eg8he78k",
-    "zh_tw": "速金貸",
-    "zh_cn": "速来钱",
-    "dist": 4.7
-   },
-   "status": "official_zh"
+   "tags": [],
+   "status": "none"
   },
   "L5003": {
    "name_en": "Juice Loose",
@@ -310,25 +1096,6 @@
    "area_en": "Vice City International Airport",
    "tags": [],
    "status": "none"
-  },
-  "L5105": {
-   "name_en": "Drip Drops",
-   "area_en": "La Perle, Vice City",
-   "tags": [
-    "streetwear"
-   ],
-   "oplays": {
-    "id": "M1091211",
-    "zh": "低滴落",
-    "dist": 3.1
-   },
-   "g6map": {
-    "mid": "fcp63d81",
-    "zh_tw": "低滴落",
-    "zh_cn": "滴答滴",
-    "dist": 0.1
-   },
-   "status": "official_zh"
   },
   "L5235": {
    "name_en": "Hargrove Service Co. Marine Repair",
@@ -355,47 +1122,17 @@
    },
    "status": "official_zh"
   },
-  "L5275": {
-   "name_en": "Gator Shack",
-   "area_en": "US-82, Mariana County",
-   "tags": [],
-   "oplays": {
-    "id": "M1091404",
-    "zh": "鱷魚屋",
-    "dist": 6.4
-   },
-   "g6map": {
-    "mid": "xz4mt2jw",
-    "zh_tw": "鱷魚屋",
-    "zh_cn": "鳄鱼小屋",
-    "dist": 10.1
-   },
-   "status": "official_zh"
-  },
   "L5295": {
    "name_en": "Emerald Springs Sign",
    "area_en": "Emerald Springs",
    "tags": [],
    "status": "none"
   },
-  "L5406": {
-   "name_en": "Pollo Diablo",
-   "area_en": "US-628, Millport",
-   "tags": [
-    "fastfood"
-   ],
-   "oplays": {
-    "id": "M1090254",
-    "zh": "惡魔雞雞・米爾波特",
-    "dist": 25.7
-   },
-   "g6map": {
-    "mid": "pbzh2zxc",
-    "zh_tw": "惡魔雞雞 - 米爾波特",
-    "zh_cn": "恶魔鸡鸡（米尔波特）",
-    "dist": 18.2
-   },
-   "status": "official_zh"
+  "L5400": {
+   "name_en": "Tallaloko Lumber Co.",
+   "area_en": "Lummox County",
+   "tags": [],
+   "status": "none"
   },
   "L5476": {
    "name_en": "KCR Equipment",
@@ -463,24 +1200,13 @@
    "tags": [],
    "status": "none"
   },
-  "L5832": {
-   "name_en": "Wyatt Motors",
-   "area_en": "Ambrosia",
+  "L5804": {
+   "name_en": "Fruit",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
    "tags": [
-    "paynspray"
+    "electronics"
    ],
-   "oplays": {
-    "id": "M1091090",
-    "zh": "懷亞特車業",
-    "dist": 26.0
-   },
-   "g6map": {
-    "mid": "e4ywd8tz",
-    "zh_tw": "懷亞特車業",
-    "zh_cn": "怀亚特车行",
-    "dist": 23.1
-   },
-   "status": "official_zh"
+   "status": "none"
   },
   "L5840": {
    "name_en": "Midnight Motel",
@@ -554,17 +1280,6 @@
    "tags": [],
    "status": "none"
   },
-  "L6072": {
-   "name_en": "Shrimp and Save",
-   "area_en": "Key Lento",
-   "tags": [],
-   "oplays": {
-    "id": "M1091127",
-    "zh": "威皮蝦來省夕浮",
-    "dist": 16.2
-   },
-   "status": "official_zh"
-  },
   "L6076": {
    "name_en": "Lucky Massage",
    "area_en": "Port Gellhorn",
@@ -576,25 +1291,6 @@
    "area_en": "Hamlet",
    "tags": [],
    "status": "none"
-  },
-  "L6090": {
-   "name_en": "Hugo's Quick Mart",
-   "area_en": "NW 2nd Ave, Crosstown, Vice City",
-   "tags": [
-    "convenience"
-   ],
-   "oplays": {
-    "id": "M1090221",
-    "zh": "雨果速賣店",
-    "dist": 12.6
-   },
-   "g6map": {
-    "mid": "c54cwtgf",
-    "zh_tw": "雨果速賣店",
-    "zh_cn": "雨果速购",
-    "dist": 13.0
-   },
-   "status": "official_zh"
   },
   "L6103": {
    "name_en": "Reno Auto Choice",
@@ -626,41 +1322,60 @@
    "tags": [],
    "status": "none"
   },
-  "L6259": {
-   "name_en": "Pollo Diablo",
-   "area_en": "Sixth & Harper, Ocean Beach, Vice Beach",
+  "L6348": {
+   "name_en": "Skala",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
    "tags": [
-    "fastfood"
+    "jewels"
    ],
    "oplays": {
-    "id": "M1090267",
-    "zh": "惡魔雞雞・海洋沙灘",
-    "dist": 17.8
+    "id": "Bsmash-n-grab-031",
+    "zh": "絲卡拉",
+    "dist": 11.7
    },
    "g6map": {
-    "mid": "nywyfemt",
-    "zh_tw": "惡魔雞雞 - 海洋沙灘",
-    "zh_cn": "恶魔鸡鸡（大洋海滩）",
-    "dist": 19.3
+    "mid": "h039w99h",
+    "zh_tw": "絲卡拉",
+    "zh_cn": "丝卡拉",
+    "dist": 7.3
    },
    "status": "official_zh"
   },
-  "L6376": {
-   "name_en": "Dr Froogal",
-   "area_en": "Stockyard, Vice City",
+  "L6349": {
+   "name_en": "Kowalski",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
    "tags": [
-    "thrift"
+    "jewels"
    ],
    "oplays": {
-    "id": "M1091262",
-    "zh": "節儉博士",
-    "dist": 11.2
+    "id": "Bsafe-118",
+    "zh": "保險箱（柯瓦斯基）",
+    "dist": 10.7
    },
    "g6map": {
-    "mid": "fdepmvbf",
-    "zh_tw": "節儉博士",
-    "zh_cn": "好实惠博士",
-    "dist": 8.3
+    "mid": "mxn25q21",
+    "zh_tw": "保險箱：科瓦斯基",
+    "zh_cn": "保险箱：科瓦斯基",
+    "dist": 18.8
+   },
+   "status": "official_zh"
+  },
+  "L6350": {
+   "name_en": "Alderney Joe's",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "food"
+   ],
+   "oplays": {
+    "id": "M1091332",
+    "zh": "奧爾德尼喬氏熟食・殘沙鎮",
+    "dist": 12.6
+   },
+   "g6map": {
+    "mid": "m2xv0wxz",
+    "zh_tw": "奧爾德尼喬氏熟食 - 殘沙鎮",
+    "zh_cn": "奥尔得尼乔氏三明治（晚宁沙地）",
+    "dist": 7.4
    },
    "status": "official_zh"
   },
@@ -677,101 +1392,6 @@
    "area_en": "Key Lento",
    "tags": [],
    "status": "none"
-  },
-  "L6557": {
-   "name_en": "Igigi Food & Wine",
-   "area_en": "Bayside, Vice City",
-   "tags": [
-    "bar"
-   ],
-   "oplays": {
-    "id": "M1091429",
-    "zh": "咿唧唧餐酒館",
-    "dist": 11.0
-   },
-   "g6map": {
-    "mid": "fmq5crt5",
-    "zh_tw": "咿唧唧餐酒館",
-    "zh_cn": "伊吉吉餐吧",
-    "dist": 9.6
-   },
-   "status": "official_zh"
-  },
-  "L6558": {
-   "name_en": "Alderney Joe's",
-   "area_en": "Delphino Cir, Bayside, Vice City",
-   "tags": [
-    "food"
-   ],
-   "oplays": {
-    "id": "M1091354",
-    "zh": "奧爾德尼喬氏熟食・灣濱",
-    "dist": 9.6
-   },
-   "g6map": {
-    "mid": "ha26xf9a",
-    "zh_tw": "奧爾德尼喬氏熟食 - 灣濱",
-    "zh_cn": "奥尔得尼乔氏三明治（傍湾区）",
-    "dist": 7.2
-   },
-   "status": "official_zh"
-  },
-  "L6559": {
-   "name_en": "Galina Ballet Opera House Deli",
-   "area_en": "Catalan Blvd, Bayside, Vice Beach",
-   "tags": [
-    "deli"
-   ],
-   "oplays": {
-    "id": "M1091357",
-    "zh": "嘉麗娜芭蕾歌劇院熟食店",
-    "dist": 9.6
-   },
-   "g6map": {
-    "mid": "t01dexqc",
-    "zh_tw": "嘉麗娜芭蕾歌劇院熟食店",
-    "zh_cn": "加琳娜芭蕾歌剧院熟食店",
-    "dist": 7.3
-   },
-   "status": "official_zh"
-  },
-  "L6560": {
-   "name_en": "Pizza Pete",
-   "area_en": "NW 8th St, Crosstown, Vice City",
-   "tags": [
-    "food"
-   ],
-   "oplays": {
-    "id": "M1091356",
-    "zh": "披薩彼特",
-    "dist": 5.6
-   },
-   "g6map": {
-    "mid": "zry347qt",
-    "zh_tw": "披薩彼特",
-    "zh_cn": "皮特披萨",
-    "dist": 5.1
-   },
-   "status": "official_zh"
-  },
-  "L6561": {
-   "name_en": "Vargo's Gas",
-   "area_en": "NW 2nd Ave, Crosstown, Vice City",
-   "tags": [
-    "gas"
-   ],
-   "oplays": {
-    "id": "M1090656",
-    "zh": "瓦果加油站",
-    "dist": 7.5
-   },
-   "g6map": {
-    "mid": "c4vvt4vm",
-    "zh_tw": "瓦果加油站",
-    "zh_cn": "瓦革汽油",
-    "dist": 6.0
-   },
-   "status": "official_zh"
   },
   "L6565": {
    "name_en": "Adriel's Collision & Repair Shop",
@@ -802,44 +1422,6 @@
     "modshop"
    ],
    "status": "none"
-  },
-  "L6601": {
-   "name_en": "Camp Moonflower",
-   "area_en": "Emerald Springs",
-   "tags": [
-    "curiosity"
-   ],
-   "oplays": {
-    "id": "M1091647",
-    "zh": "夕顏營地",
-    "dist": 3.5
-   },
-   "g6map": {
-    "mid": "tpk3dmz8",
-    "zh_tw": "夕顏營地",
-    "zh_cn": "月花营地",
-    "dist": 1.7
-   },
-   "status": "official_zh"
-  },
-  "L6624": {
-   "name_en": "Wells Rosa",
-   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
-   "tags": [
-    "convenience"
-   ],
-   "oplays": {
-    "id": "M1090238",
-    "zh": "威爾斯羅莎",
-    "dist": 2.0
-   },
-   "g6map": {
-    "mid": "nwxe46s1",
-    "zh_tw": "威爾斯羅莎",
-    "zh_cn": "韦尔斯·罗莎",
-    "dist": 3.9
-   },
-   "status": "official_zh"
   },
   "L6666": {
    "name_en": "Discount Liquor",
@@ -907,79 +1489,1162 @@
    ],
    "status": "none"
   },
-  "L6716": {
-   "name_en": "Electronick",
-   "area_en": "Shady Grove Mall, Downtown, Vice City",
+  "L6727": {
+   "name_en": "Jenniflor Bags",
+   "area_en": "NW 8th Ave & Del Rio Blvd, La Perle, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6728": {
+   "name_en": "Coin Laundry",
+   "area_en": "NW 8th Ave, La Perle, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6730": {
+   "name_en": "Snappy's Meat Shack",
+   "area_en": "Mariana County",
+   "tags": [
+    "streetfood"
+   ],
+   "oplays": {
+    "id": "M1091615",
+    "zh": "史納比肉霸屋",
+    "dist": 3.7
+   },
+   "g6map": {
+    "mid": "cc1q36sk",
+    "zh_tw": "史納比肉霸屋",
+    "zh_cn": "达达肉屋",
+    "dist": 1.0
+   },
+   "status": "official_zh"
+  },
+  "L6731": {
+   "name_en": "Marshland Burger Shack",
+   "area_en": "Mariana County",
+   "tags": [
+    "streetfood"
+   ],
+   "oplays": {
+    "id": "M1091616",
+    "zh": "沼地漢堡屋",
+    "dist": 2.2
+   },
+   "g6map": {
+    "mid": "ww3efqw9",
+    "zh_tw": "沼地漢堡屋",
+    "zh_cn": "大沼汉堡屋",
+    "dist": 1.6
+   },
+   "status": "official_zh"
+  },
+  "L6733": {
+   "name_en": "Xero Food Mart",
+   "area_en": "Southwind",
+   "tags": [],
+   "oplays": {
+    "id": "M1090241",
+    "zh": "希羅食品超市・南風",
+    "dist": 15.4
+   },
+   "g6map": {
+    "mid": "by02k3p7",
+    "zh_tw": "希羅食品超市 - 南風",
+    "zh_cn": "希罗食品超市（南风）",
+    "dist": 9.5
+   },
+   "status": "official_zh"
+  },
+  "L6748": {
+   "name_en": "Antoinette Café",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "oplays": {
+    "id": "Bcafe-takeout-032",
+    "zh": "咖啡與外帶",
+    "dist": 129.4
+   },
+   "g6map": {
+    "mid": "pcp82752",
+    "zh_tw": "Cafe",
+    "zh_cn": "Cafe",
+    "dist": 127.1
+   },
+   "status": "official_zh"
+  },
+  "L6753": {
+   "name_en": "Rapture",
+   "area_en": "Downtown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6759": {
+   "name_en": "Putt Holes Golf Warehouse",
+   "area_en": "Galaxy Mall, Sorrel Rd, Waning Sands",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L6762": {
+   "name_en": "Fresh Lite",
+   "area_en": "Galaxy Mall, Sorrel Rd, Waning Sands",
+   "tags": [
+    "convenience"
+   ],
+   "status": "none"
+  },
+  "L6763": {
+   "name_en": "Poppy's Cakes",
+   "area_en": "Galaxy Mall, Sorrel Rd, Waning Sands",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6764": {
+   "name_en": "Clinique de Menagerie",
+   "area_en": "Galaxy Mall, Sorrel Rd, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6768": {
+   "name_en": "Cup & Squeeze",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "streetfood"
+   ],
+   "oplays": {
+    "id": "Y915288",
+    "zh": "杯杯鮮榨",
+    "dist": 18.0
+   },
+   "g6map": {
+    "mid": "st7gn3hz",
+    "zh_tw": "杯杯鮮榨",
+    "zh_cn": "杯杯鲜榨",
+    "dist": 12.7
+   },
+   "status": "official_zh"
+  },
+  "L6769": {
+   "name_en": "Brodies Snack Bar",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "streetfood"
+   ],
+   "oplays": {
+    "id": "Y915286",
+    "zh": "布洛迪零食吧・殘沙鎮",
+    "dist": 17.6
+   },
+   "g6map": {
+    "mid": "pe7cp266",
+    "zh_tw": "布洛迪零食吧 - 殘沙鎮",
+    "zh_cn": "好兄弟零食吧（晚宁沙地）",
+    "dist": 9.3
+   },
+   "status": "official_zh"
+  },
+  "L6770": {
+   "name_en": "Slushsquatch",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "streetfood"
+   ],
+   "oplays": {
+    "id": "Y915282",
+    "zh": "思冰怪",
+    "dist": 17.3
+   },
+   "g6map": {
+    "mid": "n15awvp8",
+    "zh_tw": "思冰怪",
+    "zh_cn": "大脚怪雪泥",
+    "dist": 11.2
+   },
+   "status": "official_zh"
+  },
+  "L6771": {
+   "name_en": "Re:Pear",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
    "tags": [
     "electronics"
    ],
    "oplays": {
-    "id": "M1091322",
-    "zh": "電子世界",
-    "dist": 10.9
+    "id": "M1096712",
+    "zh": "修梨站",
+    "dist": 14.2
    },
    "g6map": {
-    "mid": "tymraq96",
-    "zh_tw": "電子世界",
-    "zh_cn": "电滋",
+    "mid": "p5ghxt7b",
+    "zh_tw": "修梨站",
+    "zh_cn": "梨事",
+    "dist": 3.1
+   },
+   "status": "official_zh"
+  },
+  "L6772": {
+   "name_en": "Ice Cream Cafe",
+   "area_en": "Frontier Adventure Golf, Waning Sands",
+   "tags": [
+    "ice"
+   ],
+   "oplays": {
+    "id": "Bcafe-takeout-074",
+    "zh": "咖啡與外帶",
+    "dist": 85.5
+   },
+   "g6map": {
+    "mid": "y09yt3ay",
+    "zh_tw": "Cafe",
+    "zh_cn": "Cafe",
+    "dist": 83.8
+   },
+   "status": "official_zh"
+  },
+  "L6774": {
+   "name_en": "Salty Newt",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6775": {
+   "name_en": "Swallow",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6776": {
+   "name_en": "Ripley",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6777": {
+   "name_en": "Glazed & Confused",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6778": {
+   "name_en": "Peckerwood",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6779": {
+   "name_en": "Hot Panda",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6780": {
+   "name_en": "Kickback",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6781": {
+   "name_en": "Canoodle",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6782": {
+   "name_en": "Stowaway",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6783": {
+   "name_en": "Sage Mango",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6784": {
+   "name_en": "Leonida Polo Club",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6785": {
+   "name_en": "Fred's Store",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6786": {
+   "name_en": "The Golden Key",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6787": {
+   "name_en": "Crevis",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6788": {
+   "name_en": "KEX",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6789": {
+   "name_en": "Essence",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6790": {
+   "name_en": "Papa Pretzels",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6791": {
+   "name_en": "Verdigris",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6793": {
+   "name_en": "Ancient & Native",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6794": {
+   "name_en": "Monikie and Crombie",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6795": {
+   "name_en": "Heaven Scent",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6796": {
+   "name_en": "Dandee Candle",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6797": {
+   "name_en": "Tenshun",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "electronics"
+   ],
+   "status": "none"
+  },
+  "L6798": {
+   "name_en": "Karriall",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6799": {
+   "name_en": "Paloma",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6801": {
+   "name_en": "Maracas",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6802": {
+   "name_en": "Quarters",
+   "area_en": "",
+   "tags": [],
+   "status": "none"
+  },
+  "L6803": {
+   "name_en": "Ranch",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6804": {
+   "name_en": "Coming Soon",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6805": {
+   "name_en": "Sand Castle",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6806": {
+   "name_en": "Under Development",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6809": {
+   "name_en": "Baller World",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6810": {
+   "name_en": "Eve Tanner",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6811": {
+   "name_en": "Julius Teaser",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6812": {
+   "name_en": "Verdant",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6814": {
+   "name_en": "Pendulus",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6815": {
+   "name_en": "Orson Keele",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6816": {
+   "name_en": "Shodi",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6817": {
+   "name_en": "Kronos",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6818": {
+   "name_en": "Anna Ackles",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6819": {
+   "name_en": "Imogen's Whisper",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6820": {
+   "name_en": "Radge",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6821": {
+   "name_en": "Warwick",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6822": {
+   "name_en": "Farshtunken",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6823": {
+   "name_en": "Dynamo",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6824": {
+   "name_en": "Sebastian Dix",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "formal"
+   ],
+   "status": "none"
+  },
+  "L6825": {
+   "name_en": "Sessanta Nove",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "formal"
+   ],
+   "status": "none"
+  },
+  "L6826": {
+   "name_en": "Coiro",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6827": {
+   "name_en": "Eraso",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6828": {
+   "name_en": "Judith Mantovani",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "casual"
+   ],
+   "status": "none"
+  },
+  "L6830": {
+   "name_en": "Flying Bravo",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6832": {
+   "name_en": "Pasorelli",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6833": {
+   "name_en": "Gussét",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6834": {
+   "name_en": "Olympia",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6835": {
+   "name_en": "Ushero Bros.",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6836": {
+   "name_en": "Maharani",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6837": {
+   "name_en": "Mayhem",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6838": {
+   "name_en": "Under Development",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6839": {
+   "name_en": "Gourd",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6841": {
+   "name_en": "Shufflers",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6842": {
+   "name_en": "Rimmers",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6843": {
+   "name_en": "Slab",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6844": {
+   "name_en": "TSLC",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6846": {
+   "name_en": "Gear",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6847": {
+   "name_en": "Allure - Beauty Supplies",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6848": {
+   "name_en": "Passé",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6849": {
+   "name_en": "Breakers",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6850": {
+   "name_en": "Under Development",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6851": {
+   "name_en": "Under Development",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6852": {
+   "name_en": "Get Bento!",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6853": {
+   "name_en": "Akushidento",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6855": {
+   "name_en": "Whacker's Burgers & Shakes",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "fastfood"
+   ],
+   "status": "none"
+  },
+  "L6857": {
+   "name_en": "Zip",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6859": {
+   "name_en": "Maulwurfshügel - Swiss Mountain Apparel",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6861": {
+   "name_en": "Eye Storm Sunglasses",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6862": {
+   "name_en": "Ugglies",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "shoes"
+   ],
+   "status": "none"
+  },
+  "L6863": {
+   "name_en": "Gloria's Italian Restaurant",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6864": {
+   "name_en": "Le Godet",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6865": {
+   "name_en": "Trip Flop",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "shoes"
+   ],
+   "status": "none"
+  },
+  "L6866": {
+   "name_en": "Flock",
+   "area_en": "Evergreen Mall, SR-120, Waning Sands",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6868": {
+   "name_en": "Bareback Bronc BBQ",
+   "area_en": "Ambrosia",
+   "tags": [
+    "streetfood"
+   ],
+   "oplays": {
+    "id": "Bstreet-food-161",
+    "zh": "赤膊野馬燒烤",
     "dist": 11.1
    },
    "status": "official_zh"
   },
-  "L6721": {
-   "name_en": "Simply Sound",
-   "area_en": "Vice Civic Center, NW 1st Ave, Downtown, Vice City",
+  "L6886": {
+   "name_en": "Aurora Theaters",
+   "area_en": "Level 2, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6888": {
+   "name_en": "The Good Dough Bagel Co.",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
    "tags": [
-    "electronics"
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6889": {
+   "name_en": "The Yuppy Puppy",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L6891": {
+   "name_en": "Blend Coffee House",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "food"
    ],
    "oplays": {
-    "id": "M1091320",
-    "zh": "純粹之聲",
-    "dist": 8.7
+    "id": "M1091402",
+    "zh": "特調咖啡屋",
+    "dist": 4.7
    },
    "g6map": {
-    "mid": "ksaxp96k",
-    "zh_tw": "純粹之聲",
-    "zh_cn": "简声",
-    "dist": 8.5
+    "mid": "r6e6s1h2",
+    "zh_tw": "特調咖啡屋",
+    "zh_cn": "特调咖啡屋",
+    "dist": 6.9
    },
    "status": "official_zh"
   },
-  "L6725": {
-   "name_en": "Super Friki Inc.",
-   "area_en": "NW 4th Ave, Little Cuba, Vice City",
+  "L6892": {
+   "name_en": "Eye Storm Sunglasses",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6893": {
+   "name_en": "Amour Propre",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L6894": {
+   "name_en": "Athlete's Sporting Goods",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "sportswear"
+   ],
+   "status": "none"
+  },
+  "L6895": {
+   "name_en": "The Golden Key",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6896": {
+   "name_en": "Flex Life Fitness & Nutrition",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L6897": {
+   "name_en": "Toe Shoes",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "shoes"
+   ],
+   "status": "none"
+  },
+  "L6898": {
+   "name_en": "Poppy's Cakes",
+   "area_en": "Level 2, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6900": {
+   "name_en": "Shh! Art",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6901": {
+   "name_en": "Mystic",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6902": {
+   "name_en": "Boo Boutique Shoes & Bags",
+   "area_en": "",
+   "tags": [
+    "shoes"
+   ],
+   "status": "none"
+  },
+  "L6903": {
+   "name_en": "404 Technology",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "electronics"
+   ],
+   "status": "none"
+  },
+  "L6904": {
+   "name_en": "Coffee",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
    "tags": [],
    "oplays": {
-    "id": "M1091323",
-    "zh": "超怪有限公司",
-    "dist": 8.2
+    "id": "M1091402",
+    "zh": "特調咖啡屋",
+    "dist": 58.0
    },
    "g6map": {
-    "mid": "d7ba1z26",
-    "zh_tw": "超怪有限公司",
-    "zh_cn": "超级怪咖公司",
-    "dist": 9.2
+    "mid": "r6e6s1h2",
+    "zh_tw": "特調咖啡屋",
+    "zh_cn": "特调咖啡屋",
+    "dist": 60.2
    },
    "status": "official_zh"
   },
-  "L6726": {
-   "name_en": "Electric Boulevard",
-   "area_en": "Catalan Blvd, Crosstown, Vice City",
+  "L6905": {
+   "name_en": "Ensui Sushi",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
    "tags": [
-    "electronics"
+    "restaurant"
+   ],
+   "status": "none"
+  },
+  "L6906": {
+   "name_en": "Living Sole",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6907": {
+   "name_en": "Beatniks - Stylish Vintage",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6908": {
+   "name_en": "Kawaii Kandy",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6909": {
+   "name_en": "Snapshot - Digital Photography",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6910": {
+   "name_en": "Crevis",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6912": {
+   "name_en": "Verdigris",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6913": {
+   "name_en": "Monikie and Crombie",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "clothes"
+   ],
+   "status": "none"
+  },
+  "L6915": {
+   "name_en": "Mirage Beachwear",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6916": {
+   "name_en": "Panamania",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6917": {
+   "name_en": "Floater",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6918": {
+   "name_en": "Léyer",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6919": {
+   "name_en": "OLO",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6920": {
+   "name_en": "Baller World",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6921": {
+   "name_en": "Watch",
+   "area_en": "Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6922": {
+   "name_en": "O'Leary",
+   "area_en": "Level 2, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6924": {
+   "name_en": "Ochre - Cafe",
+   "area_en": "Level 2, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6925": {
+   "name_en": "Francesco's Bar & Restaurant",
+   "area_en": "Level 2, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6926": {
+   "name_en": "Repair & Service Center",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6927": {
+   "name_en": "Golden Express",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "pawn"
+   ],
+   "status": "none"
+  },
+  "L6928": {
+   "name_en": "Cell Space",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6929": {
+   "name_en": "Piccola Patata Maternity Store",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6930": {
+   "name_en": "Scrub Luxury Handmade Soaps",
+   "area_en": "Level 1, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6932": {
+   "name_en": "Vinyl 78",
+   "area_en": "Level 2, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6933": {
+   "name_en": "Maulwurfshügel - Swiss Mountain Apparel",
+   "area_en": "Level 2, Bounty Plaza Mall, SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6934": {
+   "name_en": "Happy Juice - Organic Juice Bar",
+   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6935": {
+   "name_en": "Talking Threads",
+   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6936": {
+   "name_en": "Gail's Nails",
+   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6937": {
+   "name_en": "Mercurial",
+   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6938": {
+   "name_en": "Tangram - Architecture",
+   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6939": {
+   "name_en": "City Diner",
+   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L6940": {
+   "name_en": "C0-B8 Debris",
+   "area_en": "Featherstone Islands",
+   "tags": [
+    "curiosity"
    ],
    "oplays": {
-    "id": "M1091318",
-    "zh": "電氣大道",
-    "dist": 9.7
+    "id": "M1091695",
+    "zh": "C0-B8 殘骸",
+    "dist": 10.6
    },
    "g6map": {
-    "mid": "mtthh0r5",
-    "zh_tw": "電氣大道",
-    "zh_cn": "电子大道",
-    "dist": 7.3
+    "mid": "wh0t8f1j",
+    "zh_tw": "C0-B8 殘骸",
+    "zh_cn": "C0-B8残骸",
+    "dist": 2.7
    },
    "status": "official_zh"
+  },
+  "L6941": {
+   "name_en": "C0-B8 Fairing",
+   "area_en": "Featherstone Islands",
+   "tags": [
+    "curiosity"
+   ],
+   "oplays": {
+    "id": "M1091696",
+    "zh": "C0-B8 整流罩",
+    "dist": 17.2
+   },
+   "g6map": {
+    "mid": "gyn6f00j",
+    "zh_tw": "C0-B8 整流罩",
+    "zh_cn": "C0-B8整流罩",
+    "dist": 8.9
+   },
+   "status": "official_zh"
+  },
+  "L6942": {
+   "name_en": "C0-B8 Engine",
+   "area_en": "Moreau",
+   "tags": [
+    "curiosity"
+   ],
+   "oplays": {
+    "id": "M1091694",
+    "zh": "C0-B8 引擎",
+    "dist": 0.5
+   },
+   "g6map": {
+    "mid": "n8da6pce",
+    "zh_tw": "C0-B8 引擎",
+    "zh_cn": "C0-B8引擎",
+    "dist": 8.3
+   },
+   "status": "official_zh"
+  },
+  "L6943": {
+   "name_en": "C0-B8 Capsule",
+   "area_en": "Okchiloha Bay",
+   "tags": [],
+   "status": "none"
   }
  }
 }

@@ -60,7 +60,9 @@ CAT_OPLAY = {
 # curiosities（複數、新 pin 12a297d）；側欄皆譯「奇物」、出現兩個同名 chip。
 # 整併到單數 curiosity（寫法較舊、點數較多），chip 變單條「奇物 6」。
 # 複數寫法僅 L3844（Halloween House）一點。tags-zh.json 兩個 slug 都保留（無害）。
-TAG_ALIAS = {"curiosities": "curiosity"}
+# racing→race（2026-12-18 升上游 9721278f）：上游新點 L1991 Hot Skidz Go-Carting
+# 用 racing、既有競速點用 race；同義，整併到 race（譯名「競賽」）。
+TAG_ALIAS = {"curiosities": "curiosity", "racing": "race"}
 
 # oplay 顯示名（z 欄）殘留修正 map（id → 修正值）：已知殘留英文普通名詞者
 # （oplay 名是暫用對照值、未核對；"sports car" 非遊戲內名稱）。顯式覆蓋、不改上游
@@ -115,10 +117,17 @@ def strip_zh_artifacts(out):
 
 
 def norm_tags(raw):
-    """tag 解析：# 前綴正規化＋別名整併（見 TAG_ALIAS）。"""
+    """tag 解析：# 前綴正規化＋別名整併（見 TAG_ALIAS）。
+
+    上游 editor 註解 token（// 前綴，如 //fixme、//pink、//todo）不是分類，
+    過濾掉（2026-12-18 升上游 9721278f 時發現：舊資料已漏入 36 種／121 筆，
+    新資料更多；這些是上游標記者的工作註記，不該進 chip 與分類過濾）。
+    """
     out = []
     for t in (raw or []):
         t = t.lstrip("#")
+        if t.startswith("//"):
+            continue
         out.append(TAG_ALIAS.get(t, t))
     return out
 
@@ -149,8 +158,16 @@ def apply_oplay(out):
             r["cat"] = cat
             r["area_zh"] = area_zh
             if zh:
-                r["name_zh"] = zh
-                r["zh_src"] = "oplay"
+                # 佔位譯名（未命名XX）不蓋已有 real name 的點（2026-12-18 升上游修正）：
+                # oplay 的「未命名」是「oplay 沒有繁中名」、不是「遊戲內無名」；
+                # gtadb 已有英文名時應保留英文（等官方譯名走 crosscheck 流程），
+                # 否則佔位複核會把該點標成 unnamed、踢出搜尋（實測 504 筆受害，
+                # 含本次上游新解出名字的 22 筆）。真unnamed 點的佔位照舊寫入。
+                if zh.startswith("未命名") and not r.get("unnamed"):
+                    pass
+                else:
+                    r["name_zh"] = zh
+                    r["zh_src"] = "oplay"
             else:
                 r.setdefault("zh_src", "self")
             merged += 1
@@ -204,7 +221,11 @@ def apply_zh_carryover(out):
         c = ids.get(r["id"])
         if not c or not (c.get("zh") or "").strip():
             continue
-        r["name_zh"] = c["zh"].strip()
+        zh = c["zh"].strip()
+        if zh.startswith("未命名"):
+            continue  # 佔位譯名不 carryover（與 apply_oplay 同一理由）：
+            # 能走到這裡的點已有 real name，保留英文等官方譯名
+        r["name_zh"] = zh
         r["zh_src"] = c.get("zh_src") or "carryover"
         if c.get("verified"):
             r["verified"] = True
