@@ -7,7 +7,7 @@
   "commit": "cefb371af93dc04883a9f84d67a343a280a818cb",
   "commit_date": "2026-12-16T11:55:56+01:00"
  },
- "count": 10838,
+ "count": 10866,
  "ids": {
   "Batm-225": {
    "zh": "ATM 提款機・加泰蘭礁島 #3",
@@ -19734,6 +19734,11 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L1723": {
+   "zh": "甜包坊・孔雀灣",
+   "name_en": "Los Bollos",
+   "zh_src": "oplay"
+  },
   "L1724": {
    "zh": "死殭屍",
    "name_en": "Deadzombie",
@@ -23329,6 +23334,11 @@
    "name_en": "Vetiver Minimarket",
    "zh_src": "oplay"
   },
+  "L2401": {
+   "zh": "最划算電器行",
+   "name_en": "Best Priced Electrical Supplies",
+   "zh_src": "oplay"
+  },
   "L2402": {
    "zh": "牲畜圍欄改裝廠",
    "name_en": "Stockyard Speedshop"
@@ -24119,6 +24129,11 @@
   "L255": {
    "zh": "高腳屋村橋",
    "name_en": "\"Stiltsville Bridge\"",
+   "zh_src": "oplay"
+  },
+  "L2550": {
+   "zh": "惡魔雞雞・罪惡市國際機場",
+   "name_en": "Pollo Diablo",
    "zh_src": "oplay"
   },
   "L2551": {
@@ -26082,6 +26097,11 @@
   "L2919": {
    "zh": "未命名建築",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L292": {
+   "zh": "牡蠣角加油站",
+   "name_en": "Oyster Point Gas Stop",
    "zh_src": "oplay"
   },
   "L2920": {
@@ -31174,6 +31194,11 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L4233": {
+   "zh": "安柏希亞",
+   "name_en": "Ambrosia Community Hall",
+   "zh_src": "oplay"
+  },
   "L4234": {
    "zh": "瑪布爾斯",
    "name_en": "Marbles"
@@ -31236,6 +31261,11 @@
   "L435": {
    "zh": "未命名建築",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L4356": {
+   "zh": "佐菈阿姨靈魂料理",
+   "name_en": "Aunt Zola's Soul Food",
    "zh_src": "oplay"
   },
   "L436": {
@@ -31484,6 +31514,11 @@
    "zh": "草河資訊與商會",
    "name_en": "Grassrivers Information & Chamber of Commerce"
   },
+  "L4488": {
+   "zh": "馬里亞納郡警長辦公室",
+   "name_en": "Mariana County Sheriff's Office",
+   "zh_src": "oplay"
+  },
   "L449": {
    "zh": "在煮什麼",
    "name_en": "What's Cooking",
@@ -31569,6 +31604,11 @@
   "L461": {
    "zh": "未命名住宅",
    "name_en": "Neo Paloma Apartments",
+   "zh_src": "oplay"
+  },
+  "L4616": {
+   "zh": "速金貸",
+   "name_en": "Fast Cash",
    "zh_src": "oplay"
   },
   "L462": {
@@ -32812,6 +32852,11 @@
    "zh": "艾爾的食品店",
    "name_en": "Al's Food Store"
   },
+  "L5105": {
+   "zh": "低滴落",
+   "name_en": "Drip Drops",
+   "zh_src": "oplay"
+  },
   "L511": {
    "zh": "矇騙酒吧",
    "name_en": "Hoodwinks Bar",
@@ -33038,6 +33083,11 @@
    "name_en": "Leonida State Prison",
    "zh_src": "oplay"
   },
+  "L5275": {
+   "zh": "鱷魚屋",
+   "name_en": "Gator Shack",
+   "zh_src": "oplay"
+  },
   "L528": {
    "zh": "鬆餅山",
    "name_en": "\"Mount Waffles\"",
@@ -33113,6 +33163,11 @@
   "L540": {
    "zh": "特確斯塔靜修橋",
    "name_en": "Tequesta Retreat Bridge",
+   "zh_src": "oplay"
+  },
+  "L5406": {
+   "zh": "惡魔雞雞・米爾波特",
+   "name_en": "Pollo Diablo",
    "zh_src": "oplay"
   },
   "L541": {
@@ -33381,6 +33436,11 @@
    "zh": "海濱前線",
    "name_en": "ShoreFront"
   },
+  "L5832": {
+   "zh": "懷亞特車業",
+   "name_en": "Wyatt Motors",
+   "zh_src": "oplay"
+  },
   "L584": {
    "zh": "未命名住宅",
    "name_en": "?",
@@ -33542,6 +33602,11 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L6072": {
+   "zh": "威皮蝦來省夕浮",
+   "name_en": "Shrimp and Save",
+   "zh_src": "oplay"
+  },
   "L608": {
    "zh": "希羅加油站",
    "name_en": "Xero Gas Station",
@@ -33554,6 +33619,11 @@
   "L609": {
    "zh": "未命名景點",
    "name_en": "Pelican Valley Observation Tower",
+   "zh_src": "oplay"
+  },
+  "L6090": {
+   "zh": "雨果速賣店",
+   "name_en": "Hugo's Quick Mart",
    "zh_src": "oplay"
   },
   "L61": {
@@ -33670,6 +33740,11 @@
    "zh": "海濱前線",
    "name_en": "ShoreFront"
   },
+  "L6259": {
+   "zh": "惡魔雞雞・海洋沙灘",
+   "name_en": "Pollo Diablo",
+   "zh_src": "oplay"
+  },
   "L626": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -33765,6 +33840,11 @@
   "L637": {
    "zh": "未命名建築",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L6376": {
+   "zh": "節儉博士",
+   "name_en": "Dr Froogal",
    "zh_src": "oplay"
   },
   "L6384": {
@@ -33865,9 +33945,34 @@
    "name_en": "Train Bridge",
    "zh_src": "oplay"
   },
+  "L6557": {
+   "zh": "咿唧唧餐酒館",
+   "name_en": "Igigi Food & Wine",
+   "zh_src": "oplay"
+  },
+  "L6558": {
+   "zh": "奧爾德尼喬氏熟食・灣濱",
+   "name_en": "Alderney Joe's",
+   "zh_src": "oplay"
+  },
+  "L6559": {
+   "zh": "嘉麗娜芭蕾歌劇院熟食店",
+   "name_en": "Galina Ballet Opera House Deli",
+   "zh_src": "oplay"
+  },
   "L656": {
    "zh": "未命名建築",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L6560": {
+   "zh": "披薩彼特",
+   "name_en": "Pizza Pete",
+   "zh_src": "oplay"
+  },
+  "L6561": {
+   "zh": "瓦果加油站",
+   "name_en": "Vargo's Gas",
    "zh_src": "oplay"
   },
   "L657": {
@@ -33895,6 +34000,11 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L6601": {
+   "zh": "夕顏營地",
+   "name_en": "Camp Moonflower",
+   "zh_src": "oplay"
+  },
   "L661": {
    "zh": "未命名住宅",
    "name_en": "?",
@@ -33903,6 +34013,11 @@
   "L662": {
    "zh": "未命名住宅",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L6624": {
+   "zh": "威爾斯羅莎",
+   "name_en": "Wells Rosa",
    "zh_src": "oplay"
   },
   "L663": {
@@ -33959,9 +34074,29 @@
    "zh": "漢堡特寫",
    "name_en": "Burger Shot"
   },
+  "L6716": {
+   "zh": "電子世界",
+   "name_en": "Electronick",
+   "zh_src": "oplay"
+  },
   "L672": {
    "zh": "鐵路橋",
    "name_en": "Train Bridge",
+   "zh_src": "oplay"
+  },
+  "L6721": {
+   "zh": "純粹之聲",
+   "name_en": "Simply Sound",
+   "zh_src": "oplay"
+  },
+  "L6725": {
+   "zh": "超怪有限公司",
+   "name_en": "Super Friki Inc.",
+   "zh_src": "oplay"
+  },
+  "L6726": {
+   "zh": "電氣大道",
+   "name_en": "Electric Boulevard",
    "zh_src": "oplay"
   },
   "L673": {
@@ -35221,6 +35356,11 @@
   "L91": {
    "zh": "勤勞海狸快遞",
    "name_en": "Eager Beaver Express"
+  },
+  "L910": {
+   "zh": "當品倉庫",
+   "name_en": "Pawn Stash",
+   "zh_src": "oplay"
   },
   "L911": {
    "zh": "未命名住宅",

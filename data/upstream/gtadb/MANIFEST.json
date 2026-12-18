@@ -1,12 +1,12 @@
 {
   "source": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "upstream_commit": "cefb371af93dc04883a9f84d67a343a280a818cb",
-  "upstream_commit_date": "2026-12-16T11:55:56+01:00",
+  "upstream_commit": "9721278fbd45ea820a1ca1c63f3964dbfecaafa2",
+  "upstream_commit_date": "2026-12-18T10:15:39+01:00",
   "upstream_commit_message": "update map data",
-  "fetched_at": "2026-12-17T05:43:28Z",
-  "bytes": 1145554,
-  "sha256": "f7355c4ec95edac0f000c036fb0bd63e530485cc6c6aba356c45b3f4d087e272",
+  "fetched_at": "2026-12-18T10:35:20Z",
+  "bytes": 1186929,
+  "sha256": "2684222f53d3acccf1bc83b7925b4fc2d40105f64930be4e05528af00238d547",
   "license": "CC BY 4.0 (see LICENSE-DATA in upstream repo)",
   "attribution": [
     "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org",
