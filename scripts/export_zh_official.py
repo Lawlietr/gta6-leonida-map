@@ -28,6 +28,9 @@ OUT = ROOT / "data/translations/zh-official-byid.json"
 EXCLUDE = {
     "L952": "一個 pin 燒了三個店名，oplays 與 gta6map 選的不是同一間店（創意亞洲廚房 vs 珍珠屋髮廊）；點已拆遷",
     "L5271": "配對不可信：play 給「遊艇碼頭」（語意是碼頭、不是店），距離 69 單位、超過通常的 ≤40 帶",
+    "L6748": "2026-12-18 裁定：dist 129 過遠，「咖啡與外帶」疑似分類描述非店名；gta6map 只給泛名 Cafe",
+    "L6772": "2026-12-18 裁定：同 L6748（dist 86、配到同一個 oplay 名「咖啡與外帶」），保留英文",
+    "L2199": "2026-12-18 裁定：點是 Akio Hotel 停車庫、配對名是飯店本體「安吉大飯店」（dist 92、單源），與 L5271 同型",
 }
 
 SEP = re.compile(r"[・・\-–—\s]+")
@@ -53,6 +56,9 @@ def main():
             table = json.loads(OUT.read_text(encoding="utf-8")).get("points", {})
         except (json.JSONDecodeError, OSError):
             table = {}
+    # EXCLUDE 裡的 id 從合并结果剔除（前輪採過、本輪改不採時，重跑要拿掉）。
+    for pid in EXCLUDE:
+        table.pop(pid, None)
     n_old = len(table)
     skipped = []
     for pid, ent in pts.items():
