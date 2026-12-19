@@ -15,5 +15,5 @@
   ],
   "note": "上游建議用 git 取。本專案只需 landmarks.json，改用 raw 取一次並記 SHA；避免把 4 GB 的 tile 全包下來。相應的區間用 git sparse-checkout 時，把 upstream_commit 改為 checkout 的 SHA。渲染腳本 maps.js 另見 MANIFEST-maps.json。",
   "tile_commit": "ab8ea601dbdd5ff508eabf9d54e5f336aa244d00",
-  "tile_note": "本地 tile（.cache/gtadb-up/gtadb/maps/tiles/6/day z0–z5）是 2026-12-03 依 ab8ea601 抓的舊 tileset（4 px/m）。2026-12-12 驗證：上游 HEAD d24c2e6 的 map/tiles 與 maps/tiles 樹雜湊與 ab8ea601 完全相同（day、yanis,18 等全部未動），landmarks／照片同步不影響 tile。是否換 v2 tileset（2 px/m、解析度減半）仍待使用者裁定（C1＝維持舊 tile、C2＝升級）；在裁定前 fetch_assets.sh --tiles 不要跑。2026-12-14 比對 d24c2e6→d9a1232：tile 樹 0 檔變動（day、yanis,18 未動），tile_commit 維持 ab8ea60。"
+  "tile_note": "本地 tile（.cache/gtadb-up/gtadb/maps/tiles/6/day z0–z5）是 2026-12-03 依 ab8ea601 抓的舊 tileset（4 px/m）。2026-12-12 驗證：上游 HEAD d24c2e6 的 map/tiles 與 maps/tiles 樹雜湊與 ab8ea601 完全相同（day、yanis,18 等全部未動），landmarks／照片同步不影響 tile。是否換 v2 tileset（2 px/m、解析度減半）仍待使用者裁定（C1＝維持舊 tile、C2＝升級）；在裁定前 fetch_assets.sh --tiles 不要跑。2026-12-14 比對 d24c2e6→d9a1232：tile 樹 0 檔變動（day、yanis,18 未動），tile_commit 維持 ab8ea60。\n2026-12-19 比對 c3fe4f18：maps/tiles 整棵樹 tree SHA 與 ab8ea60 相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。"
 }
