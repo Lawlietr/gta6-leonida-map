@@ -4,10 +4,10 @@
  "upstream": {
   "repo": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "commit": "cefb371af93dc04883a9f84d67a343a280a818cb",
-  "commit_date": "2026-12-16T11:55:56+01:00"
+  "commit": "9721278fbd45ea820a1ca1c63f3964dbfecaafa2",
+  "commit_date": "2026-12-18T10:15:39+01:00"
  },
- "count": 10866,
+ "count": 10669,
  "ids": {
   "Batm-225": {
    "zh": "ATM 提款機・加泰蘭礁島 #3",
@@ -15905,9 +15905,8 @@
    "zh_src": "oplay"
   },
   "L10": {
-   "zh": "未命名住宅",
-   "name_en": "La Vilette",
-   "zh_src": "oplay"
+   "zh": "拉維萊特",
+   "name_en": "La Vilette"
   },
   "L1000": {
    "zh": "雷歐奈達湖",
@@ -15973,9 +15972,8 @@
    "zh_src": "oplay"
   },
   "L1012": {
-   "zh": "未命名建築",
-   "name_en": "W. Blanco's Cuban Foods",
-   "zh_src": "oplay"
+   "zh": "W. 布蘭科古巴美食",
+   "name_en": "W. Blanco's Cuban Foods"
   },
   "L1013": {
    "zh": "未命名住宅",
@@ -16010,11 +16008,6 @@
   "L1019": {
    "zh": "白房子",
    "name_en": "\"White House\"",
-   "zh_src": "oplay"
-  },
-  "L102": {
-   "zh": "未命名住宅",
-   "name_en": "Grand View",
    "zh_src": "oplay"
   },
   "L1020": {
@@ -16056,14 +16049,8 @@
    "name_en": "Grayson Motel"
   },
   "L1029": {
-   "zh": "未命名建築",
-   "name_en": "Lombank",
-   "zh_src": "oplay"
-  },
-  "L103": {
-   "zh": "未命名建築",
-   "name_en": "Glasshouse",
-   "zh_src": "oplay"
+   "zh": "隆銀行",
+   "name_en": "Lombank"
   },
   "L1030": {
    "zh": "停車場",
@@ -16098,11 +16085,6 @@
   "L104": {
    "zh": "微醺",
    "name_en": "Effluvia",
-   "zh_src": "oplay"
-  },
-  "L1040": {
-   "zh": "未命名建築",
-   "name_en": "Dickson Insurance Agency",
    "zh_src": "oplay"
   },
   "L1042": {
@@ -16200,11 +16182,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L106": {
-   "zh": "未命名住宅",
-   "name_en": "Aruna Apartments",
-   "zh_src": "oplay"
-  },
   "L1060": {
    "zh": "共享辦事",
    "name_en": "Cospace",
@@ -16240,11 +16217,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1067": {
-   "zh": "未命名建築",
-   "name_en": "Belpoint Lighthouse",
-   "zh_src": "oplay"
-  },
   "L1068": {
    "zh": "包坎礁島",
    "name_en": "?",
@@ -16253,11 +16225,6 @@
   "L1069": {
    "zh": "開瓶器山",
    "name_en": "\"Corkscrew Hill\"",
-   "zh_src": "oplay"
-  },
-  "L107": {
-   "zh": "未命名住宅",
-   "name_en": "First Pointe",
    "zh_src": "oplay"
   },
   "L1072": {
@@ -16312,11 +16279,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1085": {
-   "zh": "未命名工業建築",
-   "name_en": "Gray Storage Industrial Services small Warehouse",
-   "zh_src": "oplay"
-  },
   "L1086": {
    "zh": "貨櫃吊車 2",
    "name_en": "Container Crane (2)",
@@ -16329,7 +16291,8 @@
   },
   "L1088": {
    "zh": "藍蟹酒吧及烤場",
-   "name_en": "Blue Crab Bar & Grill"
+   "name_en": "Blue Crab - Bar & Grill",
+   "zh_src": "carryover"
   },
   "L1089": {
    "zh": "未命名建築",
@@ -16361,20 +16324,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1095": {
-   "zh": "未命名景點",
-   "name_en": "Quality Lighting",
-   "zh_src": "oplay"
-  },
-  "L1096": {
-   "zh": "未命名商店",
-   "name_en": "Fabiola's Unisex Salon",
-   "zh_src": "oplay"
-  },
   "L1097": {
-   "zh": "未命名建築",
-   "name_en": "Wellbeing Medical Center",
-   "zh_src": "oplay"
+   "zh": "健康醫療中心",
+   "name_en": "Wellbeing Medical Center"
   },
   "L1098": {
    "zh": "一口",
@@ -16384,11 +16336,6 @@
   "L1099": {
    "zh": "舞壺弄豆",
    "name_en": "Bump & Grind",
-   "zh_src": "oplay"
-  },
-  "L11": {
-   "zh": "未命名建築",
-   "name_en": "Lampedusa",
    "zh_src": "oplay"
   },
   "L110": {
@@ -16451,11 +16398,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1110": {
-   "zh": "未命名建築",
-   "name_en": "Ca Ca",
-   "zh_src": "oplay"
-  },
   "L1111": {
    "zh": "豬籠草屋",
    "name_en": "Kudzu House"
@@ -16480,11 +16422,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1116": {
-   "zh": "未命名建築",
-   "name_en": "J & K Boat Service",
-   "zh_src": "oplay"
-  },
   "L1117": {
    "zh": "食品超市",
    "name_en": "Food Mart"
@@ -16499,30 +16436,14 @@
    "name_en": "Radio Tower",
    "zh_src": "oplay"
   },
-  "L112": {
-   "zh": "未命名建築",
-   "name_en": "Beach Rose Apartments",
-   "zh_src": "oplay"
-  },
   "L1120": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1121": {
-   "zh": "未命名建築",
-   "name_en": "Three Delegates Hotel",
-   "zh_src": "oplay"
-  },
-  "L1122": {
-   "zh": "未命名建築",
-   "name_en": "Three Delegates Hotel",
-   "zh_src": "oplay"
-  },
   "L1123": {
-   "zh": "未命名建築",
-   "name_en": "The Place",
-   "zh_src": "oplay"
+   "zh": "那地方",
+   "name_en": "The Place"
   },
   "L1124": {
    "zh": "未命名建築",
@@ -16555,28 +16476,16 @@
    "zh_src": "oplay"
   },
   "L113": {
-   "zh": "未命名景點",
-   "name_en": "Blanco Memorial",
-   "zh_src": "oplay"
+   "zh": "布蘭科紀念碑",
+   "name_en": "Blanco Memorial"
   },
   "L1130": {
-   "zh": "未命名建築",
-   "name_en": "Diaz Dollar Store-J&M Multi Services-Liquor",
-   "zh_src": "oplay"
-  },
-  "L1131": {
-   "zh": "未命名建築",
-   "name_en": "Tranquil Eyes",
-   "zh_src": "oplay"
+   "zh": "迪亞茲平價商店—J&M綜合服務—酒類",
+   "name_en": "Diaz Dollar Store-J&M Multi Services-Liquor"
   },
   "L1132": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1133": {
-   "zh": "未命名飯店",
-   "name_en": "Acai Dreams Rooftop Bar",
    "zh_src": "oplay"
   },
   "L1134": {
@@ -16609,20 +16518,14 @@
    "name_en": "Sandeep Plaza",
    "zh_src": "oplay"
   },
-  "L114": {
-   "zh": "未命名住宅",
-   "name_en": "Haymarket",
-   "zh_src": "oplay"
-  },
   "L1140": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L1141": {
-   "zh": "未命名建築",
-   "name_en": "Cafe Orquídea Cuban Restaurant",
-   "zh_src": "oplay"
+   "zh": "奧爾基德亞古巴餐廳",
+   "name_en": "Cafe Orquídea Cuban Restaurant"
   },
   "L1142": {
    "zh": "未命名建築",
@@ -16680,18 +16583,12 @@
    "zh_src": "oplay"
   },
   "L1153": {
-   "zh": "未命名建築",
-   "name_en": "The Wash Haus",
-   "zh_src": "oplay"
+   "zh": "洗衣屋",
+   "name_en": "The Wash Haus"
   },
   "L1154": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1155": {
-   "zh": "未命名飯店",
-   "name_en": "Jinx Hotel",
    "zh_src": "oplay"
   },
   "L1156": {
@@ -16724,19 +16621,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1161": {
-   "zh": "未命名建築",
-   "name_en": "Pawn",
-   "zh_src": "oplay"
-  },
   "L1162": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1163": {
-   "zh": "未命名建築",
-   "name_en": "Key Lento Auto",
    "zh_src": "oplay"
   },
   "L1164": {
@@ -16752,11 +16639,6 @@
   "L1166": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1167": {
-   "zh": "未命名建築",
-   "name_en": "Quay Line Engineers",
    "zh_src": "oplay"
   },
   "L1168": {
@@ -16784,21 +16666,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1172": {
-   "zh": "未命名建築",
-   "name_en": "Psychi Boutique & Garden",
-   "zh_src": "oplay"
-  },
-  "L1173": {
-   "zh": "未命名建築",
-   "name_en": "Jakey's Cafe",
-   "zh_src": "oplay"
-  },
-  "L1174": {
-   "zh": "未命名建築",
-   "name_en": "Sunshine Sports Bait & Tackle",
-   "zh_src": "oplay"
-  },
   "L1175": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -16822,11 +16689,6 @@
   "L1179": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L118": {
-   "zh": "未命名建築",
-   "name_en": "Luxx Artemis Heights",
    "zh_src": "oplay"
   },
   "L1180": {
@@ -16860,9 +16722,8 @@
    "zh_src": "oplay"
   },
   "L1186": {
-   "zh": "未命名建築",
-   "name_en": "Billie's Key Lento Gift Shop",
-   "zh_src": "oplay"
+   "zh": "比利鍵檸贈禮店",
+   "name_en": "Billie's Key Lento Gift Shop"
   },
   "L1187": {
    "zh": "未命名建築",
@@ -16877,16 +16738,6 @@
   "L1189": {
    "zh": "未命名住宅",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L119": {
-   "zh": "未命名建築",
-   "name_en": "Luxx Apollo Heights",
-   "zh_src": "oplay"
-  },
-  "L1190": {
-   "zh": "未命名建築",
-   "name_en": "Key Lento Police Dept",
    "zh_src": "oplay"
   },
   "L1191": {
@@ -16905,17 +16756,12 @@
    "zh_src": "oplay"
   },
   "L1194": {
-   "zh": "未命名建築",
+   "zh": "巧縫島嶼服飾",
    "name_en": "Nifty Threads Island Wear",
    "zh_src": "oplay"
   },
-  "L1196": {
-   "zh": "未命名建築",
-   "name_en": "Mantra Yoga/Psychic",
-   "zh_src": "oplay"
-  },
   "L1197": {
-   "zh": "未命名建築",
+   "zh": "蘭托礁島島主",
    "name_en": "Key Lento Kahuna",
    "zh_src": "oplay"
   },
@@ -16925,33 +16771,17 @@
    "zh_src": "oplay"
   },
   "L1199": {
-   "zh": "未命名建築",
-   "name_en": "Big Day Motel",
-   "zh_src": "oplay"
-  },
-  "L12": {
-   "zh": "未命名建築",
-   "name_en": "The Egret Hotel",
-   "zh_src": "oplay"
+   "zh": "大日子汽車旅館",
+   "name_en": "Big Day Motel"
   },
   "L120": {
    "zh": "罪惡沙灘遊艇碼頭",
    "name_en": "Vice Beach Marina",
    "zh_src": "oplay"
   },
-  "L1200": {
-   "zh": "未命名建築",
-   "name_en": "Duriehill Lodge",
-   "zh_src": "oplay"
-  },
   "L1201": {
    "zh": "未命名工業建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1202": {
-   "zh": "未命名建築",
-   "name_en": "Sherwin Boatworks",
    "zh_src": "oplay"
   },
   "L1203": {
@@ -16984,9 +16814,8 @@
    "zh_src": "oplay"
   },
   "L121": {
-   "zh": "未命名住宅",
-   "name_en": "Condatis",
-   "zh_src": "oplay"
+   "zh": "康達蒂斯",
+   "name_en": "Condatis"
   },
   "L1210": {
    "zh": "未命名住宅",
@@ -17034,18 +16863,12 @@
    "zh_src": "oplay"
   },
   "L122": {
-   "zh": "未命名建築",
-   "name_en": "Annabelle Tower",
-   "zh_src": "oplay"
+   "zh": "安娜貝爾大樓",
+   "name_en": "Annabelle Tower"
   },
   "L1220": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1221": {
-   "zh": "未命名建築",
-   "name_en": "Ocean Beach Offices",
    "zh_src": "oplay"
   },
   "L1222": {
@@ -17059,24 +16882,20 @@
    "zh_src": "oplay"
   },
   "L1224": {
-   "zh": "未命名建築",
-   "name_en": "Milk King",
-   "zh_src": "oplay"
+   "zh": "牛奶王",
+   "name_en": "Milk King"
   },
   "L1225": {
-   "zh": "未命名建築",
-   "name_en": "Waves",
-   "zh_src": "oplay"
+   "zh": "海浪",
+   "name_en": "Waves"
   },
   "L1226": {
-   "zh": "未命名建築",
-   "name_en": "Beta Audio and Electronics",
-   "zh_src": "oplay"
+   "zh": "貝塔音響與電子產品店",
+   "name_en": "Beta Audio and Electronics"
   },
   "L1227": {
-   "zh": "未命名建築",
-   "name_en": "Alpha Sports",
-   "zh_src": "oplay"
+   "zh": "阿爾法體育",
+   "name_en": "Alpha Sports"
   },
   "L1228": {
    "zh": "未命名建築",
@@ -17084,14 +16903,8 @@
    "zh_src": "oplay"
   },
   "L1229": {
-   "zh": "未命名建築",
-   "name_en": "Larry's Lagoon",
-   "zh_src": "oplay"
-  },
-  "L123": {
-   "zh": "未命名建築",
-   "name_en": "Annabelle Hotel",
-   "zh_src": "oplay"
+   "zh": "拉瑞的潟湖",
+   "name_en": "Larry's Lagoon"
   },
   "L1230": {
    "zh": "未命名建築",
@@ -17126,11 +16939,6 @@
   "L1236": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1237": {
-   "zh": "未命名建築",
-   "name_en": "La Pergola Motel",
    "zh_src": "oplay"
   },
   "L1238": {
@@ -17293,11 +17101,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1268": {
-   "zh": "未命名建築",
-   "name_en": "7th Avenue Garage",
-   "zh_src": "oplay"
-  },
   "L1269": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -17348,11 +17151,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L128": {
-   "zh": "未命名建築",
-   "name_en": "Chiqueiro",
-   "zh_src": "oplay"
-  },
   "L1280": {
    "zh": "未命名住宅",
    "name_en": "?",
@@ -17378,11 +17176,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1285": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1286": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -17401,11 +17194,6 @@
   "L1289": {
    "zh": "跑道",
    "name_en": "Runway",
-   "zh_src": "oplay"
-  },
-  "L129": {
-   "zh": "未命名建築",
-   "name_en": "Ordure Court",
    "zh_src": "oplay"
   },
   "L1290": {
@@ -17576,9 +17364,8 @@
    "zh_src": "oplay"
   },
   "L1321": {
-   "zh": "未命名建築",
-   "name_en": "Paradiso",
-   "zh_src": "oplay"
+   "zh": "天堂",
+   "name_en": "Paradiso"
   },
   "L1322": {
    "zh": "湖",
@@ -17856,7 +17643,7 @@
    "zh_src": "oplay"
   },
   "L1372": {
-   "zh": "未命名建築",
+   "zh": "莎琳娜折扣店",
    "name_en": "Sarena's Bargain Store",
    "zh_src": "oplay"
   },
@@ -17967,11 +17754,6 @@
    "zh": "馬利布俱樂部",
    "name_en": "Malibu Club"
   },
-  "L1393": {
-   "zh": "未命名建築",
-   "name_en": "The Grain of Truth Organic Food Market",
-   "zh_src": "oplay"
-  },
   "L1394": {
    "zh": "魔鬼的踏腳地",
    "name_en": "Devil's Tramping Ground"
@@ -17996,11 +17778,6 @@
   "L1399": {
    "zh": "水塔",
    "name_en": "Water Tower"
-  },
-  "L14": {
-   "zh": "未命名建築",
-   "name_en": "Amphitrite Apartments",
-   "zh_src": "oplay"
   },
   "L140": {
    "zh": "未命名住宅",
@@ -18033,9 +17810,8 @@
    "zh_src": "oplay"
   },
   "L1405": {
-   "zh": "未命名建築",
-   "name_en": "Discount Pharmacy",
-   "zh_src": "oplay"
+   "zh": "折扣藥房",
+   "name_en": "Discount Pharmacy"
   },
   "L1406": {
    "zh": "橋",
@@ -18122,19 +17898,9 @@
    "name_en": "Key Lento Marina Club Office",
    "zh_src": "oplay"
   },
-  "L1422": {
-   "zh": "未命名建築",
-   "name_en": "Key Lento Comfort Services Co./Sarah Smothers Attorney at Law/Golden Deck/Power Washing/Key Lento Events",
-   "zh_src": "oplay"
-  },
   "L1423": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1424": {
-   "zh": "未命名建築",
-   "name_en": "Ray's Watersports",
    "zh_src": "oplay"
   },
   "L1425": {
@@ -18406,9 +18172,8 @@
    "zh_src": "oplay"
   },
   "L1476": {
-   "zh": "未命名建築",
-   "name_en": "The Savannah",
-   "zh_src": "oplay"
+   "zh": "薩凡納",
+   "name_en": "The Savannah"
   },
   "L1477": {
    "zh": "未命名建築",
@@ -18451,9 +18216,8 @@
    "zh_src": "oplay"
   },
   "L1484": {
-   "zh": "未命名建築",
-   "name_en": "Patty's Oysters",
-   "zh_src": "oplay"
+   "zh": "帕蒂的生蠔",
+   "name_en": "Patty's Oysters"
   },
   "L1485": {
    "zh": "未命名建築",
@@ -18485,8 +18249,8 @@
    "zh_src": "oplay"
   },
   "L1490": {
-   "zh": "未命名建築",
-   "name_en": "?",
+   "zh": "露奇亞諾",
+   "name_en": "Lucciano's",
    "zh_src": "oplay"
   },
   "L1491": {
@@ -18535,11 +18299,6 @@
   "L15": {
    "zh": "未命名工業建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L150": {
-   "zh": "未命名住宅",
-   "name_en": "Heathcliff Heights",
    "zh_src": "oplay"
   },
   "L1500": {
@@ -18604,16 +18363,6 @@
   "L1512": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1513": {
-   "zh": "未命名建築",
-   "name_en": "Dave Corbin's B.B.Q",
-   "zh_src": "oplay"
-  },
-  "L1514": {
-   "zh": "未命名建築",
-   "name_en": "Newwave",
    "zh_src": "oplay"
   },
   "L1515": {
@@ -18721,11 +18470,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1534": {
-   "zh": "未命名建築",
-   "name_en": "Palus Apartments",
-   "zh_src": "oplay"
-  },
   "L1535": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -18747,9 +18491,8 @@
    "zh_src": "oplay"
   },
   "L1539": {
-   "zh": "未命名建築",
-   "name_en": "Moon",
-   "zh_src": "oplay"
+   "zh": "月亮",
+   "name_en": "Moon"
   },
   "L154": {
    "zh": "未命名住宅",
@@ -18819,11 +18562,6 @@
   "L1551": {
    "zh": "陸龜湖",
    "name_en": "Tortoise Lake",
-   "zh_src": "oplay"
-  },
-  "L1552": {
-   "zh": "未命名景點",
-   "name_en": "?",
    "zh_src": "oplay"
   },
   "L1553": {
@@ -18911,15 +18649,9 @@
    "name_en": "Airfield",
    "zh_src": "oplay"
   },
-  "L1569": {
-   "zh": "未命名建築",
-   "name_en": "Globe Oil Gas Station",
-   "zh_src": "oplay"
-  },
   "L157": {
-   "zh": "未命名住宅",
-   "name_en": "Leonard County Sheriff's Office",
-   "zh_src": "oplay"
+   "zh": "列昂納德縣警長辦公室",
+   "name_en": "Leonard County Sheriff's Office"
   },
   "L1570": {
    "zh": "布恩賽道",
@@ -18932,28 +18664,12 @@
    "zh_src": "oplay"
   },
   "L1572": {
-   "zh": "未命名建築",
-   "name_en": "Car Wash",
-   "zh_src": "oplay"
+   "zh": "洗車場",
+   "name_en": "Car Wash"
   },
   "L1573": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1574": {
-   "zh": "未命名商店",
-   "name_en": "Righto Cash & Carry",
-   "zh_src": "oplay"
-  },
-  "L1575": {
-   "zh": "未命名建築",
-   "name_en": "Bantam Boxing Gym",
-   "zh_src": "oplay"
-  },
-  "L1576": {
-   "zh": "未命名建築",
-   "name_en": "Hamlet Soup Kitchen",
    "zh_src": "oplay"
   },
   "L1577": {
@@ -18966,16 +18682,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1579": {
-   "zh": "未命名建築",
-   "name_en": "La Vaca Loca",
-   "zh_src": "oplay"
-  },
-  "L158": {
-   "zh": "未命名建築",
-   "name_en": "Thundergolf",
-   "zh_src": "oplay"
-  },
   "L1580": {
    "zh": "未命名工業建築",
    "name_en": "?",
@@ -18984,11 +18690,6 @@
   "L1581": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1583": {
-   "zh": "未命名建築",
-   "name_en": "Excelsior Plaza",
    "zh_src": "oplay"
   },
   "L1584": {
@@ -19021,11 +18722,6 @@
    "name_en": "Gas Station",
    "zh_src": "oplay"
   },
-  "L159": {
-   "zh": "未命名景點",
-   "name_en": "Thundergolf",
-   "zh_src": "oplay"
-  },
   "L1590": {
    "zh": "路邊商店街",
    "name_en": "Strip Mall",
@@ -19042,9 +18738,8 @@
    "zh_src": "oplay"
   },
   "L1593": {
-   "zh": "未命名建築",
-   "name_en": "Sunrise Premium Autos",
-   "zh_src": "oplay"
+   "zh": "日出優質汽車",
+   "name_en": "Sunrise Premium Autos"
   },
   "L1594": {
    "zh": "闊少車行",
@@ -19107,9 +18802,8 @@
    "zh_src": "oplay"
   },
   "L1606": {
-   "zh": "未命名建築",
-   "name_en": "Beacon Circle Park",
-   "zh_src": "oplay"
+   "zh": "信標圓環公園",
+   "name_en": "Beacon Circle Park"
   },
   "L1607": {
    "zh": "未命名建築",
@@ -19157,19 +18851,16 @@
    "zh_src": "oplay"
   },
   "L1616": {
-   "zh": "未命名建築",
-   "name_en": "Capri Classic",
-   "zh_src": "oplay"
+   "zh": "卡普里經典",
+   "name_en": "Capri Classic"
   },
   "L1617": {
-   "zh": "未命名建築",
-   "name_en": "Old Liberty Pizzeria",
-   "zh_src": "oplay"
+   "zh": "舊自由披薩店",
+   "name_en": "Old Liberty Pizzeria"
   },
   "L1618": {
-   "zh": "未命名建築",
-   "name_en": "Top Score Sports Bar & Grill",
-   "zh_src": "oplay"
+   "zh": "最高分體育酒吧與烤吧",
+   "name_en": "Top Score Sports Bar & Grill"
   },
   "L1619": {
    "zh": "希羅加油站",
@@ -19179,11 +18870,6 @@
   "L162": {
    "zh": "水塔",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1620": {
-   "zh": "未命名建築",
-   "name_en": "The Bloom Farm",
    "zh_src": "oplay"
   },
   "L1621": {
@@ -19306,11 +18992,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1643": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1644": {
    "zh": "隆銀行",
    "name_en": "Lombank"
@@ -19328,11 +19009,6 @@
   "L1647": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1648": {
-   "zh": "未命名建築",
-   "name_en": "The Little Downtown Bakery",
    "zh_src": "oplay"
   },
   "L1649": {
@@ -19353,11 +19029,6 @@
   "L1651": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1652": {
-   "zh": "未命名建築",
-   "name_en": "Lucretia Law Group",
    "zh_src": "oplay"
   },
   "L1653": {
@@ -19390,11 +19061,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1659": {
-   "zh": "未命名建築",
-   "name_en": "Block Books",
-   "zh_src": "oplay"
-  },
   "L166": {
    "zh": "停車場",
    "name_en": "Parking Lot",
@@ -19403,11 +19069,6 @@
   "L1660": {
    "zh": "拉斯與艾爾柏",
    "name_en": "Lârss & Elbö",
-   "zh_src": "oplay"
-  },
-  "L1661": {
-   "zh": "未命名建築",
-   "name_en": "Iron & Oak",
    "zh_src": "oplay"
   },
   "L1662": {
@@ -19428,11 +19089,6 @@
   "L1665": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1667": {
-   "zh": "未命名建築",
-   "name_en": "Crosstown Cutz",
    "zh_src": "oplay"
   },
   "L1668": {
@@ -19476,9 +19132,8 @@
    "zh_src": "oplay"
   },
   "L1675": {
-   "zh": "未命名建築",
-   "name_en": "Ozius Hotel",
-   "zh_src": "oplay"
+   "zh": "奧齊烏斯酒店",
+   "name_en": "Ozius Hotel"
   },
   "L1676": {
    "zh": "雷德肖的加油站與雜貨店",
@@ -19504,11 +19159,6 @@
    "name_en": "Opulence",
    "zh_src": "oplay"
   },
-  "L1680": {
-   "zh": "未命名建築",
-   "name_en": "Neveah's Bakery & Cafe",
-   "zh_src": "oplay"
-  },
   "L1681": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -19525,7 +19175,7 @@
    "zh_src": "oplay"
   },
   "L1684": {
-   "zh": "未命名建築",
+   "zh": "市中心當鋪",
    "name_en": "Down Town Pawn",
    "zh_src": "oplay"
   },
@@ -19540,9 +19190,8 @@
    "zh_src": "oplay"
   },
   "L1689": {
-   "zh": "未命名建築",
-   "name_en": "Melody Theater",
-   "zh_src": "oplay"
+   "zh": "旋律劇院",
+   "name_en": "Melody Theater"
   },
   "L169": {
    "zh": "未命名交通設施",
@@ -19550,9 +19199,8 @@
    "zh_src": "oplay"
   },
   "L1690": {
-   "zh": "未命名建築",
-   "name_en": "Marbelle Hotel",
-   "zh_src": "oplay"
+   "zh": "瑪貝爾酒店",
+   "name_en": "Marbelle Hotel"
   },
   "L1691": {
    "zh": "未命名建築",
@@ -19614,18 +19262,13 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1701": {
-   "zh": "未命名建築",
-   "name_en": "Wiener Club",
-   "zh_src": "oplay"
-  },
   "L1702": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L1703": {
-   "zh": "未命名建築",
+   "zh": "罪惡市民中心",
    "name_en": "Vice Civic Center",
    "zh_src": "oplay"
   },
@@ -19644,15 +19287,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1707": {
-   "zh": "未命名建築",
-   "name_en": "Vice-Dale County Water and Sewer Department",
-   "zh_src": "oplay"
-  },
   "L1708": {
-   "zh": "未命名建築",
-   "name_en": "SR International Warehouse",
-   "zh_src": "oplay"
+   "zh": "SR 國際倉庫",
+   "name_en": "SR International Warehouse"
   },
   "L1709": {
    "zh": "樞紐藝廊",
@@ -19665,9 +19302,8 @@
    "zh_src": "oplay"
   },
   "L1710": {
-   "zh": "未命名建築",
-   "name_en": "Paraiso de los Jugos",
-   "zh_src": "oplay"
+   "zh": "帕拉伊索·德·洛斯·胡霍斯",
+   "name_en": "Paraiso de los Jugos"
   },
   "L1711": {
    "zh": "多拉多當鋪",
@@ -19685,14 +19321,8 @@
    "zh_src": "oplay"
   },
   "L1714": {
-   "zh": "未命名建築",
-   "name_en": "Harrison B. Copeland Community Center",
-   "zh_src": "oplay"
-  },
-  "L1715": {
-   "zh": "未命名建築",
-   "name_en": "Payday Loans Store",
-   "zh_src": "oplay"
+   "zh": "哈里森·B·科普蘭社區中心",
+   "name_en": "Harrison B. Copeland Community Center"
   },
   "L1716": {
    "zh": "鞋多多",
@@ -19702,11 +19332,6 @@
   "L1717": {
    "zh": "菸草店",
    "name_en": "Tobacco",
-   "zh_src": "oplay"
-  },
-  "L1718": {
-   "zh": "未命名建築",
-   "name_en": "Pompano Bistro",
    "zh_src": "oplay"
   },
   "L1719": {
@@ -19765,9 +19390,8 @@
    "zh_src": "oplay"
   },
   "L1729": {
-   "zh": "未命名建築",
-   "name_en": "King's Crown Hotel",
-   "zh_src": "oplay"
+   "zh": "國王皇冠酒店",
+   "name_en": "King's Crown Hotel"
   },
   "L173": {
    "zh": "未命名住宅",
@@ -20053,11 +19677,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1784": {
-   "zh": "未命名建築",
-   "name_en": "Vice Beach Fire Department",
-   "zh_src": "oplay"
-  },
   "L1785": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -20183,11 +19802,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1807": {
-   "zh": "未命名建築",
-   "name_en": "The Tempest",
-   "zh_src": "oplay"
-  },
   "L1808": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -20199,9 +19813,8 @@
    "zh_src": "oplay"
   },
   "L181": {
-   "zh": "未命名建築",
-   "name_en": "The Shore Club",
-   "zh_src": "oplay"
+   "zh": "海濱俱樂部",
+   "name_en": "The Shore Club"
   },
   "L1810": {
    "zh": "未命名景點",
@@ -20349,9 +19962,8 @@
    "zh_src": "oplay"
   },
   "L1838": {
-   "zh": "未命名建築",
-   "name_en": "Vice Beach Police",
-   "zh_src": "oplay"
+   "zh": "罪惡海灘警察",
+   "name_en": "Vice Beach Police"
   },
   "L1839": {
    "zh": "未命名住宅",
@@ -20359,9 +19971,8 @@
    "zh_src": "oplay"
   },
   "L184": {
-   "zh": "未命名住宅",
-   "name_en": "Aida Towers",
-   "zh_src": "oplay"
+   "zh": "艾達大樓",
+   "name_en": "Aida Towers"
   },
   "L1840": {
    "zh": "未命名建築",
@@ -20494,14 +20105,8 @@
    "zh_src": "oplay"
   },
   "L1864": {
-   "zh": "未命名景點",
-   "name_en": "Vice Museum of Art",
-   "zh_src": "oplay"
-  },
-  "L1865": {
-   "zh": "未命名景點",
-   "name_en": "Vice Museum of Art Sculpture",
-   "zh_src": "oplay"
+   "zh": "罪城藝術博物館",
+   "name_en": "Vice Museum of Art"
   },
   "L1866": {
    "zh": "未命名景點",
@@ -20574,9 +20179,8 @@
    "zh_src": "oplay"
   },
   "L1879": {
-   "zh": "未命名建築",
-   "name_en": "Flying Whale Seaplane Adventures",
-   "zh_src": "oplay"
+   "zh": "飛鯨水上飛機探險",
+   "name_en": "Flying Whale Seaplane Adventures"
   },
   "L188": {
    "zh": "凱爾特飯店",
@@ -20589,29 +20193,24 @@
    "zh_src": "oplay"
   },
   "L1881": {
-   "zh": "未命名建築",
-   "name_en": "Capri Fire Rescue Station 20",
-   "zh_src": "oplay"
+   "zh": "卡普里消防救護站20",
+   "name_en": "Capri Fire Rescue Station 20"
   },
   "L1882": {
-   "zh": "未命名建築",
-   "name_en": "Wilma White Center",
-   "zh_src": "oplay"
+   "zh": "維爾瑪·懷特中心",
+   "name_en": "Wilma White Center"
   },
   "L1883": {
-   "zh": "未命名建築",
-   "name_en": "La Costa",
-   "zh_src": "oplay"
+   "zh": "拉科斯塔",
+   "name_en": "La Costa"
   },
   "L1884": {
-   "zh": "未命名建築",
-   "name_en": "Chariot Capri",
-   "zh_src": "oplay"
+   "zh": "卡普里戰車",
+   "name_en": "Chariot Capri"
   },
   "L1885": {
-   "zh": "未命名建築",
-   "name_en": "Fontana Motorsports",
-   "zh_src": "oplay"
+   "zh": "方塔納賽車運動",
+   "name_en": "Fontana Motorsports"
   },
   "L1886": {
    "zh": "停車場",
@@ -20619,9 +20218,8 @@
    "zh_src": "oplay"
   },
   "L1887": {
-   "zh": "未命名建築",
-   "name_en": "Mojito Mae's",
-   "zh_src": "oplay"
+   "zh": "摩吉托·梅",
+   "name_en": "Mojito Mae's"
   },
   "L189": {
    "zh": "未命名住宅",
@@ -20644,9 +20242,8 @@
    "zh_src": "oplay"
   },
   "L1893": {
-   "zh": "未命名建築",
-   "name_en": "Cosmetic Surgeon of Capri",
-   "zh_src": "oplay"
+   "zh": "卡普里整形外科醫師",
+   "name_en": "Cosmetic Surgeon of Capri"
   },
   "L1894": {
    "zh": "未命名建築",
@@ -20654,9 +20251,8 @@
    "zh_src": "oplay"
   },
   "L1895": {
-   "zh": "未命名建築",
-   "name_en": "Capri Regional Medical Center",
-   "zh_src": "oplay"
+   "zh": "卡普里地區醫療中心",
+   "name_en": "Capri Regional Medical Center"
   },
   "L1896": {
    "zh": "未命名建築",
@@ -20689,19 +20285,16 @@
    "zh_src": "oplay"
   },
   "L1900": {
-   "zh": "未命名建築",
-   "name_en": "La Grenouille",
-   "zh_src": "oplay"
+   "zh": "拉格努伊",
+   "name_en": "La Grenouille"
   },
   "L1901": {
-   "zh": "未命名建築",
-   "name_en": "Capri Insurance Agency",
-   "zh_src": "oplay"
+   "zh": "卡普里保險公司",
+   "name_en": "Capri Insurance Agency"
   },
   "L1902": {
-   "zh": "未命名建築",
-   "name_en": "Madewell Lumber",
-   "zh_src": "oplay"
+   "zh": "馬德威爾木材公司",
+   "name_en": "Madewell Lumber"
   },
   "L1903": {
    "zh": "未命名建築",
@@ -20729,14 +20322,12 @@
    "zh_src": "oplay"
   },
   "L1908": {
-   "zh": "未命名建築",
-   "name_en": "Dark & Stormy",
-   "zh_src": "oplay"
+   "zh": "黑暗風暴",
+   "name_en": "Dark & Stormy"
   },
   "L1909": {
-   "zh": "未命名建築",
-   "name_en": "Donovan Banks & Co.",
-   "zh_src": "oplay"
+   "zh": "多諾萬銀行與公司",
+   "name_en": "Donovan Banks & Co."
   },
   "L191": {
    "zh": "未命名住宅",
@@ -20744,9 +20335,8 @@
    "zh_src": "oplay"
   },
   "L1910": {
-   "zh": "未命名建築",
-   "name_en": "Convincing Korean BBQ",
-   "zh_src": "oplay"
+   "zh": "說服韓國烤肉",
+   "name_en": "Convincing Korean BBQ"
   },
   "L1911": {
    "zh": "未命名建築",
@@ -20802,15 +20392,9 @@
    "name_en": "\"Carousell Hill\"",
    "zh_src": "oplay"
   },
-  "L1923": {
-   "zh": "未命名住宅",
-   "name_en": "201 Atlantic Ave",
-   "zh_src": "oplay"
-  },
   "L1924": {
-   "zh": "未命名建築",
-   "name_en": "Canale Apts",
-   "zh_src": "oplay"
+   "zh": "卡納爾公寓",
+   "name_en": "Canale Apts"
   },
   "L1925": {
    "zh": "未命名建築",
@@ -20875,11 +20459,6 @@
   "L1936": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1937": {
-   "zh": "未命名建築",
-   "name_en": "Pfister Design",
    "zh_src": "oplay"
   },
   "L1938": {
@@ -21012,9 +20591,8 @@
    "zh_src": "oplay"
   },
   "L1962": {
-   "zh": "未命名住宅",
-   "name_en": "Bayview Apartments",
-   "zh_src": "oplay"
+   "zh": "濱海景觀公寓",
+   "name_en": "Bayview Apartments"
   },
   "L1963": {
    "zh": "未命名建築",
@@ -21091,11 +20669,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1977": {
-   "zh": "未命名飯店",
-   "name_en": "Coral Wharf Hotel & Marina",
-   "zh_src": "oplay"
-  },
   "L1978": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -21166,11 +20739,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1991": {
-   "zh": "未命名景點",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1992": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -21191,19 +20759,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1997": {
-   "zh": "未命名建築",
-   "name_en": "CBA Independent",
-   "zh_src": "oplay"
-  },
   "L1998": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1999": {
-   "zh": "未命名建築",
-   "name_en": "Carter Mining Co.",
    "zh_src": "oplay"
   },
   "L2": {
@@ -21302,23 +20860,12 @@
    "zh_src": "oplay"
   },
   "L2015": {
-   "zh": "未命名建築",
-   "name_en": "Xero Gas Station",
-   "zh_src": "oplay"
-  },
-  "L2016": {
-   "zh": "未命名建築",
-   "name_en": "Abandoned Gas Station",
-   "zh_src": "oplay"
+   "zh": "澤羅加油站",
+   "name_en": "Xero Gas Station"
   },
   "L2017": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2018": {
-   "zh": "未命名建築",
-   "name_en": "Gil Reynold's Residence",
    "zh_src": "oplay"
   },
   "L2019": {
@@ -21327,9 +20874,8 @@
    "zh_src": "oplay"
   },
   "L202": {
-   "zh": "未命名公共設施",
-   "name_en": "Harrelson Building",
-   "zh_src": "oplay"
+   "zh": "哈雷爾森大樓",
+   "name_en": "Harrelson Building"
   },
   "L2020": {
    "zh": "未命名建築",
@@ -21398,7 +20944,7 @@
   },
   "L2032": {
    "zh": "克莉絲",
-   "name_en": "Crys",
+   "name_en": "Allied Crystal Warehouse",
    "zh_src": "oplay"
   },
   "L2033": {
@@ -21418,23 +20964,12 @@
   },
   "L2036": {
    "zh": "鯧魚海鮮餐廳",
-   "name_en": "Palometa Seafood Restaurant",
-   "zh_src": "oplay"
-  },
-  "L2038": {
-   "zh": "未命名建築",
-   "name_en": "Rosebud Chambers",
-   "zh_src": "oplay"
-  },
-  "L2039": {
-   "zh": "未命名建築",
-   "name_en": "¡Superprecios! Market",
+   "name_en": "Palometa - Seafood Restaurant",
    "zh_src": "oplay"
   },
   "L204": {
-   "zh": "未命名公共設施",
-   "name_en": "Kensinger Tower",
-   "zh_src": "oplay"
+   "zh": "肯辛格大樓",
+   "name_en": "Kensinger Tower"
   },
   "L2040": {
    "zh": "未命名建築",
@@ -21701,11 +21236,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L209": {
-   "zh": "未命名公共設施",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L2090": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -21721,40 +21251,19 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2093": {
-   "zh": "未命名住宅",
-   "name_en": "The Grace Community Church",
-   "zh_src": "oplay"
-  },
   "L2094": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2095": {
-   "zh": "未命名建築",
-   "name_en": "Metco Heating Solutions",
-   "zh_src": "oplay"
-  },
-  "L2096": {
-   "zh": "未命名建築",
-   "name_en": "Peyton's Auto Auction",
-   "zh_src": "oplay"
-  },
   "L2097": {
-   "zh": "未命名建築",
+   "zh": "布恩賽道",
    "name_en": "Boone Speedway Grandstands",
    "zh_src": "oplay"
   },
-  "L2098": {
-   "zh": "未命名建築",
-   "name_en": "Hamlet City Fire Rescue Department",
-   "zh_src": "oplay"
-  },
   "L21": {
-   "zh": "未命名飯店",
-   "name_en": "Eden Grove",
-   "zh_src": "oplay"
+   "zh": "伊甸園林",
+   "name_en": "Eden Grove"
   },
   "L210": {
    "zh": "未命名建築",
@@ -21772,7 +21281,7 @@
    "zh_src": "oplay"
   },
   "L2102": {
-   "zh": "未命名餐廳",
+   "zh": "惡魔雞雞・哈姆雷特",
    "name_en": "Pollo Diablo",
    "zh_src": "oplay"
   },
@@ -21812,9 +21321,8 @@
    "zh_src": "oplay"
   },
   "L211": {
-   "zh": "未命名公共設施",
-   "name_en": "Charles J. Trowell Center",
-   "zh_src": "oplay"
+   "zh": "查爾斯·J·特羅威爾中心",
+   "name_en": "Charles J. Trowell Center"
   },
   "L2110": {
    "zh": "未命名建築",
@@ -21972,9 +21480,8 @@
    "zh_src": "oplay"
   },
   "L214": {
-   "zh": "未命名飯店",
-   "name_en": "Chacey's",
-   "zh_src": "oplay"
+   "zh": "查西的",
+   "name_en": "Chacey's"
   },
   "L2140": {
    "zh": "未命名建築",
@@ -22022,9 +21529,8 @@
    "zh_src": "oplay"
   },
   "L2149": {
-   "zh": "未命名建築",
-   "name_en": "U.S. National Mail Service",
-   "zh_src": "oplay"
+   "zh": "美國國家郵政服務",
+   "name_en": "U.S. National Mail Service"
   },
   "L215": {
    "zh": "未命名飯店",
@@ -22038,7 +21544,7 @@
   },
   "L2151": {
    "zh": "花邊與花俏",
-   "name_en": "Frills & Fancy Costume Shop",
+   "name_en": "Frills & Fancy - Costume Shop",
    "zh_src": "oplay"
   },
   "L2152": {
@@ -22077,9 +21583,8 @@
    "zh_src": "oplay"
   },
   "L2159": {
-   "zh": "未命名建築",
-   "name_en": "Malibu",
-   "zh_src": "oplay"
+   "zh": "馬利布",
+   "name_en": "Malibu"
   },
   "L216": {
    "zh": "簽名機棚 2",
@@ -22251,11 +21756,6 @@
    "name_en": "Electrotoke",
    "zh_src": "oplay"
   },
-  "L2196": {
-   "zh": "未命名住宅",
-   "name_en": "101 Atlantic Ave",
-   "zh_src": "oplay"
-  },
   "L2197": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -22264,11 +21764,6 @@
   "L2198": {
    "zh": "鐵路橋",
    "name_en": "Train Bridge",
-   "zh_src": "oplay"
-  },
-  "L2199": {
-   "zh": "未命名建築",
-   "name_en": "Akio Hotel Parking Garage",
    "zh_src": "oplay"
   },
   "L22": {
@@ -22421,11 +21916,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2226": {
-   "zh": "未命名建築",
-   "name_en": "Crikey Steakhouse",
-   "zh_src": "oplay"
-  },
   "L2227": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -22449,11 +21939,6 @@
   "L2230": {
    "zh": "露娜",
    "name_en": "Luna",
-   "zh_src": "oplay"
-  },
-  "L2231": {
-   "zh": "未命名建築",
-   "name_en": "Tootsie Katz Gift Shop",
    "zh_src": "oplay"
   },
   "L2232": {
@@ -22530,11 +22015,6 @@
    "name_en": "Gas Station",
    "zh_src": "oplay"
   },
-  "L2246": {
-   "zh": "未命名工業建築",
-   "name_en": "\"Nehrling Lake\"",
-   "zh_src": "oplay"
-  },
   "L2247": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -22551,9 +22031,8 @@
    "zh_src": "oplay"
   },
   "L225": {
-   "zh": "未命名建築",
-   "name_en": "PJ Putlin Baron",
-   "zh_src": "oplay"
+   "zh": "PJ·普特林·巴倫",
+   "name_en": "PJ Putlin Baron"
   },
   "L2250": {
    "zh": "未命名建築",
@@ -22595,20 +22074,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2259": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L226": {
-   "zh": "未命名建築",
-   "name_en": "bam1 Condominiums",
-   "zh_src": "oplay"
-  },
-  "L2260": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "bam1 公寓",
+   "name_en": "bam1 Condominiums"
   },
   "L2261": {
    "zh": "未命名建築",
@@ -22636,9 +22104,8 @@
    "zh_src": "oplay"
   },
   "L2266": {
-   "zh": "未命名建築",
-   "name_en": "Eclipse House",
-   "zh_src": "oplay"
+   "zh": "日蝕之家",
+   "name_en": "Eclipse House"
   },
   "L2267": {
    "zh": "未命名住宅",
@@ -22656,9 +22123,8 @@
    "zh_src": "oplay"
   },
   "L227": {
-   "zh": "未命名建築",
-   "name_en": "Tequesta on the Water",
-   "zh_src": "oplay"
+   "zh": "水邊特奎斯塔",
+   "name_en": "Tequesta on the Water"
   },
   "L2270": {
    "zh": "未命名建築",
@@ -22711,24 +22177,17 @@
    "zh_src": "oplay"
   },
   "L228": {
-   "zh": "未命名建築",
-   "name_en": "Aurum Condominiums",
-   "zh_src": "oplay"
+   "zh": "奧魯姆公寓",
+   "name_en": "Aurum Condominiums"
   },
   "L2280": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2281": {
-   "zh": "未命名建築",
-   "name_en": "Driscoll Tower",
-   "zh_src": "oplay"
-  },
   "L2282": {
-   "zh": "未命名建築",
-   "name_en": "Fleeca",
-   "zh_src": "oplay"
+   "zh": "弗利卡",
+   "name_en": "Fleeca"
   },
   "L2283": {
    "zh": "未命名建築",
@@ -22756,9 +22215,8 @@
    "zh_src": "oplay"
   },
   "L2288": {
-   "zh": "未命名建築",
-   "name_en": "Timber Key",
-   "zh_src": "oplay"
+   "zh": "木樁關鍵",
+   "name_en": "Timber Key"
   },
   "L2289": {
    "zh": "未命名建築",
@@ -22820,11 +22278,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L23": {
-   "zh": "未命名飯店",
-   "name_en": "Lagoon",
-   "zh_src": "oplay"
-  },
   "L230": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -22841,9 +22294,8 @@
    "zh_src": "oplay"
   },
   "L2302": {
-   "zh": "未命名景點",
-   "name_en": "Spire Theatre",
-   "zh_src": "oplay"
+   "zh": "尖塔劇院",
+   "name_en": "Spire Theatre"
   },
   "L2304": {
    "zh": "未命名建築",
@@ -22980,9 +22432,8 @@
    "zh_src": "oplay"
   },
   "L233": {
-   "zh": "未命名飯店",
-   "name_en": "Penny Haus",
-   "zh_src": "oplay"
+   "zh": "潘尼豪斯",
+   "name_en": "Penny Haus"
   },
   "L2330": {
    "zh": "未命名建築",
@@ -23050,14 +22501,12 @@
    "zh_src": "oplay"
   },
   "L2343": {
-   "zh": "未命名建築",
-   "name_en": "Betsy's Laundry Service",
-   "zh_src": "oplay"
+   "zh": "貝西洗衣服務",
+   "name_en": "Betsy's Laundry Service"
   },
   "L2344": {
-   "zh": "未命名建築",
-   "name_en": "Vice City Megamart",
-   "zh_src": "oplay"
+   "zh": "罪城大型超市",
+   "name_en": "Vice City Megamart"
   },
   "L2345": {
    "zh": "未命名建築",
@@ -23135,14 +22584,13 @@
    "zh_src": "oplay"
   },
   "L2359": {
-   "zh": "未命名建築",
+   "zh": "手機領域",
    "name_en": "Cell Phone Zone",
    "zh_src": "oplay"
   },
   "L236": {
-   "zh": "未命名飯店",
-   "name_en": "One Stracathro Tower",
-   "zh_src": "oplay"
+   "zh": "單座斯特拉卡思羅塔",
+   "name_en": "One Stracathro Tower"
   },
   "L2360": {
    "zh": "媽咪雜貨",
@@ -23175,9 +22623,8 @@
    "zh_src": "oplay"
   },
   "L2368": {
-   "zh": "未命名建築",
-   "name_en": "Ajeja's Cafe",
-   "zh_src": "oplay"
+   "zh": "阿傑哈的咖啡館",
+   "name_en": "Ajeja's Cafe"
   },
   "L2369": {
    "zh": "未命名建築",
@@ -23258,39 +22705,28 @@
    "zh_src": "oplay"
   },
   "L2385": {
-   "zh": "未命名商店",
-   "name_en": "Podium Sports",
-   "zh_src": "oplay"
+   "zh": "Podium 體育",
+   "name_en": "Podium Sports"
   },
   "L2386": {
-   "zh": "未命名商店",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "這個／那個",
+   "name_en": "This / That"
   },
   "L2387": {
-   "zh": "未命名商店",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "阿爾法體育",
+   "name_en": "Alpha Sports"
   },
   "L2388": {
-   "zh": "未命名商店",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "中間",
+   "name_en": "Mid"
   },
   "L2389": {
-   "zh": "未命名商店",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "費魯喬·圖奇",
+   "name_en": "Ferruccio Tucci"
   },
   "L239": {
-   "zh": "未命名建築",
-   "name_en": "Fircroft Capital",
-   "zh_src": "oplay"
-  },
-  "L2390": {
-   "zh": "未命名商店",
-   "name_en": "Callus",
-   "zh_src": "oplay"
+   "zh": "費爾克羅夫特資本",
+   "name_en": "Fircroft Capital"
   },
   "L2392": {
    "zh": "未命名景點",
@@ -23298,7 +22734,7 @@
    "zh_src": "oplay"
   },
   "L2395": {
-   "zh": "未命名商店",
+   "zh": "傑克森軍火",
    "name_en": "Jackson Firearms",
    "zh_src": "oplay"
   },
@@ -23320,9 +22756,8 @@
    "zh_src": "oplay"
   },
   "L24": {
-   "zh": "未命名飯店",
-   "name_en": "Ocean Bay Apartments",
-   "zh_src": "oplay"
+   "zh": "海灣公寓",
+   "name_en": "Ocean Bay Apartments"
   },
   "L240": {
    "zh": "富麗堂皇",
@@ -23376,11 +22811,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2412": {
-   "zh": "未命名商店",
-   "name_en": "Biff's Gun Supply",
-   "zh_src": "oplay"
-  },
   "L2413": {
    "zh": "蓋爾霍恩裝備行",
    "name_en": "Gellhorn Outfitters",
@@ -23417,9 +22847,8 @@
    "zh_src": "oplay"
   },
   "L242": {
-   "zh": "未命名建築",
-   "name_en": "Eternity Apartments",
-   "zh_src": "oplay"
+   "zh": "永恆公寓",
+   "name_en": "Eternity Apartments"
   },
   "L2420": {
    "zh": "工地",
@@ -23582,9 +23011,8 @@
    "zh_src": "oplay"
   },
   "L245": {
-   "zh": "未命名住宅",
-   "name_en": "The Borough Condominiums",
-   "zh_src": "oplay"
+   "zh": "布羅赫公寓",
+   "name_en": "The Borough Condominiums"
   },
   "L2450": {
    "zh": "未命名建築",
@@ -23642,9 +23070,8 @@
    "zh_src": "oplay"
   },
   "L2460": {
-   "zh": "未命名建築",
-   "name_en": "VCAR",
-   "zh_src": "oplay"
+   "zh": "VCAR",
+   "name_en": "VCAR"
   },
   "L2461": {
    "zh": "未命名建築",
@@ -23852,9 +23279,8 @@
    "zh_src": "oplay"
   },
   "L2499": {
-   "zh": "未命名景點",
-   "name_en": "Richard Barebone State Park",
-   "zh_src": "oplay"
+   "zh": "理查·巴博恩州立公園",
+   "name_en": "Richard Barebone State Park"
   },
   "L25": {
    "zh": "統治飯店",
@@ -23936,16 +23362,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2514": {
-   "zh": "未命名建築",
-   "name_en": "Yacht Showroom",
-   "zh_src": "oplay"
-  },
-  "L2515": {
-   "zh": "未命名建築",
-   "name_en": "Forbes Marine",
-   "zh_src": "oplay"
-  },
   "L2516": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -23959,11 +23375,6 @@
   "L2518": {
    "zh": "無限大樓",
    "name_en": "Infinity Tower",
-   "zh_src": "oplay"
-  },
-  "L2519": {
-   "zh": "未命名建築",
-   "name_en": "Etna Gallery",
    "zh_src": "oplay"
   },
   "L252": {
@@ -24021,11 +23432,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L253": {
-   "zh": "未命名住宅",
-   "name_en": "Peacock Bay Luxury Condominiums",
-   "zh_src": "oplay"
-  },
   "L2530": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -24077,9 +23483,8 @@
    "zh_src": "oplay"
   },
   "L2540": {
-   "zh": "未命名建築",
-   "name_en": "Ocala Court Apartments",
-   "zh_src": "oplay"
+   "zh": "奧卡拉法院公寓",
+   "name_en": "Ocala Court Apartments"
   },
   "L2541": {
    "zh": "騎兼滑俱樂部",
@@ -24162,9 +23567,8 @@
    "zh_src": "oplay"
   },
   "L2557": {
-   "zh": "未命名建築",
-   "name_en": "Superior Rent-A-Car",
-   "zh_src": "oplay"
+   "zh": "優質租車",
+   "name_en": "Superior Rent-A-Car"
   },
   "L2558": {
    "zh": "停車場",
@@ -24231,11 +23635,6 @@
    "name_en": "Sequoia Theater",
    "zh_src": "oplay"
   },
-  "L2570": {
-   "zh": "未命名建築",
-   "name_en": "El Pescado Picante",
-   "zh_src": "oplay"
-  },
   "L2571": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -24292,7 +23691,7 @@
    "zh_src": "oplay"
   },
   "L2583": {
-   "zh": "未命名商店",
+   "zh": "全球石油美食中心・跨城區",
    "name_en": "Globe Oil Food Center",
    "zh_src": "oplay"
   },
@@ -24312,9 +23711,8 @@
    "zh_src": "oplay"
   },
   "L2587": {
-   "zh": "未命名建築",
-   "name_en": "Savoy Faire",
-   "zh_src": "oplay"
+   "zh": "薩沃伊節",
+   "name_en": "Savoy Faire"
   },
   "L2588": {
    "zh": "未命名飯店",
@@ -24328,7 +23726,7 @@
   },
   "L259": {
    "zh": "我請你",
-   "name_en": "Te Invito Tradidional Mexican Food",
+   "name_en": "Te Invito - Tradidional Mexican Food",
    "zh_src": "oplay"
   },
   "L2590": {
@@ -24351,15 +23749,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2594": {
-   "zh": "未命名建築",
-   "name_en": "Ava Villas and Gardens",
-   "zh_src": "oplay"
-  },
   "L2595": {
-   "zh": "未命名建築",
-   "name_en": "Drift Auto Parts",
-   "zh_src": "oplay"
+   "zh": "漂流汽車零件",
+   "name_en": "Drift Auto Parts"
   },
   "L2596": {
    "zh": "未命名建築",
@@ -24382,9 +23774,8 @@
    "zh_src": "oplay"
   },
   "L26": {
-   "zh": "未命名飯店",
-   "name_en": "The Shores",
-   "zh_src": "oplay"
+   "zh": "海濱",
+   "name_en": "The Shores"
   },
   "L260": {
    "zh": "LTD 加油站",
@@ -24439,11 +23830,6 @@
   "L2609": {
    "zh": "賓可服飾",
    "name_en": "Binco",
-   "zh_src": "oplay"
-  },
-  "L261": {
-   "zh": "未命名商店",
-   "name_en": "Eager Beaver",
    "zh_src": "oplay"
   },
   "L2610": {
@@ -24547,23 +23933,12 @@
    "zh_src": "oplay"
   },
   "L2629": {
-   "zh": "未命名建築",
-   "name_en": "Meltdown Grilled Cheese",
-   "zh_src": "oplay"
+   "zh": "熔解烤乳酪",
+   "name_en": "Meltdown Grilled Cheese"
   },
   "L263": {
    "zh": "污水處理廠",
    "name_en": "Sewage Treatment Plant",
-   "zh_src": "oplay"
-  },
-  "L2630": {
-   "zh": "未命名建築",
-   "name_en": "Stockyard Walls",
-   "zh_src": "oplay"
-  },
-  "L2631": {
-   "zh": "未命名建築",
-   "name_en": "The Stockyard Collective",
    "zh_src": "oplay"
   },
   "L2632": {
@@ -24574,11 +23949,6 @@
   "L2633": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2634": {
-   "zh": "未命名建築",
-   "name_en": "Creps Inc.",
    "zh_src": "oplay"
   },
   "L2635": {
@@ -24766,11 +24136,6 @@
    "name_en": "Turn 5",
    "zh_src": "oplay"
   },
-  "L2669": {
-   "zh": "未命名建築",
-   "name_en": "Hamlet Correctional Institution Administration Building",
-   "zh_src": "oplay"
-  },
   "L267": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -24937,9 +24302,8 @@
    "zh_src": "oplay"
   },
   "L27": {
-   "zh": "未命名飯店",
-   "name_en": "The Alvaro",
-   "zh_src": "oplay"
+   "zh": "阿爾瓦羅",
+   "name_en": "The Alvaro"
   },
   "L270": {
    "zh": "未命名交通設施",
@@ -25245,11 +24609,6 @@
    "name_en": "Berth",
    "zh_src": "oplay"
   },
-  "L2756": {
-   "zh": "未命名建築",
-   "name_en": "Delfin Mall",
-   "zh_src": "oplay"
-  },
   "L2757": {
    "zh": "齊克小物",
    "name_en": "Zeke's Gadgets",
@@ -25416,19 +24775,8 @@
    "zh_src": "oplay"
   },
   "L2787": {
-   "zh": "未命名建築",
-   "name_en": "Vice City Community Arts Project",
-   "zh_src": "oplay"
-  },
-  "L2788": {
-   "zh": "未命名工業建築",
-   "name_en": "Worn Out Warehoiuse",
-   "zh_src": "oplay"
-  },
-  "L2789": {
-   "zh": "未命名建築",
-   "name_en": "Armas Imprenta",
-   "zh_src": "oplay"
+   "zh": "罪惡城社區藝術計劃",
+   "name_en": "Vice City Community Arts Project"
   },
   "L279": {
    "zh": "基地台",
@@ -25466,9 +24814,8 @@
    "zh_src": "oplay"
   },
   "L2796": {
-   "zh": "未命名建築",
-   "name_en": "Janjak's Garage",
-   "zh_src": "oplay"
+   "zh": "詹雅克車庫",
+   "name_en": "Janjak's Garage"
   },
   "L2797": {
    "zh": "未命名建築",
@@ -25486,9 +24833,8 @@
    "zh_src": "oplay"
   },
   "L28": {
-   "zh": "未命名飯店",
-   "name_en": "The Snowbird",
-   "zh_src": "oplay"
+   "zh": "雪鳥",
+   "name_en": "The Snowbird"
   },
   "L280": {
    "zh": "水塔",
@@ -25536,9 +24882,8 @@
    "zh_src": "oplay"
   },
   "L2808": {
-   "zh": "未命名建築",
-   "name_en": "Junior's Storage & Shipping",
-   "zh_src": "oplay"
+   "zh": "朱尼爾倉儲與運輸",
+   "name_en": "Junior's Storage & Shipping"
   },
   "L2809": {
    "zh": "未命名建築",
@@ -25616,9 +24961,8 @@
    "zh_src": "oplay"
   },
   "L2823": {
-   "zh": "未命名建築",
-   "name_en": "Defeeted-Fashion Boutik",
-   "zh_src": "oplay"
+   "zh": "戰敗時尚精品店",
+   "name_en": "Defeeted-Fashion Boutik"
   },
   "L2824": {
    "zh": "名隅",
@@ -25636,19 +24980,16 @@
    "zh_src": "oplay"
   },
   "L2827": {
-   "zh": "未命名建築",
-   "name_en": "Kerven's Building & Home Supply",
-   "zh_src": "oplay"
+   "zh": "克爾文建築與家居用品店",
+   "name_en": "Kerven's Building & Home Supply"
   },
   "L2828": {
-   "zh": "未命名建築",
-   "name_en": "Dannel Bakery & Cafe-Lisette's Food Store",
-   "zh_src": "oplay"
+   "zh": "丹尼爾麵包店與咖啡廳—莉塞特食品店",
+   "name_en": "Dannel Bakery & Cafe-Lisette's Food Store"
   },
   "L2829": {
-   "zh": "未命名建築",
-   "name_en": "The Juice Jam-El Chavalo",
-   "zh_src": "oplay"
+   "zh": "果汁狂歡—小查瓦洛",
+   "name_en": "The Juice Jam-El Chavalo"
   },
   "L283": {
    "zh": "加油站",
@@ -25661,19 +25002,16 @@
    "zh_src": "oplay"
   },
   "L2831": {
-   "zh": "未命名建築",
-   "name_en": "Andre's Auto Repairs",
-   "zh_src": "oplay"
+   "zh": "安德烈的汽車維修",
+   "name_en": "Andre's Auto Repairs"
   },
   "L2832": {
-   "zh": "未命名建築",
-   "name_en": "Hookah Lounge-Cell Center-Tattoo-Money Shift",
-   "zh_src": "oplay"
+   "zh": "水煙沙龍-細胞中心-刺青-金錢轉移",
+   "name_en": "Hookah Lounge-Cell Center-Tattoo-Money Shift"
   },
   "L2833": {
-   "zh": "未命名建築",
-   "name_en": "Aniela Fashions",
-   "zh_src": "oplay"
+   "zh": "阿尼埃拉時裝",
+   "name_en": "Aniela Fashions"
   },
   "L2834": {
    "zh": "未命名建築",
@@ -25729,14 +25067,12 @@
    "name_en": "Charlie's Kitchen"
   },
   "L2844": {
-   "zh": "未命名建築",
-   "name_en": "Vivi's Vegan Deli & Bakery-Bobbie's Hobbies",
-   "zh_src": "oplay"
+   "zh": "薇薇純素食熟食店與麵包店—波比的手工藝品",
+   "name_en": "Vivi's Vegan Deli & Bakery-Bobbie's Hobbies"
   },
   "L2845": {
-   "zh": "未命名建築",
-   "name_en": "Montoya Jewelers",
-   "zh_src": "oplay"
+   "zh": "蒙托亞珠寶商",
+   "name_en": "Montoya Jewelers"
   },
   "L2846": {
    "zh": "未命名建築",
@@ -25744,29 +25080,20 @@
    "zh_src": "oplay"
   },
   "L2847": {
-   "zh": "未命名建築",
-   "name_en": "Smoke Records",
-   "zh_src": "oplay"
+   "zh": "煙品唱片",
+   "name_en": "Smoke Records"
   },
   "L2848": {
-   "zh": "未命名建築",
-   "name_en": "Shoot-Out Recording Studio",
-   "zh_src": "oplay"
+   "zh": "交火錄音室",
+   "name_en": "Shoot-Out Recording Studio"
   },
   "L2849": {
-   "zh": "未命名建築",
-   "name_en": "Duke's Iron Boxing Gym",
-   "zh_src": "oplay"
-  },
-  "L285": {
-   "zh": "未命名景點",
-   "name_en": "Rank & Hank Big Wheel",
-   "zh_src": "oplay"
+   "zh": "杜克的鐵拳拳擊館",
+   "name_en": "Duke's Iron Boxing Gym"
   },
   "L2850": {
-   "zh": "未命名建築",
-   "name_en": "quokka",
-   "zh_src": "oplay"
+   "zh": "短耳袋鼠",
+   "name_en": "quokka"
   },
   "L2851": {
    "zh": "未命名建築",
@@ -25801,11 +25128,6 @@
   "L2857": {
    "zh": "未命名住宅",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2858": {
-   "zh": "未命名建築",
-   "name_en": "Grand Majestic Gym",
    "zh_src": "oplay"
   },
   "L2859": {
@@ -25846,19 +25168,16 @@
    "zh_src": "oplay"
   },
   "L2869": {
-   "zh": "未命名建築",
-   "name_en": "This / That",
-   "zh_src": "oplay"
+   "zh": "這個／那個",
+   "name_en": "This / That"
   },
   "L287": {
-   "zh": "未命名建築",
-   "name_en": "The Copperhead",
-   "zh_src": "oplay"
+   "zh": "銅蛇",
+   "name_en": "The Copperhead"
   },
   "L2872": {
-   "zh": "未命名建築",
-   "name_en": "Alpha Sports",
-   "zh_src": "oplay"
+   "zh": "阿爾法體育",
+   "name_en": "Alpha Sports"
   },
   "L2874": {
    "zh": "伍德哈奇槍械工匠",
@@ -25880,9 +25199,8 @@
    "zh_src": "oplay"
   },
   "L2879": {
-   "zh": "未命名建築",
-   "name_en": "Tequesta East",
-   "zh_src": "oplay"
+   "zh": "特奎斯塔東區",
+   "name_en": "Tequesta East"
   },
   "L288": {
    "zh": "未命名景點",
@@ -25910,9 +25228,8 @@
    "zh_src": "oplay"
   },
   "L2885": {
-   "zh": "未命名建築",
-   "name_en": "Shoreman's Ship Co.",
-   "zh_src": "oplay"
+   "zh": "肖爾曼船業公司",
+   "name_en": "Shoreman's Ship Co."
   },
   "L2886": {
    "zh": "未命名建築",
@@ -25990,9 +25307,8 @@
    "zh_src": "oplay"
   },
   "L29": {
-   "zh": "未命名飯店",
-   "name_en": "Cirque de Cuisine",
-   "zh_src": "oplay"
+   "zh": "烹飪馬戲團",
+   "name_en": "Cirque de Cuisine"
   },
   "L2900": {
    "zh": "未命名景點",
@@ -26209,9 +25525,8 @@
    "zh_src": "oplay"
   },
   "L294": {
-   "zh": "未命名餐廳",
-   "name_en": "Mason's Seafood Restaurant",
-   "zh_src": "oplay"
+   "zh": "梅森海鮮餐廳",
+   "name_en": "Mason's Seafood Restaurant"
   },
   "L2940": {
    "zh": "未命名建築",
@@ -26234,14 +25549,13 @@
    "zh_src": "oplay"
   },
   "L2944": {
-   "zh": "未命名景點",
+   "zh": "雷歐奈達未來美術館軟糖",
    "name_en": "FLAM Gummies",
    "zh_src": "oplay"
   },
   "L2945": {
-   "zh": "未命名建築",
-   "name_en": "Peterson's Autoshop",
-   "zh_src": "oplay"
+   "zh": "彼得森汽車修理工廠",
+   "name_en": "Peterson's Autoshop"
   },
   "L2946": {
    "zh": "未命名建築",
@@ -26249,9 +25563,8 @@
    "zh_src": "oplay"
   },
   "L2947": {
-   "zh": "未命名建築",
-   "name_en": "Victor's Autocare",
-   "zh_src": "oplay"
+   "zh": "維克多汽車保養中心",
+   "name_en": "Victor's Autocare"
   },
   "L2948": {
    "zh": "未命名建築",
@@ -26259,9 +25572,8 @@
    "zh_src": "oplay"
   },
   "L2949": {
-   "zh": "未命名建築",
-   "name_en": "Ticket Time",
-   "zh_src": "oplay"
+   "zh": "票務時間",
+   "name_en": "Ticket Time"
   },
   "L295": {
    "zh": "紅浣熊餐館",
@@ -26269,29 +25581,20 @@
    "zh_src": "oplay"
   },
   "L2950": {
-   "zh": "未命名建築",
-   "name_en": "Cornerback Sports Bar & Grill",
-   "zh_src": "oplay"
+   "zh": "角衛運動酒吧及烤肉店",
+   "name_en": "Cornerback Sports Bar & Grill"
   },
   "L2951": {
-   "zh": "未命名建築",
-   "name_en": "Emmanuel's Auto Body Shop",
-   "zh_src": "oplay"
+   "zh": "伊曼紐爾的汽車钣金廠",
+   "name_en": "Emmanuel's Auto Body Shop"
   },
   "L2952": {
-   "zh": "未命名建築",
-   "name_en": "Ronald's Auto Repair & Body Shop",
-   "zh_src": "oplay"
+   "zh": "羅納德汽車維修與車體廠",
+   "name_en": "Ronald's Auto Repair & Body Shop"
   },
   "L2953": {
-   "zh": "未命名建築",
-   "name_en": "3 Alta Street Apartments",
-   "zh_src": "oplay"
-  },
-  "L2954": {
-   "zh": "未命名建築",
-   "name_en": "Sanders Salvage",
-   "zh_src": "oplay"
+   "zh": "阿爾塔街 3 號公寓",
+   "name_en": "3 Alta Street Apartments"
   },
   "L2955": {
    "zh": "未命名建築",
@@ -26303,19 +25606,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2957": {
-   "zh": "未命名建築",
-   "name_en": "Cooper Scott Shipping Co.",
-   "zh_src": "oplay"
-  },
   "L2958": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2959": {
-   "zh": "未命名建築",
-   "name_en": "Municipal Metals",
    "zh_src": "oplay"
   },
   "L296": {
@@ -26323,15 +25616,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2960": {
-   "zh": "未命名建築",
-   "name_en": "Municipal Metals",
-   "zh_src": "oplay"
-  },
   "L2961": {
-   "zh": "未命名建築",
-   "name_en": "Synergy Plaza",
-   "zh_src": "oplay"
+   "zh": "協同廣場",
+   "name_en": "Synergy Plaza"
   },
   "L2962": {
    "zh": "未命名建築",
@@ -26394,7 +25681,7 @@
    "zh_src": "oplay"
   },
   "L2974": {
-   "zh": "未命名建築",
+   "zh": "厚顏背骨仔",
    "name_en": "The Cheeky Mutineer",
    "zh_src": "oplay"
   },
@@ -26528,9 +25815,8 @@
    "zh_src": "oplay"
   },
   "L3": {
-   "zh": "未命名飯店",
-   "name_en": "Brandy Carmine",
-   "zh_src": "oplay"
+   "zh": "布蘭迪·卡爾邁恩",
+   "name_en": "Brandy Carmine"
   },
   "L30": {
    "zh": "未命名公共設施",
@@ -26633,9 +25919,8 @@
    "zh_src": "oplay"
   },
   "L3017": {
-   "zh": "未命名建築",
-   "name_en": "William's Sportswear",
-   "zh_src": "oplay"
+   "zh": "威廉運動服裝",
+   "name_en": "William's Sportswear"
   },
   "L3018": {
    "zh": "公園",
@@ -26703,9 +25988,8 @@
    "zh_src": "oplay"
   },
   "L303": {
-   "zh": "未命名公共設施",
-   "name_en": "Port Gellhorn Center of Praise & Purpose",
-   "zh_src": "oplay"
+   "zh": "格爾霍恩港讚美與使命中心",
+   "name_en": "Port Gellhorn Center of Praise & Purpose"
   },
   "L3030": {
    "zh": "未命名建築",
@@ -26783,9 +26067,8 @@
    "zh_src": "oplay"
   },
   "L3044": {
-   "zh": "未命名建築",
-   "name_en": "Shirley's House",
-   "zh_src": "oplay"
+   "zh": "雪莉的家",
+   "name_en": "Shirley's House"
   },
   "L3045": {
    "zh": "未命名建築",
@@ -26853,9 +26136,8 @@
    "zh_src": "oplay"
   },
   "L3057": {
-   "zh": "未命名建築",
-   "name_en": "Velvet Palm Executive Motel",
-   "zh_src": "oplay"
+   "zh": "絲絨棕櫚高級汽車旅館",
+   "name_en": "Velvet Palm Executive Motel"
   },
   "L3058": {
    "zh": "未命名建築",
@@ -26872,14 +26154,8 @@
    "name_en": "Taco Bomb"
   },
   "L3060": {
-   "zh": "未命名建築",
-   "name_en": "Coconut Thrift Store",
-   "zh_src": "oplay"
-  },
-  "L3061": {
-   "zh": "未命名建築",
-   "name_en": "Wipeout Surf Store",
-   "zh_src": "oplay"
+   "zh": "椰子二手店",
+   "name_en": "Coconut Thrift Store"
   },
   "L3062": {
    "zh": "未命名建築",
@@ -26887,19 +26163,12 @@
    "zh_src": "oplay"
   },
   "L3063": {
-   "zh": "未命名建築",
-   "name_en": "Timber Key",
-   "zh_src": "oplay"
+   "zh": "木樁關鍵",
+   "name_en": "Timber Key"
   },
   "L3064": {
-   "zh": "未命名建築",
-   "name_en": "LTD Gas Station",
-   "zh_src": "oplay"
-  },
-  "L3065": {
-   "zh": "未命名建築",
-   "name_en": "The Snoozing Manatee Motel",
-   "zh_src": "oplay"
+   "zh": "LTD 加油站",
+   "name_en": "LTD Gas Station"
   },
   "L3066": {
    "zh": "未命名建築",
@@ -26912,28 +26181,12 @@
    "zh_src": "oplay"
   },
   "L3068": {
-   "zh": "未命名建築",
-   "name_en": "Food Mart",
-   "zh_src": "oplay"
-  },
-  "L3069": {
-   "zh": "未命名建築",
-   "name_en": "Gabriel Wexler Salon",
-   "zh_src": "oplay"
+   "zh": "食品超市",
+   "name_en": "Food Mart"
   },
   "L307": {
    "zh": "初星汽車旅館招牌",
    "name_en": "Starlet Motel Sign",
-   "zh_src": "oplay"
-  },
-  "L3070": {
-   "zh": "未命名建築",
-   "name_en": "Ava Adair Gallery",
-   "zh_src": "oplay"
-  },
-  "L3071": {
-   "zh": "未命名建築",
-   "name_en": "Julius Teaser",
    "zh_src": "oplay"
   },
   "L3072": {
@@ -26952,9 +26205,8 @@
    "zh_src": "oplay"
   },
   "L3075": {
-   "zh": "未命名建築",
-   "name_en": "The Calique",
-   "zh_src": "oplay"
+   "zh": "卡利克",
+   "name_en": "The Calique"
   },
   "L3076": {
    "zh": "未命名建築",
@@ -27011,9 +26263,8 @@
    "zh_src": "oplay"
   },
   "L3086": {
-   "zh": "未命名建築",
-   "name_en": "Marbles",
-   "zh_src": "oplay"
+   "zh": "瑪布爾斯",
+   "name_en": "Marbles"
   },
   "L3087": {
    "zh": "未命名建築",
@@ -27088,11 +26339,6 @@
   "L310": {
    "zh": "漢克鬆餅",
    "name_en": "Hank's Waffles",
-   "zh_src": "oplay"
-  },
-  "L3100": {
-   "zh": "未命名建築",
-   "name_en": "In House",
    "zh_src": "oplay"
   },
   "L3101": {
@@ -27171,9 +26417,8 @@
    "zh_src": "oplay"
   },
   "L3115": {
-   "zh": "未命名景點",
-   "name_en": "Gimme All Your Oil",
-   "zh_src": "oplay"
+   "zh": "給我所有的石油",
+   "name_en": "Gimme All Your Oil"
   },
   "L3116": {
    "zh": "公車站",
@@ -27261,9 +26506,8 @@
    "zh_src": "oplay"
   },
   "L3131": {
-   "zh": "未命名建築",
-   "name_en": "Vape & Smoke Shop",
-   "zh_src": "oplay"
+   "zh": "電子煙與煙草店",
+   "name_en": "Vape & Smoke Shop"
   },
   "L3132": {
    "zh": "未命名建築",
@@ -27286,9 +26530,8 @@
    "zh_src": "oplay"
   },
   "L3136": {
-   "zh": "未命名建築",
-   "name_en": "VCA Motorsports",
-   "zh_src": "oplay"
+   "zh": "VCA 賽車運動",
+   "name_en": "VCA Motorsports"
   },
   "L3137": {
    "zh": "未命名建築",
@@ -27296,9 +26539,8 @@
    "zh_src": "oplay"
   },
   "L3138": {
-   "zh": "未命名建築",
-   "name_en": "Bailey's Bail Bonds",
-   "zh_src": "oplay"
+   "zh": "貝利保釋金公司",
+   "name_en": "Bailey's Bail Bonds"
   },
   "L3139": {
    "zh": "埃米利奧的汽車中心",
@@ -27315,9 +26557,8 @@
    "zh_src": "oplay"
   },
   "L3141": {
-   "zh": "未命名建築",
-   "name_en": "Superior Auto Parts",
-   "zh_src": "oplay"
+   "zh": "優質汽車零件",
+   "name_en": "Superior Auto Parts"
   },
   "L3142": {
    "zh": "未命名建築",
@@ -27429,11 +26670,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3162": {
-   "zh": "未命名建築",
-   "name_en": "Department of Human Services",
-   "zh_src": "oplay"
-  },
   "L3163": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -27465,7 +26701,7 @@
    "zh_src": "oplay"
   },
   "L3169": {
-   "zh": "未命名建築",
+   "zh": "絕緻表哥卡洛的茜影",
    "name_en": "Cousin Carlo's",
    "zh_src": "oplay"
   },
@@ -27475,7 +26711,7 @@
    "zh_src": "oplay"
   },
   "L3170": {
-   "zh": "未命名建築",
+   "zh": "深潛大師深海木屋",
    "name_en": "Plunge-Masters",
    "zh_src": "oplay"
   },
@@ -27509,14 +26745,8 @@
    "name_en": "Flip Flop House"
   },
   "L3178": {
-   "zh": "未命名建築",
-   "name_en": "Leonida Marine Center",
-   "zh_src": "oplay"
-  },
-  "L3179": {
-   "zh": "未命名建築",
-   "name_en": "Getaway Cafe & Deli",
-   "zh_src": "oplay"
+   "zh": "列奧尼達海洋中心",
+   "name_en": "Leonida Marine Center"
   },
   "L318": {
    "zh": "未命名建築",
@@ -27541,11 +26771,6 @@
   "L3183": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3184": {
-   "zh": "未命名建築",
-   "name_en": "Key Lento Community Center",
    "zh_src": "oplay"
   },
   "L3185": {
@@ -27586,11 +26811,6 @@
   "L3191": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3192": {
-   "zh": "未命名建築",
-   "name_en": "The Veterans Vault General Store",
    "zh_src": "oplay"
   },
   "L3193": {
@@ -27689,14 +26909,12 @@
    "zh_src": "oplay"
   },
   "L3210": {
-   "zh": "未命名建築",
-   "name_en": "Extremadura",
-   "zh_src": "oplay"
+   "zh": "埃斯特雷馬杜拉",
+   "name_en": "Extremadura"
   },
   "L3211": {
-   "zh": "未命名建築",
-   "name_en": "Sinfrontera National Bank",
-   "zh_src": "oplay"
+   "zh": "辛弗倫特拉國家銀行",
+   "name_en": "Sinfrontera National Bank"
   },
   "L3212": {
    "zh": "未命名建築",
@@ -27763,19 +26981,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3224": {
-   "zh": "未命名建築",
-   "name_en": "García Logistics",
-   "zh_src": "oplay"
-  },
   "L3225": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3226": {
-   "zh": "未命名建築",
-   "name_en": "Bull",
    "zh_src": "oplay"
   },
   "L3228": {
@@ -27826,11 +27034,6 @@
   "L3236": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3237": {
-   "zh": "未命名建築",
-   "name_en": "Creative Market",
    "zh_src": "oplay"
   },
   "L3239": {
@@ -27964,14 +27167,12 @@
    "zh_src": "oplay"
   },
   "L3262": {
-   "zh": "未命名建築",
-   "name_en": "Auto Shop",
-   "zh_src": "oplay"
+   "zh": "汽車維修廠",
+   "name_en": "Auto Shop"
   },
   "L3263": {
-   "zh": "未命名建築",
-   "name_en": "Sunrise",
-   "zh_src": "oplay"
+   "zh": "日出",
+   "name_en": "Sunrise"
   },
   "L3264": {
    "zh": "半島",
@@ -27979,22 +27180,15 @@
    "zh_src": "oplay"
   },
   "L3265": {
-   "zh": "未命名建築",
-   "name_en": "Blessed Food Market",
-   "zh_src": "oplay"
-  },
-  "L3266": {
-   "zh": "未命名建築",
-   "name_en": "Basura Condominiums",
-   "zh_src": "oplay"
+   "zh": "祝福食品市場",
+   "name_en": "Blessed Food Market"
   },
   "L3267": {
-   "zh": "未命名建築",
-   "name_en": "Fleeca",
-   "zh_src": "oplay"
+   "zh": "弗利卡",
+   "name_en": "Fleeca"
   },
   "L3268": {
-   "zh": "未命名建築",
+   "zh": "蘭托礁島糖果貨車",
    "name_en": "Key Lento Candy",
    "zh_src": "oplay"
   },
@@ -28006,11 +27200,6 @@
   "L327": {
    "zh": "未命名景點",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3270": {
-   "zh": "未命名建築",
-   "name_en": "Calder House",
    "zh_src": "oplay"
   },
   "L3271": {
@@ -28039,19 +27228,16 @@
    "zh_src": "oplay"
   },
   "L3276": {
-   "zh": "未命名建築",
-   "name_en": "Iguana",
-   "zh_src": "oplay"
+   "zh": "鬣蜥",
+   "name_en": "Iguana"
   },
   "L3277": {
-   "zh": "未命名建築",
-   "name_en": "Fairbanks Pharmacy",
-   "zh_src": "oplay"
+   "zh": "費爾班克斯藥房",
+   "name_en": "Fairbanks Pharmacy"
   },
   "L3278": {
-   "zh": "未命名建築",
-   "name_en": "The Buckingham",
-   "zh_src": "oplay"
+   "zh": "白金漢",
+   "name_en": "The Buckingham"
   },
   "L3279": {
    "zh": "未命名建築",
@@ -28074,7 +27260,7 @@
    "zh_src": "oplay"
   },
   "L3282": {
-   "zh": "未命名建築",
+   "zh": "箭頭加油站・珍珠區",
    "name_en": "Arrow Gas",
    "zh_src": "oplay"
   },
@@ -28131,6 +27317,10 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L3296": {
+   "zh": "諾拉",
+   "name_en": "Nola"
+  },
   "L3298": {
    "zh": "公車站",
    "name_en": "",
@@ -28170,30 +27360,18 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3307": {
-   "zh": "未命名商店",
-   "name_en": "Bargain World Thrift Store",
-   "zh_src": "oplay"
-  },
-  "L3309": {
-   "zh": "未命名建築",
-   "name_en": "Callus",
-   "zh_src": "oplay"
-  },
   "L331": {
    "zh": "未命名景點",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L3310": {
-   "zh": "未命名建築",
-   "name_en": "Podium Sports",
-   "zh_src": "oplay"
+   "zh": "Podium 體育",
+   "name_en": "Podium Sports"
   },
   "L3311": {
-   "zh": "未命名建築",
-   "name_en": "The Fitz-Gerald",
-   "zh_src": "oplay"
+   "zh": "菲茨傑拉德",
+   "name_en": "The Fitz-Gerald"
   },
   "L3312": {
    "zh": "公車站",
@@ -28260,9 +27438,8 @@
    "name_en": "Slinger"
   },
   "L3325": {
-   "zh": "未命名建築",
-   "name_en": "Podium Sports",
-   "zh_src": "oplay"
+   "zh": "Podium 體育",
+   "name_en": "Podium Sports"
   },
   "L3326": {
    "zh": "未命名建築",
@@ -28429,19 +27606,9 @@
    "name_en": "Turn 7C",
    "zh_src": "oplay"
   },
-  "L3359": {
-   "zh": "未命名建築",
-   "name_en": "Porcelain Boutique Bathrooms",
-   "zh_src": "oplay"
-  },
   "L336": {
    "zh": "基地台",
    "name_en": "Cell Tower",
-   "zh_src": "oplay"
-  },
-  "L3360": {
-   "zh": "未命名建築",
-   "name_en": "State Gallery",
    "zh_src": "oplay"
   },
   "L3361": {
@@ -28462,11 +27629,6 @@
   "L3364": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3365": {
-   "zh": "未命名建築",
-   "name_en": "Hivemind Behavioral Center",
    "zh_src": "oplay"
   },
   "L3366": {
@@ -28527,11 +27689,6 @@
   "L3376": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3377": {
-   "zh": "未命名建築",
-   "name_en": "Fish Bits Seafood Processing",
    "zh_src": "oplay"
   },
   "L3378": {
@@ -28655,9 +27812,8 @@
    "zh_src": "oplay"
   },
   "L34": {
-   "zh": "未命名飯店",
-   "name_en": "Harlequin",
-   "zh_src": "oplay"
+   "zh": "哈爾基昆",
+   "name_en": "Harlequin"
   },
   "L340": {
    "zh": "未命名住宅",
@@ -28710,9 +27866,8 @@
    "zh_src": "oplay"
   },
   "L3409": {
-   "zh": "未命名建築",
-   "name_en": "Ziggy's Auto Body Shop",
-   "zh_src": "oplay"
+   "zh": "齊吉的汽車烤漆廠",
+   "name_en": "Ziggy's Auto Body Shop"
   },
   "L341": {
    "zh": "247 超級市場",
@@ -28754,11 +27909,6 @@
    "name_en": "The Atoll Bar & Grill",
    "zh_src": "oplay"
   },
-  "L3417": {
-   "zh": "未命名建築",
-   "name_en": "Bull & Buck Steakhouse",
-   "zh_src": "oplay"
-  },
   "L3418": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -28785,9 +27935,8 @@
    "zh_src": "oplay"
   },
   "L3422": {
-   "zh": "未命名建築",
-   "name_en": "St. Lucia Lighthouse",
-   "zh_src": "oplay"
+   "zh": "聖盧西亞燈塔",
+   "name_en": "St. Lucia Lighthouse"
   },
   "L3423": {
    "zh": "未命名建築",
@@ -28822,11 +27971,6 @@
   "L3429": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L343": {
-   "zh": "未命名建築",
-   "name_en": "Key Lento Tourist Information",
    "zh_src": "oplay"
   },
   "L3430": {
@@ -28880,9 +28024,8 @@
    "zh_src": "oplay"
   },
   "L344": {
-   "zh": "未命名商店",
-   "name_en": "Strip Mall",
-   "zh_src": "oplay"
+   "zh": "購物中心",
+   "name_en": "Strip Mall"
   },
   "L3440": {
    "zh": "托拉灣",
@@ -29174,24 +28317,9 @@
    "name_en": "Coastal Auto Care",
    "zh_src": "oplay"
   },
-  "L3493": {
-   "zh": "未命名建築",
-   "name_en": "The Pelican's Prize",
-   "zh_src": "oplay"
-  },
-  "L3494": {
-   "zh": "未命名建築",
-   "name_en": "The Red Lotus",
-   "zh_src": "oplay"
-  },
   "L3495": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3496": {
-   "zh": "未命名建築",
-   "name_en": "McGraw Contracting",
    "zh_src": "oplay"
   },
   "L3498": {
@@ -29287,16 +28415,6 @@
   "L3513": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3514": {
-   "zh": "未命名建築",
-   "name_en": "Joseph Shaw Builders-Livingstone Dry Cleaners-B. Vaughn & Co. Insurance-A. Tucker Locksmith Services",
-   "zh_src": "oplay"
-  },
-  "L3515": {
-   "zh": "未命名建築",
-   "name_en": "The Trawler Restaurant & Bar",
    "zh_src": "oplay"
   },
   "L3516": {
@@ -29399,21 +28517,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3534": {
-   "zh": "未命名建築",
-   "name_en": "Key Lento Canoes & Kayaks",
-   "zh_src": "oplay"
-  },
-  "L3535": {
-   "zh": "未命名建築",
-   "name_en": "L.S. Skinner Propane",
-   "zh_src": "oplay"
-  },
-  "L3536": {
-   "zh": "未命名建築",
-   "name_en": "Out of Depth Diving",
-   "zh_src": "oplay"
-  },
   "L3537": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -29485,9 +28588,8 @@
    "zh_src": "oplay"
   },
   "L355": {
-   "zh": "未命名商店",
-   "name_en": "For Rent",
-   "zh_src": "oplay"
+   "zh": "出租",
+   "name_en": "For Rent"
   },
   "L3550": {
    "zh": "未命名建築",
@@ -29537,11 +28639,6 @@
   "L3559": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L356": {
-   "zh": "未命名商店",
-   "name_en": "Boom Lounge & Nightclub",
    "zh_src": "oplay"
   },
   "L3560": {
@@ -29614,11 +28711,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3573": {
-   "zh": "未命名建築",
-   "name_en": "June Import & Export Warehouse",
-   "zh_src": "oplay"
-  },
   "L3574": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -29644,16 +28736,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3579": {
-   "zh": "未命名建築",
-   "name_en": "Moreau Watch Tower",
-   "zh_src": "oplay"
-  },
-  "L358": {
-   "zh": "未命名建築",
-   "name_en": "Hamlet Town Hall",
-   "zh_src": "oplay"
-  },
   "L3580": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -29669,11 +28751,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3583": {
-   "zh": "未命名建築",
-   "name_en": "Cellerica Empowerment Center",
-   "zh_src": "oplay"
-  },
   "L3584": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -29687,11 +28764,6 @@
   "L3586": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3587": {
-   "zh": "未命名建築",
-   "name_en": "Plaza Island Motel",
    "zh_src": "oplay"
   },
   "L3588": {
@@ -29734,28 +28806,12 @@
    "zh_src": "oplay"
   },
   "L3595": {
-   "zh": "未命名建築",
-   "name_en": "Back Paddlers Raw Bar",
-   "zh_src": "oplay"
-  },
-  "L3596": {
-   "zh": "未命名建築",
-   "name_en": "Mini Mart",
-   "zh_src": "oplay"
-  },
-  "L3597": {
-   "zh": "未命名建築",
-   "name_en": "Paul Fisher & Sons Seafood",
-   "zh_src": "oplay"
+   "zh": "後划手生鮮吧",
+   "name_en": "Back Paddlers Raw Bar"
   },
   "L3598": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3599": {
-   "zh": "未命名建築",
-   "name_en": "Bay Canning Co.",
    "zh_src": "oplay"
   },
   "L36": {
@@ -29769,9 +28825,8 @@
    "zh_src": "oplay"
   },
   "L3600": {
-   "zh": "未命名建築",
-   "name_en": "Capri Country Club",
-   "zh_src": "oplay"
+   "zh": "卡普里鄉村俱樂部",
+   "name_en": "Capri Country Club"
   },
   "L3601": {
    "zh": "未命名建築",
@@ -29818,11 +28873,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L361": {
-   "zh": "未命名商店",
-   "name_en": "Hamlet Community Pharmacy",
-   "zh_src": "oplay"
-  },
   "L3610": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -29849,14 +28899,12 @@
    "zh_src": "oplay"
   },
   "L3615": {
-   "zh": "未命名建築",
-   "name_en": "Leonida Credit Union",
-   "zh_src": "oplay"
+   "zh": "列奧尼達信用合作社",
+   "name_en": "Leonida Credit Union"
   },
   "L3616": {
-   "zh": "未命名建築",
-   "name_en": "Leonida Credit Union Car Park",
-   "zh_src": "oplay"
+   "zh": "列奧尼達信用合作社停車場",
+   "name_en": "Leonida Credit Union Car Park"
   },
   "L3617": {
    "zh": "未命名建築",
@@ -29914,9 +28962,8 @@
    "zh_src": "oplay"
   },
   "L3628": {
-   "zh": "未命名建築",
-   "name_en": "Splattered House",
-   "zh_src": "oplay"
+   "zh": "潑灑之家",
+   "name_en": "Splattered House"
   },
   "L3629": {
    "zh": "未命名建築",
@@ -29959,14 +29006,12 @@
    "zh_src": "oplay"
   },
   "L3636": {
-   "zh": "未命名建築",
-   "name_en": "Temner Technologies",
-   "zh_src": "oplay"
+   "zh": "特姆納科技",
+   "name_en": "Temner Technologies"
   },
   "L3637": {
-   "zh": "未命名建築",
-   "name_en": "Leonida Brewing Company",
-   "zh_src": "oplay"
+   "zh": "列奧尼達釀酒公司",
+   "name_en": "Leonida Brewing Company"
   },
   "L3638": {
    "zh": "未命名建築",
@@ -30024,18 +29069,12 @@
    "zh_src": "oplay"
   },
   "L3648": {
-   "zh": "未命名建築",
-   "name_en": "Seal Solutions Co.",
-   "zh_src": "oplay"
+   "zh": "海豹解決方案公司",
+   "name_en": "Seal Solutions Co."
   },
   "L3649": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L365": {
-   "zh": "未命名商店",
-   "name_en": "Hamlet Homewares",
    "zh_src": "oplay"
   },
   "L3650": {
@@ -30068,30 +29107,18 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3657": {
-   "zh": "未命名建築",
-   "name_en": "McCarthy's Fruit Stand",
-   "zh_src": "oplay"
-  },
   "L3658": {
    "zh": "蓋爾霍恩露天戲院",
    "name_en": "Gellhorn Drive-In Theatre",
    "zh_src": "oplay"
   },
   "L3659": {
-   "zh": "未命名建築",
-   "name_en": "Daydream Designs",
-   "zh_src": "oplay"
-  },
-  "L366": {
-   "zh": "未命名商店",
-   "name_en": "WSK Real Estate Group",
-   "zh_src": "oplay"
+   "zh": "白日夢設計",
+   "name_en": "Daydream Designs"
   },
   "L3660": {
-   "zh": "未命名建築",
-   "name_en": "Whitehart",
-   "zh_src": "oplay"
+   "zh": "懷特哈特",
+   "name_en": "Whitehart"
   },
   "L3661": {
    "zh": "未命名建築",
@@ -30099,9 +29126,8 @@
    "zh_src": "oplay"
   },
   "L3662": {
-   "zh": "未命名建築",
-   "name_en": "Dean Taylor & Associates Attorneys",
-   "zh_src": "oplay"
+   "zh": "迪恩·泰勒與合夥律師事務所",
+   "name_en": "Dean Taylor & Associates Attorneys"
   },
   "L3663": {
    "zh": "卡普里音樂廳",
@@ -30132,20 +29158,14 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L367": {
-   "zh": "未命名商店",
-   "name_en": "Rodrigo's Hardware & Supplies",
-   "zh_src": "oplay"
-  },
   "L3670": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L3671": {
-   "zh": "未命名建築",
-   "name_en": "Broken Spines-Hobart Gallery-Eve Tanner",
-   "zh_src": "oplay"
+   "zh": "斷脊-霍巴特畫廊-伊芙·坦納",
+   "name_en": "Broken Spines-Hobart Gallery-Eve Tanner"
   },
   "L3672": {
    "zh": "未命名建築",
@@ -30153,9 +29173,8 @@
    "zh_src": "oplay"
   },
   "L3673": {
-   "zh": "未命名建築",
-   "name_en": "Amalgam Thermoplastic",
-   "zh_src": "oplay"
+   "zh": "合金熱塑性材料",
+   "name_en": "Amalgam Thermoplastic"
   },
   "L3674": {
    "zh": "未命名建築",
@@ -30168,29 +29187,20 @@
    "zh_src": "oplay"
   },
   "L3676": {
-   "zh": "未命名建築",
-   "name_en": "Wild Goat Tavern",
-   "zh_src": "oplay"
+   "zh": "野山羊酒館",
+   "name_en": "Wild Goat Tavern"
   },
   "L3677": {
-   "zh": "未命名建築",
-   "name_en": "Aurelie Harden Chocolatier",
-   "zh_src": "oplay"
+   "zh": "奧雷利·哈登巧克力店",
+   "name_en": "Aurelie Harden Chocolatier"
   },
   "L3678": {
-   "zh": "未命名建築",
-   "name_en": "Capri Brasserie",
-   "zh_src": "oplay"
+   "zh": "卡普里法式餐廳",
+   "name_en": "Capri Brasserie"
   },
   "L3679": {
-   "zh": "未命名建築",
-   "name_en": "Groovy Nautical Sports",
-   "zh_src": "oplay"
-  },
-  "L368": {
-   "zh": "未命名商店",
-   "name_en": "G. Whitehurst's Antiques & Valuables",
-   "zh_src": "oplay"
+   "zh": "格魯維航海運動",
+   "name_en": "Groovy Nautical Sports"
   },
   "L3680": {
    "zh": "未命名建築",
@@ -30222,9 +29232,8 @@
    "name_en": "Capri Police Station"
   },
   "L3686": {
-   "zh": "未命名建築",
-   "name_en": "Capri Lodge",
-   "zh_src": "oplay"
+   "zh": "卡普里旅館",
+   "name_en": "Capri Lodge"
   },
   "L3687": {
    "zh": "未命名建築",
@@ -30241,20 +29250,14 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L369": {
-   "zh": "未命名商店",
-   "name_en": "Pitcher Lounge Sports Rock Café",
-   "zh_src": "oplay"
-  },
   "L3690": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L3691": {
-   "zh": "未命名建築",
-   "name_en": "Church",
-   "zh_src": "oplay"
+   "zh": "教堂",
+   "name_en": "Church"
   },
   "L3692": {
    "zh": "未命名建築",
@@ -30412,9 +29415,8 @@
    "zh_src": "oplay"
   },
   "L372": {
-   "zh": "未命名商店",
-   "name_en": "Liquor Store",
-   "zh_src": "oplay"
+   "zh": "酒品店",
+   "name_en": "Liquor Store"
   },
   "L3720": {
    "zh": "未命名建築",
@@ -30442,9 +29444,8 @@
    "zh_src": "oplay"
   },
   "L3725": {
-   "zh": "未命名建築",
-   "name_en": "Rusty Town",
-   "zh_src": "oplay"
+   "zh": "鏽城",
+   "name_en": "Rusty Town"
   },
   "L3726": {
    "zh": "未命名建築",
@@ -30487,9 +29488,8 @@
    "zh_src": "oplay"
   },
   "L3734": {
-   "zh": "未命名建築",
-   "name_en": "Gazebo",
-   "zh_src": "oplay"
+   "zh": "涼亭",
+   "name_en": "Gazebo"
   },
   "L3735": {
    "zh": "未命名建築",
@@ -30544,16 +29544,6 @@
   "L3744": {
    "zh": "柔弱",
    "name_en": "Effete",
-   "zh_src": "oplay"
-  },
-  "L3745": {
-   "zh": "未命名建築",
-   "name_en": "Sipster",
-   "zh_src": "oplay"
-  },
-  "L3746": {
-   "zh": "未命名建築",
-   "name_en": "Vice Fine Art",
    "zh_src": "oplay"
   },
   "L3747": {
@@ -30636,10 +29626,6 @@
   "L3767": {
    "zh": "梅利梅洛迷你市場",
    "name_en": "Meli Melo Mini Market"
-  },
-  "L3768": {
-   "zh": "列昂批發鞋店-???-凱齊亞美髮沙龍-達內爾-切茲洛芙莉餐廳",
-   "name_en": "Leon's Wholesale Shoes-???-Keziah's Beauty Salon-Darnell's-Chez Lovelie Restaurant"
   },
   "L3769": {
    "zh": "雙重背叛康復中心",
@@ -30736,11 +29722,6 @@
    "zh": "雜貨店樂透啤酒",
    "name_en": "Groceries Lotto Beer"
   },
-  "L38": {
-   "zh": "未命名公共設施",
-   "name_en": "Elliott Design Museum",
-   "zh_src": "oplay"
-  },
   "L380": {
    "zh": "救生員瞭望台",
    "name_en": "Lifeguard Tower",
@@ -30825,16 +29806,6 @@
    "name_en": "Pegassi Residences West Tower",
    "zh_src": "oplay"
   },
-  "L384": {
-   "zh": "未命名建築",
-   "name_en": "Lotus One",
-   "zh_src": "oplay"
-  },
-  "L385": {
-   "zh": "未命名建築",
-   "name_en": "Lotus Two",
-   "zh_src": "oplay"
-  },
   "L3858": {
    "zh": "CORA 科技",
    "name_en": "CORA Technology"
@@ -30842,11 +29813,6 @@
   "L3859": {
    "zh": "創世汽車旅館",
    "name_en": "Genesis Motel"
-  },
-  "L386": {
-   "zh": "未命名建築",
-   "name_en": "Saint Malo II",
-   "zh_src": "oplay"
   },
   "L3860": {
    "zh": "德魯斯州立銀行",
@@ -30925,19 +29891,9 @@
    "zh": "字裡行間書店",
    "name_en": "Between the Lines Bookstore"
   },
-  "L388": {
-   "zh": "未命名建築",
-   "name_en": "Monezza Heights Condominium",
-   "zh_src": "oplay"
-  },
   "L3880": {
    "zh": "冷豆-甜蜜樂趣",
    "name_en": "Cool Beans-Sweet Thrills"
-  },
-  "L389": {
-   "zh": "未命名住宅",
-   "name_en": "Bright Spring Apartments",
-   "zh_src": "oplay"
   },
   "L3895": {
    "zh": "施洛特營造",
@@ -31023,25 +29979,14 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L397": {
-   "zh": "未命名飯店",
-   "name_en": "Pearl Hotel & Restaurant",
-   "zh_src": "oplay"
-  },
-  "L398": {
-   "zh": "未命名建築",
-   "name_en": "Watson Bay Volunteer Fire Rescue",
-   "zh_src": "oplay"
-  },
   "L399": {
    "zh": "製糖廠",
    "name_en": "Sugar Mill",
    "zh_src": "oplay"
   },
   "L4": {
-   "zh": "未命名住宅",
-   "name_en": "Crimson Palms Condominiums",
-   "zh_src": "oplay"
+   "zh": "深紅棕櫚公寓",
+   "name_en": "Crimson Palms Condominiums"
   },
   "L40": {
    "zh": "木棧道",
@@ -31072,11 +30017,6 @@
    "zh": "特奎斯塔社區外聯計劃",
    "name_en": "Tequesta Community Outreach Project"
   },
-  "L404": {
-   "zh": "未命名建築",
-   "name_en": "Lewis's Used Cars",
-   "zh_src": "oplay"
-  },
   "L4049": {
    "zh": "酸堡",
    "name_en": "Fort Acid"
@@ -31093,11 +30033,6 @@
   "L406": {
    "zh": "希羅加油站",
    "name_en": "Xero Gas Station",
-   "zh_src": "oplay"
-  },
-  "L407": {
-   "zh": "未命名建築",
-   "name_en": "Ambrosia Tractor Supply",
    "zh_src": "oplay"
   },
   "L408": {
@@ -31124,20 +30059,14 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L411": {
-   "zh": "未命名公共設施",
-   "name_en": "Port Gellhorn Police Department",
-   "zh_src": "oplay"
-  },
   "L412": {
    "zh": "未命名工業建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L413": {
-   "zh": "未命名建築",
-   "name_en": "Qwick-Fix Autocare",
-   "zh_src": "oplay"
+   "zh": "快修汽車服務",
+   "name_en": "Qwick-Fix Autocare"
   },
   "L414": {
    "zh": "未命名建築",
@@ -31155,13 +30084,12 @@
    "zh_src": "oplay"
   },
   "L417": {
-   "zh": "未命名商店",
-   "name_en": "Marie Jewelry Shop",
-   "zh_src": "oplay"
+   "zh": "瑪麗珠寶店",
+   "name_en": "Marie Jewelry Shop"
   },
   "L418": {
    "zh": "未命名商店",
-   "name_en": "Jenniflore Bags-La Perle Coin Laundry",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L419": {
@@ -31218,25 +30146,14 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L428": {
-   "zh": "未命名建築",
-   "name_en": "Crayshaw Park",
-   "zh_src": "oplay"
-  },
   "L429": {
    "zh": "未命名交通設施",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L43": {
-   "zh": "未命名建築",
-   "name_en": "The Banana Hole",
-   "zh_src": "oplay"
-  },
-  "L430": {
-   "zh": "未命名景點",
-   "name_en": "Bobcat Key Experimental Home",
-   "zh_src": "oplay"
+   "zh": "香蕉洞",
+   "name_en": "The Banana Hole"
   },
   "L431": {
    "zh": "葉片高爾夫球場",
@@ -31349,16 +30266,6 @@
   "L441": {
    "zh": "罪惡市藝術中心捷運站",
    "name_en": "Vice City Arts Center Metro Station",
-   "zh_src": "oplay"
-  },
-  "L442": {
-   "zh": "未命名住宅",
-   "name_en": "Peacock Bay Luxury Condominiums",
-   "zh_src": "oplay"
-  },
-  "L443": {
-   "zh": "未命名住宅",
-   "name_en": "Peacock Bay Luxury Condominiums",
    "zh_src": "oplay"
   },
   "L444": {
@@ -31494,9 +30401,8 @@
    "name_en": "Chariot Hotel and Resort"
   },
   "L448": {
-   "zh": "未命名交通設施",
-   "name_en": "Fleeca Field Parking Garage",
-   "zh_src": "oplay"
+   "zh": "弗利卡農場停車場",
+   "name_en": "Fleeca Field Parking Garage"
   },
   "L4482": {
    "zh": "天堂汽車旅館",
@@ -31534,11 +30440,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L451": {
-   "zh": "未命名建築",
-   "name_en": "Cappo Appliances",
-   "zh_src": "oplay"
-  },
   "L452": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -31565,14 +30466,12 @@
    "zh_src": "oplay"
   },
   "L457": {
-   "zh": "未命名飯店",
-   "name_en": "Hamlet Renaissance",
-   "zh_src": "oplay"
+   "zh": "哈姆雷特文藝復興",
+   "name_en": "Hamlet Renaissance"
   },
   "L458": {
-   "zh": "未命名住宅",
-   "name_en": "Tequesta Tides Hotel & Spa",
-   "zh_src": "oplay"
+   "zh": "特奎斯塔潮汐水療酒店",
+   "name_en": "Tequesta Tides Hotel & Spa"
   },
   "L4585": {
    "zh": "馬洛莉的潦草小店",
@@ -31583,28 +30482,24 @@
    "name_en": "Eberstark Inn & Eatery"
   },
   "L459": {
-   "zh": "未命名公共設施",
-   "name_en": "Shaw Community Hall",
-   "zh_src": "oplay"
+   "zh": "肖社區會堂",
+   "name_en": "Shaw Community Hall"
   },
   "L4596": {
    "zh": "沼澤動物公園",
    "name_en": "Marshland Animal Park"
   },
   "L46": {
-   "zh": "未命名飯店",
-   "name_en": "Sunlite Motel",
-   "zh_src": "oplay"
+   "zh": "陽光汽車旅館",
+   "name_en": "Sunlite Motel"
   },
   "L460": {
-   "zh": "未命名飯店",
-   "name_en": "Congress Inn",
-   "zh_src": "oplay"
+   "zh": "國會旅館",
+   "name_en": "Congress Inn"
   },
   "L461": {
-   "zh": "未命名住宅",
-   "name_en": "Neo Paloma Apartments",
-   "zh_src": "oplay"
+   "zh": "新帕洛馬公寓",
+   "name_en": "Neo Paloma Apartments"
   },
   "L4616": {
    "zh": "速金貸",
@@ -31664,11 +30559,6 @@
   "L4633": {
    "zh": "炸彈塔可",
    "name_en": "Taco Bomb"
-  },
-  "L464": {
-   "zh": "未命名建築",
-   "name_en": "Sixth & Harper",
-   "zh_src": "oplay"
   },
   "L465": {
    "zh": "湖",
@@ -31943,7 +30833,8 @@
   },
   "L4813": {
    "zh": "提基酒吧",
-   "name_en": "Tiki Bar"
+   "name_en": "Chicky's Tiki Bar",
+   "zh_src": "carryover"
   },
   "L4814": {
    "zh": "勞瑞雞尾酒會廳",
@@ -31963,16 +30854,12 @@
   },
   "L4818": {
    "zh": "大嶼山中餐廳",
-   "name_en": "Lantau Chinese Restaurant"
+   "name_en": "Lantau - Chinese Restaurant",
+   "zh_src": "carryover"
   },
   "L4819": {
    "zh": "擊倒",
    "name_en": "Knockout"
-  },
-  "L482": {
-   "zh": "未命名商店",
-   "name_en": "Bao Hound",
-   "zh_src": "oplay"
   },
   "L4833": {
    "zh": "拉瓦卡薩布魯什",
@@ -31988,7 +30875,8 @@
   },
   "L4836": {
    "zh": "命運咖啡館",
-   "name_en": "Fate's Brew Coffee House"
+   "name_en": "Fate's Brew - Coffee House",
+   "zh_src": "carryover"
   },
   "L4837": {
    "zh": "小傢伙們",
@@ -32246,7 +31134,8 @@
   },
   "L4907": {
    "zh": "昂弗勒法式餐廳",
-   "name_en": "Honfleur Restaurant Français"
+   "name_en": "Honfleur - Restaurant Français",
+   "zh_src": "carryover"
   },
   "L4908": {
    "zh": "啾啾",
@@ -32267,7 +31156,8 @@
   },
   "L4911": {
    "zh": "佛羅倫薩義大利烘焙坊",
-   "name_en": "Forno Italiano Italian Bakery"
+   "name_en": "Forno Italiano - Italian Bakery",
+   "zh_src": "carryover"
   },
   "L4912": {
    "zh": "埃斯卡萊拉租車公司",
@@ -32279,7 +31169,8 @@
   },
   "L4914": {
    "zh": "王冠美容沙龍",
-   "name_en": "Coronet Beauty Salon"
+   "name_en": "Coronet - Beauty Salon",
+   "zh_src": "carryover"
   },
   "L4915": {
    "zh": "海洋海灘酒品店",
@@ -32287,19 +31178,23 @@
   },
   "L4916": {
    "zh": "元素酒吧與休息室",
-   "name_en": "Elements Bar & Lounge"
+   "name_en": "Elements - Bar & Lounge",
+   "zh_src": "carryover"
   },
   "L4917": {
    "zh": "觸木衝浪用品店",
-   "name_en": "Touch Wood Skate Store"
+   "name_en": "Touch Wood - Skate Store",
+   "zh_src": "carryover"
   },
   "L4918": {
    "zh": "再刺青刺青工作室",
-   "name_en": "Ink Again Tattoo Studio"
+   "name_en": "Ink Again - Tattoo Studio",
+   "zh_src": "carryover"
   },
   "L4919": {
    "zh": "人生如沙海灘禮品店",
-   "name_en": "Life's a Beach Gift Store"
+   "name_en": "Life's a Beach - Gift Store",
+   "zh_src": "carryover"
   },
   "L492": {
    "zh": "未命名建築",
@@ -32437,9 +31332,8 @@
    "name_en": "Slice City"
   },
   "L495": {
-   "zh": "未命名建築",
-   "name_en": "Kirkwood Distribution",
-   "zh_src": "oplay"
+   "zh": "柯克伍德批發",
+   "name_en": "Kirkwood Distribution"
   },
   "L4950": {
    "zh": "尤馬塔可",
@@ -32467,7 +31361,8 @@
   },
   "L4956": {
    "zh": "拉麵壽司吧與熱食",
-   "name_en": "Ramen Sushi Bar & Hot Meals"
+   "name_en": "Ramen - Sushi Bar & Hot Meals",
+   "zh_src": "carryover"
   },
   "L4957": {
    "zh": "奇瓦瓦熱狗",
@@ -32526,11 +31421,6 @@
    "zh": "海濱風格",
    "name_en": "Oceanside Style"
   },
-  "L497": {
-   "zh": "未命名建築",
-   "name_en": "Saint Malo I",
-   "zh_src": "oplay"
-  },
   "L4970": {
    "zh": "AC PC 電腦維修",
    "name_en": "ACPC Computer Repair",
@@ -32542,11 +31432,13 @@
   },
   "L4972": {
    "zh": "快樂果汁吧",
-   "name_en": "Happy Juice Juice Bar"
+   "name_en": "Happy Juice - Juice Bar",
+   "zh_src": "carryover"
   },
   "L4973": {
    "zh": "沙坑紀念品店",
-   "name_en": "The Sandbox Souvenir Shop"
+   "name_en": "The Sandbox - Souvenir Shop",
+   "zh_src": "carryover"
   },
   "L4974": {
    "zh": "海濱咖啡廳",
@@ -32562,16 +31454,12 @@
   },
   "L4978": {
    "zh": "馬西莫的優質義大利料理",
-   "name_en": "Massimo's Fine Italian"
+   "name_en": "Massimo's - Fine Italian",
+   "zh_src": "carryover"
   },
   "L4979": {
    "zh": "馬勒孔",
    "name_en": "Malecón"
-  },
-  "L498": {
-   "zh": "未命名建築",
-   "name_en": "The Three Delegates",
-   "zh_src": "oplay"
   },
   "L4980": {
    "zh": "披薩",
@@ -32639,9 +31527,8 @@
    "name_en": "Vespers"
   },
   "L5": {
-   "zh": "未命名住宅",
-   "name_en": "Maison Estaque",
-   "zh_src": "oplay"
+   "zh": "梅森埃斯塔克",
+   "name_en": "Maison Estaque"
   },
   "L50": {
    "zh": "海馬大樓",
@@ -32668,9 +31555,8 @@
    "zh_src": "oplay"
   },
   "L503": {
-   "zh": "未命名住宅",
-   "name_en": "Heder's Residence",
-   "zh_src": "oplay"
+   "zh": "赫德住宅",
+   "name_en": "Heder's Residence"
   },
   "L504": {
    "zh": "B 屋",
@@ -32698,11 +31584,6 @@
   "L5069": {
    "zh": "瑪莉安的時尚",
    "name_en": "Marian's Fashion"
-  },
-  "L507": {
-   "zh": "未命名住宅",
-   "name_en": "Peacock Bay North?",
-   "zh_src": "oplay"
   },
   "L5070": {
    "zh": "塞洛莎髮型與美甲沙龍",
@@ -32747,7 +31628,8 @@
   },
   "L5080": {
    "zh": "每日磨坊咖啡館",
-   "name_en": "Daily Grind Coffee House"
+   "name_en": "Daily Grind - Coffee House",
+   "zh_src": "carryover"
   },
   "L5081": {
    "zh": "海濱前線",
@@ -32785,11 +31667,6 @@
    "zh": "小玩意",
    "name_en": "Doodads"
   },
-  "L509": {
-   "zh": "未命名景點",
-   "name_en": "Aqua Stadium",
-   "zh_src": "oplay"
-  },
   "L5090": {
    "zh": "嘎啦嘎啦鈴",
    "name_en": "Cluckin' Bell"
@@ -32812,7 +31689,8 @@
   },
   "L5095": {
    "zh": "皮西思魚餐廳",
-   "name_en": "Piesces Fish Restaurant"
+   "name_en": "Piesces - Fish Restaurant",
+   "zh_src": "carryover"
   },
   "L5096": {
    "zh": "傷害律師",
@@ -32832,9 +31710,8 @@
    "zh_src": "oplay"
   },
   "L510": {
-   "zh": "未命名建築",
-   "name_en": "Hog House",
-   "zh_src": "oplay"
+   "zh": "豬屋",
+   "name_en": "Hog House"
   },
   "L5101": {
    "zh": "卡米諾斯聯合公司",
@@ -32972,11 +31849,6 @@
    "zh": "水塔",
    "name_en": "Water Tower"
   },
-  "L514": {
-   "zh": "未命名建築",
-   "name_en": "Fifty Fifty",
-   "zh_src": "oplay"
-  },
   "L515": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -32992,20 +31864,14 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L518": {
-   "zh": "未命名建築",
-   "name_en": "Expanse Building",
-   "zh_src": "oplay"
-  },
   "L519": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L52": {
-   "zh": "未命名飯店",
-   "name_en": "Diamond Sands Hotel",
-   "zh_src": "oplay"
+   "zh": "鑽石沙灘酒店",
+   "name_en": "Diamond Sands Hotel"
   },
   "L520": {
    "zh": "未命名建築",
@@ -33026,9 +31892,8 @@
    "zh_src": "oplay"
   },
   "L522": {
-   "zh": "未命名建築",
-   "name_en": "Suburban",
-   "zh_src": "oplay"
+   "zh": "郊區",
+   "name_en": "Suburban"
   },
   "L5222": {
    "zh": "瀑布",
@@ -33037,11 +31902,6 @@
   "L5224": {
    "zh": "偽隧道壁畫",
    "name_en": "Fake Tunnel Mural"
-  },
-  "L523": {
-   "zh": "未命名建築",
-   "name_en": "Leonida Point",
-   "zh_src": "oplay"
   },
   "L5236": {
    "zh": "購物中心",
@@ -33054,11 +31914,6 @@
   "L524": {
    "zh": "元交",
    "name_en": "New Quay Plaza",
-   "zh_src": "oplay"
-  },
-  "L525": {
-   "zh": "未命名建築",
-   "name_en": "Leonida National Bank",
    "zh_src": "oplay"
   },
   "L5250": {
@@ -33074,9 +31929,8 @@
    "name_en": "247 Supermarket"
   },
   "L526": {
-   "zh": "未命名建築",
-   "name_en": "Fenestra Plaza?",
-   "zh_src": "oplay"
+   "zh": "芬斯特拉廣場",
+   "name_en": "Fenestra Plaza?"
   },
   "L527": {
    "zh": "監獄",
@@ -33099,9 +31953,8 @@
    "zh_src": "oplay"
   },
   "L53": {
-   "zh": "未命名飯店",
-   "name_en": "Imperial",
-   "zh_src": "oplay"
+   "zh": "帝國",
+   "name_en": "Imperial"
   },
   "L530": {
    "zh": "卡拉加山",
@@ -33120,7 +31973,7 @@
   },
   "L533": {
    "zh": "葉片高爾夫球場",
-   "name_en": "Leaf Links Golf Club",
+   "name_en": "Leaf Links Country Club",
    "zh_src": "oplay"
   },
   "L534": {
@@ -33156,9 +32009,8 @@
    "zh_src": "oplay"
   },
   "L54": {
-   "zh": "未命名住宅",
-   "name_en": "Hathaway Apartments",
-   "zh_src": "oplay"
+   "zh": "哈薩韋公寓",
+   "name_en": "Hathaway Apartments"
   },
   "L540": {
    "zh": "特確斯塔靜修橋",
@@ -33176,7 +32028,7 @@
    "zh_src": "oplay"
   },
   "L542": {
-   "zh": "未命名住宅",
+   "zh": "克拉斯騰堡飯店",
    "name_en": "Crastenburg Hotels & Resorts",
    "zh_src": "oplay"
   },
@@ -33193,21 +32045,6 @@
   "L545": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L546": {
-   "zh": "未命名商店",
-   "name_en": "Tiki Trader Hand Carved Art",
-   "zh_src": "oplay"
-  },
-  "L547": {
-   "zh": "未命名飯店",
-   "name_en": "Lola",
-   "zh_src": "oplay"
-  },
-  "L548": {
-   "zh": "未命名建築",
-   "name_en": "Charleston Hotel & Bar",
    "zh_src": "oplay"
   },
   "L549": {
@@ -33275,24 +32112,8 @@
    "zh_src": "oplay"
   },
   "L56": {
-   "zh": "未命名建築",
-   "name_en": "The Fitz-Gerald",
-   "zh_src": "oplay"
-  },
-  "L560": {
-   "zh": "未命名建築",
-   "name_en": "Abandoned Warehouse",
-   "zh_src": "oplay"
-  },
-  "L561": {
-   "zh": "未命名建築",
-   "name_en": "Seaview Motel",
-   "zh_src": "oplay"
-  },
-  "L562": {
-   "zh": "未命名建築",
-   "name_en": "Sebastian's Sea Shack",
-   "zh_src": "oplay"
+   "zh": "菲茨傑拉德",
+   "name_en": "The Fitz-Gerald"
   },
   "L563": {
    "zh": "未命名住宅",
@@ -33385,9 +32206,8 @@
    "zh_src": "oplay"
   },
   "L577": {
-   "zh": "未命名公共設施",
-   "name_en": "Harper Simmons Legal Services",
-   "zh_src": "oplay"
+   "zh": "哈珀·西蒙斯法律服務",
+   "name_en": "Harper Simmons Legal Services"
   },
   "L578": {
    "zh": "未命名住宅",
@@ -33400,9 +32220,8 @@
    "zh_src": "oplay"
   },
   "L58": {
-   "zh": "未命名飯店",
-   "name_en": "The Fitz-Gerald",
-   "zh_src": "oplay"
+   "zh": "菲茨傑拉德",
+   "name_en": "The Fitz-Gerald"
   },
   "L580": {
    "zh": "未命名建築",
@@ -33420,7 +32239,8 @@
   },
   "L5818": {
    "zh": "帕洛梅塔海鮮餐廳",
-   "name_en": "Palometa Seafood Restaurant"
+   "name_en": "Palometa - Seafood Restaurant",
+   "zh_src": "carryover"
   },
   "L582": {
    "zh": "立體停車場",
@@ -33472,9 +32292,8 @@
    "zh_src": "oplay"
   },
   "L59": {
-   "zh": "未命名建築",
-   "name_en": "The Sumerian Hotel",
-   "zh_src": "oplay"
+   "zh": "蘇美爾酒店",
+   "name_en": "The Sumerian Hotel"
   },
   "L590": {
    "zh": "安柏希亞賽道公園",
@@ -33494,11 +32313,6 @@
    "zh": "海濱法院車庫",
    "name_en": "Shore Court Garage"
   },
-  "L592": {
-   "zh": "未命名建築",
-   "name_en": "Key Lento Eating-Totally Amped",
-   "zh_src": "oplay"
-  },
   "L5927": {
    "zh": "牙醫",
    "name_en": "Dentist"
@@ -33515,11 +32329,6 @@
   "L5937": {
    "zh": "弗利卡",
    "name_en": "Fleeca"
-  },
-  "L594": {
-   "zh": "未命名公共設施",
-   "name_en": "Anakala Sam's Tiki Bar",
-   "zh_src": "oplay"
   },
   "L5949": {
    "zh": "出租",
@@ -33558,9 +32367,8 @@
    "zh_src": "oplay"
   },
   "L6": {
-   "zh": "未命名飯店",
-   "name_en": "The Wash Haus",
-   "zh_src": "oplay"
+   "zh": "洗衣屋",
+   "name_en": "The Wash Haus"
   },
   "L60": {
    "zh": "未命名建築",
@@ -33580,11 +32388,6 @@
   "L602": {
    "zh": "罪惡預付收費證",
    "name_en": "Vice Pass",
-   "zh_src": "oplay"
-  },
-  "L603": {
-   "zh": "未命名建築",
-   "name_en": "Shiloh Apartments",
    "zh_src": "oplay"
   },
   "L604": {
@@ -33617,7 +32420,7 @@
    "name_en": "For Rent"
   },
   "L609": {
-   "zh": "未命名景點",
+   "zh": "佩利肯谷觀景塔",
    "name_en": "Pelican Valley Observation Tower",
    "zh_src": "oplay"
   },
@@ -33627,9 +32430,8 @@
    "zh_src": "oplay"
   },
   "L61": {
-   "zh": "未命名住宅",
-   "name_en": "High Life Hotel",
-   "zh_src": "oplay"
+   "zh": "高生活酒店",
+   "name_en": "High Life Hotel"
   },
   "L610": {
    "zh": "未命名建築",
@@ -33682,11 +32484,6 @@
    "zh": "一站式酒品店",
    "name_en": "One Stop Liquor"
   },
-  "L617": {
-   "zh": "未命名建築",
-   "name_en": "Hardware Store",
-   "zh_src": "oplay"
-  },
   "L618": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -33697,24 +32494,9 @@
    "name_en": "Marina",
    "zh_src": "oplay"
   },
-  "L62": {
-   "zh": "未命名建築",
-   "name_en": "Colette French Bakery",
-   "zh_src": "oplay"
-  },
   "L620": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L621": {
-   "zh": "未命名建築",
-   "name_en": "Watson Bay Emporium",
-   "zh_src": "oplay"
-  },
-  "L622": {
-   "zh": "未命名建築",
-   "name_en": "The Parker's Law Firm of Watson Bay",
    "zh_src": "oplay"
   },
   "L6227": {
@@ -33827,10 +32609,37 @@
    "zh": "我們有鞋店",
    "name_en": "We Have Shoes"
   },
+  "L6348": {
+   "zh": "絲卡拉",
+   "name_en": "Skala",
+   "zh_src": "oplay"
+  },
+  "L6349": {
+   "zh": "保險箱（柯瓦斯基）",
+   "name_en": "Kowalski",
+   "zh_src": "oplay"
+  },
   "L635": {
    "zh": "變電站",
    "name_en": "Transformer Station",
    "zh_src": "oplay"
+  },
+  "L6350": {
+   "zh": "奧爾德尼喬氏熟食・殘沙鎮",
+   "name_en": "Alderney Joe's",
+   "zh_src": "oplay"
+  },
+  "L6351": {
+   "zh": "牛奶王",
+   "name_en": "Milk King"
+  },
+  "L6352": {
+   "zh": "美味手卷",
+   "name_en": "Tasty Temaki"
+  },
+  "L6353": {
+   "zh": "梅扎塞加濃縮咖啡",
+   "name_en": "Mezzasega Espresso"
   },
   "L636": {
    "zh": "未命名建築",
@@ -33857,9 +32666,8 @@
    "zh_src": "oplay"
   },
   "L64": {
-   "zh": "未命名建築",
-   "name_en": "DIV Hicksonian",
-   "zh_src": "oplay"
+   "zh": "DIV 希克森博物館",
+   "name_en": "DIV Hicksonian"
   },
   "L640": {
    "zh": "未命名住宅",
@@ -33947,7 +32755,7 @@
   },
   "L6557": {
    "zh": "咿唧唧餐酒館",
-   "name_en": "Igigi Food & Wine",
+   "name_en": "Igigi - Food & Wine",
    "zh_src": "oplay"
   },
   "L6558": {
@@ -33990,11 +32798,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L66": {
-   "zh": "未命名飯店",
-   "name_en": "Cool Beans",
-   "zh_src": "oplay"
-  },
   "L660": {
    "zh": "未命名住宅",
    "name_en": "?",
@@ -34018,11 +32821,6 @@
   "L6624": {
    "zh": "威爾斯羅莎",
    "name_en": "Wells Rosa",
-   "zh_src": "oplay"
-  },
-  "L663": {
-   "zh": "未命名建築",
-   "name_en": "Port Gellhorn Warehouse & Storage",
    "zh_src": "oplay"
   },
   "L664": {
@@ -34058,11 +32856,6 @@
   "L67": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L670": {
-   "zh": "未命名建築",
-   "name_en": "Isla Tropical Private Club",
    "zh_src": "oplay"
   },
   "L671": {
@@ -34104,24 +32897,61 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L6730": {
+   "zh": "史納比肉霸屋",
+   "name_en": "Snappy's Meat Shack",
+   "zh_src": "oplay"
+  },
+  "L6731": {
+   "zh": "沼地漢堡屋",
+   "name_en": "Marshland Burger Shack",
+   "zh_src": "oplay"
+  },
+  "L6732": {
+   "zh": "奇瓦瓦熱狗",
+   "name_en": "Chihuahua Hotdogs"
+  },
+  "L6733": {
+   "zh": "希羅食品超市・南風",
+   "name_en": "Xero Food Mart",
+   "zh_src": "oplay"
+  },
   "L674": {
    "zh": "未命名住宅",
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L675": {
-   "zh": "未命名景點",
-   "name_en": "Trinity Theater",
+  "L676": {
+   "zh": "新式市場",
+   "name_en": "Mart Nouveau"
+  },
+  "L6761": {
+   "zh": "鞋盒折扣店",
+   "name_en": "Shoe Box Outlet"
+  },
+  "L6768": {
+   "zh": "杯杯鮮榨",
+   "name_en": "Cup & Squeeze",
    "zh_src": "oplay"
   },
-  "L676": {
-   "zh": "未命名建築",
-   "name_en": "Mart Nouveau",
+  "L6769": {
+   "zh": "布洛迪零食吧・殘沙鎮",
+   "name_en": "Brodies Snack Bar",
    "zh_src": "oplay"
   },
   "L677": {
    "zh": "暗號商場",
    "name_en": "Cipher Mall",
+   "zh_src": "oplay"
+  },
+  "L6770": {
+   "zh": "思冰怪",
+   "name_en": "Slushsquatch",
+   "zh_src": "oplay"
+  },
+  "L6771": {
+   "zh": "修梨站",
+   "name_en": "Re:Pear",
    "zh_src": "oplay"
   },
   "L678": {
@@ -34134,6 +32964,10 @@
    "name_en": "Gas Station",
    "zh_src": "oplay"
   },
+  "L6792": {
+   "zh": "邦迪托斯",
+   "name_en": "Bunditos"
+  },
   "L68": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -34144,34 +32978,90 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L6800": {
+   "zh": "休閒鞋保險庫",
+   "name_en": "Sneaker Vault"
+  },
+  "L6807": {
+   "zh": "黑暗風暴",
+   "name_en": "Dark & Stormy"
+  },
+  "L6808": {
+   "zh": "露娜",
+   "name_en": "Luna"
+  },
   "L681": {
    "zh": "未命名住宅",
    "name_en": "?",
    "zh_src": "oplay"
+  },
+  "L6813": {
+   "zh": "日落客",
+   "name_en": "Sunsetters"
   },
   "L682": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L6829": {
+   "zh": "溫蒂·哈特自由城",
+   "name_en": "Wendy Hart Liberty City"
+  },
   "L683": {
-   "zh": "未命名商店",
-   "name_en": "Vice Business Solutions",
-   "zh_src": "oplay"
+   "zh": "罪惡城商業解決方案",
+   "name_en": "Vice Business Solutions"
+  },
+  "L6831": {
+   "zh": "福福",
+   "name_en": "Fufu"
   },
   "L684": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L6840": {
+   "zh": "虛空",
+   "name_en": "Void"
+  },
+  "L6845": {
+   "zh": "遮陽棚",
+   "name_en": "ShadeShack"
+  },
   "L685": {
    "zh": "工地",
    "name_en": "Construction Site",
    "zh_src": "oplay"
   },
+  "L6854": {
+   "zh": "豆機",
+   "name_en": "Bean Machine"
+  },
+  "L6856": {
+   "zh": "快閃漢堡",
+   "name_en": "Zoom Burger"
+  },
+  "L6858": {
+   "zh": "外地人",
+   "name_en": "Out of Towners"
+  },
   "L686": {
    "zh": "未命名公共設施",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L6860": {
+   "zh": "小玩意",
+   "name_en": "Doodads"
+  },
+  "L6867": {
+   "zh": "卡伊馬納衝浪與滑板店",
+   "name_en": "Kaimana Surf & Skate Shop"
+  },
+  "L6868": {
+   "zh": "赤膊野馬燒烤",
+   "name_en": "Bareback Bronc BBQ",
    "zh_src": "oplay"
   },
   "L687": {
@@ -34184,19 +33074,36 @@
    "name_en": "Main Prison Building",
    "zh_src": "oplay"
   },
+  "L6885": {
+   "zh": "公園",
+   "name_en": "Park"
+  },
   "L689": {
    "zh": "貨櫃吊車 9",
    "name_en": "Container Crane #9",
    "zh_src": "oplay"
   },
-  "L69": {
-   "zh": "未命名建築",
-   "name_en": "Mimi's",
+  "L6890": {
+   "zh": "小玩意",
+   "name_en": "Doodads"
+  },
+  "L6891": {
+   "zh": "特調咖啡屋",
+   "name_en": "Blend Coffee House",
    "zh_src": "oplay"
+  },
+  "L6899": {
+   "zh": "卡伊馬納衝浪與滑板店",
+   "name_en": "Kaimana Surf & Skate Shop"
   },
   "L690": {
    "zh": "貨櫃吊車 8",
    "name_en": "Container Crane #8",
+   "zh_src": "oplay"
+  },
+  "L6904": {
+   "zh": "特調咖啡屋",
+   "name_en": "Coffee",
    "zh_src": "oplay"
   },
   "L691": {
@@ -34204,19 +33111,50 @@
    "name_en": "Container Crane #7",
    "zh_src": "oplay"
   },
+  "L6911": {
+   "zh": "豆機",
+   "name_en": "Bean Machine"
+  },
+  "L6914": {
+   "zh": "悠悠球",
+   "name_en": "Yoyo"
+  },
   "L692": {
    "zh": "貨櫃吊車 6",
    "name_en": "Container Crane #6",
    "zh_src": "oplay"
+  },
+  "L6923": {
+   "zh": "出租",
+   "name_en": "For Rent"
   },
   "L693": {
    "zh": "貨櫃吊車 5",
    "name_en": "Container Crane #5",
    "zh_src": "oplay"
   },
+  "L6931": {
+   "zh": "外地人",
+   "name_en": "Out of Towners"
+  },
   "L694": {
    "zh": "貨櫃吊車 4",
    "name_en": "Container Crane #4",
+   "zh_src": "oplay"
+  },
+  "L6940": {
+   "zh": "C0-B8 殘骸",
+   "name_en": "C0-B8 Debris",
+   "zh_src": "oplay"
+  },
+  "L6941": {
+   "zh": "C0-B8 整流罩",
+   "name_en": "C0-B8 Fairing",
+   "zh_src": "oplay"
+  },
+  "L6942": {
+   "zh": "C0-B8 引擎",
+   "name_en": "C0-B8 Engine",
    "zh_src": "oplay"
   },
   "L695": {
@@ -34245,14 +33183,12 @@
    "zh_src": "oplay"
   },
   "L7": {
-   "zh": "未命名住宅",
-   "name_en": "Jiā",
-   "zh_src": "oplay"
+   "zh": "家",
+   "name_en": "Jiā"
   },
   "L70": {
-   "zh": "未命名建築",
-   "name_en": "City Hall",
-   "zh_src": "oplay"
+   "zh": "市政廳",
+   "name_en": "City Hall"
   },
   "L700": {
    "zh": "未命名建築",
@@ -34260,9 +33196,8 @@
    "zh_src": "oplay"
   },
   "L701": {
-   "zh": "未命名建築",
-   "name_en": "Avis",
-   "zh_src": "oplay"
+   "zh": "艾維斯",
+   "name_en": "Avis"
   },
   "L702": {
    "zh": "身分汽車度假村",
@@ -34270,9 +33205,8 @@
    "zh_src": "oplay"
   },
   "L703": {
-   "zh": "未命名商店",
-   "name_en": "Aline's Thrift Store",
-   "zh_src": "oplay"
+   "zh": "艾琳的二手店",
+   "name_en": "Aline's Thrift Store"
   },
   "L704": {
    "zh": "茱蒂絲",
@@ -34280,9 +33214,8 @@
    "zh_src": "oplay"
   },
   "L705": {
-   "zh": "未命名住宅",
-   "name_en": "Dimension on Ocean Beach",
-   "zh_src": "oplay"
+   "zh": "海洋海灘的維度",
+   "name_en": "Dimension on Ocean Beach"
   },
   "L706": {
    "zh": "阿卡迪亞大廈（南）",
@@ -34302,11 +33235,6 @@
   "L709": {
    "zh": "未命名工業建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L71": {
-   "zh": "未命名建築",
-   "name_en": "Wheeler Apartments",
    "zh_src": "oplay"
   },
   "L710": {
@@ -34354,11 +33282,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L719": {
-   "zh": "未命名建築",
-   "name_en": "Palmer Gator & Swamp Meat Processing",
-   "zh_src": "oplay"
-  },
   "L72": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -34374,29 +33297,18 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L722": {
-   "zh": "未命名建築",
-   "name_en": "The McKinley's",
-   "zh_src": "oplay"
-  },
   "L723": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
   "L724": {
-   "zh": "未命名建築",
-   "name_en": "Captain's Pier",
-   "zh_src": "oplay"
+   "zh": "船長碼頭",
+   "name_en": "Captain's Pier"
   },
   "L725": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L727": {
-   "zh": "未命名建築",
-   "name_en": "Beachie's Bar",
    "zh_src": "oplay"
   },
   "L728": {
@@ -34440,8 +33352,8 @@
    "zh_src": "oplay"
   },
   "L735": {
-   "zh": "未命名景點",
-   "name_en": "?",
+   "zh": "罪惡划船俱樂部酒吧",
+   "name_en": "Vice Rowing Club",
    "zh_src": "oplay"
   },
   "L736": {
@@ -34462,11 +33374,6 @@
   "L739": {
    "zh": "未命名住宅",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L74": {
-   "zh": "未命名飯店",
-   "name_en": "Charleston Hotel",
    "zh_src": "oplay"
   },
   "L740": {
@@ -34519,11 +33426,6 @@
    "name_en": "? (S)",
    "zh_src": "oplay"
   },
-  "L75": {
-   "zh": "未命名商店",
-   "name_en": "De'Luge",
-   "zh_src": "oplay"
-  },
   "L750": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -34535,14 +33437,12 @@
    "zh_src": "oplay"
   },
   "L752": {
-   "zh": "未命名建築",
-   "name_en": "Waves",
-   "zh_src": "oplay"
+   "zh": "海浪",
+   "name_en": "Waves"
   },
   "L753": {
-   "zh": "未命名住宅",
-   "name_en": "The Edwardian",
-   "zh_src": "oplay"
+   "zh": "愛德華時代",
+   "name_en": "The Edwardian"
   },
   "L754": {
    "zh": "未命名飯店",
@@ -34557,11 +33457,6 @@
   "L756": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L757": {
-   "zh": "未命名建築",
-   "name_en": "Shelby",
    "zh_src": "oplay"
   },
   "L759": {
@@ -34585,7 +33480,7 @@
    "zh_src": "oplay"
   },
   "L762": {
-   "zh": "未命名商店",
+   "zh": "雷歐奈達蘭托礁島迷你超市",
    "name_en": "Leonida Key Lento Mini-Mart",
    "zh_src": "oplay"
   },
@@ -34609,34 +33504,14 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L767": {
-   "zh": "未命名建築",
-   "name_en": "Wild Paths Rentals",
-   "zh_src": "oplay"
-  },
   "L768": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L769": {
-   "zh": "未命名建築",
-   "name_en": "Watson Bay Antiques",
-   "zh_src": "oplay"
-  },
   "L77": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L771": {
-   "zh": "未命名建築",
-   "name_en": "Watson Bay Visitor Center",
-   "zh_src": "oplay"
-  },
-  "L772": {
-   "zh": "未命名飯店",
-   "name_en": "Watson Bay Motel",
    "zh_src": "oplay"
   },
   "L773": {
@@ -34645,33 +33520,16 @@
    "zh_src": "oplay"
   },
   "L775": {
-   "zh": "未命名建築",
-   "name_en": "Go Postal",
-   "zh_src": "oplay"
+   "zh": "去郵局",
+   "name_en": "Go Postal"
   },
   "L776": {
-   "zh": "未命名建築",
-   "name_en": "Donnie's Auto Repair",
-   "zh_src": "oplay"
+   "zh": "唐尼的汽車維修",
+   "name_en": "Donnie's Auto Repair"
   },
   "L777": {
    "zh": "未命名飯店",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L779": {
-   "zh": "未命名建築",
-   "name_en": "The Beat",
-   "zh_src": "oplay"
-  },
-  "L78": {
-   "zh": "未命名建築",
-   "name_en": "Jazz Hotel",
-   "zh_src": "oplay"
-  },
-  "L780": {
-   "zh": "未命名住宅",
-   "name_en": "Sandy's Scoops-???-Birchers Medical Center",
    "zh_src": "oplay"
   },
   "L781": {
@@ -34720,9 +33578,8 @@
    "zh_src": "oplay"
   },
   "L79": {
-   "zh": "未命名建築",
-   "name_en": "Fairbanks Pharmacy",
-   "zh_src": "oplay"
+   "zh": "費爾班克斯藥房",
+   "name_en": "Fairbanks Pharmacy"
   },
   "L790": {
    "zh": "未命名住宅",
@@ -34759,20 +33616,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L797": {
-   "zh": "未命名建築",
-   "name_en": "Bayside Fashion",
-   "zh_src": "oplay"
-  },
-  "L798": {
-   "zh": "未命名建築",
-   "name_en": "Angel Wings Emporium-Deshay's Classic Cutz",
-   "zh_src": "oplay"
-  },
   "L8": {
-   "zh": "未命名住宅",
-   "name_en": "The Azure",
-   "zh_src": "oplay"
+   "zh": "蔚藍",
+   "name_en": "The Azure"
   },
   "L80": {
    "zh": "未命名建築",
@@ -34785,9 +33631,8 @@
    "zh_src": "oplay"
   },
   "L801": {
-   "zh": "未命名工業建築",
-   "name_en": "The All American Thrift Store",
-   "zh_src": "oplay"
+   "zh": "全美二手店",
+   "name_en": "The All American Thrift Store"
   },
   "L802": {
    "zh": "鐵路隧道",
@@ -34812,11 +33657,6 @@
   "L806": {
    "zh": "拉卡斯卡拉汽車旅館",
    "name_en": "La Cascara Motel"
-  },
-  "L807": {
-   "zh": "未命名建築",
-   "name_en": "Port Gellhorn Station Garage",
-   "zh_src": "oplay"
   },
   "L808": {
    "zh": "未命名建築",
@@ -34864,9 +33704,8 @@
    "zh_src": "oplay"
   },
   "L818": {
-   "zh": "未命名住宅",
-   "name_en": "Still Waters",
-   "zh_src": "oplay"
+   "zh": "靜水",
+   "name_en": "Still Waters"
   },
   "L819": {
    "zh": "未命名住宅",
@@ -34889,11 +33728,11 @@
    "zh_src": "oplay"
   },
   "L822": {
-   "zh": "USCAS？",
-   "name_en": "USCAS?"
+   "zh": "USCAS",
+   "name_en": "USCAS"
   },
   "L823": {
-   "zh": "未命名景點",
+   "zh": "邊境冒險高爾夫",
    "name_en": "Frontier Adventure Golf",
    "zh_src": "oplay"
   },
@@ -34928,9 +33767,8 @@
    "zh_src": "oplay"
   },
   "L83": {
-   "zh": "未命名建築",
-   "name_en": "Yoyo",
-   "zh_src": "oplay"
+   "zh": "悠悠球",
+   "name_en": "Yoyo"
   },
   "L830": {
    "zh": "氣象雷達",
@@ -34969,11 +33807,6 @@
   "L839": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L84": {
-   "zh": "未命名建築",
-   "name_en": "Leonida National Bank",
    "zh_src": "oplay"
   },
   "L840": {
@@ -35017,9 +33850,8 @@
    "zh_src": "oplay"
   },
   "L848": {
-   "zh": "未命名建築",
-   "name_en": "Cal's House",
-   "zh_src": "oplay"
+   "zh": "卡爾之家",
+   "name_en": "Cal's House"
   },
   "L849": {
    "zh": "未命名建築",
@@ -35147,7 +33979,7 @@
    "zh_src": "oplay"
   },
   "L871": {
-   "zh": "未命名建築",
+   "zh": "聖誕小屋",
    "name_en": "Christmas House",
    "zh_src": "oplay"
   },
@@ -35172,28 +34004,12 @@
    "zh_src": "oplay"
   },
   "L876": {
-   "zh": "未命名公共設施",
-   "name_en": "Key Lento Fire Dept",
-   "zh_src": "oplay"
-  },
-  "L877": {
-   "zh": "未命名建築",
-   "name_en": "The Red Snapper",
-   "zh_src": "oplay"
-  },
-  "L878": {
-   "zh": "未命名建築",
-   "name_en": "Hook Haven Bait & Tackle",
-   "zh_src": "oplay"
+   "zh": "基·倫托消防隊",
+   "name_en": "Key Lento Fire Dept"
   },
   "L879": {
    "zh": "法札德發電廠（南）",
    "name_en": "Tortoise Head Power Plant (S)",
-   "zh_src": "oplay"
-  },
-  "L88": {
-   "zh": "未命名住宅",
-   "name_en": "Seville Tower",
    "zh_src": "oplay"
   },
   "L880": {
@@ -35245,11 +34061,6 @@
    "zh": "古代迷宮",
    "name_en": "Ancient Labyrinth"
   },
-  "L89": {
-   "zh": "未命名建築",
-   "name_en": "Hotel Sapphire",
-   "zh_src": "oplay"
-  },
   "L890": {
    "zh": "電單車紀念碑",
    "name_en": "Motorcycle Memorial"
@@ -35299,9 +34110,8 @@
    "zh_src": "oplay"
   },
   "L9": {
-   "zh": "未命名住宅",
-   "name_en": "The Zaffre",
-   "zh_src": "oplay"
+   "zh": "薩夫勒",
+   "name_en": "The Zaffre"
   },
   "L90": {
    "zh": "未命名建築",
@@ -35324,9 +34134,8 @@
    "zh_src": "oplay"
   },
   "L903": {
-   "zh": "未命名商店",
-   "name_en": "Ammu Nation",
-   "zh_src": "oplay"
+   "zh": "阿穆國度",
+   "name_en": "Ammu Nation"
   },
   "L905": {
    "zh": "鐵路橋",
@@ -35467,20 +34276,9 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L930": {
-   "zh": "未命名建築",
-   "name_en": "Captain O'Malley Marina",
-   "zh_src": "oplay"
-  },
-  "L931": {
-   "zh": "未命名建築",
-   "name_en": "Captain o'Malley Marina",
-   "zh_src": "oplay"
-  },
   "L932": {
-   "zh": "未命名景點",
-   "name_en": "Allied Crystal Stadium",
-   "zh_src": "oplay"
+   "zh": "盟軍水晶體育場",
+   "name_en": "Allied Crystal Stadium"
   },
   "L933": {
    "zh": "未命名建築",
@@ -35557,16 +34355,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L950": {
-   "zh": "未命名建築",
-   "name_en": "McCarthy's",
-   "zh_src": "oplay"
-  },
-  "L951": {
-   "zh": "未命名建築",
-   "name_en": "Hal Woods Divorce Lawyer",
-   "zh_src": "oplay"
-  },
   "L953": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -35585,11 +34373,6 @@
   "L956": {
    "zh": "未命名建築",
    "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L957": {
-   "zh": "未命名建築",
-   "name_en": "Hargrove Service Co. Marine Repair",
    "zh_src": "oplay"
   },
   "L958": {
@@ -35612,24 +34395,17 @@
    "zh_src": "oplay"
   },
   "L961": {
-   "zh": "未命名建築",
-   "name_en": "C. Vargo Commercial Glass Services",
-   "zh_src": "oplay"
+   "zh": "C. 瓦戈商業玻璃服務",
+   "name_en": "C. Vargo Commercial Glass Services"
   },
   "L962": {
    "zh": "未命名工業建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L963": {
-   "zh": "未命名建築",
-   "name_en": "Henderson Medical Center",
-   "zh_src": "oplay"
-  },
   "L964": {
-   "zh": "未命名建築",
-   "name_en": "Freedom Tattoo",
-   "zh_src": "oplay"
+   "zh": "自由刺青",
+   "name_en": "Freedom Tattoo"
   },
   "L966": {
    "zh": "未命名建築",
@@ -35642,9 +34418,8 @@
    "zh_src": "oplay"
   },
   "L968": {
-   "zh": "未命名建築",
-   "name_en": "Traders Union",
-   "zh_src": "oplay"
+   "zh": "交易商聯盟",
+   "name_en": "Traders Union"
   },
   "L969": {
    "zh": "未命名建築",
@@ -35717,7 +34492,7 @@
   },
   "L982": {
    "zh": "卡拉威咖啡",
-   "name_en": "La Belle Vigne Wine Bar & Bistro",
+   "name_en": "La Belle Vigne - Wine Bar & Bistro",
    "zh_src": "oplay"
   },
   "L983": {
@@ -53106,11 +51881,6 @@
   "g6-jzwyh8yt": {
    "zh": "隕石：海德島",
    "name_en": "Meteorite: Hyde Island",
-   "zh_src": "gta6map"
-  },
-  "g6-k4kksrx9": {
-   "zh": "Lights, Camera, Affirmative Action",
-   "name_en": "Lights, Camera, Affirmative Action",
    "zh_src": "gta6map"
   },
   "g6-k8g65q3j": {
