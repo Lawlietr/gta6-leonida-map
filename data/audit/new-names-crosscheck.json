@@ -1,492 +1,747 @@
 {
  "note": "上游新解出的英文名 × 官方來源對照（未採納、供裁定）。來源與守門見 scripts/crosscheck_new_names.py",
  "max_dist": 150.0,
- "count": 56,
- "with_official_zh": 14,
+ "count": 77,
+ "with_official_zh": 18,
  "points": {
-  "L1683": {
-   "name_en": "Dolos - Exotic Car Rental",
-   "area_en": "Crosstown, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L1688": {
-   "name_en": "Vice-Dale Police Department",
-   "area_en": "Crosstown, Vice City",
+  "L210": {
+   "name_en": "Val de Mar on the River",
+   "area_en": "Little Cuba, Vice City",
    "tags": [
-    "police"
-   ],
-   "oplays": {
-    "id": "Bpolice-station-011",
-    "zh": "罪惡戴爾警察局",
-    "dist": 1.5
-   },
-   "status": "official_zh"
-  },
-  "L1911": {
-   "name_en": "Leonida National Bank",
-   "area_en": "SW 5th Ave & SW 8th St, Peacock Bay, Vice City",
-   "tags": [
-    "bank"
+    "enterable"
    ],
    "status": "none"
   },
-  "L2358": {
-   "name_en": "24hr Minimarket",
-   "area_en": "North Vice Ave, Crosstown, Vice City",
+  "L289": {
+   "name_en": "Port Gellhorn Town Hall and Port Gellhorn Fire Station",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [
+    "l1",
+    "government"
+   ],
+   "status": "none"
+  },
+  "L290": {
+   "name_en": "Port Gellhonr Fire Station",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [
+    "police",
+    "government",
+    "l1"
+   ],
+   "status": "none"
+  },
+  "L494": {
+   "name_en": "Morales Grocery - Meat Market",
+   "area_en": "NE 4th Ave, Crosstown, Vice City",
    "tags": [
     "convenience"
    ],
    "status": "none"
   },
-  "L5316": {
-   "name_en": "Lennie's Diner",
-   "area_en": "SR-73, Grayson",
-   "tags": [
-    "streetfood"
-   ],
-   "status": "none"
-  },
-  "L6670": {
-   "name_en": "La Reina - Lavanderia",
-   "area_en": "North Vice Ave, Crosstown, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6950": {
-   "name_en": "Ariadne Apartments",
-   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6951": {
-   "name_en": "For Sale",
-   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6952": {
-   "name_en": "La Mucca - Alta Cucina",
-   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6953": {
-   "name_en": "Broken Spines",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L908": {
+   "name_en": "Wash House",
+   "area_en": "Crosstown, Vice City",
    "tags": [
     "retail"
    ],
    "status": "none"
   },
-  "L6955": {
-   "name_en": "Grinders - Coffee Shop",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [
-    "food"
-   ],
-   "status": "none"
-  },
-  "L6956": {
-   "name_en": "Bayou",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [
-    "retail"
-   ],
-   "status": "none"
-  },
-  "L6957": {
-   "name_en": "Le Godet",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L975": {
+   "name_en": "Alvaro Auto Shop",
+   "area_en": "Little Cuba, Vice City",
    "tags": [],
    "status": "none"
   },
-  "L6958": {
-   "name_en": "Sacred Cow",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L1498": {
+   "name_en": "Casas del Sol",
+   "area_en": "Little Cuba, Vice City",
    "tags": [
-    "ice"
+    "hotel",
+    "l4"
    ],
    "status": "none"
   },
-  "L6959": {
-   "name_en": "Bodega de Mora - Groceries Delicatessen",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L1626": {
+   "name_en": "Waterline Apts",
+   "area_en": "Bayside, Vice City",
    "tags": [
-    "convenience"
+    "demolished",
+    "residential"
    ],
+   "status": "none"
+  },
+  "L1679": {
+   "name_en": "Soda XYZ Market",
+   "area_en": "Crosstown, Vice City",
+   "tags": [],
    "oplays": {
-    "id": "M1091498",
-    "zh": "莫拉雜貨店",
-    "dist": 28.3
+    "id": "M1090223",
+    "zh": "XYZ 市場",
+    "dist": 9.3
    },
    "g6map": {
-    "mid": "mjwhcemk",
-    "zh_tw": "莫拉雜貨店",
-    "zh_cn": "德莫拉酒铺",
-    "dist": 29.7
+    "mid": "j5hqjeqv",
+    "zh_tw": "XYZ 市場",
+    "zh_cn": "XYZ市场",
+    "dist": 8.7
    },
    "status": "official_zh"
   },
-  "L6960": {
-   "name_en": "The Frosted Gem",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L1685": {
+   "name_en": "In-N-Out Convenience Store",
+   "area_en": "Crosstown, Vice City",
    "tags": [],
    "status": "none"
   },
-  "L6961": {
-   "name_en": "Massimo's - Fine Italian",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L1687": {
+   "name_en": "Cross My Heart Tattoo",
+   "area_en": "Crosstown, Vice City",
+   "tags": [],
+   "oplays": {
+    "id": "M1091304",
+    "zh": "刺子之心",
+    "dist": 4.4
+   },
+   "g6map": {
+    "mid": "w90vjsfz",
+    "zh_tw": "刺子之心",
+    "zh_cn": "穿心纹身",
+    "dist": 4.5
+   },
+   "status": "official_zh"
+  },
+  "L1691": {
+   "name_en": "Gunther Griffin Paper Company",
+   "area_en": "Crosstown, Vice City",
    "tags": [
-    "food"
+    "l4"
    ],
    "status": "none"
   },
-  "L6962": {
-   "name_en": "Peacock Bay Ink",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L1692": {
+   "name_en": "Vinnie's",
+   "area_en": "Crosstown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L1697": {
+   "name_en": "The Snakepit",
+   "area_en": "Downtown, Vice City",
    "tags": [
-    "tattoos"
+    "demolished",
+    "l4"
    ],
    "status": "none"
   },
-  "L6963": {
-   "name_en": "O Pessegueiro - Restaurante Português",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L2307": {
+   "name_en": "Offshore Fish Supply",
+   "area_en": "Little Cuba, Vice City",
    "tags": [
-    "food"
+    "l4"
    ],
    "status": "none"
   },
-  "L6964": {
-   "name_en": "Peacock's Tail",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L2315": {
+   "name_en": "Pulpo Rojo Restaurant",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L2317": {
+   "name_en": "Agustin Liquors/Vice VideoBox/Super Friki Inc.",
+   "area_en": "Little Cuba, Vice City",
    "tags": [
+    "l4"
+   ],
+   "oplays": {
+    "id": "M1091323",
+    "zh": "超怪有限公司",
+    "dist": 20.7
+   },
+   "g6map": {
+    "mid": "d7ba1z26",
+    "zh_tw": "超怪有限公司",
+    "zh_cn": "超级怪咖公司",
+    "dist": 21.6
+   },
+   "status": "official_zh"
+  },
+  "L2318": {
+   "name_en": "Fruta Bomba Motel",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2323": {
+   "name_en": "Piola Salon",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [
+    "enterable",
+    "l4",
     "retail"
    ],
    "status": "none"
   },
-  "L6965": {
-   "name_en": "Publichouse",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6966": {
-   "name_en": "Slater of the Bay - Jewelry & Watches",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L2366": {
+   "name_en": "RON Gas Station",
+   "area_en": "Little Cuba, Vice City",
    "tags": [
-    "jewels"
+    "convenience"
    ],
    "status": "none"
   },
-  "L6967": {
-   "name_en": "El Flamingo - Mexican Griss",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L2392": {
+   "name_en": "Griffin Shooting Range",
+   "area_en": "SR-120, Balsero",
    "tags": [
-    "food"
+    "gunrange"
    ],
-   "status": "none"
-  },
-  "L6968": {
-   "name_en": "Totemica - Unique Clothing and Merchandise",
-   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
-   "tags": [
-    "clothes"
-   ],
-   "status": "none"
-  },
-  "L6970": {
-   "name_en": "Fourth Down - Sports Bar & Grill",
-   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
-   "tags": [
-    "beer"
-   ],
-   "status": "none"
-  },
-  "L6971": {
-   "name_en": "Rings in Things",
-   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
-   "tags": [
-    "retail"
-   ],
-   "status": "none"
-  },
-  "L6973": {
-   "name_en": "The Silver Marlin Bar",
-   "area_en": "Peacock Bay, Vice City",
-   "tags": [
-    "bar"
-   ],
-   "status": "none"
-  },
-  "L6974": {
-   "name_en": "Golden Koi - Japanese Restaurant",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6975": {
-   "name_en": "Vitellus - Greek Cuisine",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [
-    "food"
-   ],
-   "status": "none"
-  },
-  "L6976": {
-   "name_en": "Skylinn Harper - Nail Salon",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6977": {
-   "name_en": "La Caballa - Restaurat",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [
-    "food"
-   ],
-   "status": "none"
-  },
-  "L6978": {
-   "name_en": "Sunshine Coffee",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [
-    "food"
-   ],
-   "status": "none"
-  },
-  "L6979": {
-   "name_en": "Five a Day",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6980": {
-   "name_en": "The Wichery - Delicatessen",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [],
    "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 135.5
+    "id": "M1089580",
+    "zh": "葛里芬靶場",
+    "dist": 7.4
+   },
+   "g6map": {
+    "mid": "rb5fr4vp",
+    "zh_tw": "葛里芬靶場",
+    "zh_cn": "格里芬靶场",
+    "dist": 6.6
    },
    "status": "official_zh"
   },
-  "L6981": {
-   "name_en": "Mira Mira - Women's Fashion Boutique",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L2393": {
+   "name_en": "Black Eagle",
+   "area_en": "SR-120, Balsero, Vice City",
    "tags": [
-    "clothes"
+    "guns"
    ],
    "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 127.8
+    "id": "Bweapon-spawn-050",
+    "zh": "黑鵰進口卡林加 .50",
+    "dist": 27.2
+   },
+   "g6map": {
+    "mid": "xztf4dg1",
+    "zh_tw": "辦公室保險箱：黑鵰",
+    "zh_cn": "办公室保险箱：黑色雄鹰",
+    "dist": 32.8
    },
    "status": "official_zh"
   },
-  "L6982": {
-   "name_en": "Open Door Immigration Services",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
+  "L2437": {
+   "name_en": "Cris Formage Community Outreach Test Center",
+   "area_en": "Catalan Blvd, Downtown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2486": {
+   "name_en": "Wilde Tiles Vinyl & Flooring",
+   "area_en": "Crosstown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L2566": {
+   "name_en": "Little Cuba Cigar Shop",
+   "area_en": "Little Cuba, Vice City",
    "tags": [],
    "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
+    "id": "Cplace.little-cuba",
+    "zh": "小古巴",
     "dist": 122.3
    },
    "status": "official_zh"
   },
-  "L6984": {
-   "name_en": "Peacock Bay Arts Collective",
-   "area_en": "SW 8th St, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6985": {
-   "name_en": "Vitelotte - Cuisine de France",
-   "area_en": "SW 8th St & SW 9th St, Peacock Bay, Vice City",
+  "L2567": {
+   "name_en": "Mio/Fast Cash",
+   "area_en": "Little Cuba, Vice City",
    "tags": [],
    "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 98.0
+    "id": "Bsmash-n-grab-014",
+    "zh": "速金貸",
+    "dist": 7.0
+   },
+   "g6map": {
+    "mid": "eg8he78k",
+    "zh_tw": "速金貸",
+    "zh_cn": "速来钱",
+    "dist": 5.3
    },
    "status": "official_zh"
   },
-  "L6986": {
-   "name_en": "Eleanor & Agnes",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [
-    "clothes"
-   ],
-   "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 93.4
-   },
-   "status": "official_zh"
+  "L2578": {
+   "name_en": "Vegetative State",
+   "area_en": "Downtown, Vice City",
+   "tags": [],
+   "status": "none"
   },
-  "L6987": {
-   "name_en": "Allie Strall",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
+  "L2798": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
    "tags": [
-    "clothes"
+    "l4",
+    "residential",
+    "unconfirmed"
    ],
    "status": "none"
   },
-  "L6988": {
-   "name_en": "August Lamar - Florist",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
+  "L2799": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "l4",
+    "residential",
+    "unconfirmed"
+   ],
+   "status": "none"
+  },
+  "L2800": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "l4",
+    "residential",
+    "unconfirmed"
+   ],
+   "status": "none"
+  },
+  "L2825": {
+   "name_en": "Sebastian's Discount Dollar",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L2853": {
+   "name_en": "Bare With Me",
+   "area_en": "Balsero, Vice City",
+   "tags": [
+    "closed",
+    "leisure"
+   ],
+   "status": "none"
+  },
+  "L2866": {
+   "name_en": "Eris Store",
+   "area_en": "Shoreline, Vice City",
+   "tags": [
+    "enterable"
+   ],
+   "oplays": {
+    "id": "M1091222",
+    "zh": "艾里斯",
+    "dist": 16.1
+   },
+   "g6map": {
+    "mid": "dy4m8vq1",
+    "zh_tw": "艾里斯",
+    "zh_cn": "阋神星",
+    "dist": 30.0
+   },
+   "status": "official_zh"
+  },
+  "L2909": {
+   "name_en": "El Gran Salon",
+   "area_en": "Crosstown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L3143": {
+   "name_en": "Dirty Rick's Bikes",
+   "area_en": "Rockridge, Vice City",
+   "tags": [
+    "l6"
+   ],
+   "status": "none"
+  },
+  "L3640": {
+   "name_en": "Lawton Co. Paper Mill",
+   "area_en": "Lummox County",
+   "tags": [
+    "landmark"
+   ],
+   "oplays": {
+    "id": "M1091680",
+    "zh": "羅頓公司造紙廠",
+    "dist": 12.2
+   },
+   "g6map": {
+    "mid": "g1pn61yd",
+    "zh_tw": "羅頓公司造紙廠",
+    "zh_cn": "劳顿公司造纸厂",
+    "dist": 4.0
+   },
+   "status": "official_zh"
+  },
+  "L3917": {
+   "name_en": "Pierson Farm",
+   "area_en": "Leonard County",
+   "tags": [],
+   "status": "none"
+  },
+  "L4158": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4159": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4174": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4175": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4176": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4177": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4178": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4179": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4180": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4181": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4182": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L4287": {
+   "name_en": "Candy Fish Cruises",
+   "area_en": "Ambrosia",
+   "tags": [],
+   "status": "none"
+  },
+  "L4411": {
+   "name_en": "Habanera Studio",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4417": {
+   "name_en": "Fun Palace",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4419": {
+   "name_en": "Pablo's Barbers",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4421": {
+   "name_en": "Casa de Belleza",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4422": {
+   "name_en": "LifeSiesta Insurance/La Senora Beauty Salon/Choc-Oh-Late/???",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4442": {
+   "name_en": "Rodriguez Auto Tuning",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4443": {
+   "name_en": "Paul Fisher Autos",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4778": {
+   "name_en": "Kalaga Lookout",
+   "area_en": "Lummox County",
+   "tags": [
+    "landmark"
+   ],
+   "oplays": {
+    "id": "M1091688",
+    "zh": "卡拉加瞭望點",
+    "dist": 13.0
+   },
+   "g6map": {
+    "mid": "v73yy9m2",
+    "zh_tw": "卡拉加瞭望點",
+    "zh_cn": "卡拉加观景点",
+    "dist": 6.3
+   },
+   "status": "official_zh"
+  },
+  "L4821": {
+   "name_en": "Saber Cuban Ice Cream",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L5428": {
+   "name_en": "Garage",
+   "area_en": "Woodland Cabins, Lummox County",
+   "tags": [],
+   "status": "none"
+  },
+  "L5433": {
+   "name_en": "Garage",
+   "area_en": "Woodland Cabins, Lummox County",
+   "tags": [],
+   "status": "none"
+  },
+  "L5721": {
+   "name_en": "Citrus Stop!",
+   "area_en": "US-628, Millport",
+   "tags": [],
+   "status": "none"
+  },
+  "L5905": {
+   "name_en": "Chuck Hapley's Fishing Marina and Resort",
+   "area_en": "Ambrosia",
+   "tags": [],
+   "status": "none"
+  },
+  "L6203": {
+   "name_en": "Tank AC-2C Vice-Dale",
+   "area_en": "SR-120, Balsero, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6282": {
+   "name_en": "Grayson Cairns",
+   "area_en": "Lummox County",
+   "tags": [
+    "landmark"
+   ],
+   "oplays": {
+    "id": "M1091701",
+    "zh": "格雷森石堆",
+    "dist": 9.9
+   },
+   "g6map": {
+    "mid": "zncec62p",
+    "zh_tw": "格雷森石堆",
+    "zh_cn": "格里森石堆",
+    "dist": 4.5
+   },
+   "status": "official_zh"
+  },
+  "L6562": {
+   "name_en": "Take Cover Clothes Charity",
+   "area_en": "Crosstown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6667": {
+   "name_en": "Rolle Corner Mkt",
+   "area_en": "Crosstown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6671": {
+   "name_en": "Joe Amato Pizzeria Napoletana",
+   "area_en": "Crosstown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6750": {
+   "name_en": "Tattoo HyperInk",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L6773": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6946": {
+   "name_en": "Fairy Lane",
+   "area_en": "SR-73, Lummox County",
+   "tags": [
+    "curiosity"
+   ],
+   "oplays": {
+    "id": "M1091657",
+    "zh": "精靈小徑",
+    "dist": 6.3
+   },
+   "g6map": {
+    "mid": "q1gaq4se",
+    "zh_tw": "精靈小徑",
+    "zh_cn": "仙境小径",
+    "dist": 3.3
+   },
+   "status": "official_zh"
+  },
+  "L6947": {
+   "name_en": "Fossilized Prints",
+   "area_en": "Lummox County",
+   "tags": [
+    "curiosity"
+   ],
+   "oplays": {
+    "id": "M1091652",
+    "zh": "痕跡化石",
+    "dist": 7.4
+   },
+   "g6map": {
+    "mid": "enhhmv95",
+    "zh_tw": "痕跡化石",
+    "zh_cn": "化石足迹",
+    "dist": 0.6
+   },
+   "status": "official_zh"
+  },
+  "L7006": {
+   "name_en": "Bonanza Giant",
+   "area_en": "Lummox County",
+   "tags": [
+    "landmark"
+   ],
+   "oplays": {
+    "id": "M1091658",
+    "zh": "波南薩巨人",
+    "dist": 2.2
+   },
+   "g6map": {
+    "mid": "vy56zbzd",
+    "zh_tw": "波南薩巨人",
+    "zh_cn": "波南萨巨人",
+    "dist": 7.7
+   },
+   "status": "official_zh"
+  },
+  "L7007": {
+   "name_en": "Junkyard T-Rex",
+   "area_en": "Lummox County",
+   "tags": [
+    "sculpture"
+   ],
+   "oplays": {
+    "id": "M1091667",
+    "zh": "廢棄場暴龍",
+    "dist": 14.4
+   },
+   "g6map": {
+    "mid": "jt1kapvq",
+    "zh_tw": "廢棄場暴龍",
+    "zh_cn": "废品场霸王龙",
+    "dist": 6.4
+   },
+   "status": "official_zh"
+  },
+  "L7008": {
+   "name_en": "Mother Rushwood",
+   "area_en": "Millport",
+   "tags": [
+    "sculpture"
+   ],
+   "oplays": {
+    "id": "M1091677",
+    "zh": "拉許伍德之母",
+    "dist": 11.8
+   },
+   "g6map": {
+    "mid": "xgwkrkv7",
+    "zh_tw": "拉許伍德之母",
+    "zh_cn": "拉什伍德之母",
+    "dist": 3.1
+   },
+   "status": "official_zh"
+  },
+  "L7009": {
+   "name_en": "Intriguing Substance",
+   "area_en": "Lummox County",
+   "tags": [
+    "curiosity"
+   ],
+   "oplays": {
+    "id": "M1091664",
+    "zh": "神秘物質",
+    "dist": 24.5
+   },
+   "g6map": {
+    "mid": "xmsts6d2",
+    "zh_tw": "神秘物質",
+    "zh_cn": "奇异物质",
+    "dist": 16.6
+   },
+   "status": "official_zh"
+  },
+  "L7010": {
+   "name_en": "Davey's Bait and Tackle",
+   "area_en": "SR-120, Leonard County",
    "tags": [
     "retail"
    ],
    "status": "none"
   },
-  "L6989": {
-   "name_en": "Stowaway",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
+  "L7011": {
+   "name_en": "Urban Legendz",
+   "area_en": "NE 3rd Ave, Crosstown, Vice City",
    "tags": [
-    "retail"
-   ],
-   "status": "none"
-  },
-  "L6990": {
-   "name_en": "Empyreal",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6991": {
-   "name_en": "Peacock Bay Realty",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6992": {
-   "name_en": "Randi Katz",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [
-    "retail"
+    "casual"
    ],
    "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 79.3
+    "id": "M1091207",
+    "zh": "都會傳奇",
+    "dist": 10.2
+   },
+   "g6map": {
+    "mid": "m7nrvwc5",
+    "zh_tw": "都會傳奇",
+    "zh_cn": "都市传奇",
+    "dist": 8.7
    },
    "status": "official_zh"
-  },
-  "L6993": {
-   "name_en": "Ernie's Bar",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [
-    "bar"
-   ],
-   "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 80.4
-   },
-   "status": "official_zh"
-  },
-  "L6994": {
-   "name_en": "Peacock Studio - Home Decor and Accessories",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [
-    "retail"
-   ],
-   "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 78.0
-   },
-   "status": "official_zh"
-  },
-  "L6995": {
-   "name_en": "The It Girl - Boutique Ladies' Clothing Store",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [
-    "clothes"
-   ],
-   "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 79.5
-   },
-   "status": "official_zh"
-  },
-  "L6996": {
-   "name_en": "Tondo - Gelateria",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [
-    "ice"
-   ],
-   "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 81.7
-   },
-   "status": "official_zh"
-  },
-  "L6997": {
-   "name_en": "Prism",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L6998": {
-   "name_en": "Emile's in the Bay - French Bistro",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [
-    "food"
-   ],
-   "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 85.7
-   },
-   "status": "official_zh"
-  },
-  "L6999": {
-   "name_en": "Odds 'n Ends - Thrift Boutique",
-   "area_en": "SW 9th St, Peacock Bay, Vice City",
-   "tags": [
-    "thrift"
-   ],
-   "oplays": {
-    "id": "L508",
-    "zh": "未命名飯店",
-    "dist": 88.7
-   },
-   "status": "official_zh"
-  },
-  "L7000": {
-   "name_en": "Ariadne Arts Cinema",
-   "area_en": "SW 5th Ave, Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L7001": {
-   "name_en": "The Damp Dog",
-   "area_en": "Peacock Bay, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L7002": {
-   "name_en": "Amelia Ramirez",
-   "area_en": "Peacock Bay, Vice City",
-   "tags": [
-    "retail"
-   ],
-   "status": "none"
-  },
-  "L7003": {
-   "name_en": "Bleak Boutique",
-   "area_en": "Peacock Bay, Vice City",
-   "tags": [
-    "retail"
-   ],
-   "status": "none"
   }
  }
 }
