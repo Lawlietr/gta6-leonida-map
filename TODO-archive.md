@@ -1089,3 +1089,44 @@ audit.html 與 llms 檔不動。
       「未命名飯店」、dist 78–136＝EXCLUDE）、42 筆無官方名保留英文；採納表 67→69。
 - [x] tags-zh／zhcn 補 `streetfood` slug 變體（街頭小吃／街頭小吃）。
 - [x] 部署與實測（正式站＋測試站＋docker 三站推，2026-12-19 使用者要求）。
+
+## 過時項清理（2026-12-20）
+
+> 以下自 `TODO.md` open 清單移除（每項理由如下），逐字保留。
+> 1. 「25 個水域撐不起重複」— 結論已含在項內：無合法邊界來源→不做（限制見 doc/place-labels.md）。
+> 2. 「1.2 km 細格 1 格」— 結論已含在項內：不標是正確的。
+> 3. 「深 zoom 的真細節卡在 day z6」— 兩條出路均已排除（R2：2026-12-10 裁示不主動提；砍照片：換不太到額度）；限制見 doc/basemap-styles.md、替代路見 doc/vps-deployment-eval.md。
+> 4. 「P4 架構級（未排程）」— 2026-12-09 memo，其中「view 無 extent 約束」經使用者裁定為期望行為（AGENTS「不要鎖住可拖曳範圍」）、「yanis 缺 z4」已解除（yanis z0–z4 已進包）。
+> 5. 「道路名：確認遊戲內是否有中文名」— 已裁示：路名在遊戲內就是英文、路名記錄中文名即英文名（AGENTS「技術棧」語言段）。
+> 6. 「待提醒：audit 實機核對（suspect 570…）」— 數字已被 2026-12-17／12-19 兩輪 audit 項取代，項內另有重複殘句。
+> 7. 「已知未確認」註記 2（gtabase 欄位）、註記 3（tile 範圍）— gtabase 調查已結論（doc/gtabase-investigation.md）；tile 範圍已實測記載（AGENTS「tile 層級」、doc/basemap-styles.md）。
+
+- [ ] **25 個水域撐不起重複**（只有 1–2 個支撐點、沒 polygon）：要沿岸重複需要邊界來源，
+      目前沒有合法來源 → 不做就是不做。見 doc/place-labels.md 已知限制。
+
+- [ ] **1.2 km 細格仍有 1 格完全沒地名**（州西部鄉野，格心 (-5400,5400)）：
+      該地在資料裡只有收集品點，沒有具名地區 → 不標是正確的。
+
+# TODO.md — GTAVI-MAPS
+
+
+
+- [ ] **深 zoom 的真細節卡在 day z6**：上游 `day` 有 z6（23,182 檔）但 Pages 檔數裝不下，
+      兩站目前 z6–z8 都是 z5 tile 自動放大（清晰度相同）。要更清楚＝開 R2 放 day z6（另加 2–3 小時
+      寫讀檔層），或砍照片等其他檔案換額度（換不太到，23,182 檔太多）。
+
+- [ ] P4 架構級（未排程）：無 polygon 也無道路中心線（路名只能從點來，現 31 筆）、
+      標籤層與 pin 層不共享碰撞系統、核對狀態不進標籤（99.7% 未核對）、view 無 extent
+      約束可拖進空白、names.json 580 KB（gzip 80 KB）全量載入、自訂景點沒有文字標籤、
+      yanis 缺 z4（該層按鈕沒反應）、日夜鈕是 UI 主題不是日夜地圖。
+
+- [ ] 道路名：確認遊戲內是否有中文名（官方地圖多為英文）
+
+
+2. gtabase `k`、`vc`、`vid`、`submitted_vip` 欄位用途
+
+3. gtadb tile 各 tilePath 的完整 z／x／y 範圍（本地 sparse-checkout 後直接數檔案）
+
+- [ ] 待提醒：audit 實機核對（使用者實機時間；機器側現況 suspect 570、mismatch 0、verified 0）。主線／支線清單已改列擱置項、不在此重複。
+  機器側現況：suspect 570、mismatch 0、verified 0）。
+
