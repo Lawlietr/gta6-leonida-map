@@ -1,12 +1,12 @@
 {
   "source": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "upstream_commit": "c3fe4f18b22298ad4cb664a03bc916873480d9c0",
-  "upstream_commit_date": "2026-12-18T17:10:32+01:00",
-  "upstream_commit_message": "update map data",
-  "fetched_at": "2026-12-19T08:32:08Z",
-  "bytes": 1200207,
-  "sha256": "a694e60ab6bf61fbb4ebb3380c0558c494aeea29eb12fbeadd4e675315c8a1e6",
+  "upstream_commit": "7f624743a2ed649d9bfaa9b478e5e741fff6dfb5",
+  "upstream_commit_date": "2026-12-19T23:21:49+01:00",
+  "upstream_commit_message": "remove geo api tile warmup",
+  "fetched_at": "2026-12-20T04:12:30Z",
+  "bytes": 1204589,
+  "sha256": "78c305a9e00ad64dc9406db56af52164d9f1e888caab2d68aad193d84a0e2aa6",
   "license": "CC BY 4.0 (see LICENSE-DATA in upstream repo)",
   "attribution": [
     "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org",
@@ -15,5 +15,5 @@
   ],
   "note": "上游建議用 git 取。本專案只需 landmarks.json，改用 raw 取一次並記 SHA；避免把 4 GB 的 tile 全包下來。相應的區間用 git sparse-checkout 時，把 upstream_commit 改為 checkout 的 SHA。渲染腳本 maps.js 另見 MANIFEST-maps.json。",
   "tile_commit": "ab8ea601dbdd5ff508eabf9d54e5f336aa244d00",
-  "tile_note": "本地 tile（.cache/gtadb-up/gtadb/maps/tiles/6/day z0–z5）是 2026-12-03 依 ab8ea601 抓的舊 tileset（4 px/m）。2026-12-12 驗證：上游 HEAD d24c2e6 的 map/tiles 與 maps/tiles 樹雜湊與 ab8ea601 完全相同（day、yanis,18 等全部未動），landmarks／照片同步不影響 tile。是否換 v2 tileset（2 px/m、解析度減半）仍待使用者裁定（C1＝維持舊 tile、C2＝升級）；在裁定前 fetch_assets.sh --tiles 不要跑。2026-12-14 比對 d24c2e6→d9a1232：tile 樹 0 檔變動（day、yanis,18 未動），tile_commit 維持 ab8ea60。\n2026-12-19 比對 c3fe4f18：maps/tiles 整棵樹 tree SHA 與 ab8ea60 相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。"
+  "tile_note": "本地 tile（.cache/gtadb-up/gtadb/maps/tiles/6/day z0–z5）是 2026-12-03 依 ab8ea601 抓的舊 tileset（4 px/m）。2026-12-12 驗證：上游 HEAD d24c2e6 的 map/tiles 與 maps/tiles 樹雜湊與 ab8ea601 完全相同（day、yanis,18 等全部未動），landmarks／照片同步不影響 tile。是否換 v2 tileset（2 px/m、解析度減半）仍待使用者裁定（C1＝維持舊 tile、C2＝升級）；在裁定前 fetch_assets.sh --tiles 不要跑。2026-12-14 比對 d24c2e6→d9a1232：tile 樹 0 檔變動（day、yanis,18 未動），tile_commit 維持 ab8ea60。\n2026-12-19 比對 c3fe4f18：maps/tiles 整棵樹 tree SHA 與 ab8ea60 相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-20 比對 7f624743：maps/tiles 整棵樹 tree SHA 仍相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。"
 }
