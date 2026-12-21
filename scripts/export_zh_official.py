@@ -48,6 +48,24 @@ EXCLUDE = {
     "L6996": "2026-12-19：配到 oplay 佔位名「未命名飯店」（dist 81.7），非店名，保留英文",
     "L6998": "2026-12-19：配到 oplay 佔位名「未命名飯店」（dist 85.7），非店名，保留英文",
     "L6999": "2026-12-19：配到 oplay 佔位名「未命名飯店」（dist 88.7），非店名，保留英文",
+    # 2026-12-21 輪：
+    "L5047": "2026-12-21 裁定：點是地區名 Balsero，配到 oplay 拖車實驗室（dist 98.6）與 g6 任務標籤古柯鹼紅鶴（dist 115.7），兩家都過遠且非地點名；保留英文",
+    "L5289": "2026-12-21 裁定：配到地區名愛瑪洛泉（dist 28.1），非禮品店名；保留英文",
+    "L5290": "2026-12-21 裁定：同 L5289 型（配到地區名愛瑪洛泉、dist 88.6 過遠）；保留英文",
+    "L7123": "2026-12-21 裁定：同 L5289 型（配到地區名愛瑪洛泉、dist 146.9）；保留英文",
+    "L7131": "2026-12-21 裁定：配到地區名愛瑪洛泉（dist 57.8），非教育中心的點名；保留英文",
+    "L7204": "2026-12-21 裁定：配到地區名包坎礁島南側（dist 3.1），非橋名；保留英文",
+    "L7205": "2026-12-21 裁定：同 L7204 型（配到地區名包坎礁島中央）；保留英文",
+    "L5264": "2026-12-21 裁定：僅 gta6map 單源自理繁中「海牛汽車旅館」（非官方繁中，zh_tw 只當互證）；保留英文，可走 audit 實機核",
+    "L7203": "2026-12-21 裁定：同 L5264 型（僅 g6 單源「海妖寶箱」、非官方繁中）；保留英文",
+}
+
+# 手動採納（使用者裁定）：oplays 配對無效（武器名等）但 gta6map 名可用的情形。
+# id →（繁中名，理由）。這類不走「一律取 oplays」路，src="g6map"。
+MANUAL = {
+    "L3175": ("給點顏色噴漆店 - 蘭托礁島",
+              "2026-12-21 裁定：oplays 配到武器名「Girardi ES9 手槍（噴漆店辦公室）」（無效）；"
+              "採 gta6map 鏈名；與 L6222／L7206 的「給點顏色噴漆店」互證"),
 }
 
 SEP = re.compile(r"[・・\-–—\s]+")
@@ -81,13 +99,20 @@ def main():
     for pid, ent in pts.items():
         if ent.get("status") != "official_zh":
             continue
-        o = ent.get("oplays")
-        if not o or not (o.get("zh") or "").strip():
-            continue
         if pid in EXCLUDE:
             skipped.append((pid, ent.get("name_en"), EXCLUDE[pid]))
             continue
         g = ent.get("g6map") or {}
+        if pid in MANUAL:
+            zh, why = MANUAL[pid]
+            row = {"zh": zh, "src": "g6map", "note": why}
+            if g.get("dist") is not None:
+                row["dist"] = g["dist"]
+            table[pid] = row
+            continue
+        o = ent.get("oplays")
+        if not o or not (o.get("zh") or "").strip():
+            continue
         row = {"zh": o["zh"].strip(), "src": "oplay", "oplays_id": o.get("id")}
         tw = (g.get("zh_tw") or "").strip()
         if tw:
