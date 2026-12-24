@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# 從 gtadb.org 官方 repo 取 landmarks.json 快照，放進 data/upstream/gtadb/。
+# 從 gtadb.org 官方 repo 取 landmarks.json 與 place_labels.json 快照，放進 data/upstream/gtadb/。
 # 走官方 repo 的 sparse checkout，不下完整 history、不碰 gtadb.org 線上資料。
+# place_labels.json 是上游自己的地名層（CC BY 4.0、43 KB），build_names.py 的
+# merge_place_labels() 用它補我方表裡沒有的地名（規則見 doc/place-labels.md）。
 #
 # 用法：
 #   scripts/fetch_upstream.sh              # 取 MANIFEST.json 裡 pin 的那個 commit
@@ -14,6 +16,7 @@ cd "$(dirname "$0")/.."
 UPSTREAM=https://github.com/rolux/gtadb.org.git
 DIR=data/upstream/gtadb
 PINNED_PATH=map/data/6/landmarks.json
+PLACE_PATH=leonida/data/place_labels.json
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
@@ -25,7 +28,7 @@ fi
 
 echo "upstream commit: $SHA"
 git clone --quiet --filter=blob:none --no-checkout --single-branch "$UPSTREAM" "$WORK/repo"
-git -C "$WORK/repo" sparse-checkout set --no-cone "$PINNED_PATH" >/dev/null
+git -C "$WORK/repo" sparse-checkout set --no-cone "$PINNED_PATH" "$PLACE_PATH" >/dev/null
 git -C "$WORK/repo" checkout --quiet "$SHA"
 
 SRC="$WORK/repo/$PINNED_PATH"
@@ -57,4 +60,12 @@ PY
 fi
 cp "$SRC" "$DIR/landmarks.json"
 echo "wrote $DIR/landmarks.json"
+
+PSRC="$WORK/repo/$PLACE_PATH"
+if [[ -f "$PSRC" ]]; then
+  cp "$PSRC" "$DIR/place_labels.json"
+  echo "wrote $DIR/place_labels.json ($(wc -c <"$PSRC") bytes, sha256 $(sha256sum "$PSRC" | cut -c1-16))"
+else
+  echo "WARN: upstream has no $PLACE_PATH at $SHA — keeping the local copy"
+fi
 python3 scripts/build_data.py
