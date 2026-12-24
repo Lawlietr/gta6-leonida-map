@@ -334,7 +334,7 @@ def suppress_sub_buildings(pois, regions):
       1. 點落在某個較大記錄的外框（放 300 m）內；
       2. 名字是部分名（含 PART_WORD）且詞幹（前三/前兩字）出現在該記錄名裡，
          或一方包含另一方。
-    只在同塊地上判，所以不會误刪另一塊地上的同名詞，也不會砍掉獨立的重要場所。"""
+    只在同塊地上判，所以不會誤刪另一塊地上的同名詞，也不會砍掉獨立的重要場所。"""
     dropped = 0
     for key in list(pois.keys()):
         c = pois[key]
@@ -360,7 +360,7 @@ def merge_short_variants(cand):
     """區域欄位裡的短通用名（例：監獄）彙併到同一塊地上較長的官方名
     （例：雷歐奈達監獄，name_en Leonida Penitentiary）。
     兩邊指同一個地方：上游 area_en 就叫 "Prison, Hamlet"，遊戲內標題是長名。
-    不彙併的结果：短名被當通用詞踢掉後，整個場域沒標籤。"""
+    不彙併的結果：短名被當通用詞踢掉後，整個場域沒標籤。"""
     lm = {n: c for n, c in cand.items() if c["srcs"].get("landmark") and len(n) >= 3}
     merged = 0
     for name in list(cand):
@@ -741,7 +741,7 @@ def merge_place_labels(recs, places):
                 op_zh.setdefault(nk(o.get("n")), z)
     have_en = {nk(r.get("en")) for r in recs if r.get("en")}
     have_zh = {r["zh"] for r in recs}
-    # 同一個座標已经有一個標籤就不再加（否則兩層標籤重疊、declutter  hiding 掉一個）。
+    # 同一個座標已經有一個標籤就不再加（否則兩層標籤重疊、declutter 會藏掉一個）。
     have_xy = {(round(r["x"]), round(r["y"])) for r in recs}
     n_add = n_en = 0
     for lb in labels:
@@ -816,7 +816,7 @@ def merge_extra(recs):
             # pri 未指定時依 cat 推導（不能用死值 40）：merge_extra 在 pri 計算
             # （KIND_PRI／POI_CAT_PRI）之後跑，吃死值會绕過那張表。
             # 2026-12-15 實測：15 筆 add 全部沒寫 pri → 14 筆 cat=landmark
-            # 拿到 40、與 351 筆 food 并列，擁擠畫面裡地標被餐廳頂掉。
+            # 拿到 40、與 351 筆 food 並列，擁擠畫面裡地標被餐廳頂掉。
             "pri": a.get("pri") or POI_CAT_PRI.get(a.get("cat"), KIND_PRI["poi"]),
         })
         have.add(zh)
@@ -858,8 +858,8 @@ def main():
                 dropped["通用名詞與設施名"] += 1
                 continue
             lvl, kind = (3, "district") if c["n"] >= 40 else (4, "ground")
-        # 兩字名：只有「不是從區域欄位來」的才當通用名挡掉
-        # （實測踩過：無條件挡兩字會误刪 珍珠、岩脊、灣濱、索頓 這些真地區名）
+        # 兩字名：只有「不是從區域欄位來」的才當通用名擋掉
+        # （實測踩過：無條件擋兩字會誤刪 珍珠、岩脊、灣濱、索頓 這些真地區名）
         if len(zh) <= 2 and not from_area:
             dropped["通用名詞與設施名"] += 1
             continue
@@ -988,7 +988,7 @@ def main():
             r["level"] = 4
             r["terrain"] = True
         kind_min = KIND_MINZ.get(r["kind"], 5)
-        # 單點的具名場所外框為 0 → extent_min_zoom 給 9 → 结果就是 kind 預設值；
+        # 單點的具名場所外框為 0 → extent_min_zoom 給 9 → 結果就是 kind 預設值；
         # 大的場域（機場、賽道、監獄）則會被外框提前。
         # 外框大的地方可以比 kind 預設更早出現（但不會更晚）：修正
         # 「佔地 1–2 km 的場域被當成小 POI、要 z6 才看得到」。
