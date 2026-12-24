@@ -1,1524 +1,3278 @@
 {
  "note": "上游新解出的英文名 × 官方來源對照（未採納、供裁定）。來源與守門見 scripts/crosscheck_new_names.py",
  "max_dist": 150.0,
- "count": 153,
- "with_official_zh": 40,
+ "count": 344,
+ "with_official_zh": 86,
  "points": {
-  "L271": {
-   "name_en": "Key Lento Bridge (defunct)",
-   "area_en": "Mariana County",
-   "tags": [
-    "transportation"
-   ],
-   "status": "none"
-  },
-  "L272": {
-   "name_en": "Keylime Causeway",
-   "area_en": "Mariana County",
+  "L155": {
+   "name_en": "Washington Beach West Bridge",
+   "area_en": "Vice-Dale County",
    "tags": [
     "transportation"
    ],
    "oplays": {
-    "id": "M1090406",
-    "zh": "萊姆礁堤道",
-    "dist": 28.8
-   },
-   "g6map": {
-    "mid": "n6yhvpn9",
-    "zh_tw": "橋下飛行：萊姆礁堤道",
-    "zh_cn": "低空穿桥：礁柠堤道",
-    "dist": 21.6
+    "id": "M1090422",
+    "zh": "華盛頓沙灘西側",
+    "dist": 20.5
    },
    "status": "official_zh"
   },
-  "L275": {
-   "name_en": "Coast Guard",
-   "area_en": "Mariana County",
+  "L189": {
+   "name_en": "Nauticus Condominiums",
+   "area_en": "Catalan Blvd, Downtown, Vice City",
    "tags": [
-    "government"
-   ],
-   "status": "none"
-  },
-  "L330": {
-   "name_en": "Badger R&D Tower",
-   "area_en": "Key Lento",
-   "tags": [
-    "landmark",
-    "utilities"
+    "residential"
    ],
    "oplays": {
-    "id": "M1091637",
-    "zh": "袋熊電信研發中心塔",
-    "dist": 5.7
+    "id": "M1090385",
+    "zh": "諾提克斯公寓大廈",
+    "dist": 58.3
    },
    "g6map": {
-    "mid": "t1f58dxv",
-    "zh_tw": "袋熊電信研發中心塔",
-    "zh_cn": "獾子研发大楼",
-    "dist": 3.2
+    "mid": "ztbxnb79",
+    "zh_tw": "側飛：諾提克斯公寓大廈",
+    "zh_cn": "侧向飞行：瑙蒂克斯公寓",
+    "dist": 59.6
    },
    "status": "official_zh"
   },
-  "L423": {
-   "name_en": "Permit Causeway",
-   "area_en": "Mariana County",
-   "tags": [
-    "transportation"
-   ],
-   "status": "none"
-  },
-  "L496": {
-   "name_en": "Nouveau Condominium",
-   "area_en": "Crosstown, Vice City",
-   "tags": [
-    "construction",
-    "l1",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L531": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L589": {
-   "name_en": "Saltrock Bridge",
-   "area_en": "Mariana County",
-   "tags": [
-    "transportation"
-   ],
-   "oplays": {
-    "id": "M1090404",
-    "zh": "鹽石橋",
-    "dist": 56.0
-   },
-   "g6map": {
-    "mid": "xa7tgscc",
-    "zh_tw": "鹽石橋",
-    "zh_cn": "盐石桥",
-    "dist": 47.1
-   },
-   "status": "official_zh"
-  },
-  "L699": {
-   "name_en": "LPL Substation",
-   "area_en": "Crosstown, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L796": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "l1",
-    "unconfirmed"
-   ],
-   "status": "none"
-  },
-  "L894": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L895": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L896": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L897": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L898": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L899": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1277": {
-   "name_en": "Arrest Records/Behind Bars",
-   "area_en": "Stockyard, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L1363": {
-   "name_en": "Isla Maldia",
-   "area_en": "Mariana County",
-   "tags": [
-    "natural"
-   ],
-   "status": "none"
-  },
-  "L1401": {
-   "name_en": "Lucky Stroke Strip Club",
-   "area_en": "Decor District, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L1614": {
-   "name_en": "Lost Mines Souvenirs",
-   "area_en": "Capri",
-   "tags": [
-    "souvenirs",
-    "enterable",
-    "l4"
-   ],
-   "oplays": {
-    "id": "M1091257",
-    "zh": "失落礦坑紀念品",
-    "dist": 2.9
-   },
-   "g6map": {
-    "mid": "xgkr5e6c",
-    "zh_tw": "失落礦坑紀念品",
-    "zh_cn": "失落矿坑纪念品",
-    "dist": 5.9
-   },
-   "status": "official_zh"
-  },
-  "L1662": {
-   "name_en": "H_DD_N",
-   "area_en": "Stockyard, Vice CIty",
-   "tags": [
-    "l4"
-   ],
-   "status": "none"
-  },
-  "L1674": {
-   "name_en": "Vontasha Cherie",
-   "area_en": "Crosstown, Vice City",
-   "tags": [
-    "enterable"
-   ],
-   "status": "none"
-  },
-  "L1833": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [],
-   "status": "none"
-  },
-  "L1866": {
-   "name_en": "Riquezas Key",
-   "area_en": "Mariana County",
-   "tags": [
-    "natural",
-    "unconfirmed"
-   ],
-   "status": "none"
-  },
-  "L1978": {
-   "name_en": "Alpha Tower",
-   "area_en": "Decor District, Vice City",
-   "tags": [
-    "enterable",
-    "l4"
-   ],
-   "status": "none"
-  },
-  "L1979": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
+  "L191": {
+   "name_en": "Derwent Towers",
+   "area_en": "Catalan Blvd, Downtown, Vice City",
    "tags": [
     "l4",
     "residential"
    ],
-   "status": "none"
-  },
-  "L1980": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "l4",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1981": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "l4",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1982": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "enterable",
-    "l4",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1983": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "enterable",
-    "l4",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1986": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1987": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1988": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1989": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L1990": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L2238": {
-   "name_en": "Sound4Sound Studio",
-   "area_en": "Stockyard, Vice City",
-   "tags": [
-    "l4"
-   ],
    "oplays": {
-    "id": "M1091970",
-    "zh": "聲寨工作室",
-    "dist": 9.9
+    "id": "M1090386",
+    "zh": "德溫大廈",
+    "dist": 36.6
    },
    "g6map": {
-    "mid": "hhqsrh23",
-    "zh_tw": "聲寨工作室",
-    "zh_cn": "血寨之声录音室",
-    "dist": 7.1
+    "mid": "r12325xd",
+    "zh_tw": "側飛：德溫大廈",
+    "zh_cn": "侧向飞行：德文特大厦",
+    "dist": 36.9
    },
    "status": "official_zh"
   },
-  "L2254": {
-   "name_en": "Tipsy Palms Beach Bar",
-   "area_en": "Gloriana Key",
-   "tags": [],
-   "oplays": {
-    "id": "M1091518",
-    "zh": "微醺棕櫚海灘酒吧",
-    "dist": 8.8
-   },
-   "g6map": {
-    "mid": "wmeg11te",
-    "zh_tw": "微醺棕櫚海灘酒吧",
-    "zh_cn": "微醺棕榈沙滩酒吧",
-    "dist": 8.9
-   },
-   "status": "official_zh"
-  },
-  "L2300": {
-   "name_en": "José Bermudez Apartment",
-   "area_en": "Little Cuba, Vice City",
-   "tags": [
-    "l4",
-    "l7",
-    "reused",
-    "unconfirmed"
-   ],
-   "status": "none"
-  },
-  "L2632": {
-   "name_en": "Cash Grab",
-   "area_en": "Stockyard, Vice City",
-   "tags": [
-    "l4"
-   ],
-   "status": "none"
-  },
-  "L2635": {
-   "name_en": "Vice General Store",
-   "area_en": "Stockyard, Vice City",
+  "L246": {
+   "name_en": "Rydeme",
+   "area_en": "SE 2nd Ave, Tequesta, Vice City",
    "tags": [],
    "status": "none"
   },
-  "L2636": {
-   "name_en": "Amore Plastique",
-   "area_en": "Stockyard, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L2801": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "l4",
-    "residential",
-    "unconfirmed"
-   ],
-   "status": "none"
-  },
-  "L2802": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "l4",
-    "residential",
-    "unconfirmed"
-   ],
-   "status": "none"
-  },
-  "L2803": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "l4",
-    "residential",
-    "unconfirmed"
-   ],
-   "status": "none"
-  },
-  "L2804": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L3168": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L3175": {
-   "name_en": "Pay 'N' Spray",
-   "area_en": "Key Lento",
-   "tags": [],
-   "oplays": {
-    "id": "Bweapon-spawn-142",
-    "zh": "Girardi ES9 手槍（噴漆店辦公室）",
-    "dist": 6.5
-   },
-   "g6map": {
-    "mid": "k1qdecaj",
-    "zh_tw": "給點顏色噴漆店 - 蘭托礁島",
-    "zh_cn": "喷漆室（兰托礁岛）",
-    "dist": 16.7
-   },
-   "status": "official_zh"
-  },
-  "L3188": {
-   "name_en": "Endless Grinde Coffee Bar",
-   "area_en": "Stockyard, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L3247": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L3248": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L3249": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L3250": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L3376": {
-   "name_en": "Palmer Fishing Warehouse",
-   "area_en": "Watson Bay",
-   "tags": [],
-   "oplays": {
-    "id": "M1091962",
-    "zh": "龐馬漁業倉庫",
-    "dist": 1.6
-   },
-   "g6map": {
-    "mid": "s635d5ee",
-    "zh_tw": "龐馬漁業倉庫",
-    "zh_cn": "帕尔默鱼仓库",
-    "dist": 3.9
-   },
-   "status": "official_zh"
-  },
-  "L3430": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L3760": {
-   "name_en": "Dorado Pawn Shop",
-   "area_en": "Rockridge, Vice City",
-   "tags": [
-    "pawn"
-   ],
-   "oplays": {
-    "id": "Bsmash-n-grab-017",
-    "zh": "多拉多當鋪",
-    "dist": 11.4
-   },
-   "g6map": {
-    "mid": "vzy5y8y4",
-    "zh_tw": "多拉多當鋪",
-    "zh_cn": "多拉多典当行",
-    "dist": 10.7
-   },
-   "status": "official_zh"
-  },
-  "L3999": {
-   "name_en": "Mill Station Radar Base",
-   "area_en": "Mariana County",
-   "tags": [],
-   "oplays": {
-    "id": "M1091986",
-    "zh": "磨坊站雷達基地",
-    "dist": 9.9
-   },
-   "g6map": {
-    "mid": "j5zanxd1",
-    "zh_tw": "上鎖的保險箱：磨坊站雷達基地",
-    "zh_cn": "上锁的保险箱：磨坊站雷达基地",
-    "dist": 8.4
-   },
-   "status": "official_zh"
-  },
-  "L4002": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4003": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4004": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4005": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4006": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4007": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4008": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4009": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4010": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4011": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4012": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4013": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4014": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4015": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4016": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4024": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4025": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4026": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4027": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4028": {
-   "name_en": "_ Fairview Dr",
-   "area_en": "Sabal Palms, Waning Sands",
-   "tags": [
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4101": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4113": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4130": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4132": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4133": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4136": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4146": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4152": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4153": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [
-    "enterable",
-    "residential"
-   ],
-   "status": "none"
-  },
-  "L4160": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4161": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4162": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4163": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4164": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4165": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4166": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4167": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4168": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4169": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4170": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4171": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4172": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4173": {
-   "name_en": "_ Mamey Cir",
-   "area_en": "Waning Sands",
-   "tags": [],
-   "status": "none"
-  },
-  "L4579": {
-   "name_en": "Palmer Fisheries",
-   "area_en": "Watson Bay",
-   "tags": [],
-   "status": "none"
-  },
-  "L4757": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [],
-   "status": "none"
-  },
-  "L4758": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [],
-   "status": "none"
-  },
-  "L4759": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [],
-   "status": "none"
-  },
-  "L5047": {
-   "name_en": "Balsero",
-   "area_en": "Vice City",
-   "tags": [],
-   "oplays": {
-    "id": "M1097644",
-    "zh": "巴爾塞羅拖車實驗室",
-    "dist": 98.6
-   },
-   "g6map": {
-    "mid": "vaz5q0m3",
-    "zh_tw": "古柯鹼紅鶴：巴爾塞羅",
-    "zh_cn": "可卡因火烈鸟：巴尔塞罗",
-    "dist": 115.7
-   },
-   "status": "official_zh"
-  },
-  "L5219": {
-   "name_en": "Tangelo Fruit Packing",
-   "area_en": "SR-32, Kelly County",
-   "tags": [],
-   "status": "none"
-  },
-  "L5259": {
-   "name_en": "Fishing Shacks",
-   "area_en": "Mariana County",
-   "tags": [],
-   "oplays": {
-    "id": "M1091954",
-    "zh": "釣魚小屋",
-    "dist": 5.5
-   },
-   "g6map": {
-    "mid": "qkbnb0d4",
-    "zh_tw": "釣魚小屋",
-    "zh_cn": "渔棚",
-    "dist": 5.1
-   },
-   "status": "official_zh"
-  },
-  "L5264": {
-   "name_en": "Manatee Motel (abandoned)",
-   "area_en": "Mariana County",
-   "tags": [],
-   "g6map": {
-    "mid": "c9vta9j1",
-    "zh_tw": "海牛汽車旅館",
-    "zh_cn": "海牛汽车旅馆",
-    "dist": 1.6
-   },
-   "status": "official_zh"
-  },
-  "L5289": {
-   "name_en": "Emerald Springs Gift Shop",
-   "area_en": "Emerald Springs",
-   "tags": [],
-   "oplays": {
-    "id": "Cplace.emerald-springs",
-    "zh": "愛瑪洛泉",
-    "dist": 28.1
-   },
-   "status": "official_zh"
-  },
-  "L5290": {
-   "name_en": "Emerald Springs Boat Tours",
-   "area_en": "Emerald Springs",
-   "tags": [],
-   "oplays": {
-    "id": "Cplace.emerald-springs",
-    "zh": "愛瑪洛泉",
-    "dist": 88.6
-   },
-   "status": "official_zh"
-  },
-  "L5293": {
-   "name_en": "Emerald Sweets",
-   "area_en": "Emerald Springs",
+  "L296": {
+   "name_en": "Frosty's Ice Box",
+   "area_en": "Gellhorn Ave, Port Gellhorn",
    "tags": [
     "ice"
    ],
    "status": "none"
   },
-  "L5590": {
-   "name_en": "Westview Motors",
-   "area_en": "La Perle, Vice City",
+  "L297": {
+   "name_en": "Kingpin Bowling",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "abandoned",
+    "enterable"
+   ],
+   "oplays": {
+    "id": "Cstory.hit-kingpin-bowling",
+    "zh": "洗劫霸道保齡球館",
+    "dist": 1.8
+   },
+   "g6map": {
+    "mid": "f0hwxnm5",
+    "zh_tw": "霸道保齡球館",
+    "zh_cn": "大佬保龄球",
+    "dist": 2.5
+   },
+   "status": "official_zh"
+  },
+  "L392": {
+   "name_en": "\"Hamlet Park\"",
+   "area_en": "Cicada Ave, Hamlet",
+   "tags": [
+    "park"
+   ],
+   "status": "none"
+  },
+  "L439": {
+   "name_en": "Port VC Bridge",
+   "area_en": "Vice City",
+   "tags": [
+    "transportation"
+   ],
+   "oplays": {
+    "id": "M1090418",
+    "zh": "罪惡市港口橋",
+    "dist": 68.5
+   },
+   "g6map": {
+    "mid": "gkt8r65q",
+    "zh_tw": "罪惡市港口橋",
+    "zh_cn": "罪恶城港桥",
+    "dist": 68.2
+   },
+   "status": "official_zh"
+  },
+  "L563": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "residential",
+    "unconfirmed"
+   ],
+   "status": "none"
+  },
+  "L575": {
+   "name_en": "Macalister Causeway",
+   "area_en": "Vice-Dale County",
+   "tags": [
+    "transportation"
+   ],
+   "oplays": {
+    "id": "M1090421",
+    "zh": "麥卡利斯特堤道",
+    "dist": 20.3
+   },
+   "g6map": {
+    "mid": "b2z4ne0z",
+    "zh_tw": "橋下飛行：Macalister Causeway",
+    "zh_cn": "低空穿桥：Macalister Causeway",
+    "dist": 19.6
+   },
+   "status": "official_zh"
+  },
+  "L576": {
+   "name_en": "Waxman Island East Bridge",
+   "area_en": "Vice City",
+   "tags": [
+    "transportation"
+   ],
+   "oplays": {
+    "id": "M1090419",
+    "zh": "瓦克斯曼島東側",
+    "dist": 41.7
+   },
+   "status": "official_zh"
+  },
+  "L598": {
+   "name_en": "\"Oldby Park\"",
+   "area_en": "Oldby Island, Vice Beach",
+   "tags": [
+    "park"
+   ],
+   "status": "none"
+  },
+  "L639": {
+   "name_en": "\"Glasshouse Park\"",
+   "area_en": "Ocean Beach, Vice Beach",
+   "tags": [
+    "park"
+   ],
+   "status": "none"
+  },
+  "L812": {
+   "name_en": "Garage",
+   "area_en": "Bastion St, Port Gellhorn",
    "tags": [],
    "status": "none"
   },
-  "L5770": {
-   "name_en": "Rustler's Grill",
-   "area_en": "CR 62, Kelly County",
+  "L813": {
+   "name_en": "_ Pennywort St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L837": {
+   "name_en": "Chatfield Storage & Logistics",
+   "area_en": "Vice-Dale County",
+   "tags": [],
+   "oplays": {
+    "id": "M1091985",
+    "zh": "查特菲爾德倉儲與物流",
+    "dist": 9.0
+   },
+   "g6map": {
+    "mid": "hwkajh0z",
+    "zh_tw": "辦公室保險箱：查特菲爾德倉儲與物流",
+    "zh_cn": "办公室保险箱：查菲尔德仓储物流公司",
+    "dist": 4.2
+   },
+   "status": "official_zh"
+  },
+  "L839": {
+   "name_en": "Wildland Zoo Beach Bar",
+   "area_en": "Vice-Dale County",
+   "tags": [
+    "bar"
+   ],
+   "oplays": {
+    "id": "M1091441",
+    "zh": "荒野動物園海灘酒吧",
+    "dist": 4.1
+   },
+   "g6map": {
+    "mid": "rcnxh8tg",
+    "zh_tw": "荒野動物園海灘酒吧",
+    "zh_cn": "荒野动物园海滩酒吧",
+    "dist": 1.8
+   },
+   "status": "official_zh"
+  },
+  "L900": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L901": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L967": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L969": {
+   "name_en": "Trailer",
+   "area_en": "Gellhorn Ave, Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "oplays": {
+    "id": "Bvehicle-spawn-122",
+    "zh": "水上摩托車（拖車）",
+    "dist": 140.9
+   },
+   "status": "official_zh"
+  },
+  "L1056": {
+   "name_en": "Anti Sugar Residence",
+   "area_en": "Allied Crystal, Ambrosia",
+   "tags": [
+    "industrial"
+   ],
+   "oplays": {
+    "id": "M1091640",
+    "zh": "反糖住宅",
+    "dist": 7.7
+   },
+   "g6map": {
+    "mid": "r6g8ppv7",
+    "zh_tw": "反糖住宅",
+    "zh_cn": "反糖住宅",
+    "dist": 6.5
+   },
+   "status": "official_zh"
+  },
+  "L1230": {
+   "name_en": "Blue Hamlet",
+   "area_en": "D St, Ocean Beach, Vice Beach",
+   "tags": [
+    "enterable",
+    "hotel"
+   ],
+   "status": "none"
+  },
+  "L1296": {
+   "name_en": "\"Vice Circle\"",
+   "area_en": "Catalan Blvd, Tequesta, Vice City",
+   "tags": [
+    "landmark",
+    "park"
+   ],
+   "status": "none"
+  },
+  "L1349": {
+   "name_en": "BAnner Hotel & Spa",
+   "area_en": "Downtown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L1374": {
+   "name_en": "Pulling Power - Dentistry",
+   "area_en": "SW 4th St, Vice Beach",
+   "tags": [],
+   "oplays": {
+    "id": "L1373",
+    "zh": "P（建築）",
+    "dist": 22.3
+   },
+   "status": "official_zh"
+  },
+  "L1380": {
+   "name_en": "Underwater Hotel",
+   "area_en": "Key Lento",
+   "tags": [],
+   "oplays": {
+    "id": "M1098960",
+    "zh": "水下飯店",
+    "dist": 5.8
+   },
+   "g6map": {
+    "mid": "jxsx5caf",
+    "zh_tw": "水下飯店",
+    "zh_cn": "水下酒店",
+    "dist": 5.3
+   },
+   "status": "official_zh"
+  },
+  "L1496": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [],
+   "status": "none"
+  },
+  "L1543": {
+   "name_en": "Arrow Mini Mart",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [
+    "convenience",
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L1649": {
+   "name_en": "Franco's Diner",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L1700": {
+   "name_en": "Innovation Hub",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "demolished",
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L1702": {
+   "name_en": "Quickscope Ammu-Nation",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "demolished",
+    "l4"
+   ],
+   "oplays": {
+    "id": "M1090006",
+    "zh": "一眼瞬瞄",
+    "dist": 13.3
+   },
+   "g6map": {
+    "mid": "rhj5rj5w",
+    "zh_tw": "一眼瞬瞄",
+    "zh_cn": "极速探查",
+    "dist": 14.3
+   },
+   "status": "official_zh"
+  },
+  "L1704": {
+   "name_en": "Charles J. Trowell Center Support Building",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L1793": {
+   "name_en": "RON Gas Station",
+   "area_en": "Vice Beach",
+   "tags": [],
+   "status": "none"
+  },
+  "L1944": {
+   "name_en": "Bartons",
+   "area_en": "Downtown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L1945": {
+   "name_en": "Petra Apartments",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L1993": {
+   "name_en": "Thrillbilly Mud Club Oval Track",
+   "area_en": "Kelly County",
+   "tags": [],
+   "status": "none"
+  },
+  "L1994": {
+   "name_en": "Vice City Courthouse & Chambers",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2116": {
+   "name_en": "_ Bastion St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L2126": {
+   "name_en": "Big Entrance Sculpture",
+   "area_en": "Dalton Island",
+   "tags": [],
+   "oplays": {
+    "id": "M1091697",
+    "zh": "巨大入口",
+    "dist": 5.8
+   },
+   "g6map": {
+    "mid": "qtf71ja3",
+    "zh_tw": "巨大入口",
+    "zh_cn": "宏伟入口",
+    "dist": 5.3
+   },
+   "status": "official_zh"
+  },
+  "L2190": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2191": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2208": {
+   "name_en": "Fin & Farm Bar",
+   "area_en": "Ocean Beach, Vice Beach",
+   "tags": [
+    "l4",
+    "unconfirmed"
+   ],
+   "oplays": {
+    "id": "KR-yzvvb58h",
+    "zh": "海陸總動員酒吧",
+    "dist": 16.7
+   },
+   "g6map": {
+    "mid": "yzvvb58h",
+    "zh_tw": "海陸總動員酒吧",
+    "zh_cn": "渔田酒吧",
+    "dist": 23.7
+   },
+   "status": "official_zh"
+  },
+  "L2228": {
+   "name_en": "Bradford Building",
+   "area_en": "Downtown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L2330": {
+   "name_en": "Slator Building",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2405": {
+   "name_en": "Tactical Outlet Guns",
+   "area_en": "Belville",
+   "tags": [
+    "enterable",
+    "retail"
+   ],
+   "oplays": {
+    "id": "M1090003",
+    "zh": "戰術槍枝專賣店",
+    "dist": 8.9
+   },
+   "g6map": {
+    "mid": "zbkrsgqk",
+    "zh_tw": "戰術槍枝專賣店",
+    "zh_cn": "战术枪支专营店",
+    "dist": 6.3
+   },
+   "status": "official_zh"
+  },
+  "L2414": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L2504": {
+   "name_en": "Pollo & Peru",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2516": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2576": {
+   "name_en": "RON Gas Station",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [
+    "gas",
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2729": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "l4",
+    "unconfirmed"
+   ],
+   "status": "none"
+  },
+  "L2730": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L2783": {
+   "name_en": "Kowaachobee Cafe & Bar",
+   "area_en": "Buckskin Swamp",
+   "tags": [
+    "food",
+    "unconfirmed"
+   ],
+   "oplays": {
+    "id": "M1091342",
+    "zh": "寇瓦丘比咖啡廳與酒吧",
+    "dist": 12.6
+   },
+   "g6map": {
+    "mid": "k1s6qp4q",
+    "zh_tw": "寇瓦丘比咖啡廳與酒吧",
+    "zh_cn": "科瓦乔比咖啡厅与酒吧",
+    "dist": 11.6
+   },
+   "status": "official_zh"
+  },
+  "L2797": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L2868": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Ocean Beach, Vice Beach",
+   "tags": [
+    "pay'n'spray",
+    "enterable"
+   ],
+   "oplays": {
+    "id": "M1090607",
+    "zh": "給點顏色噴漆店・海洋沙灘",
+    "dist": 5.5
+   },
+   "g6map": {
+    "mid": "amyq8w80",
+    "zh_tw": "給點顏色噴漆店 - 海洋沙灘",
+    "zh_cn": "喷漆室（大洋海滩）",
+    "dist": 5.2
+   },
+   "status": "official_zh"
+  },
+  "L2919": {
+   "name_en": "Frank's Autocare",
+   "area_en": "Salton, Vice City",
+   "tags": [
+    "reused"
+   ],
+   "status": "none"
+  },
+  "L3194": {
+   "name_en": "Blood Sugar Tattoo",
+   "area_en": "Ambrosia",
+   "tags": [
+    "tattoos"
+   ],
+   "oplays": {
+    "id": "M1091309",
+    "zh": "血糖刺青",
+    "dist": 8.4
+   },
+   "g6map": {
+    "mid": "wmtf1x5v",
+    "zh_tw": "血糖刺青",
+    "zh_cn": "血甜心纹身",
+    "dist": 7.1
+   },
+   "status": "official_zh"
+  },
+  "L3284": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3285": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3286": {
+   "name_en": "24/7",
+   "area_en": "Atlantic Island",
+   "tags": [
+    "natural"
+   ],
+   "status": "none"
+  },
+  "L3348": {
+   "name_en": "Promotional Sand Vehicles",
+   "area_en": "Ocean Beach, Vice Beach",
+   "tags": [
+    "curiosity"
+   ],
+   "oplays": {
+    "id": "M1091689",
+    "zh": "宣傳沙雕車",
+    "dist": 21.5
+   },
+   "g6map": {
+    "mid": "e6289hhx",
+    "zh_tw": "宣傳沙雕車",
+    "zh_cn": "沙雕广告载具",
+    "dist": 20.5
+   },
+   "status": "official_zh"
+  },
+  "L3353": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Balsero, Vice City",
+   "tags": [],
+   "oplays": {
+    "id": "M1090603",
+    "zh": "給點顏色噴漆店・巴爾塞羅",
+    "dist": 12.4
+   },
+   "g6map": {
+    "mid": "smnsv84z",
+    "zh_tw": "給點顏色噴漆店 - 巴爾塞羅",
+    "zh_cn": "喷漆室（巴尔塞罗）",
+    "dist": 12.5
+   },
+   "status": "official_zh"
+  },
+  "L3368": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Waning Sands",
+   "tags": [
+    "paynspray"
+   ],
+   "oplays": {
+    "id": "M1090610",
+    "zh": "給點顏色噴漆店・殘沙鎮",
+    "dist": 3.2
+   },
+   "g6map": {
+    "mid": "tkyz7zjw",
+    "zh_tw": "給點顏色噴漆店 - 殘沙鎮",
+    "zh_cn": "喷漆室（晚宁沙地）",
+    "dist": 2.7
+   },
+   "status": "official_zh"
+  },
+  "L3382": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3428": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3429": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3453": {
+   "name_en": "24/7",
+   "area_en": "Lummox County",
+   "tags": [],
+   "status": "none"
+  },
+  "L3455": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3456": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3457": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3458": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3459": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3460": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3461": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3462": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3463": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3464": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3465": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3466": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3467": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3468": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3469": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3470": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3471": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3472": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3473": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3474": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3475": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3476": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3477": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3478": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3479": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3480": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3548": {
+   "name_en": "_ Bastion St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3549": {
+   "name_en": "_ Bastion St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3550": {
+   "name_en": "_Pennywort St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3551": {
+   "name_en": "_ Bastion St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3552": {
+   "name_en": "_ Pennywort St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3553": {
+   "name_en": "_ Ignatius Rd",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3554": {
+   "name_en": "_ Ignatius Rd",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3555": {
+   "name_en": "_ Ignatius Rd",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3556": {
+   "name_en": "_ Ignatius Rd",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3557": {
+   "name_en": "_ Ignatius Rd",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3558": {
+   "name_en": "_ Bastion St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3567": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3568": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3569": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3570": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3571": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3572": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3581": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3582": {
+   "name_en": "_ Grace Ave",
+   "area_en": "Belville",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3614": {
+   "name_en": "Che Cavolo",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3621": {
+   "name_en": "Rizzo's Ristorante e Bar",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3622": {
+   "name_en": "Ocean Peak",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3625": {
+   "name_en": "_ Vela Rota Dr",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3626": {
+   "name_en": "_ Vela Rota Dr",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3627": {
+   "name_en": "_ Vela Rota Dr",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3629": {
+   "name_en": "Caruso Quay Marine Services",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3630": {
+   "name_en": "Caruso Quay Marine Services",
+   "area_en": "Capri",
+   "tags": [
+    "reused"
+   ],
+   "status": "none"
+  },
+  "L3664": {
+   "name_en": "???/Brewtiful Coffee Co./Catalano Fine Art",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3674": {
+   "name_en": "Palus Developments",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3688": {
+   "name_en": "Lakeside Real Estate/lucca Mediterranean Bistro",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3699": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3700": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3701": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3702": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3703": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3704": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3705": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3706": {
+   "name_en": "_ Coconut Cove Ct",
+   "area_en": "Capri",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3730": {
+   "name_en": "LTD Food Mart",
+   "area_en": "Capri",
+   "tags": [
+    "enterable"
+   ],
+   "oplays": {
+    "id": "M1090184",
+    "zh": "LTD 食品超市・卡普里",
+    "dist": 8.6
+   },
+   "g6map": {
+    "mid": "skasx2wt",
+    "zh_tw": "LTD 食品超市 - 卡普里",
+    "zh_cn": "LTD食品超市（卡普里）",
+    "dist": 7.6
+   },
+   "status": "official_zh"
+  },
+  "L3733": {
+   "name_en": "The Pier Hotel",
+   "area_en": "Capri",
+   "tags": [],
+   "oplays": {
+    "id": "Y914920",
+    "zh": "碼頭飯店池畔酒吧",
+    "dist": 60.2
+   },
+   "g6map": {
+    "mid": "g4tyer5f",
+    "zh_tw": "碼頭飯店池畔酒吧",
+    "zh_cn": "码头酒店池边酒吧",
+    "dist": 42.8
+   },
+   "status": "official_zh"
+  },
+  "L3735": {
+   "name_en": "Ricky's Quality Graphics",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3743": {
+   "name_en": "Leonida Auto World",
+   "area_en": "Balsero, Vice City",
+   "tags": [
+    "@randy",
+    "demolished",
+    "enterable"
+   ],
+   "oplays": {
+    "id": "M1090505",
+    "zh": "雷歐奈達汽車世界",
+    "dist": 99.7
+   },
+   "g6map": {
+    "mid": "grxkbdg7",
+    "zh_tw": "橋下飛行：雷歐奈達汽車世界",
+    "zh_cn": "低空穿桥：雷奥奈达汽车城",
+    "dist": 98.6
+   },
+   "status": "official_zh"
+  },
+  "L3796": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Millport",
+   "tags": [
+    "paynspray"
+   ],
+   "oplays": {
+    "id": "M1090616",
+    "zh": "給點顏色噴漆店・米爾波特",
+    "dist": 12.0
+   },
+   "g6map": {
+    "mid": "nne4qebv",
+    "zh_tw": "給點顏色噴漆店 - 米爾波特",
+    "zh_cn": "喷漆室（米尔波特）",
+    "dist": 7.0
+   },
+   "status": "official_zh"
+  },
+  "L3827": {
+   "name_en": "Belville Fire Department",
+   "area_en": "Belville",
+   "tags": [],
+   "oplays": {
+    "id": "Bfire-station-017",
+    "zh": "貝維爾消防局",
+    "dist": 11.1
+   },
+   "status": "official_zh"
+  },
+  "L3942": {
+   "name_en": "Port Gellhorn Flea Market",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3949": {
+   "name_en": "_ Bastion St",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3950": {
+   "name_en": "_ Bastion St",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L3986": {
+   "name_en": "Trailer",
+   "area_en": "Gellhorn Ave, Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "oplays": {
+    "id": "Bvehicle-spawn-122",
+    "zh": "水上摩托車（拖車）",
+    "dist": 128.7
+   },
+   "status": "official_zh"
+  },
+  "L3987": {
+   "name_en": "Trailer",
+   "area_en": "Gellhorn Ave, Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "oplays": {
+    "id": "Bvehicle-spawn-122",
+    "zh": "水上摩托車（拖車）",
+    "dist": 117.2
+   },
+   "status": "official_zh"
+  },
+  "L3988": {
+   "name_en": "Trailer",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "oplays": {
+    "id": "Bvehicle-spawn-122",
+    "zh": "水上摩托車（拖車）",
+    "dist": 120.1
+   },
+   "status": "official_zh"
+  },
+  "L3989": {
+   "name_en": "Trailer",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "oplays": {
+    "id": "Bvehicle-spawn-122",
+    "zh": "水上摩托車（拖車）",
+    "dist": 87.5
+   },
+   "status": "official_zh"
+  },
+  "L4017": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4018": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4019": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4020": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4021": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4022": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4023": {
+   "name_en": "_ Fairview Dr",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4062": {
+   "name_en": "Ticket Booth",
+   "area_en": "Gellhorn Drive-In Theatre, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L4063": {
+   "name_en": "Concessions",
+   "area_en": "Gellhorn Drive-In Theatre, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L4072": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4073": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4074": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4075": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4076": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4083": {
+   "name_en": "Apartments",
+   "area_en": "Washburn Ave, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L4097": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4098": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4099": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4100": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4102": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4103": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4104": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4105": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4106": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4107": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4108": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4109": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4110": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4111": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4112": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4114": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4115": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4116": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4117": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4118": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4119": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4120": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4121": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4122": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4123": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4124": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4125": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4126": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4127": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4128": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4129": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4131": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4134": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4135": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4137": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4138": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4139": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4140": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4141": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4142": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4143": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4144": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4145": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4147": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4148": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4149": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4150": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4151": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4154": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4155": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4157": {
+   "name_en": "_ Mamey Cir",
+   "area_en": "Waning Sands",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4183": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4184": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4185": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4186": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4187": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4188": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4189": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4190": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4191": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4192": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4193": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4194": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4195": {
+   "name_en": "_ Caravel Ct",
+   "area_en": "Leonard County",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4369": {
+   "name_en": "Pleonex",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L4373": {
+   "name_en": "Pet Pep Veterinary Clinic",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L4389": {
+   "name_en": "Earl's Tobacco",
+   "area_en": "Kelly County",
+   "tags": [],
+   "status": "none"
+  },
+  "L4493": {
+   "name_en": "Martha's Barn",
+   "area_en": "Bonanza",
+   "tags": [],
+   "status": "none"
+  },
+  "L4650": {
+   "name_en": "Vice Design Museum",
+   "area_en": "Downtown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4651": {
+   "name_en": "Vice Arts Museum",
+   "area_en": "Downtown, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L4681": {
+   "name_en": "Xero Food Mart",
+   "area_en": "Tequesta, Vice City",
+   "tags": [
+    "convenience"
+   ],
+   "oplays": {
+    "id": "M1090231",
+    "zh": "希羅食品超市・特確斯塔",
+    "dist": 7.8
+   },
+   "g6map": {
+    "mid": "mb43ewht",
+    "zh_tw": "希羅食品超市 - 特確斯塔",
+    "zh_cn": "希罗食品超市（特科斯塔）",
+    "dist": 6.7
+   },
+   "status": "official_zh"
+  },
+  "L4761": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [
+    "@dante"
+   ],
+   "status": "none"
+  },
+  "L4762": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [],
+   "status": "none"
+  },
+  "L4763": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [],
+   "status": "none"
+  },
+  "L4764": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [],
+   "status": "none"
+  },
+  "L4765": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [],
+   "status": "none"
+  },
+  "L4766": {
+   "name_en": "_ Sabal Cir",
+   "area_en": "Starfish Island",
+   "tags": [],
+   "status": "none"
+  },
+  "L5278": {
+   "name_en": "Howe Dairy Farm's Big Udder",
+   "area_en": "Kelly County",
+   "tags": [],
+   "oplays": {
+    "id": "M1091650",
+    "zh": "豪氏乳品牧場的大牛乳房",
+    "dist": 4.1
+   },
+   "g6map": {
+    "mid": "r1mzdbcj",
+    "zh_tw": "豪氏乳品牧場的大牛乳房",
+    "zh_cn": "豪氏乳业农场的大乳房",
+    "dist": 5.6
+   },
+   "status": "official_zh"
+  },
+  "L5279": {
+   "name_en": "Howe Dairy",
+   "area_en": "Kelly County",
+   "tags": [
+    "property"
+   ],
+   "oplays": {
+    "id": "M1091650",
+    "zh": "豪氏乳品牧場的大牛乳房",
+    "dist": 57.0
+   },
+   "g6map": {
+    "mid": "r1mzdbcj",
+    "zh_tw": "豪氏乳品牧場的大牛乳房",
+    "zh_cn": "豪氏乳业农场的大乳房",
+    "dist": 59.1
+   },
+   "status": "official_zh"
+  },
+  "L5282": {
+   "name_en": "Howe Dairy Farm",
+   "area_en": "Kelly County",
+   "tags": [],
+   "status": "none"
+  },
+  "L5309": {
+   "name_en": "Walker Farm",
+   "area_en": "Kelly County",
+   "tags": [],
+   "oplays": {
+    "id": "M1091989",
+    "zh": "沃克畜牧場",
+    "dist": 1.1
+   },
+   "g6map": {
+    "mid": "arvw8gzc",
+    "zh_tw": "沃克畜牧場",
+    "zh_cn": "沃克农场",
+    "dist": 3.4
+   },
+   "status": "official_zh"
+  },
+  "L5328": {
+   "name_en": "Psychic",
+   "area_en": "Grayson",
+   "tags": [],
+   "g6map": {
+    "mid": "dqv6rnx5",
+    "zh_tw": "靈媒麗塔",
+    "zh_cn": "灵媒丽塔",
+    "dist": 6.5
+   },
+   "status": "official_zh"
+  },
+  "L5405": {
+   "name_en": "24/7",
+   "area_en": "US-628, Millport",
+   "tags": [
+    "gas"
+   ],
+   "status": "none"
+  },
+  "L5455": {
+   "name_en": "Dino Golf",
+   "area_en": "Kelly County",
+   "tags": [],
+   "oplays": {
+    "id": "M1089558",
+    "zh": "恐龍高爾夫挑戰",
+    "dist": 6.6
+   },
+   "g6map": {
+    "mid": "st7j5h0c",
+    "zh_tw": "恐龍高爾夫挑戰",
+    "zh_cn": "恐龙高尔夫挑战",
+    "dist": 2.7
+   },
+   "status": "official_zh"
+  },
+  "L5546": {
+   "name_en": "Belville Breeders Auctions Bar",
+   "area_en": "Belville",
+   "tags": [],
+   "status": "none"
+  },
+  "L5549": {
+   "name_en": "Alpha Convenience Store",
+   "area_en": "Belville",
+   "tags": [],
+   "oplays": {
+    "id": "M1090205",
+    "zh": "阿爾法便利商店・貝維爾",
+    "dist": 18.6
+   },
+   "g6map": {
+    "mid": "gh65p3x6",
+    "zh_tw": "阿爾法便利商店 - 貝維爾",
+    "zh_cn": "阿尔法便利店（贝尔镇）",
+    "dist": 14.4
+   },
+   "status": "official_zh"
+  },
+  "L5565": {
+   "name_en": "24/7 Gas Station",
+   "area_en": "Belville",
+   "tags": [],
+   "status": "none"
+  },
+  "L5573": {
+   "name_en": "Xero Food Mart",
+   "area_en": "Belville",
+   "tags": [],
+   "oplays": {
+    "id": "M1090203",
+    "zh": "希羅食品超市・貝維爾",
+    "dist": 8.9
+   },
+   "g6map": {
+    "mid": "pkak12nk",
+    "zh_tw": "希羅食品超市 - 貝維爾",
+    "zh_cn": "希罗食品超市（贝尔镇）",
+    "dist": 6.2
+   },
+   "status": "official_zh"
+  },
+  "L5610": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Grayson",
+   "tags": [
+    "paynspray"
+   ],
+   "oplays": {
+    "id": "M1090618",
+    "zh": "給點顏色噴漆店・格雷森",
+    "dist": 6.1
+   },
+   "g6map": {
+    "mid": "abg0b4jd",
+    "zh_tw": "給點顏色噴漆店 - 格雷森",
+    "zh_cn": "喷漆室（格里森）",
+    "dist": 2.7
+   },
+   "status": "official_zh"
+  },
+  "L5639": {
+   "name_en": "Capri Cleaners",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5640": {
+   "name_en": "Mortal Coils Tattoo Shop",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5651": {
+   "name_en": "_ Ibis Ln",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5652": {
+   "name_en": "_ Ibis Ln",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5653": {
+   "name_en": "_ Ibis Ln",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5654": {
+   "name_en": "_ Ibis Ln",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5655": {
+   "name_en": "_ Ibis Ln",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L6077": {
+   "name_en": "Port Gellhorn Flea Market",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L6078": {
+   "name_en": "Port Gellhorn Flea Market",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L6114": {
+   "name_en": "Swampy Souvenirs",
+   "area_en": "Swampy Sal's, Kelly County",
+   "tags": [],
+   "status": "none"
+  },
+  "L6145": {
+   "name_en": "Runaway Motel",
+   "area_en": "Kelly County",
+   "tags": [],
+   "status": "none"
+  },
+  "L6218": {
+   "name_en": "Xero Food Mart",
+   "area_en": "Millport",
+   "tags": [],
+   "oplays": {
+    "id": "M1090199",
+    "zh": "希羅食品超市・米爾波特",
+    "dist": 22.0
+   },
+   "g6map": {
+    "mid": "zt48cvr1",
+    "zh_tw": "希羅食品超市 - 米爾波特",
+    "zh_cn": "希罗食品超市（米尔波特）",
+    "dist": 22.6
+   },
+   "status": "official_zh"
+  },
+  "L6244": {
+   "name_en": "Henderson - Feed & Supply",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [
+    "closed"
+   ],
+   "status": "none"
+  },
+  "L6380": {
+   "name_en": "Maze Bank",
+   "area_en": "Clovis Way, Capri",
+   "tags": [
+    "deli"
+   ],
+   "status": "none"
+  },
+  "L6416": {
+   "name_en": "Selkie Hole Visitor Center",
+   "area_en": "Emerald Springs",
+   "tags": [],
+   "oplays": {
+    "id": "M1091711",
+    "zh": "瑟奇洞",
+    "dist": 27.1
+   },
+   "g6map": {
+    "mid": "abfrpq5a",
+    "zh_tw": "瑟奇洞",
+    "zh_cn": "塞尔克洞",
+    "dist": 26.3
+   },
+   "status": "official_zh"
+  },
+  "L6428": {
+   "name_en": "Globe Oil Gas Station",
+   "area_en": "Grayson",
+   "tags": [
+    "gas"
+   ],
+   "status": "none"
+  },
+  "L6520": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Vice-Dale County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090609",
+    "zh": "給點顏色噴漆店・罪惡戴爾郡西",
+    "dist": 11.8
+   },
+   "g6map": {
+    "mid": "m6c984xx",
+    "zh_tw": "給點顏色噴漆店 - 罪惡戴爾郡",
+    "zh_cn": "喷漆室（西罪恶戴尔郡）",
+    "dist": 12.1
+   },
+   "status": "official_zh"
+  },
+  "L6556": {
+   "name_en": "IAA's Friends of Freedom Memorial",
+   "area_en": "Vice City",
+   "tags": [],
+   "oplays": {
+    "id": "Blandmark-053",
+    "zh": "IAA 自由之友紀念碑",
+    "dist": 1.5
+   },
+   "status": "official_zh"
+  },
+  "L6579": {
+   "name_en": "Xero Food Mart",
+   "area_en": "Omega Pkwy, Buckskin",
+   "tags": [],
+   "oplays": {
+    "id": "M1090196",
+    "zh": "希羅食品超市・鹿皮沼澤",
+    "dist": 14.0
+   },
+   "g6map": {
+    "mid": "ppzb62es",
+    "zh_tw": "希羅食品超市 - 鹿皮沼澤",
+    "zh_cn": "希罗食品超市（鹿皮沼泽）",
+    "dist": 13.6
+   },
+   "status": "official_zh"
+  },
+  "L6580": {
+   "name_en": "Xero Food Mart",
+   "area_en": "Omega Pkwy, Buckskin",
+   "tags": [],
+   "oplays": {
+    "id": "M1090197",
+    "zh": "希羅食品超市・鹿皮沼澤",
+    "dist": 5.7
+   },
+   "g6map": {
+    "mid": "pwc02bbb",
+    "zh_tw": "希羅食品超市 - 鹿皮沼澤",
+    "zh_cn": "希罗食品超市（鹿皮沼泽）",
+    "dist": 5.1
+   },
+   "status": "official_zh"
+  },
+  "L6685": {
+   "name_en": "Forbes Marine Meeting Room",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6714": {
+   "name_en": "Quick Picks Mini Mart",
+   "area_en": "Shady Grove Mall, Downtown, Vice City",
+   "tags": [
+    "convenience"
+   ],
+   "oplays": {
+    "id": "M1090230",
+    "zh": "快選迷你超市",
+    "dist": 8.4
+   },
+   "g6map": {
+    "mid": "y4szvjmp",
+    "zh_tw": "快選迷你超市",
+    "zh_cn": "快易买迷你超市",
+    "dist": 11.7
+   },
+   "status": "official_zh"
+  },
+  "L6723": {
+   "name_en": "247",
+   "area_en": "Vice Civic Center, NW 1st Ave, Downtown, Vice City",
+   "tags": [
+    "convenience"
+   ],
+   "oplays": {
+    "id": "M1090228",
+    "zh": "247・市中心",
+    "dist": 4.3
+   },
+   "g6map": {
+    "mid": "vq2hprf9",
+    "zh_tw": "247 - 市中心",
+    "zh_cn": "247（市中心）",
+    "dist": 3.9
+   },
+   "status": "official_zh"
+  },
+  "L6743": {
+   "name_en": "La Cabine",
+   "area_en": "Washington Beach, Vice Beach",
+   "tags": [],
+   "oplays": {
+    "id": "M1091453",
+    "zh": "時尚滿屋",
+    "dist": 14.6
+   },
+   "g6map": {
+    "mid": "pd2wzsr7",
+    "zh_tw": "時尚滿屋",
+    "zh_cn": "小屋酒吧",
+    "dist": 12.4
+   },
+   "status": "official_zh"
+  },
+  "L6873": {
+   "name_en": "Sweetbay Inn",
+   "area_en": "Capri",
+   "tags": [
+    "uncomfirmed"
+   ],
+   "status": "none"
+  },
+  "L7102": {
+   "name_en": "Psychic",
+   "area_en": "Sunbelt Hwy, Key Lento",
+   "tags": [
+    "enterable"
+   ],
+   "oplays": {
+    "id": "Blandmark-050",
+    "zh": "通靈商店",
+    "dist": 9.5
+   },
+   "status": "official_zh"
+  },
+  "L7208": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Downtown",
+   "tags": [],
+   "oplays": {
+    "id": "M1090601",
+    "zh": "給點顏色噴漆店・市中心",
+    "dist": 8.3
+   },
+   "g6map": {
+    "mid": "c6v3bx10",
+    "zh_tw": "給點顏色噴漆店 - 市中心",
+    "zh_cn": "喷漆室（市中心）",
+    "dist": 7.8
+   },
+   "status": "official_zh"
+  },
+  "L7209": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Stockyard, Vice City",
+   "tags": [],
+   "oplays": {
+    "id": "M1090606",
+    "zh": "給點顏色噴漆店・斯多雅德",
+    "dist": 9.6
+   },
+   "g6map": {
+    "mid": "knh5gcpb",
+    "zh_tw": "給點顏色噴漆店 - 斯多雅德",
+    "zh_cn": "喷漆室（大围栏）",
+    "dist": 7.8
+   },
+   "status": "official_zh"
+  },
+  "L7210": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Washington Beach",
+   "tags": [],
+   "oplays": {
+    "id": "M1090608",
+    "zh": "給點顏色噴漆店・華盛頓沙灘",
+    "dist": 14.3
+   },
+   "g6map": {
+    "mid": "exftesag",
+    "zh_tw": "給點顏色噴漆店 - 華盛頓沙灘",
+    "zh_cn": "喷漆室（华盛顿海滩）",
+    "dist": 11.3
+   },
+   "status": "official_zh"
+  },
+  "L7211": {
+   "name_en": "Pay 'N' Spray",
+   "area_en": "Ambrosia",
+   "tags": [],
+   "oplays": {
+    "id": "M1090612",
+    "zh": "給點顏色噴漆店・安柏希亞",
+    "dist": 8.8
+   },
+   "g6map": {
+    "mid": "t7dd392e",
+    "zh_tw": "給點顏色噴漆店 - 安柏希亞",
+    "zh_cn": "喷漆室（安柏西亚）",
+    "dist": 4.7
+   },
+   "status": "official_zh"
+  },
+  "L7214": {
+   "name_en": "Gellhorn Fun Fair",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "abandoned"
+   ],
+   "oplays": {
+    "id": "M1091630",
+    "zh": "蓋爾霍恩遊樂場",
+    "dist": 27.4
+   },
+   "g6map": {
+    "mid": "v6428ze9",
+    "zh_tw": "蓋爾霍恩遊樂場",
+    "zh_cn": "盖尔霍恩游艺集市",
+    "dist": 25.5
+   },
+   "status": "official_zh"
+  },
+  "L7216": {
+   "name_en": "24/7 Gas Station",
+   "area_en": "Lummox County",
+   "tags": [],
+   "status": "none"
+  },
+  "L7217": {
+   "name_en": "24/7 Gas Station",
+   "area_en": "US-628, Millport",
+   "tags": [],
+   "status": "none"
+  },
+  "L7218": {
+   "name_en": "Buckskin Swamp Totem",
+   "area_en": "Buckskin Swamp",
+   "tags": [],
+   "oplays": {
+    "id": "M1091703",
+    "zh": "鹿皮沼澤圖騰",
+    "dist": 2.1
+   },
+   "g6map": {
+    "mid": "nf2h117c",
+    "zh_tw": "鹿皮沼澤圖騰",
+    "zh_cn": "鹿皮沼泽图腾",
+    "dist": 1.6
+   },
+   "status": "official_zh"
+  },
+  "L7219": {
+   "name_en": "Wildland Zoo Parking Garage",
+   "area_en": "Vice-Dale County",
+   "tags": [],
+   "status": "none"
+  },
+  "L7221": {
+   "name_en": "Frank's Grillhouse",
+   "area_en": "SW 5th Ave, Tequesta, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L7222": {
+   "name_en": "Olympian Rentals",
+   "area_en": "SW 5th Ave, Tequesta, Vice Ciry",
+   "tags": [],
+   "status": "none"
+  },
+  "L7223": {
+   "name_en": "Spin-itch - Vegan Deli",
+   "area_en": "SW 5th Ave, Tequesta, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7224": {
+   "name_en": "Meet Pie",
+   "area_en": "SW 5th Ave, Tequesta, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L7225": {
+   "name_en": "Palooka Grande",
+   "area_en": "SW 5th Ave, Tequesta, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7226": {
+   "name_en": "Yolk Folk",
+   "area_en": "SW 5th Ave, Tequesta, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7227": {
+   "name_en": "Songbirds",
+   "area_en": "SW 5th Ave, Tequesta, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7228": {
+   "name_en": "Paddy Ramirez",
+   "area_en": "SW 5th Ave, Tequesta, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7230": {
+   "name_en": "Origin Gallery",
+   "area_en": "SW 4th St, Tequesta, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7231": {
+   "name_en": "Bella Donna",
+   "area_en": "SW 4th St, Tequesta, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L7232": {
+   "name_en": "The Oarhouse",
+   "area_en": "Tequesta, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7233": {
+   "name_en": "Monroe Homes",
+   "area_en": "Tequesta, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7234": {
+   "name_en": "Piesces - Fish Restaurant",
+   "area_en": "Tequesta, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L7235": {
+   "name_en": "The Park - Seafood Bar",
+   "area_en": "Tequesta, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L7236": {
+   "name_en": "Spinnakers - Seafood Grill",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "food"
+   ],
+   "oplays": {
+    "id": "L732",
+    "zh": "未命名住宅",
+    "dist": 10.3
+   },
+   "status": "official_zh"
+  },
+  "L7238": {
+   "name_en": "Blazed Burgers",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "streetfood"
+   ],
+   "oplays": {
+    "id": "M1091588",
+    "zh": "烈焰漢堡",
+    "dist": 9.4
+   },
+   "g6map": {
+    "mid": "y8sddb4v",
+    "zh_tw": "烈焰漢堡",
+    "zh_cn": "烈焰汉堡",
+    "dist": 6.1
+   },
+   "status": "official_zh"
+  },
+  "L7239": {
+   "name_en": "Lizzy's Glizzies",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "streetfood"
+   ],
+   "oplays": {
+    "id": "M1091587",
+    "zh": "麗茲熱狗",
+    "dist": 9.2
+   },
+   "g6map": {
+    "mid": "b2q5nsjd",
+    "zh_tw": "麗茲熱狗",
+    "zh_cn": "莉兹热狗",
+    "dist": 7.5
+   },
+   "status": "official_zh"
+  },
+  "L7240": {
+   "name_en": "Aficionada Dough",
+   "area_en": "Downtown, Vice City",
    "tags": [
     "streetfood"
    ],
    "status": "none"
   },
-  "L6079": {
-   "name_en": "Nova Auto Junkyard",
-   "area_en": "Hamlet",
-   "tags": [],
-   "oplays": {
-    "id": "M1091960",
-    "zh": "新星修車廢棄場",
-    "dist": 5.2
-   },
-   "g6map": {
-    "mid": "hdagaws2",
-    "zh_tw": "車庫保險箱：新星修車廢棄場",
-    "zh_cn": "车库保险箱：诺瓦修车行废品场",
-    "dist": 2.0
-   },
-   "status": "official_zh"
-  },
-  "L6087": {
-   "name_en": "Leonida Truck Stop",
-   "area_en": "Hamlet",
-   "tags": [],
-   "oplays": {
-    "id": "M1090229",
-    "zh": "雷歐奈達卡車休息站",
-    "dist": 4.6
-   },
-   "g6map": {
-    "mid": "xp0tyh2g",
-    "zh_tw": "雷歐奈達休息站",
-    "zh_cn": "雷奥奈达卡车站",
-    "dist": 8.4
-   },
-   "status": "official_zh"
-  },
-  "L6222": {
-   "name_en": "Pay 'N' Spray",
-   "area_en": "Grassrivers",
-   "tags": [
-    "paynspray"
-   ],
-   "oplays": {
-    "id": "M1090614",
-    "zh": "給點顏色噴漆店・綠茵河區",
-    "dist": 5.4
-   },
-   "g6map": {
-    "mid": "xpms3yn1",
-    "zh_tw": "給點顏色噴漆店 - 綠茵河區",
-    "zh_cn": "喷漆室（大草泽）",
-    "dist": 6.8
-   },
-   "status": "official_zh"
-  },
-  "L6223": {
-   "name_en": "Xero Food Mart",
-   "area_en": "Capri",
+  "L7249": {
+   "name_en": "Emilio's Auto Center Food Store",
+   "area_en": "Rockridge, Vice City",
    "tags": [
     "convenience"
    ],
    "oplays": {
-    "id": "M1090191",
-    "zh": "希羅食品超市・綠茵河區",
-    "dist": 9.7
+    "id": "M1090218",
+    "zh": "艾米里歐車坊食品店",
+    "dist": 13.1
    },
    "g6map": {
-    "mid": "e3smfwev",
-    "zh_tw": "希羅食品超市 - 綠茵河區",
-    "zh_cn": "希罗食品超市（大草泽）",
-    "dist": 9.8
+    "mid": "sv32pa34",
+    "zh_tw": "艾米里歐車坊食品店",
+    "zh_cn": "艾米利欧汽车中心食品商店",
+    "dist": 11.8
    },
    "status": "official_zh"
   },
-  "L6358": {
-   "name_en": "Crown Jewels",
-   "area_en": "Tisha-Wocka Flea Market, SR-25, Balsero, Vice City",
-   "tags": [
-    "jewels"
-   ],
-   "oplays": {
-    "id": "Bsmash-n-grab-016",
-    "zh": "珍稀珠寶",
-    "dist": 5.7
-   },
-   "g6map": {
-    "mid": "kc5zjycv",
-    "zh_tw": "珍稀珠寶",
-    "zh_cn": "皇冠珠宝",
-    "dist": 4.8
-   },
-   "status": "official_zh"
-  },
-  "L6359": {
-   "name_en": "The Jewelry Place",
-   "area_en": "Tisha-Wocka Flea Market, SR-25, Balsero, Vice City",
-   "tags": [
-    "jewels"
-   ],
-   "oplays": {
-    "id": "Bsmash-n-grab-015",
-    "zh": "珠寶店",
-    "dist": 6.5
-   },
-   "g6map": {
-    "mid": "kn0vd49p",
-    "zh_tw": "珠寶店",
-    "zh_cn": "珠宝小铺",
-    "dist": 6.4
-   },
-   "status": "official_zh"
-  },
-  "L6396": {
-   "name_en": "LTD Food Mart",
-   "area_en": "Hamlet",
-   "tags": [
-    "convenience"
-   ],
-   "oplays": {
-    "id": "M1090234",
-    "zh": "LTD 食品超市・哈姆雷特",
-    "dist": 5.9
-   },
-   "g6map": {
-    "mid": "qpkkg8fv",
-    "zh_tw": "LTD 食品超市 - 哈姆雷特",
-    "zh_cn": "LTD食品超市（哈姆雷特）",
-    "dist": 10.4
-   },
-   "status": "official_zh"
-  },
-  "L6550": {
-   "name_en": "Donnie's Trailer",
-   "area_en": "Key Lento",
-   "tags": [],
-   "oplays": {
-    "id": "Bfence-006",
-    "zh": "唐尼",
-    "dist": 4.1
-   },
-   "g6map": {
-    "mid": "snxsrahk",
-    "zh_tw": "唐尼",
-    "zh_cn": "唐尼",
-    "dist": 1.9
-   },
-   "status": "official_zh"
-  },
-  "L6658": {
-   "name_en": "Vice Quality Fashion Emporium",
-   "area_en": "Stockyard, Vice City",
+  "L7273": {
+   "name_en": "Skorpen Bros",
+   "area_en": "Southside, Vice City",
    "tags": [],
    "status": "none"
   },
-  "L6660": {
-   "name_en": "Oishii Japanese Restaurant",
-   "area_en": "Stockyard, Vice City",
+  "L7277": {
+   "name_en": "lulu Womens Fashion/Steal the Style",
+   "area_en": "Downtown, Vice City",
    "tags": [],
    "status": "none"
   },
-  "L6661": {
-   "name_en": "Chido! Taqueria Mexicana",
-   "area_en": "Stockyard, Vice City",
+  "L7278": {
+   "name_en": "Snapshot/Badger",
+   "area_en": "Downtown, Vice City",
    "tags": [],
    "status": "none"
   },
-  "L6663": {
-   "name_en": "Pith Heads Detox Juice",
-   "area_en": "Stockyard, Vice City",
-   "tags": [],
-   "oplays": {
-    "id": "M1091348",
-    "zh": "頭殼有料",
-    "dist": 14.6
-   },
-   "g6map": {
-    "mid": "wv2ds4ns",
-    "zh_tw": "頭殼有料",
-    "zh_cn": "果汁脑袋",
-    "dist": 11.2
-   },
-   "status": "official_zh"
-  },
-  "L6673": {
-   "name_en": "Judith Mantovani",
-   "area_en": "Decor District, Vice City",
-   "tags": [],
-   "status": "none"
-  },
-  "L7026": {
-   "name_en": "_ Delamore Dr",
-   "area_en": "Leaf Links, Vice Beach",
-   "tags": [],
-   "status": "none"
-  },
-  "L7117": {
-   "name_en": "Swampy Sal's Sign",
-   "area_en": "Swampy Sal's, Kelly County",
-   "tags": [],
-   "status": "none"
-  },
-  "L7123": {
-   "name_en": "Emerald Springs Sign",
-   "area_en": "Emerald Springs, Kelly County",
-   "tags": [],
-   "oplays": {
-    "id": "Bcity-town-011",
-    "zh": "愛瑪洛泉",
-    "dist": 146.9
-   },
-   "status": "official_zh"
-  },
-  "L7124": {
-   "name_en": "Black Bear - Cafe Delicatessen",
-   "area_en": "Emerald Springs",
-   "tags": [
-    "delit"
-   ],
-   "oplays": {
-    "id": "M1091330",
-    "zh": "黑熊咖啡廳",
-    "dist": 6.6
-   },
-   "g6map": {
-    "mid": "bn8f16j1",
-    "zh_tw": "黑熊咖啡廳",
-    "zh_cn": "黑熊咖啡厅",
-    "dist": 7.8
-   },
-   "status": "official_zh"
-  },
-  "L7126": {
-   "name_en": "The Newsstand",
-   "area_en": "Emerald Springs",
-   "tags": [],
-   "status": "none"
-  },
-  "L7127": {
-   "name_en": "Lindsay Jean's - Handmade Crafts",
-   "area_en": "Emerald Springs",
+  "L7339": {
+   "name_en": "C.H.O Appliances",
+   "area_en": "US-35, Ambrosia",
    "tags": [
     "retail"
    ],
    "status": "none"
   },
-  "L7128": {
-   "name_en": "Henry O'Hara - Wilderness Supply",
-   "area_en": "Emerald Springs",
-   "tags": [
-    "retail"
-   ],
-   "status": "none"
-  },
-  "L7131": {
-   "name_en": "Leonida Emerald Springs Education Center",
-   "area_en": "Emerald Springs",
-   "tags": [],
-   "oplays": {
-    "id": "Cplace.emerald-springs",
-    "zh": "愛瑪洛泉",
-    "dist": 57.8
-   },
-   "status": "official_zh"
-  },
-  "L7132": {
-   "name_en": "Maynard - Country Store",
-   "area_en": "Emerald Springs",
-   "tags": [
-    "convenience"
-   ],
-   "status": "none"
-  },
-  "L7133": {
-   "name_en": "Dandy - Souvenirs",
-   "area_en": "Emerald Springs",
-   "tags": [
-    "souvenirs"
-   ],
-   "status": "none"
-  },
-  "L7134": {
-   "name_en": "Paradise Spring - Restaurant",
-   "area_en": "Emerald Springs",
-   "tags": [
-    "restaurant"
-   ],
-   "status": "none"
-  },
-  "L7135": {
-   "name_en": "247 Gas Station",
-   "area_en": "SR-32 & CR 62, Kelly County",
-   "tags": [
-    "gas"
-   ],
-   "oplays": {
-    "id": "Y915669",
-    "zh": "247 加油站",
-    "dist": 14.8
-   },
-   "status": "official_zh"
-  },
-  "L7136": {
-   "name_en": "Waggy Tails - Day Care Pet Spa",
-   "area_en": "CR 62, Kelly County",
-   "tags": [],
-   "status": "none"
-  },
-  "L7139": {
-   "name_en": "No Flusher Homestead",
-   "area_en": "Mariana County",
-   "tags": [],
-   "status": "none"
-  },
-  "L7160": {
-   "name_en": "Ortitz Framing",
+  "L7340": {
+   "name_en": "Sugar Insurance",
    "area_en": "US-35, Ambrosia",
    "tags": [],
    "status": "none"
   },
-  "L7161": {
-   "name_en": "Miller & Sons Tailor",
-   "area_en": "Capri",
+  "L7350": {
+   "name_en": "Emerald Springs State Park",
+   "area_en": "Kelly County",
    "tags": [
-    "clothes"
+    "statepark"
+   ],
+   "oplays": {
+    "id": "Bcity-town-011",
+    "zh": "愛瑪洛泉",
+    "dist": 22.8
+   },
+   "status": "official_zh"
+  },
+  "L7355": {
+   "name_en": "Agnes Burnett Park",
+   "area_en": "Bayside, Vice City",
+   "tags": [
+    "park"
    ],
    "status": "none"
   },
-  "L7163": {
-   "name_en": "Richardson Jewelry & Diamonds",
-   "area_en": "North Vice Ave, Downtown, Vice City",
+  "L7358": {
+   "name_en": "\"Vote Henshaw\" Geoglyph",
+   "area_en": "Kelly County",
+   "tags": [],
+   "status": "none"
+  },
+  "L7359": {
+   "name_en": "Moreau Pass State Park",
+   "area_en": "Kelly County",
    "tags": [
-    "jewels"
+    "statepark"
+   ],
+   "status": "none"
+  },
+  "L7363": {
+   "name_en": "Wildland Zoo",
+   "area_en": "Waxman Island, Vice City",
+   "tags": [
+    "property"
    ],
    "oplays": {
-    "id": "Bsmash-n-grab-011",
-    "zh": "理查森珠寶",
-    "dist": 9.9
-   },
-   "g6map": {
-    "mid": "wfmzwbrg",
-    "zh_tw": "理查森鑽石珠寶",
-    "zh_cn": "理查森珠宝钻石",
-    "dist": 8.8
+    "id": "Blandmark-042",
+    "zh": "荒野動物園",
+    "dist": 61.2
    },
    "status": "official_zh"
   },
-  "L7164": {
-   "name_en": "ICEGEM Diamonds & Watches",
-   "area_en": "East Royale St, Downtown, Vice City",
+  "L7365": {
+   "name_en": "Cellerica",
+   "area_en": "Harmony Dr, Belville",
    "tags": [
-    "jewels"
+    "property"
    ],
+   "status": "none"
+  },
+  "L7366": {
+   "name_en": "\"Starfish Park\"",
+   "area_en": "Sabal Cir, Starfish Island, Vice City",
+   "tags": [
+    "park"
+   ],
+   "status": "none"
+  },
+  "L7383": {
+   "name_en": "Vineyard Drive West Bridge",
+   "area_en": "Vice Beach",
+   "tags": [],
    "oplays": {
-    "id": "Bsmash-n-grab-010",
-    "zh": "冰寶鑽石與名錶",
-    "dist": 9.3
-   },
-   "g6map": {
-    "mid": "fyyv6k68",
-    "zh_tw": "冰寶鑽石與名錶",
-    "zh_cn": "爱斯珍钻石与手表",
-    "dist": 6.9
+    "id": "M1090428",
+    "zh": "葡萄園道西側",
+    "dist": 13.8
    },
    "status": "official_zh"
   },
-  "L7165": {
-   "name_en": "Peacock",
-   "area_en": "Shoreline Market, Shoreline Dr, Downtown, Vice City",
-   "tags": [
-    "jewels"
-   ],
+  "L7384": {
+   "name_en": "Oleander Boulevard Bridge",
+   "area_en": "Vice Beach",
+   "tags": [],
    "oplays": {
-    "id": "Bsmash-n-grab-013",
-    "zh": "孔雀",
-    "dist": 9.2
-   },
-   "g6map": {
-    "mid": "nfwgwpdy",
-    "zh_tw": "孔雀",
-    "zh_cn": "孔雀珠宝",
-    "dist": 8.7
+    "id": "M1090426",
+    "zh": "夾竹桃大道",
+    "dist": 12.2
    },
    "status": "official_zh"
   },
-  "L7166": {
-   "name_en": "All That Glitters",
-   "area_en": "Shoreline Market, Shoreline Dr, Downtown, Vice City",
-   "tags": [
-    "jewels"
-   ],
+  "L7385": {
+   "name_en": "Bonita Court Footbridge",
+   "area_en": "Washington Beach, Vice Beach",
+   "tags": [],
    "oplays": {
-    "id": "Bsmash-n-grab-012",
-    "zh": "閃亮世界",
-    "dist": 8.5
+    "id": "M1090425",
+    "zh": "邦尼塔球場天橋",
+    "dist": 13.8
    },
    "g6map": {
-    "mid": "d88srexb",
-    "zh_tw": "閃亮世界",
-    "zh_cn": "全闪耀",
-    "dist": 8.1
+    "mid": "j6cm18ge",
+    "zh_tw": "邦尼塔球場天橋",
+    "zh_cn": "博尼塔小巷人行天桥",
+    "dist": 10.3
    },
    "status": "official_zh"
   },
-  "L7192": {
-   "name_en": "Globe Oil Food Center",
+  "L7390": {
+   "name_en": "Vineyard Drive East Bridge",
+   "area_en": "Vice Beach",
+   "tags": [],
+   "oplays": {
+    "id": "M1090585",
+    "zh": "葡萄園道東側",
+    "dist": 15.5
+   },
+   "status": "official_zh"
+  },
+  "L7391": {
+   "name_en": "Mariposa Avenue Bridge",
+   "area_en": "Vice Beach",
+   "tags": [],
+   "oplays": {
+    "id": "M1090429",
+    "zh": "蝴蝶大街",
+    "dist": 12.9
+   },
+   "status": "official_zh"
+  },
+  "L7392": {
+   "name_en": "Tidal Avenue Bridge",
+   "area_en": "Vice Beach",
+   "tags": [],
+   "oplays": {
+    "id": "M1090588",
+    "zh": "潮汐大街",
+    "dist": 12.9
+   },
+   "status": "official_zh"
+  },
+  "L7393": {
+   "name_en": "Pelican River Bridge",
    "area_en": "Hamlet",
    "tags": [],
    "oplays": {
-    "id": "M1090237",
-    "zh": "全球石油美食中心・哈姆雷特",
-    "dist": 8.8
-   },
-   "g6map": {
-    "mid": "kfemcpfs",
-    "zh_tw": "全球石油美食中心 - 哈姆雷特",
-    "zh_cn": "环球石油食品中心（哈姆雷特）",
+    "id": "M1090480",
+    "zh": "佩利肯河",
     "dist": 11.3
    },
    "status": "official_zh"
   },
-  "L7194": {
-   "name_en": "Emory Avenue Bridge",
-   "area_en": "Hamlet",
+  "L7394": {
+   "name_en": "Gavin's Creek West Bridge",
+   "area_en": "Watson Bay",
    "tags": [],
    "oplays": {
-    "id": "M1090482",
-    "zh": "埃莫里大街",
-    "dist": 3.8
+    "id": "M1090476",
+    "zh": "蓋文溪西側",
+    "dist": 1.7
    },
    "status": "official_zh"
   },
-  "L7196": {
-   "name_en": "Timeless Peculiars",
-   "area_en": "Watson Bay",
-   "tags": [
-    "pawn"
-   ],
+  "L7395": {
+   "name_en": "Seabell Avenue Bridge",
+   "area_en": "Mariana County",
+   "tags": [],
    "oplays": {
-    "id": "Bsmash-n-grab-002",
-    "zh": "拾光寶屋",
+    "id": "M1090496",
+    "zh": "海鈴大街",
+    "dist": 2.8
+   },
+   "status": "official_zh"
+  },
+  "L7396": {
+   "name_en": "Caprice City Canal Bridge",
+   "area_en": "Mariana County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090495",
+    "zh": "卡普里斯城市運河",
     "dist": 8.6
    },
-   "g6map": {
-    "mid": "kppzphwf",
-    "zh_tw": "拾光寶屋",
-    "zh_cn": "永恒珍奇",
-    "dist": 5.3
-   },
    "status": "official_zh"
   },
-  "L7200": {
-   "name_en": "Marshal's",
-   "area_en": "Washington Beach, Vice Beach",
-   "tags": [
-    "jewels"
-   ],
-   "oplays": {
-    "id": "Bsmash-n-grab-026",
-    "zh": "馬歇爾珠寶",
-    "dist": 17.9
-   },
-   "g6map": {
-    "mid": "y7bjd0s8",
-    "zh_tw": "馬歇爾珠寶",
-    "zh_cn": "马歇尔珠宝",
-    "dist": 14.1
-   },
-   "status": "official_zh"
-  },
-  "L7203": {
-   "name_en": "The Siren's Chest",
-   "area_en": "Sunbelt Hwy, Key Lento",
-   "tags": [
-    "jewels"
-   ],
-   "g6map": {
-    "mid": "v76rc4a5",
-    "zh_tw": "海妖寶箱",
-    "zh_cn": "塞壬宝箱",
-    "dist": 3.7
-   },
-   "status": "official_zh"
-  },
-  "L7204": {
-   "name_en": "Bobcat Key South Bridge",
+  "L7397": {
+   "name_en": "Terrapin Road Bridge",
    "area_en": "Mariana County",
    "tags": [],
    "oplays": {
-    "id": "M1090475",
-    "zh": "包坎礁島南側",
-    "dist": 3.1
+    "id": "M1090494",
+    "zh": "水龜路",
+    "dist": 4.1
    },
    "status": "official_zh"
   },
-  "L7205": {
-   "name_en": "Bobcat Key Central Bridge",
-   "area_en": "Mariana County",
+  "L7398": {
+   "name_en": "Muspachee River West",
+   "area_en": "Kelly County",
    "tags": [],
    "oplays": {
-    "id": "M1090587",
-    "zh": "包坎礁島中央",
-    "dist": 3.2
-   },
-   "status": "official_zh"
-  },
-  "L7206": {
-   "name_en": "Pay 'N' Spray",
-   "area_en": "Southwind",
-   "tags": [],
-   "oplays": {
-    "id": "M1090619",
-    "zh": "給點顏色噴漆店・南風",
-    "dist": 9.6
+    "id": "M1090497",
+    "zh": "穆斯帕提河西側",
+    "dist": 10.3
    },
    "g6map": {
-    "mid": "g3v19a62",
-    "zh_tw": "給點顏色噴漆店 - 南風",
-    "zh_cn": "喷漆室（南风）",
-    "dist": 4.2
+    "mid": "kt8smags",
+    "zh_tw": "橋下飛行：穆斯帕提河西側",
+    "zh_cn": "低空穿桥：穆斯帕西河西部",
+    "dist": 10.1
+   },
+   "status": "official_zh"
+  },
+  "L7399": {
+   "name_en": "Muspachee River East",
+   "area_en": "Kelly County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090498",
+    "zh": "穆斯帕提河東側",
+    "dist": 1.5
+   },
+   "g6map": {
+    "mid": "whbhp67h",
+    "zh_tw": "橋下飛行：穆斯帕提河東側",
+    "zh_cn": "低空穿桥：穆斯帕西河东部",
+    "dist": 1.5
+   },
+   "status": "official_zh"
+  },
+  "L7400": {
+   "name_en": "Thrillbilly Mud Club Bar",
+   "area_en": "Kelly County",
+   "tags": [],
+   "oplays": {
+    "id": "M1091418",
+    "zh": "冒險佬泥地俱樂部酒吧",
+    "dist": 7.7
+   },
+   "g6map": {
+    "mid": "dgtsvp1x",
+    "zh_tw": "冒險佬泥地俱樂部酒吧",
+    "zh_cn": "嗨土泥地俱乐部酒吧",
+    "dist": 3.5
+   },
+   "status": "official_zh"
+  },
+  "L7401": {
+   "name_en": "The Sweetie Pie",
+   "area_en": "Ambrosia",
+   "tags": [],
+   "oplays": {
+    "id": "M1091328",
+    "zh": "甜心派咖啡廳",
+    "dist": 11.2
+   },
+   "g6map": {
+    "mid": "p5n2z2zm",
+    "zh_tw": "甜心派咖啡廳",
+    "zh_cn": "甜心派咖啡厅",
+    "dist": 5.6
+   },
+   "status": "official_zh"
+  },
+  "L7402": {
+   "name_en": "24/7",
+   "area_en": "Belville",
+   "tags": [],
+   "status": "none"
+  },
+  "L7448": {
+   "name_en": "Allied Crystal",
+   "area_en": "Ambrosia",
+   "tags": [
+    "property"
+   ],
+   "status": "none"
+  },
+  "L7450": {
+   "name_en": "Port Leonida",
+   "area_en": "Draper Island, Kelly County",
+   "tags": [
+    "property"
+   ],
+   "status": "none"
+  },
+  "L7456": {
+   "name_en": "Donnell Mason - Hay & Straw Supplies",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [
+    "closed",
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L7464": {
+   "name_en": "Trailer",
+   "area_en": "Ignatius Rd, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L7465": {
+   "name_en": "Garage",
+   "area_en": "Bastion St, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L7474": {
+   "name_en": "Garage",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L7478": {
+   "name_en": "Robusta Coffee House",
+   "area_en": "Ocean Beach, Vice Beach",
+   "tags": [],
+   "oplays": {
+    "id": "M1091399",
+    "zh": "羅布斯塔咖啡屋",
+    "dist": 13.6
+   },
+   "g6map": {
+    "mid": "wg34wwjr",
+    "zh_tw": "羅布斯塔咖啡屋",
+    "zh_cn": "罗布斯塔咖啡屋",
+    "dist": 13.1
+   },
+   "status": "official_zh"
+  },
+  "L7479": {
+   "name_en": "Evergreen Mall Bridge",
+   "area_en": "Leonard County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090523",
+    "zh": "長青商場橋",
+    "dist": 11.3
+   },
+   "g6map": {
+    "mid": "b3vz66pg",
+    "zh_tw": "長青商場橋",
+    "zh_cn": "常青商场桥",
+    "dist": 9.4
+   },
+   "status": "official_zh"
+  },
+  "L7481": {
+   "name_en": "Tybee Channel Mouth East Bridge",
+   "area_en": "Leonard County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090525",
+    "zh": "泰碧河道口東側",
+    "dist": 21.7
+   },
+   "status": "official_zh"
+  },
+  "L7482": {
+   "name_en": "Tybee Channel South Bridge",
+   "area_en": "Leonard County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090522",
+    "zh": "泰碧河道南側",
+    "dist": 13.7
+   },
+   "status": "official_zh"
+  },
+  "L7483": {
+   "name_en": "Tybee Channel Railroad South Bridge",
+   "area_en": "Leonard County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090524",
+    "zh": "泰碧河道鐵路南側",
+    "dist": 12.8
+   },
+   "status": "official_zh"
+  },
+  "L7484": {
+   "name_en": "Tybee Channel Central Bridge",
+   "area_en": "Leonard County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090527",
+    "zh": "泰碧河道中央",
+    "dist": 15.2
+   },
+   "status": "official_zh"
+  },
+  "L7485": {
+   "name_en": "Tybee Channel North Bridge",
+   "area_en": "Leonard County",
+   "tags": [],
+   "oplays": {
+    "id": "M1090528",
+    "zh": "泰碧河道北側",
+    "dist": 46.1
+   },
+   "status": "official_zh"
+  },
+  "L7486": {
+   "name_en": "Trailer",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "oplays": {
+    "id": "Bvehicle-spawn-122",
+    "zh": "水上摩托車（拖車）",
+    "dist": 108.1
    },
    "status": "official_zh"
   }

@@ -104,7 +104,7 @@ const TAG2CAT = {
   golf: "leisure", tennis: "leisure", volleyball: "leisure", racetrack: "leisure",
   ferriswheel: "leisure", gym: "leisure", leisure: "leisure", recreation: "leisure",
   events: "leisure",
-  natural: "nature",
+  natural: "nature", park: "nature", statepark: "nature", naturalfeature: "nature",
   landmark: "landmark", sculpture: "landmark", "point-of-interest": "landmark", curiosity: "landmark", curiosities: "landmark",
   residential: "building", office: "building", industrial: "building", public: "building",
   service: "service", utilities: "service", vendor: "service",

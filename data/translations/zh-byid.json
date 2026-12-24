@@ -4,10 +4,10 @@
  "upstream": {
   "repo": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "commit": "7f624743a2ed649d9bfaa9b478e5e741fff6dfb5",
-  "commit_date": "2026-12-19T23:21:49+01:00"
+  "commit": "6761fd06996c815b0b106dbf93e161267c0257a7",
+  "commit_date": "2026-12-20T14:31:19+01:00"
  },
- "count": 10661,
+ "count": 10647,
  "ids": {
   "Batm-225": {
    "zh": "ATM 提款機・加泰蘭礁島 #3",
@@ -16281,12 +16281,12 @@
   },
   "L1086": {
    "zh": "貨櫃吊車 2",
-   "name_en": "Container Crane (2)",
+   "name_en": "Container Crane",
    "zh_src": "oplay"
   },
   "L1087": {
    "zh": "貨櫃吊車 3",
-   "name_en": "Container Crane (3)",
+   "name_en": "Container Crane",
    "zh_src": "oplay"
   },
   "L1088": {
@@ -17141,11 +17141,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1277": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1278": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -17592,11 +17587,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1363": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1364": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -17678,7 +17668,7 @@
   },
   "L1379": {
    "zh": "波希米亞大樓",
-   "name_en": "Bohemia",
+   "name_en": "Bohemia Bar & Kitchen",
    "zh_src": "oplay"
   },
   "L138": {
@@ -17789,11 +17779,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1401": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1402": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -17850,7 +17835,7 @@
   },
   "L1413": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L1414": {
@@ -17860,7 +17845,7 @@
   },
   "L1415": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L1416": {
@@ -17880,7 +17865,7 @@
   },
   "L1419": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L142": {
@@ -18840,6 +18825,11 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L1614": {
+   "zh": "失落礦坑紀念品",
+   "name_en": "Lost Mines Souvenirs",
+   "zh_src": "oplay"
+  },
   "L1615": {
    "zh": "歡迎招牌",
    "name_en": "Welcome Sign",
@@ -19061,11 +19051,6 @@
    "name_en": "Lârss & Elbö",
    "zh_src": "oplay"
   },
-  "L1662": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1663": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -19108,17 +19093,12 @@
   },
   "L1672": {
    "zh": "魅力度假村服務處",
-   "name_en": "Allure Resort Services",
+   "name_en": "Allure Beauty Supplies",
    "zh_src": "oplay"
   },
   "L1673": {
    "zh": "獵戶 K",
-   "name_en": "Orion K?",
-   "zh_src": "oplay"
-  },
-  "L1674": {
-   "zh": "未命名建築",
-   "name_en": "?",
+   "name_en": "Orson Keele",
    "zh_src": "oplay"
   },
   "L1675": {
@@ -19184,9 +19164,8 @@
    "name_en": "Melody Theater"
   },
   "L169": {
-   "zh": "未命名交通設施",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "停車庫",
+   "name_en": "Parking Garage"
   },
   "L1690": {
    "zh": "瑪貝爾酒店",
@@ -19198,14 +19177,12 @@
    "zh_src": "oplay"
   },
   "L1694": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "科斯佩斯",
+   "name_en": "Cospace"
   },
   "L1695": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "迴紋針",
+   "name_en": "Paperclips"
   },
   "L1696": {
    "zh": "海岸線市場",
@@ -19510,7 +19487,7 @@
   },
   "L1756": {
    "zh": "橋",
-   "name_en": "Bridge",
+   "name_en": "Bobcat Key North Bridge",
    "zh_src": "oplay"
   },
   "L1757": {
@@ -19916,11 +19893,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1833": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1834": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -20083,11 +20055,6 @@
    "zh": "罪城藝術博物館",
    "name_en": "Vice Museum of Art"
   },
-  "L1866": {
-   "zh": "未命名景點",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L1867": {
    "zh": "催化劑房屋",
    "name_en": "Catalyst Realty",
@@ -20120,7 +20087,7 @@
   },
   "L1872": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L1873": {
@@ -20193,6 +20160,10 @@
    "zh_src": "oplay"
   },
   "L1887": {
+   "zh": "摩吉托·梅",
+   "name_en": "Mojito Mae's"
+  },
+  "L1888": {
    "zh": "摩吉托·梅",
    "name_en": "Mojito Mae's"
   },
@@ -20641,38 +20612,8 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L1978": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1979": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L198": {
    "zh": "未命名工業建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1980": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1981": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1982": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1983": {
-   "zh": "未命名住宅",
    "name_en": "?",
    "zh_src": "oplay"
   },
@@ -20681,34 +20622,9 @@
    "name_en": "Port",
    "zh_src": "oplay"
   },
-  "L1986": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1987": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1988": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L1989": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L199": {
    "zh": "岩脊社區服務中心",
    "name_en": "Rockridge Blood Center",
-   "zh_src": "oplay"
-  },
-  "L1990": {
-   "zh": "未命名住宅",
-   "name_en": "?",
    "zh_src": "oplay"
   },
   "L1992": {
@@ -21938,8 +21854,8 @@
    "zh_src": "oplay"
   },
   "L2238": {
-   "zh": "未命名建築",
-   "name_en": "?",
+   "zh": "聲寨工作室",
+   "name_en": "Sound4Sound Studio",
    "zh_src": "oplay"
   },
   "L2239": {
@@ -22021,6 +21937,11 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L2254": {
+   "zh": "微醺棕櫚海灘酒吧",
+   "name_en": "Tipsy Palms Beach Bar",
+   "zh_src": "oplay"
+  },
   "L2255": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -22062,7 +21983,7 @@
   },
   "L2264": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L2265": {
@@ -22246,11 +22167,6 @@
    "zh_src": "oplay"
   },
   "L230": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2300": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
@@ -23459,7 +23375,7 @@
   },
   "L255": {
    "zh": "高腳屋村橋",
-   "name_en": "\"Stiltsville Bridge\"",
+   "name_en": "North Isla Maldia Bridge",
    "zh_src": "oplay"
   },
   "L2550": {
@@ -23543,7 +23459,7 @@
   },
   "L2567": {
    "zh": "速金貸",
-   "name_en": "Mio/Fast Cash",
+   "name_en": "Fast Cash",
    "zh_src": "oplay"
   },
   "L2568": {
@@ -23810,7 +23726,7 @@
   },
   "L2620": {
    "zh": "博卡馬灣",
-   "name_en": "Bocamar Bay",
+   "name_en": "Draper Bay",
    "zh_src": "oplay"
   },
   "L2621": {
@@ -23862,22 +23778,7 @@
    "name_en": "Sewage Treatment Plant",
    "zh_src": "oplay"
   },
-  "L2632": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L2633": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2635": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2636": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
@@ -24332,8 +24233,8 @@
    "zh_src": "oplay"
   },
   "L272": {
-   "zh": "未命名交通設施",
-   "name_en": "?",
+   "zh": "萊姆礁堤道",
+   "name_en": "Keylime Causeway",
    "zh_src": "oplay"
   },
   "L2720": {
@@ -24495,11 +24396,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L275": {
-   "zh": "未命名公共設施",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L2750": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -24542,7 +24438,7 @@
   },
   "L2759": {
    "zh": "珠寶當鋪",
-   "name_en": "Joyeria Empenos",
+   "name_en": "Joyeria Empeños",
    "zh_src": "oplay"
   },
   "L276": {
@@ -24750,26 +24646,6 @@
   "L280": {
    "zh": "水塔",
    "name_en": "Water Tower",
-   "zh_src": "oplay"
-  },
-  "L2801": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2802": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2803": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L2804": {
-   "zh": "未命名建築",
-   "name_en": "?",
    "zh_src": "oplay"
   },
   "L2805": {
@@ -25033,7 +24909,7 @@
   },
   "L286": {
    "zh": "巴克珠寶當鋪",
-   "name_en": "Buck'$ Jewelry & Pawn Shop",
+   "name_en": "Buck's Jewelry & Pawn Shop",
    "zh_src": "oplay"
   },
   "L2861": {
@@ -25697,7 +25573,7 @@
   },
   "L2999": {
    "zh": "橋",
-   "name_en": "Bridge",
+   "name_en": "Atlee River Bridge",
    "zh_src": "oplay"
   },
   "L3": {
@@ -26214,7 +26090,7 @@
   },
   "L3099": {
    "zh": "加油站",
-   "name_en": "Gas Station",
+   "name_en": "Arrow Gas Station",
    "zh_src": "oplay"
   },
   "L31": {
@@ -26313,7 +26189,7 @@
   },
   "L3117": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "Grassrivers Visitor Center Statue",
    "zh_src": "oplay"
   },
   "L3118": {
@@ -26333,12 +26209,12 @@
   },
   "L3120": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L3121": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L3122": {
@@ -26576,11 +26452,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3168": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L3169": {
    "zh": "絕緻表哥卡洛的茜影",
    "name_en": "Cousin Carlo's",
@@ -26593,7 +26464,7 @@
   },
   "L3170": {
    "zh": "深潛大師深海木屋",
-   "name_en": "Plunge-Masters",
+   "name_en": "Plunge-Masters Deep Sea Chalet",
    "zh_src": "oplay"
   },
   "L3171": {
@@ -26617,9 +26488,9 @@
    "zh_src": "oplay"
   },
   "L3175": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
+   "zh": "給點顏色噴漆店 - 蘭托礁島",
+   "name_en": "Pay 'N' Spray",
+   "zh_src": "g6map"
   },
   "L3177": {
    "zh": "人字拖之家",
@@ -26669,11 +26540,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L3188": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L3189": {
    "zh": "網球場",
    "name_en": "Tennis Court",
@@ -26706,7 +26572,7 @@
   },
   "L3196": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L3197": {
@@ -26879,7 +26745,7 @@
   },
   "L323": {
    "zh": "貨櫃吊車 1",
-   "name_en": "Container Crane (1)",
+   "name_en": "Container Crane",
    "zh_src": "oplay"
   },
   "L3230": {
@@ -26962,29 +26828,9 @@
    "name_en": "",
    "zh_src": "oplay"
   },
-  "L3247": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3248": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3249": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L325": {
    "zh": "鏽蝕船錨",
    "name_en": "The Rusty Anchor",
-   "zh_src": "oplay"
-  },
-  "L3250": {
-   "zh": "未命名建築",
-   "name_en": "?",
    "zh_src": "oplay"
   },
   "L3251": {
@@ -27218,13 +27064,14 @@
    "zh_src": "oplay"
   },
   "L330": {
-   "zh": "未命名公共設施",
-   "name_en": "?",
+   "zh": "袋熊電信研發中心塔",
+   "name_en": "Badger R&D Tower",
    "zh_src": "oplay"
   },
   "L3303": {
    "zh": "這個／那個",
-   "name_en": "This / That"
+   "name_en": "This/That",
+   "zh_src": "carryover"
   },
   "L3304": {
    "zh": "希羅加油站",
@@ -27568,8 +27415,8 @@
    "zh_src": "oplay"
   },
   "L3376": {
-   "zh": "未命名建築",
-   "name_en": "?",
+   "zh": "龐馬漁業倉庫",
+   "name_en": "Palmer Fishing Warehouse",
    "zh_src": "oplay"
   },
   "L3378": {
@@ -27634,7 +27481,7 @@
   },
   "L3389": {
    "zh": "橋",
-   "name_en": "Bridge",
+   "name_en": "Old Fort Road Bridge",
    "zh_src": "oplay"
   },
   "L339": {
@@ -27850,11 +27697,6 @@
    "zh_src": "oplay"
   },
   "L3429": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L3430": {
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
@@ -29487,6 +29329,11 @@
    "name_en": "Lifeguard Tower",
    "zh_src": "oplay"
   },
+  "L3760": {
+   "zh": "多拉多當鋪",
+   "name_en": "Dorado Pawn Shop",
+   "zh_src": "oplay"
+  },
   "L3762": {
    "zh": "重播錄影",
    "name_en": "Rewind Video"
@@ -29522,7 +29369,8 @@
   },
   "L3771": {
    "zh": "當舖-白沙珠寶",
-   "name_en": "Pawn Shop White Sand Jewelry"
+   "name_en": "White Sand Jewelry Pawn Shop",
+   "zh_src": "carryover"
   },
   "L3772": {
    "zh": "索爾傳動系統專門店",
@@ -29864,6 +29712,11 @@
    "name_en": "Sugar Mill",
    "zh_src": "oplay"
   },
+  "L3999": {
+   "zh": "磨坊站雷達基地",
+   "name_en": "Mill Station Radar Base",
+   "zh_src": "oplay"
+  },
   "L4": {
    "zh": "深紅棕櫚公寓",
    "name_en": "Crimson Palms Condominiums"
@@ -29997,11 +29850,6 @@
    "name_en": "Rivo Bridge",
    "zh_src": "oplay"
   },
-  "L423": {
-   "zh": "未命名交通設施",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L4233": {
    "zh": "安柏希亞",
    "name_en": "Ambrosia Community Hall",
@@ -30110,7 +29958,8 @@
   },
   "L4383": {
    "zh": "米勒父子裁縫店-維多利亞·李珠寶商",
-   "name_en": "Miller & Sons Tailor-Victoria Lee Jeweler"
+   "name_en": "Victoria Lee Jeweler",
+   "zh_src": "carryover"
   },
   "L4384": {
    "zh": "古董-比恩船長-??? 房地產",
@@ -30811,7 +30660,7 @@
   },
   "L485": {
    "zh": "歌利亞大樓",
-   "name_en": "Goliath?",
+   "name_en": "Mastodon Cement Plant",
    "zh_src": "oplay"
   },
   "L4850": {
@@ -31004,7 +30853,8 @@
   },
   "L4900": {
    "zh": "阿約卡珠寶店",
-   "name_en": "Ayoka Jewelers"
+   "name_en": "Akoya Jewelers",
+   "zh_src": "carryover"
   },
   "L4901": {
    "zh": "奇多！",
@@ -31257,11 +31107,6 @@
    "zh": "佛羅里達優酪乳與更多",
    "name_en": "Fro Yo & Mo'"
   },
-  "L496": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L4960": {
    "zh": "火烈鳥冰淇淋",
    "name_en": "Flamingo's Ice Cream"
@@ -31441,7 +31286,7 @@
   },
   "L504": {
    "zh": "B 屋",
-   "name_en": "\"House B\"",
+   "name_en": "_ Calypso Ave",
    "zh_src": "oplay"
   },
   "L505": {
@@ -31451,7 +31296,7 @@
   },
   "L506": {
    "zh": "D 屋",
-   "name_en": "\"House D\"",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L5067": {
@@ -31809,6 +31654,11 @@
    "zh": "247 超級市場",
    "name_en": "247 Supermarket"
   },
+  "L5259": {
+   "zh": "釣魚小屋",
+   "name_en": "Fishing Shacks",
+   "zh_src": "oplay"
+  },
   "L526": {
    "zh": "芬斯特拉廣場",
    "name_en": "Fenestra Plaza?"
@@ -31840,11 +31690,6 @@
   "L530": {
    "zh": "卡拉加山",
    "name_en": "Mount Kalaga",
-   "zh_src": "oplay"
-  },
-  "L531": {
-   "zh": "未命名住宅",
-   "name_en": "?",
    "zh_src": "oplay"
   },
   "L532": {
@@ -32176,8 +32021,8 @@
    "zh_src": "oplay"
   },
   "L589": {
-   "zh": "未命名交通設施",
-   "name_en": "?",
+   "zh": "鹽石橋",
+   "name_en": "Saltrock Bridge",
    "zh_src": "oplay"
   },
   "L59": {
@@ -32299,6 +32144,11 @@
    "name_en": "Shrimp and Save",
    "zh_src": "oplay"
   },
+  "L6079": {
+   "zh": "新星修車廢棄場",
+   "name_en": "Nova Auto Junkyard",
+   "zh_src": "oplay"
+  },
   "L608": {
    "zh": "希羅加油站",
    "name_en": "Xero Gas Station",
@@ -32307,6 +32157,11 @@
   "L6084": {
    "zh": "出租",
    "name_en": "For Rent"
+  },
+  "L6087": {
+   "zh": "雷歐奈達卡車休息站",
+   "name_en": "Leonida Truck Stop",
+   "zh_src": "oplay"
   },
   "L609": {
    "zh": "佩利肯谷觀景塔",
@@ -32378,6 +32233,10 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L6187": {
+   "zh": "247 超級市場",
+   "name_en": "247 Supermarket"
+  },
   "L619": {
    "zh": "遊艇碼頭",
    "name_en": "Marina",
@@ -32386,6 +32245,16 @@
   "L620": {
    "zh": "未命名建築",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L6222": {
+   "zh": "給點顏色噴漆店・綠茵河區",
+   "name_en": "Pay 'N' Spray",
+   "zh_src": "oplay"
+  },
+  "L6223": {
+   "zh": "希羅食品超市・綠茵河區",
+   "name_en": "Xero Food Mart",
    "zh_src": "oplay"
   },
   "L6227": {
@@ -32535,6 +32404,16 @@
    "zh": "梅扎塞加濃縮咖啡",
    "name_en": "Mezzasega Espresso"
   },
+  "L6358": {
+   "zh": "珍稀珠寶",
+   "name_en": "Crown Jewels",
+   "zh_src": "oplay"
+  },
+  "L6359": {
+   "zh": "珠寶店",
+   "name_en": "The Jewelry Place",
+   "zh_src": "oplay"
+  },
   "L636": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -32547,7 +32426,7 @@
   },
   "L6376": {
    "zh": "節儉博士",
-   "name_en": "Dr Froogal",
+   "name_en": "Dr Froogal Thrift Store",
    "zh_src": "oplay"
   },
   "L6384": {
@@ -32557,6 +32436,11 @@
   "L639": {
    "zh": "未命名建築",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L6396": {
+   "zh": "LTD 食品超市・哈姆雷特",
+   "name_en": "LTD Food Mart",
    "zh_src": "oplay"
   },
   "L64": {
@@ -32620,7 +32504,7 @@
   },
   "L651": {
    "zh": "橋",
-   "name_en": "Bridge",
+   "name_en": "Isla Maldia Bridge",
    "zh_src": "oplay"
   },
   "L652": {
@@ -32645,6 +32529,11 @@
   "L655": {
    "zh": "鐵路橋",
    "name_en": "Train Bridge",
+   "zh_src": "oplay"
+  },
+  "L6550": {
+   "zh": "唐尼",
+   "name_en": "Donnie's Trailer",
    "zh_src": "oplay"
   },
   "L6557": {
@@ -32730,6 +32619,15 @@
   "L666": {
    "zh": "未命名住宅",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L6662": {
+   "zh": "黑暗風暴",
+   "name_en": "Dark & Stormy"
+  },
+  "L6663": {
+   "zh": "頭殼有料",
+   "name_en": "Pith Heads Detox Juice",
    "zh_src": "oplay"
   },
   "L6669": {
@@ -32863,7 +32761,7 @@
   },
   "L679": {
    "zh": "加油站",
-   "name_en": "Gas Station",
+   "name_en": "RON Gas Station",
    "zh_src": "oplay"
   },
   "L6792": {
@@ -33114,11 +33012,6 @@
    "zh": "羅莎·露娜",
    "name_en": "Rosa Luna"
   },
-  "L699": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L7": {
    "zh": "家",
    "name_en": "Jiā"
@@ -33209,14 +33102,28 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L7116": {
+   "zh": "守衛亭",
+   "name_en": "Guard Booth"
+  },
   "L712": {
    "zh": "未命名住宅",
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L7124": {
+   "zh": "黑熊咖啡廳",
+   "name_en": "Black Bear - Cafe Delicatessen",
+   "zh_src": "oplay"
+  },
   "L713": {
    "zh": "未命名住宅",
    "name_en": "?",
+   "zh_src": "oplay"
+  },
+  "L7135": {
+   "zh": "247 加油站",
+   "name_en": "247 Gas Station",
    "zh_src": "oplay"
   },
   "L714": {
@@ -33234,6 +33141,30 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L7162": {
+   "zh": "米奧",
+   "name_en": "Mio"
+  },
+  "L7163": {
+   "zh": "理查森珠寶",
+   "name_en": "Richardson Jewelry & Diamonds",
+   "zh_src": "oplay"
+  },
+  "L7164": {
+   "zh": "冰寶鑽石與名錶",
+   "name_en": "ICEGEM Diamonds & Watches",
+   "zh_src": "oplay"
+  },
+  "L7165": {
+   "zh": "孔雀",
+   "name_en": "Peacock",
+   "zh_src": "oplay"
+  },
+  "L7166": {
+   "zh": "閃亮世界",
+   "name_en": "All That Glitters",
+   "zh_src": "oplay"
+  },
   "L717": {
    "zh": "未命名住宅",
    "name_en": "?",
@@ -33244,6 +33175,25 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
+  "L7191": {
+   "zh": "明亮顎通道",
+   "name_en": "Bright Maw Pass"
+  },
+  "L7192": {
+   "zh": "全球石油美食中心・哈姆雷特",
+   "name_en": "Globe Oil Food Center",
+   "zh_src": "oplay"
+  },
+  "L7194": {
+   "zh": "埃莫里大街",
+   "name_en": "Emory Avenue Bridge",
+   "zh_src": "oplay"
+  },
+  "L7196": {
+   "zh": "拾光寶屋",
+   "name_en": "Timeless Peculiars",
+   "zh_src": "oplay"
+  },
   "L72": {
    "zh": "未命名建築",
    "name_en": "?",
@@ -33252,6 +33202,16 @@
   "L720": {
    "zh": "捷運站",
    "name_en": "Metro Station",
+   "zh_src": "oplay"
+  },
+  "L7200": {
+   "zh": "馬歇爾珠寶",
+   "name_en": "Marshal's",
+   "zh_src": "oplay"
+  },
+  "L7206": {
+   "zh": "給點顏色噴漆店・南風",
+   "name_en": "Pay 'N' Spray",
    "zh_src": "oplay"
   },
   "L721": {
@@ -33573,11 +33533,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L796": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L8": {
    "zh": "蔚藍",
    "name_en": "The Azure"
@@ -33706,12 +33661,12 @@
   },
   "L825": {
    "zh": "橋",
-   "name_en": "Bridge",
+   "name_en": "Lento Causeway",
    "zh_src": "oplay"
   },
   "L826": {
    "zh": "橋",
-   "name_en": "Bridge",
+   "name_en": "North Key Lento Bridge",
    "zh_src": "oplay"
   },
   "L827": {
@@ -34042,36 +33997,6 @@
    "name_en": "Parking Lot",
    "zh_src": "oplay"
   },
-  "L894": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L895": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L896": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L897": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L898": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L899": {
-   "zh": "未命名住宅",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L9": {
    "zh": "薩夫勒",
    "name_en": "The Zaffre"
@@ -34098,7 +34023,8 @@
   },
   "L903": {
    "zh": "阿穆國度",
-   "name_en": "Ammu Nation"
+   "name_en": "Barrage Gun Supply",
+   "zh_src": "carryover"
   },
   "L905": {
    "zh": "鐵路橋",
@@ -52121,11 +52047,6 @@
    "name_en": "Meteorite: Ocean Beach",
    "zh_src": "gta6map"
   },
-  "g6-s5pt1gr4": {
-   "zh": "罪惡市傳送門 3：變電所 2",
-   "name_en": "Vice City Portal 3: Substation 2",
-   "zh_src": "gta6map"
-  },
   "g6-s7by4xeh": {
    "zh": "隕石：德雷珀島",
    "name_en": "Meteorite: Draper Island",
@@ -52489,6 +52410,11 @@
   "g6-zd3n2qv4": {
    "zh": "隕石：野豬角",
    "name_en": "Meteorite: Wild Hog Point",
+   "zh_src": "gta6map"
+  },
+  "g6-zfjftk6m": {
+   "zh": "雷歐奈達角香檳酒吧",
+   "name_en": "Leonida Point Champagne Bar",
    "zh_src": "gta6map"
   },
   "g6-zhp0qzye": {

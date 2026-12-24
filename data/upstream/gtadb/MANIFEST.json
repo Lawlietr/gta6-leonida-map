@@ -1,12 +1,12 @@
 {
   "source": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "upstream_commit": "6761fd06996c815b0b106dbf93e161267c0257a7",
-  "upstream_commit_date": "2026-12-20T14:31:19+01:00",
+  "upstream_commit": "b0bf84bfd9f77da9be665712249f40a4d614d99f",
+  "upstream_commit_date": "2026-12-23T21:58:54+01:00",
   "upstream_commit_message": "update map data",
-  "fetched_at": "2026-12-21T04:20:45Z",
-  "bytes": 1238839,
-  "sha256": "4ff47fcd5d123bd797177594aba5eb18db33a179e4e9da00b55f6ffc9346b827",
+  "fetched_at": "2026-12-24T17:19:13Z",
+  "bytes": 1302719,
+  "sha256": "81dd4b084d0ff5d176fac36a0bad2974a6464b45370a72552786e4ec4783a676",
   "license": "CC BY 4.0 (see LICENSE-DATA in upstream repo)",
   "attribution": [
     "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org",
@@ -15,5 +15,15 @@
   ],
   "note": "上游建議用 git 取。本專案只需 landmarks.json，改用 raw 取一次並記 SHA；避免把 4 GB 的 tile 全包下來。相應的區間用 git sparse-checkout 時，把 upstream_commit 改為 checkout 的 SHA。渲染腳本 maps.js 另見 MANIFEST-maps.json。",
   "tile_commit": "ab8ea601dbdd5ff508eabf9d54e5f336aa244d00",
-  "tile_note": "本地 tile（.cache/gtadb-up/gtadb/maps/tiles/6/day z0–z5）是 2026-12-03 依 ab8ea601 抓的舊 tileset（4 px/m）。2026-12-12 驗證：上游 HEAD d24c2e6 的 map/tiles 與 maps/tiles 樹雜湊與 ab8ea601 完全相同（day、yanis,18 等全部未動），landmarks／照片同步不影響 tile。是否換 v2 tileset（2 px/m、解析度減半）仍待使用者裁定（C1＝維持舊 tile、C2＝升級）；在裁定前 fetch_assets.sh --tiles 不要跑。2026-12-14 比對 d24c2e6→d9a1232：tile 樹 0 檔變動（day、yanis,18 未動），tile_commit 維持 ab8ea60。\n2026-12-19 比對 c3fe4f18：maps/tiles 整棵樹 tree SHA 與 ab8ea60 相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-20 比對 7f624743：maps/tiles 整棵樹 tree SHA 仍相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-21 比對 6761fd06：GitHub compare API 檔案清單 0 條 tile 路徑（maps/tiles 樹未動），day／yanis,18 未動，tile_commit 維持 ab8ea60。"
+  "tile_note": "本地 tile（.cache/gtadb-up/gtadb/maps/tiles/6/day z0–z5）是 2026-12-03 依 ab8ea601 抓的舊 tileset（4 px/m）。2026-12-12 驗證：上游 HEAD d24c2e6 的 map/tiles 與 maps/tiles 樹雜湊與 ab8ea601 完全相同（day、yanis,18 等全部未動），landmarks／照片同步不影響 tile。是否換 v2 tileset（2 px/m、解析度減半）仍待使用者裁定（C1＝維持舊 tile、C2＝升級）；在裁定前 fetch_assets.sh --tiles 不要跑。2026-12-14 比對 d24c2e6→d9a1232：tile 樹 0 檔變動（day、yanis,18 未動），tile_commit 維持 ab8ea60。\n2026-12-19 比對 c3fe4f18：maps/tiles 整棵樹 tree SHA 與 ab8ea60 相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-20 比對 7f624743：maps/tiles 整棵樹 tree SHA 仍相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-21 比對 6761fd06：GitHub compare API 檔案清單 0 條 tile 路徑（maps/tiles 樹未動），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-25 比對 b0bf84bf：maps/tiles 三個子樹 SHA 與 6761fd06 完全相同，day／yanis,18 未動，tile_commit 維持 ab8ea60。"
+,
+  "place_labels": {
+    "path": "leonida/data/place_labels.json",
+    "upstream_commit": "b0bf84bfd9f77da9be665712249f40a4d614d99f",
+    "labels": 245,
+    "bytes": 43466,
+    "sha256": "0d779f29459e5ccbf7b2afaf1fb260a39465cf76291421c376551c703bc24620",
+    "git_blob_sha": "5867e982f20aa38915a0958999d6f87a13ca0d2c",
+    "note": "上游自己的地名層（給它的 3D 地圖用的 gazetteer）。CC BY 4.0，與 landmarks.json 同一輪取回。build_names.py 的 merge_place_labels() 把其中我方表裡沒有的 106 筆補進 names.json（zh 依序取 oplay → landmarks name_zh → 保留英文）。上游 raw 只留這一份衍生用副本，不進 .cache。"
+  }
 }

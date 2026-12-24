@@ -688,6 +688,106 @@ def principal_rotation(pts, max_deg=35, min_pts=8, min_span=600):
     return -math.radians(deg)
 
 
+# 上游 place_labels.json 的 kind → （我們的 kind, level）。上游自用標記，
+# 對照我方層級定義（0 州／1 郡／2 水域／3 地區／4 細地區／5 POI）映射。
+PL_KIND = {
+    "water": ("water", 2), "major water": ("water", 2),
+    "area": ("district", 3), "district": ("district", 3), "municipality": ("district", 3),
+    "locality": ("neighborhood", 4), "neighborhood": ("neighborhood", 4),
+    "natural": ("ground", 4),
+    "property": ("poi", 5),
+}
+
+
+def merge_place_labels(recs, places):
+    """上游 CC BY 地名層（leonida/data/place_labels.json）併入（2026-12-25）。
+
+    上游自己的 gazetteer 有 245 筆，我方挖掘管線收不到的有 111 筆
+    （水域、子地區、自然地形、房產）。這一步把它補進來。
+
+    zh 依序取：oplay 衍生層（遊戲內官方繁中）→ landmarks 的 name_zh → 保留英文
+    （2026-12-14 裁定：找不到來源不直譯）。保留英文者標 zh_pending、降 pri，
+    與主迴圈同一規則。只補不蓋：英文名或中文name已存在就跳過。
+    landmarks 的 zh 要過 GENERIC_ZH 黑名單：上游有 50 個點叫「橋」、18 個叫「酒吧」
+    這種純分類詞，直接拿去當地名會把「塔拉洛哥河」標成「河」。
+    """
+    # 純分類詞不是地名（上游 landmark 點的 name_zh 有這類值）。
+    GENERIC_ZH = {"河", "橋", "湖", "溪", "灣", "島", "公園", "倉庫", "教堂",
+                  "水塔", "出租", "待租", "工地", "儲槽", "酒吧", "飯店", "商店"}
+    p = ROOT / "data/upstream/gtadb/place_labels.json"
+    if not p.is_file():
+        return recs
+    labels = json.loads(p.read_text(encoding="utf-8")).get("labels") or []
+    # 同一英文名可能有多個點（例：Tallaloko River 同時有「河」與「塔拉洛哥河」）：
+    # 非通用詞優先，通用詞只在完全沒有非通用值時當備用。
+    lm_zh, lm_zh_generic = {}, {}
+    for pl in places:
+        en, zh = pl.get("name_en"), pl.get("name_zh")
+        if not (en and zh and zh != "?" and not zh.startswith("未命名")):
+            continue
+        k = nk(en)
+        if zh in GENERIC_ZH:
+            lm_zh_generic.setdefault(k, zh)
+        else:
+            lm_zh.setdefault(k, zh)
+    for k, v in lm_zh_generic.items():
+        lm_zh.setdefault(k, v)
+    op_zh = {}
+    opf = ROOT / "data/upstream/oplay-derived/points.json"
+    if opf.is_file():
+        for o in json.loads(opf.read_text(encoding="utf-8")):
+            z = o.get("z")
+            if z and not z.startswith("未命名"):
+                op_zh.setdefault(nk(o.get("n")), z)
+    have_en = {nk(r.get("en")) for r in recs if r.get("en")}
+    have_zh = {r["zh"] for r in recs}
+    # 同一個座標已经有一個標籤就不再加（否則兩層標籤重疊、declutter  hiding 掉一個）。
+    have_xy = {(round(r["x"]), round(r["y"])) for r in recs}
+    n_add = n_en = 0
+    for lb in labels:
+        name = (lb.get("name") or "").strip()
+        meta = PL_KIND.get(lb.get("kind"))
+        pt = lb.get("point")
+        if not name or not meta or not pt:
+            continue
+        k = nk(name)
+        if k in have_en:
+            continue
+        kind, level = meta
+        ozh = op_zh.get(k)
+        lzh = lm_zh.get(k)
+        if lzh in GENERIC_ZH:
+            lzh = None
+        zh = ozh or lzh or name
+        if zh in have_zh:
+            continue
+        if (round(pt[0]), round(pt[1])) in have_xy:
+            continue
+        src = "oplay" if ozh else ("landmark" if lzh else "upstream")
+        pri = KIND_PRI.get(kind, 50)
+        row = {
+            "id": f"pl@{k}",
+            "zh": zh, "en": name, "kind": kind, "level": level,
+            "x": pt[0], "y": pt[1], "n": 1, "cat": None, "tags": [],
+            "bbox": [pt[0], pt[1], pt[0], pt[1]],
+            "zh_src": src, "verified": False,
+            "min_zoom": max(0, min(9, round(lb.get("minZoom") or 0))),
+            "max_zoom": 9, "pri": pri,
+        }
+        if src == "upstream":
+            row["zh_pending"] = True
+            row["pri"] = max(20, pri - 15)
+            n_en += 1
+        recs.append(row)
+        have_en.add(k)
+        have_zh.add(zh)
+        have_xy.add((round(pt[0]), round(pt[1])))
+        n_add += 1
+    if n_add:
+        print(f"上游地名層併入：+{n_add} 筆（其中保留英文 {n_en}）place_labels.json")
+    return recs
+
+
 def merge_extra(recs):
     """策展補標籤（data/labels-extra.json，2026-12-10）：挖掘管線未收的具名
     landmark＋水域名＋場域群深層錨點。add 以 zh 去重（已存在則跳過）、
@@ -935,10 +1035,12 @@ def main():
             r["min_zoom"] = max(r["min_zoom"], 7)
             r.pop("short", None)
     recs = merge_extra(recs)
+    recs = merge_place_labels(recs, places)
     out = {
         "attribution": d["attribution"],
         "license": d["license"],
-        "note": "地名由 landmarks.json 的區域欄位與 landmark 點名彙整；"
+        "note": "地名由 landmarks.json 的區域欄位與 landmark 點名彙整，"
+                "另併上游 CC BY 地名層 place_labels.json；"
                 "zh_src=mt 者為機翻草稿（未核對）、oplay 者走 audit.html 核對流程。",
         "levels": {0: "州", 1: "郡", 2: "水域/島嶼", 3: "地區", 4: "細地區", 5: "POI"},
         "count": len(recs),
