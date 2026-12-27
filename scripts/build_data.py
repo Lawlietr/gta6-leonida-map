@@ -690,6 +690,33 @@ def apply_g6_add_quests(qd):
     return qd
 
 
+def apply_chapters(qd):
+    """章節預填草稿（data/upstream/chapters-draft.json）→ 主線任務 chapter。
+    配對＝英文名／id 尾段正規化（去標點撇號）全等；只掛主線，支線不掛。
+    草稿標 verified:false，實機核對後定稿。"""
+    src = ROOT / "data/upstream/chapters-draft.json"
+    if not src.is_file():
+        return qd
+    draft = json.loads(src.read_text(encoding="utf-8"))
+    by_slug = {}
+    for m in draft.get("missions", []):
+        by_slug.setdefault(norm_cmp(m.get("en")), m)
+    n = 0
+    for qz in qd.get("quests", []):
+        if qz.get("type") != "main":
+            continue
+        hit = by_slug.get(norm_cmp((qz.get("id") or "").split(".")[-1]))
+        if hit is None and qz.get("en"):
+            hit = by_slug.get(norm_cmp(qz["en"]))
+        if hit is not None:
+            qz["chapter"] = hit["chapter"]
+            qz["chapter_title"] = hit["chapter_title"]
+            qz["chapter_verified"] = False
+            n += 1
+    qd["chapter_matched"] = n
+    return qd
+
+
 def apply_g6_missions(qd):
     """gta6map 任務官方簡體名 → quests zh_cn。配對＝id 尾段正規化全等，
     其次英文名正規化包含。配不上留繁體（顯示層退回）。"""
@@ -1004,6 +1031,7 @@ def main():
         qd = json.loads(quests_src.read_text(encoding="utf-8"))
         qd = apply_g6_missions(qd)
         qd = apply_g6_add_quests(qd)
+        qd = apply_chapters(qd)
         (BUILD / "quests.json").write_text(json.dumps(qd, ensure_ascii=False), encoding="utf-8")
 
     dup = {}

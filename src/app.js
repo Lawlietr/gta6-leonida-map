@@ -3116,15 +3116,31 @@ if (CFG.tagsZhcnUrl) {
 // ---- 任務清單（2026-12-09）：主線／支線進度勾選，重用 records（q: 前綴）
 // → 匯出匯入快照自動涵蓋；名稱＝oplay 暫用對照值（未核對標記）。
 let QUESTS = [];
+let QUEST_CHAPTER = 0; // 0＝全部章節；>0＝主線只顯示 chapter<=N（無章節標記者維持全顯示）
 function questKey(id) {
   return "q:" + id;
+}
+function buildQuestChapterFilter() {
+  const sel = document.getElementById("quest-chapter");
+  if (!sel) return;
+  sel.textContent = "";
+  const opts = [[0, tt('q.chapter.all')],
+    ...[1, 2, 3, 4, 5].map((n) => [n, tt('q.chapter.to', { n })])];
+  for (const [v, label] of opts) {
+    const o = document.createElement("option");
+    o.value = String(v);
+    o.textContent = label;
+    sel.appendChild(o);
+  }
+  sel.value = String(QUEST_CHAPTER);
 }
 function renderQuests() {
   const list = document.getElementById("quest-list");
   list.textContent = "";
   if (!QUESTS.length) return;
   for (const [t, zh] of [["main", "q.main"], ["side", "q.side"]]) {
-    const qs = QUESTS.filter((q) => q.type === t);
+    const qs = QUESTS.filter((q) => q.type === t &&
+      (!QUEST_CHAPTER || t !== "main" || !q.chapter || q.chapter <= QUEST_CHAPTER));
     if (!qs.length) continue;
     const done = qs.filter((q) => {
       const r = records[questKey(q.id)];
@@ -3174,10 +3190,15 @@ document.getElementById("quest-list").addEventListener("change", (e) => {
   renderQuests();
   refreshRegUI();
 });
+document.getElementById("quest-chapter").addEventListener("change", (e) => {
+  QUEST_CHAPTER = Number(e.target.value) || 0;
+  renderQuests();
+});
 fetch(CFG.questsUrl)
   .then((r) => r.json())
   .then((j) => {
     QUESTS = j.quests || [];
+    buildQuestChapterFilter();
     renderQuests();
   })
   .catch(() => {});
@@ -3203,6 +3224,7 @@ function rerenderLang() {
   buildAreaLabels(); // 地名層文字換語言（重宣告＋重跑 declutter）
   renderCustom();
   refreshRegUI();
+  buildQuestChapterFilter();
   renderQuests();
   if (measureBar && !measureBar.hidden) measurePaintBar();
   updZoomReadout();
