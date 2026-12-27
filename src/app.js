@@ -3116,7 +3116,7 @@ if (CFG.tagsZhcnUrl) {
 // ---- 任務清單（2026-12-09）：主線／支線進度勾選，重用 records（q: 前綴）
 // → 匯出匯入快照自動涵蓋；名稱＝oplay 暫用對照值（未核對標記）。
 let QUESTS = [];
-let QUEST_CHAPTER = 0; // 0＝全部；>0＝只顯示 chapter<=N 的主線（支線與無章節標記者隱藏）
+let QUEST_CHAPTER = 0; // 0＝全部；>0＝只顯示 chapter==N 的主線（支線與無章節標記者隱藏）
 function questKey(id) {
   return "q:" + id;
 }
@@ -3145,7 +3145,7 @@ function renderQuests() {
   const status = document.getElementById("quest-status");
   list.textContent = "";
   if (!QUESTS.length) return;
-  const shown = QUESTS.filter((q) => !QUEST_CHAPTER || (q.type === "main" && q.chapter && q.chapter <= QUEST_CHAPTER));
+  const shown = QUESTS.filter((q) => !QUEST_CHAPTER || (q.type === "main" && q.chapter === QUEST_CHAPTER));
   status.textContent = QUEST_CHAPTER
     ? tt('q.chapter.status', { n: QUEST_CHAPTER, m: shown.length })
     : "";
