@@ -491,6 +491,8 @@ html[data-theme="dark"] #map .ol-viewport { filter: brightness(0.78) saturate(0.
 .quest-row { display: flex; gap: 6px; align-items: center; padding: 2px 0; font-size: 13px; cursor: pointer; }
 .quest-row .qchar { color: var(--muted); font-size: 11px; }
 .quest-row .qun { color: var(--muted); font-size: 10px; border: 1px solid var(--border); border-radius: 4px; padding: 0 3px; }
+.quest-row .qchapter { color: var(--muted); font-size: 11px; border: 1px solid var(--border); border-radius: 4px; padding: 0 3px; }
+#quest-status { margin: 4px 0; font-size: 12px; color: var(--muted); }
 
 /* 地標資訊卡版面（2026-12-09 裁示）：標題＋分類徽章＋meta 列＋標籤 chips＋monospace 附註；
    id 與 tile 降為小字附註、無名稱／無照片不顯佔位行。 */

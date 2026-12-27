@@ -234,6 +234,8 @@ window.GT_I18N_ZHCN = {
   'q.unverified': '未核对',
   'q.chapter.all': '全部章节',
   'q.chapter.to': '到第 {n} 章',
+  'q.chapter.badge': '第 {n} 章',
+  'q.chapter.status': '显示主线第 1–{n} 章，共 {m} 条',
   'sec.activity': '活动',
   'sec.collectible': '收藏',
   'sec.crime': '犯罪',

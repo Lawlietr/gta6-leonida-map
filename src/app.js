@@ -3116,7 +3116,7 @@ if (CFG.tagsZhcnUrl) {
 // ---- 任務清單（2026-12-09）：主線／支線進度勾選，重用 records（q: 前綴）
 // → 匯出匯入快照自動涵蓋；名稱＝oplay 暫用對照值（未核對標記）。
 let QUESTS = [];
-let QUEST_CHAPTER = 0; // 0＝全部章節；>0＝主線只顯示 chapter<=N（無章節標記者維持全顯示）
+let QUEST_CHAPTER = 0; // 0＝全部；>0＝只顯示 chapter<=N 的主線（支線與無章節標記者隱藏）
 function questKey(id) {
   return "q:" + id;
 }
@@ -3134,13 +3134,23 @@ function buildQuestChapterFilter() {
   }
   sel.value = String(QUEST_CHAPTER);
 }
+function questName(q) {
+  const gl = window.GT_I18N.getLang();
+  if (gl === "en") return q.en || q.zh_tw || q.zh;
+  if (gl === "zh-cn") return q.zh_cn || q.zh_tw || q.zh;
+  return q.zh_tw || q.zh;
+}
 function renderQuests() {
   const list = document.getElementById("quest-list");
+  const status = document.getElementById("quest-status");
   list.textContent = "";
   if (!QUESTS.length) return;
+  const shown = QUESTS.filter((q) => !QUEST_CHAPTER || (q.type === "main" && q.chapter && q.chapter <= QUEST_CHAPTER));
+  status.textContent = QUEST_CHAPTER
+    ? tt('q.chapter.status', { n: QUEST_CHAPTER, m: shown.length })
+    : "";
   for (const [t, zh] of [["main", "q.main"], ["side", "q.side"]]) {
-    const qs = QUESTS.filter((q) => q.type === t &&
-      (!QUEST_CHAPTER || t !== "main" || !q.chapter || q.chapter <= QUEST_CHAPTER));
+    const qs = shown.filter((q) => q.type === t);
     if (!qs.length) continue;
     const done = qs.filter((q) => {
       const r = records[questKey(q.id)];
@@ -3161,8 +3171,14 @@ function renderQuests() {
       label.appendChild(cb);
       const zhSpan = document.createElement("span");
       zhSpan.className = "qzh";
-      zhSpan.textContent = q.zh_cn || q.zh;
+      zhSpan.textContent = questName(q);
       label.appendChild(zhSpan);
+      if (q.chapter) {
+        const ch = document.createElement("span");
+        ch.className = "qchapter";
+        ch.textContent = tt('q.chapter.badge', { n: q.chapter });
+        label.appendChild(ch);
+      }
       if (q.char) {
         const c = document.createElement("span");
         c.className = "qchar";
