@@ -717,6 +717,64 @@ def apply_chapters(qd):
     return qd
 
 
+def apply_chapters_add_missing(qd):
+    """章節草稿 91 主線中 quests 缺的補進（2026-12-27）：中文名取 gta6map
+    missions.json（slug 對應，撇號去），缺則用英文名。id="g6.<slug>"、type main。
+    前綴匹配（如 story.clonin-keys 對 Clonin' Keys）則掛章節到既有任務。"""
+    import re as _re
+    src = ROOT / "data/upstream/chapters-draft.json"
+    if not src.is_file():
+        return qd
+    draft = json.loads(src.read_text(encoding="utf-8"))
+    mf = G6_DERIVED / "missions.json"
+    g6m = json.loads(mf.read_text(encoding="utf-8")) if mf.is_file() else {}
+    def slug(en):
+        return _re.sub(r'[^a-z0-9]+', '-', en.lower().replace("'", "")).strip('-')
+    existing = qd.get("quests", [])
+    tails = {norm_cmp((q.get("id") or "").split(".")[-1]): q for q in existing}
+    added = 0
+    for m in draft.get("missions", []):
+        hit = tails.get(norm_cmp(m.get("en")))
+        if hit is not None:
+            # 既有任務（apply_g6_add_quests 預設 side 的 g6.*）提升為主線＋掛章節
+            hit["chapter"] = m["chapter"]
+            hit["chapter_title"] = m["chapter_title"]
+            hit["chapter_verified"] = False
+            if (hit.get("id") or "").startswith("g6."):
+                hit["type"] = "main"
+            if not hit.get("en") or hit["en"].isdigit():
+                hit["en"] = m.get("en")
+            added += 1
+            continue
+        # 前綴匹配：既有任務尾段是草稿英文名 norm 的前綴（≥5 字）
+        hit = None
+        for t, q in tails.items():
+            if len(t) >= 5 and norm_cmp(m.get("en")).startswith(t):
+                hit = q
+                break
+        if hit is not None:
+            hit["chapter"] = m["chapter"]
+            hit["chapter_title"] = m["chapter_title"]
+            hit["chapter_verified"] = False
+            added += 1
+            continue
+        g = g6m.get(slug(m.get("en")))
+        q = {"id": "g6." + slug(m.get("en")), "en": m.get("en"),
+             "zh": (g or {}).get("zh_tw") or (g or {}).get("zh") or m.get("en"),
+             "type": "main", "type_code": 1, "zh_src": "chapters-draft",
+             "verified": False, "chapter": m["chapter"],
+             "chapter_title": m["chapter_title"], "chapter_verified": False}
+        if g and g.get("zh_cn"):
+            q["zh_cn"] = g["zh_cn"]
+        if g and g.get("zh_tw"):
+            q["zh_tw"] = g["zh_tw"]
+        existing.append(q)
+        tails[norm_cmp(slug(m.get("en")))] = q
+        added += 1
+    qd["chapter_added"] = added
+    return qd
+
+
 def apply_g6_missions(qd):
     """gta6map 任務官方簡體名 → quests zh_cn。配對＝id 尾段正規化全等，
     其次英文名正規化包含。配不上留繁體（顯示層退回）。"""
@@ -1032,6 +1090,7 @@ def main():
         qd = apply_g6_missions(qd)
         qd = apply_g6_add_quests(qd)
         qd = apply_chapters(qd)
+        qd = apply_chapters_add_missing(qd)
         (BUILD / "quests.json").write_text(json.dumps(qd, ensure_ascii=False), encoding="utf-8")
 
     dup = {}
