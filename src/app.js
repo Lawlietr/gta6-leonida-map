@@ -2437,7 +2437,10 @@ function buildCats() {
   const domCat = {}; // tag → 主分類（側欄圖標 fallback 用，2026-12-09）
   for (const p of places) {
     if (p.unnamed) continue;
-    const pc = p.cat && CAT_COLOR[p.cat] ? p.cat : catOf(p);
+    // TAGCAT_OVERRIDE 優先（例：gas 的 oplay 記錄 cat=vehicle，顯示分類要 fuel）
+    let pc = null;
+    for (const t of p.tags || []) if (TAGCAT_OVERRIDE[t]) { pc = TAGCAT_OVERRIDE[t]; break; }
+    if (!pc) pc = p.cat && CAT_COLOR[p.cat] ? p.cat : catOf(p);
     for (const t of p.tags || []) {
       if (!isVisTag(t)) continue;
       count[t] = (count[t] || 0) + 1;

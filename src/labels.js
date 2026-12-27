@@ -117,7 +117,7 @@ const CAT_PRIORITY = [
 // tag 級分類覆蓋（2026-12-08）：gtadb 把 standout-vehicle（特殊載具）
 // 歸 collectible；使用者畫面載具要像載具（星星圖示被退件「完全看不懂」）。
 // 覆蓋只影響顯示分類（圖示／配色／卡片），不改資料。
-const TAGCAT_OVERRIDE = { "standout-vehicle": "vehicle", "vehicle-spawn": "vehicle", "gas-station": "fuel" };
+const TAGCAT_OVERRIDE = { "standout-vehicle": "vehicle", "vehicle-spawn": "vehicle", "gas": "fuel", "gas-station": "fuel" };
 function catOf(p) {
   for (const t of p.tags || []) if (TAGCAT_OVERRIDE[t]) return TAGCAT_OVERRIDE[t];
   // oplay 分類 slug 映射後進 base 的 cat 欄位優先；沒有才從 tag 推
