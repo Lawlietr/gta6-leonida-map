@@ -145,9 +145,9 @@ window.GT_I18N.addDict("zh", {
   'q.side': '支線',
   'q.unverified': '未核對',
   'q.chapter.all': '全部章節',
-  'q.chapter.to': '到第 {n} 章',
+  'q.chapter.to': '第 {n} 章',
   'q.chapter.badge': '第 {n} 章',
-  'q.chapter.status': '顯示主線第 1–{n} 章，共 {m} 筆',
+  'q.chapter.status': '顯示主線第 {n} 章，共 {m} 筆',
   // —— sec ——
   'sec.activity': '活動',
   'sec.collectible': '收藏',
@@ -330,9 +330,9 @@ window.GT_I18N.addDict("en", {
   'q.side': 'Side',
   'q.unverified': 'Unverified',
   'q.chapter.all': 'All chapters',
-  'q.chapter.to': 'Up to chapter {n}',
+  'q.chapter.to': 'Chapter {n}',
   'q.chapter.badge': 'Chapter {n}',
-  'q.chapter.status': 'Showing main missions chapters 1–{n}, {m} total',
+  'q.chapter.status': 'Showing main missions chapter {n}, {m} total',
   // —— sec ——
   'sec.activity': 'Activities',
   'sec.collectible': 'Collectibles',
