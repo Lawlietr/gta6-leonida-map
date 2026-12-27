@@ -1,6 +1,6 @@
 {
  "kind": "random-events-crosscheck",
- "generated": "2026-12-13T17:43:47Z",
+ "generated": "2026-12-27T11:24:23Z",
  "sources": {
   "ours": "data/build/landmarks.json（random-event tag；名稱＝oplay 暫用層）",
   "g6": "data/upstream/gta6map-derived/locations.json（cat=random-event，zh_tw 繁中）"
