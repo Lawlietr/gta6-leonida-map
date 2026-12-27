@@ -1130,3 +1130,11 @@ audit.html 與 llms 檔不動。
 - [ ] 待提醒：audit 實機核對（使用者實機時間；機器側現況 suspect 570、mismatch 0、verified 0）。主線／支線清單已改列擱置項、不在此重複。
   機器側現況：suspect 570、mismatch 0、verified 0）。
 
+
+## 已知未確認（技術）：landmarks.json index 2／5／7（2026-12-31 定案）
+
+- [x] gtadb `landmarks.json` 的 index 2／5／7 欄位用途：index 2＝`ig` 照片像素尺寸、
+  index 5＝`rl` 照片像素尺寸（與 `.cache` 照片檔實際尺寸逐筆一致，例 `L1` 的
+  `[1142, 720]`／`[676, 560]`）；index 7＝6 字元十六進制 hash，非唯一 id
+  （7,486 筆僅 3,570 個不同值；同一實景對應物的兩筆共用，如 `L61`／`L705` 皆 `99116c`）。
+  `build_data.py` 不用這三欄：照片有無已由掃描照片目錄決定，無功能影響。
