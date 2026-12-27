@@ -1327,6 +1327,25 @@ function showInfo(p) {
     img.addEventListener("click", () => openLightbox(url, img.alt));
     info.appendChild(img);
   }
+  // 同址連結（gas A 級）：oplay 玩法點與 gtadb 地標是同一間加油站的兩種記錄
+  if (p.same_site) {
+    const other = places.find((q) => q.id === p.same_site);
+    if (other) {
+      const ss = document.createElement("button");
+      ss.className = "card-same-site";
+      ss.textContent = tt('card.sameSite', { name: other.name_zh || other.name_en });
+      ss.addEventListener("click", () => {
+        const u = new URL(location.href);
+        u.searchParams.delete("c");
+        u.searchParams.set("p", other.id);
+        history.replaceState(null, "", u.toString());
+        showInfo(other);
+        markSel(other.id);
+        placePopup();
+      });
+      info.appendChild(ss);
+    }
+  }
   // 登記控件：核對勾＋備註（存 localStorage，不存個人資料）
   const ctl = document.createElement("div");
   ctl.className = "reg-ctl";

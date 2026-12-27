@@ -167,6 +167,7 @@ window.GT_I18N_ZHCN = {
   'card.mismatch': '⚠ 名称与游戏内不符（待重译）',
   'card.noteLine': '备注：{note}',
   'card.notePh': '备注（存本浏览器）',
+  'card.sameSite': '同址：{name}',
   'card.suspect': '⚠ 名称待复核（两处来源不一致）',
   'card.updated': '更新：{when}',
   'card.verified': '已核对',
