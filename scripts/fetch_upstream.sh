@@ -43,13 +43,30 @@ if [[ "$sha_new" != "$sha_pinned" ]]; then
     CDATE=$(git -C "$WORK/repo" log -1 --format=%cI "$SHA")
     CMSG=$(git -C "$WORK/repo" log -1 --format=%s "$SHA")
     FETCHED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-    python3 - "$DIR/MANIFEST.json" "$SHA" "$sha_new" "$BYTES" "$CDATE" "$CMSG" "$FETCHED" <<'PY'
+    # 照片樹與檔數只取 tree（blob-less，不下載照片本體），寫進 MANIFEST.photos。
+    PHOTO_TREE=$(git -C "$WORK/repo" rev-parse "$SHA:map/photos/6" 2>/dev/null || true)
+    PHOTO_IG=""; PHOTO_RL=""; PHOTO_TOTAL=""
+    if [[ -n "$PHOTO_TREE" ]]; then
+      PHOTO_IG=$(git -C "$WORK/repo" ls-tree -r "$SHA" map/photos/6 | awk '$4 ~ /,ig.jpg$/ {c++} END {print c+0}')
+      PHOTO_RL=$(git -C "$WORK/repo" ls-tree -r "$SHA" map/photos/6 | awk '$4 ~ /,rl.jpg$/ {c++} END {print c+0}')
+      PHOTO_TOTAL=$((PHOTO_IG + PHOTO_RL))
+    fi
+    python3 - "$DIR/MANIFEST.json" "$SHA" "$sha_new" "$BYTES" "$CDATE" "$CMSG" "$FETCHED" "$PHOTO_TREE" "$PHOTO_IG" "$PHOTO_RL" "$PHOTO_TOTAL" <<'PY'
 import json, sys
-p, sha, digest, nbytes, cdate, cmsg, fetched = sys.argv[1:8]
+p, sha, digest, nbytes, cdate, cmsg, fetched, photo_tree, photo_ig, photo_rl, photo_total = sys.argv[1:11]
 m = json.load(open(p, encoding="utf-8"))
 m["upstream_commit"], m["sha256"] = sha, digest
 m["upstream_commit_date"], m["upstream_commit_message"] = cdate, cmsg
 m["fetched_at"], m["bytes"] = fetched, int(nbytes)
+if photo_tree:
+    photos = m.get("photos", {})
+    photos.update({
+        "path": "map/photos/6",
+        "upstream_commit": sha,
+        "tree_sha": photo_tree,
+        "ig": int(photo_ig), "rl": int(photo_rl), "total": int(photo_total),
+    })
+    m["photos"] = photos
 json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("MANIFEST.json updated")
 PY
