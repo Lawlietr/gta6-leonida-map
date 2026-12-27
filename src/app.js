@@ -107,13 +107,21 @@ const tileLayer = new ol.layer.Tile({ source: tileSource });
 
 // ---- yanis,18 社群底圖（2026-12-09 裁示：切換層）----
 // 同格線重合（對齊已驗證）；yanis 缺檔處透明＝透出 day 底圖。
+// yanis 獨立 tileGrid 只到 z4：OL 的 getZForResolution 把超出最高層的請求
+// clamp 到 z4，view z5+ 會自動放大 z4 圖格（與 day 的 z6–z8 同一機制）。
+// 所以放大不再回退到 day 樣式，而是維持社群樣式（會糊，但樣式不跳）。
+const yanisTileGrid = new ol.tilegrid.TileGrid({
+  projection: GTADB,
+  extent: EXTENT,
+  tileSize: 256,
+  resolutions: TILE_RESOLUTIONS.slice(0, 5), // z0–z4
+});
 const yanisSource = new ol.source.XYZ({
   projection: GTADB,
-  tileGrid,
+  tileGrid: yanisTileGrid,
   url: CFG.yanisUrl,
   tileLoadFunction: (tile) => {
     const [z, tx, ty] = tile.getTileCoord();
-    if ((CFG.yanisSkipZ || []).includes(z)) { tile.getImage().src = TRANSP; return; }
     const r = CFG.yanisRanges[z];
     const inR = !!r && tx >= r[0][0] && tx <= r[1][0] && ty >= r[0][1] && ty <= r[1][1];
     tile.getImage().src = inR
@@ -2819,7 +2827,7 @@ const stepZoom = (d) => smoothZoom(Math.round(map.getView().getZoom() + d));
 document.getElementById("btn-zin").addEventListener("click", () => stepZoom(1));
 document.getElementById("btn-zout").addEventListener("click", () => stepZoom(-1));
 
-// 縮放階級顯示（2026-12-30）：z 是tile 層級，影響地名密度舆底圖樣式（yanis 的 z4 未進包）。
+// 縮放階級顯示（2026-12-30）：z 是tile 層級，影響地名密度與底圖樣式（yanis 原生只到 z4，z5+ 放大 z4）。
 // 沒有這個讀數的話，使用者無法判斷「為什座 z4 舆 z5 看起來不一樣」。
 const zoomReadout = document.getElementById("zoom-readout");
 const updZoomReadout = () => {
@@ -2856,7 +2864,8 @@ for (const inter of map.getInteractions().getArray()) {
   }
 }
 // 預設＝gtadb 原圖 day（2026-12-30 第二次修正）：day 在包內是完整的 z0–z5，清晰且不會缺格。
-// yanis 社群樣式改回**選擇性疊層**（只到 z4）：開啟後 z0–z4 換成燒入地名舆公路盾牌的社群樣式。
+// yanis 社群樣式改回**選擇性疊層**（原生只到 z4）：開啟後 z0–z4 換成燒入地名與公路盾牌的社群樣式，
+// z5+ 自動放大 z4 圖格，不回退 day。
 // 不能拿 yanis 當預設底圖還把 day 抽稀：缺 tile 的格子會被上一層放大補，畫面就糊。
 setYanis(localStorage.getItem(YANIS_KEY) === "1");
 
