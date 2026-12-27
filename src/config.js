@@ -14,10 +14,9 @@ window.GT_CONFIG = {
     4: [[10, 10], [51, 49]],
     5: [[21, 21], [103, 99]],
   },
-  // yanis 跳過的層：z5 不進包也不請求（z5 一律用 day——day 完整且清晰）。
-  // 緣由：兩套樣式都完整是 21,328 檔，爆 Pages 20,000 上限；但掏空 day 會讓缺 tile 的格子
-  // 被上一層放大補，結果 zoom in 沒幾級就糊（2026-12-30 使用者退件）。
-  yanisSkipZ: [5],
+  // yanis 原生 tile 只到 z4（z5 不進包）：兩套樣式都完整是 21,328 檔，爆 Pages 20,000 上限。
+  // z5+ 不回退 day：app.js 的 yanisTileGrid 截在 z4，OL 自動放大 z4 圖格（會糊，但維持社群樣式）。
+  // yanisRanges[5] 只供 docker（build_docker_dist.sh 把 yanisTileGrid 擴到 z5）。
   // 照片路徑模板（上游檔名含逗號：{id},ig.jpg；組包時改連字號，見 build_pages.sh）
   photoUrl: "../.cache/gtadb-up/gtadb/map/photos/6/{id},ig.jpg",
   // 標記層截圖（2026-12-09 v1）：build 期從 .cache/mark/img 拷進 dist

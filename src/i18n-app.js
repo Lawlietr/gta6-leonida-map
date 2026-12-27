@@ -157,10 +157,10 @@ window.GT_I18N.addDict("zh", {
   'zn.2': '半島（可疊 yanis）',
   'zn.3': '區域（可疊 yanis）',
   'zn.4': '區域（可疊 yanis）',
-  'zn.5': '街道級（底圖＝gtadb 原圖 day）',
-  'zn.6': 'z5 圖格自動放大（day）',
-  'zn.7': 'z5 圖格自動放大（day）',
-  'zn.8': 'z5 圖格自動放大（day）',
+  'zn.5': '街道級（day 為 z5 原生圖格；疊 yanis 時放大 z4）',
+  'zn.6': '自動放大（day 放大 z5；疊 yanis 時放大 z4）',
+  'zn.7': '自動放大（day 放大 z5；疊 yanis 時放大 z4）',
+  'zn.8': '自動放大（day 放大 z5；疊 yanis 時放大 z4）',
 
   // —— cat（分類徽章名；en 名稱待實機核對遊戲圖例）——
   'cat.transit': '交通',
@@ -338,10 +338,10 @@ window.GT_I18N.addDict("en", {
   'zn.2': 'Peninsula (yanis available)',
   'zn.3': 'Region (yanis available)',
   'zn.4': 'Region (yanis available)',
-  'zn.5': 'Street level (basemap = original gtadb day)',
-  'zn.6': 'Upscaled from z5 tiles (day)',
-  'zn.7': 'Upscaled from z5 tiles (day)',
-  'zn.8': 'Upscaled from z5 tiles (day)',
+  'zn.5': 'Street level (day = native z5 tiles; with yanis overlay, z4 tiles are upscaled)',
+  'zn.6': 'Upscaled (day from z5; with yanis overlay, from z4)',
+  'zn.7': 'Upscaled (day from z5; with yanis overlay, from z4)',
+  'zn.8': 'Upscaled (day from z5; with yanis overlay, from z4)',
 
   // —— cat（自建英譯：與我方中文分類名對應，非上游資料）——
   'cat.transit': 'Transit',

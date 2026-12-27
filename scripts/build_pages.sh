@@ -164,7 +164,7 @@ import os, shutil, sys
 root, out = sys.argv[1], sys.argv[2]
 src = os.path.join(root, ".cache/gtadb-up/gtadb/maps/tiles/6/yanis,18")
 dst = os.path.join(out, "tiles/yanis18")
-SKIP = {"5"}   # z5 不進包也不請求：z5 一律用 day（完整清晰）；z4 進包，否則 z4 會掉回 day 樣式
+SKIP = {"5"}   # z5 不進包：yanisTileGrid 截在 z4，z5+ 自動放大 z4 圖格（不回退 day）；z4 進包，否則 z4 會掉回 day 樣式
 n = 0
 if os.path.isdir(src):
     for dirpath, dirs, files in os.walk(src):
