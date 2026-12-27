@@ -64,7 +64,13 @@ CAT_OPLAY = {
 # 用 racing、既有競速點用 race；同義，整併到 race（譯名「競賽」）。
 # gas-station→gas（2026-12-30）：oplay 玩法點用 gas-station、gtadb 地標用 gas，
 # 側欄兩條都譯「加油站」；整併到 gas（gtadb 寫法），chip 變單條。
-TAG_ALIAS = {"curiosities": "curiosity", "racing": "race", "gas-station": "gas"}
+# 其餘同中文名對（2026-12-30 全站檢查）：oplay 的連字號／單數寫法整併到 gtadb 寫法，
+# 側欄只剩一條：car-wash→carwash、mod-shop→modshop、pay-n-spray／paynspray→pay'n'spray、
+# street-food→streetfood、tattoo→tattoos、transit→transportation、clothing→clothes、footwear→shoes。
+TAG_ALIAS = {"curiosities": "curiosity", "racing": "race", "gas-station": "gas",
+             "car-wash": "carwash", "mod-shop": "modshop", "pay-n-spray": "pay'n'spray",
+             "paynspray": "pay'n'spray", "street-food": "streetfood", "tattoo": "tattoos",
+             "transit": "transportation", "clothing": "clothes", "footwear": "shoes"}
 
 # oplay 顯示名（z 欄）殘留修正 map（id → 修正值）：已知殘留英文普通名詞者
 # （oplay 名是暫用對照值、未核對；"sports car" 非遊戲內名稱）。顯式覆蓋、不改上游
