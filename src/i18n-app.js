@@ -144,6 +144,8 @@ window.GT_I18N.addDict("zh", {
   'q.main': '主線',
   'q.side': '支線',
   'q.unverified': '未核對',
+  'q.chapter.all': '全部章節',
+  'q.chapter.to': '到第 {n} 章',
   // —— sec ——
   'sec.activity': '活動',
   'sec.collectible': '收藏',
@@ -325,6 +327,8 @@ window.GT_I18N.addDict("en", {
   'q.main': 'Main',
   'q.side': 'Side',
   'q.unverified': 'Unverified',
+  'q.chapter.all': 'All chapters',
+  'q.chapter.to': 'Up to chapter {n}',
   // —— sec ——
   'sec.activity': 'Activities',
   'sec.collectible': 'Collectibles',

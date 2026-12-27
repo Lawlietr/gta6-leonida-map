@@ -232,6 +232,8 @@ window.GT_I18N_ZHCN = {
   'q.main': '主线',
   'q.side': '支线',
   'q.unverified': '未核对',
+  'q.chapter.all': '全部章节',
+  'q.chapter.to': '到第 {n} 章',
   'sec.activity': '活动',
   'sec.collectible': '收藏',
   'sec.crime': '犯罪',
