@@ -31,6 +31,7 @@ BUILD = ROOT / "data/build"
 IN = BUILD / "landmarks.json"
 OUT = BUILD / "names.json"
 MT_AREAS = ROOT / "data/translations/area-zh.json"
+LABELS_MT = ROOT / "data/translations/labels-mt.json"
 
 # 明確名稱表（不用後綴 regex 決定層級；水域用詞尾是例外，見 classify 註解）。
 STATE_ZH = "雷歐納達州"
@@ -699,7 +700,7 @@ PL_KIND = {
 }
 
 
-def merge_place_labels(recs, places):
+def merge_place_labels(recs, places, mt_map=None):
     """上游 CC BY 地名層（leonida/data/place_labels.json）併入（2026-12-25）。
 
     上游自己的 gazetteer 有 245 筆，我方挖掘管線收不到的有 111 筆
@@ -758,12 +759,13 @@ def merge_place_labels(recs, places):
         lzh = lm_zh.get(k)
         if lzh in GENERIC_ZH:
             lzh = None
-        zh = ozh or lzh or name
+        mt_draft = (not ozh and not lzh) and mt_map and name in mt_map
+        zh = mt_map[name] if mt_draft else (ozh or lzh or name)
         if zh in have_zh:
             continue
         if (round(pt[0]), round(pt[1])) in have_xy:
             continue
-        src = "oplay" if ozh else ("landmark" if lzh else "upstream")
+        src = "mt" if mt_draft else ("oplay" if ozh else ("landmark" if lzh else "upstream"))
         pri = KIND_PRI.get(kind, 50)
         row = {
             "id": f"pl@{k}",
@@ -778,6 +780,8 @@ def merge_place_labels(recs, places):
             row["zh_pending"] = True
             row["pri"] = max(20, pri - 15)
             n_en += 1
+        elif src == "mt":
+            row["zh_pending"] = True
         recs.append(row)
         have_en.add(k)
         have_zh.add(zh)
@@ -838,6 +842,9 @@ def main():
     mt_en2zh = {}
     if MT_AREAS.is_file():
         mt_en2zh = json.loads(MT_AREAS.read_text(encoding="utf-8")).get("translations", {})
+    labels_mt = {}
+    if LABELS_MT.is_file():
+        labels_mt = json.loads(LABELS_MT.read_text(encoding="utf-8")).get("translations", {})
 
     cand = mine(places)
     n_grew = expand_footprints(cand, places)
@@ -874,6 +881,11 @@ def main():
         if len(zh) > 14:
             dropped["名稱過長"] += 1
             continue
+        # 純英文地名（district／neighborhood／water／ground）的 mt 草稿：找不到官方繁中時用草稿，標 mt、未核對。
+        mt_en = None
+        if kind in ("district", "neighborhood", "water", "ground") and not any("一" <= ch <= "鿿" for ch in zh) and zh in labels_mt:
+            mt_en = zh
+            zh = labels_mt[zh]
         key = nk(zh)
         if key in by_key:
             # 同名的另一個候選：留點數多者（重複在資料層就消失，不靠前端過濾）
@@ -888,10 +900,10 @@ def main():
         apts, aspan = area_anchors(c["pts"], (x, y), kind)
         atiers = [t for _p, t in apts]
         apts = [p for p, _t in apts]
-        zh_src = "mt" if kind in ("neighborhood", "district") and not srcs.get("oplay") else (
+        zh_src = "mt" if mt_en or (kind in ("neighborhood", "district") and not srcs.get("oplay")) else (
             "landmark" if srcs.get("landmark") and not srcs.get("oplay")
             else "oplay")
-        en = c["en"] or EN_OF_ZH.get(zh)
+        en = c["en"] or mt_en or EN_OF_ZH.get(zh)
         bx = [q[0] for q in c["pts"]]
         by = [q[1] for q in c["pts"]]
         by_key[key] = {
@@ -1035,7 +1047,7 @@ def main():
             r["min_zoom"] = max(r["min_zoom"], 7)
             r.pop("short", None)
     recs = merge_extra(recs)
-    recs = merge_place_labels(recs, places)
+    recs = merge_place_labels(recs, places, labels_mt)
     out = {
         "attribution": d["attribution"],
         "license": d["license"],
