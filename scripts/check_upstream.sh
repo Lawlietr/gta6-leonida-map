@@ -14,6 +14,9 @@
 #   4. HEAD 的 maps/tiles、maps/tiles/6/day、maps/tiles/6/yanis,18、
 #      maps/tiles/6/yanis,15 的 tree SHA 是否等於 tile_commit（ab8ea60）。
 #      上游 tile 若未動，重抓 tile／yanis 沒有意義。
+#   5. HEAD 的 map/photos/6 tree SHA 是否等於 MANIFEST.photos.tree_sha，
+#      本地 .cache 照片檔數是否等於 MANIFEST.photos 的 ig／rl 預期值。
+#      照片樹若未動，補照片沒有意義；cache 檔數不符代表增量補圖不完整。
 #
 # 退出碼：0＝與 pin 一致（無需更新）；1＝上游有變動（需按 playbook 九處理）；
 #         2＝無法驗證（本地副本不符、網路或 git 失敗）。
@@ -36,6 +39,9 @@ PINNED_SHA256=$(manifest_get sha256)
 TILE_COMMIT=$(manifest_get tile_commit)
 PLACE_GIT_BLOB=$(python3 -c 'import json; print(json.load(open("'"$MANIFEST"'",encoding="utf-8")).get("place_labels",{}).get("git_blob_sha",""))')
 PLACE_SHA256=$(python3 -c 'import json; print(json.load(open("'"$MANIFEST"'",encoding="utf-8")).get("place_labels",{}).get("sha256",""))')
+PHOTO_TREE=$(python3 -c 'import json; print(json.load(open("'"$MANIFEST"'",encoding="utf-8")).get("photos",{}).get("tree_sha",""))')
+PHOTO_IG=$(python3 -c 'import json; print(json.load(open("'"$MANIFEST"'",encoding="utf-8")).get("photos",{}).get("ig",""))')
+PHOTO_RL=$(python3 -c 'import json; print(json.load(open("'"$MANIFEST"'",encoding="utf-8")).get("photos",{}).get("rl",""))')
 
 if [[ -z "$PINNED" || -z "$TILE_COMMIT" ]]; then
   echo "ERROR: MANIFEST 缺 upstream_commit 或 tile_commit" >&2
@@ -69,6 +75,22 @@ if [[ -n "$PLACE_SHA256" && -f "$DIR/place_labels.json" ]]; then
 elif [[ -n "$PLACE_SHA256" ]]; then
   echo "ERROR local place_labels.json 缺檔" >&2
   ERROR=1
+fi
+
+# 1b. 本地照片 cache（.cache，不進 repo）：檔數與 MANIFEST.photos 比對。
+PHOTO_CACHE=".cache/gtadb-up/gtadb/map/photos/6"
+if [[ -d "$PHOTO_CACHE" ]]; then
+  cache_ig=$(find "$PHOTO_CACHE" -name '*,ig.jpg' | wc -l)
+  cache_rl=$(find "$PHOTO_CACHE" -name '*,rl.jpg' | wc -l)
+  echo "local photos cache: ig=$cache_ig rl=$cache_rl vs MANIFEST ig=$PHOTO_IG rl=$PHOTO_RL"
+  if [[ -n "$PHOTO_IG" && -n "$PHOTO_RL" && "$cache_ig" == "$PHOTO_IG" && "$cache_rl" == "$PHOTO_RL" ]]; then
+    echo "OK  local photos cache 檔數與 MANIFEST 一致"
+  else
+    echo "ERROR local photos cache 檔數不符：ig=$cache_ig rl=$cache_rl != MANIFEST ig=$PHOTO_IG rl=$PHOTO_RL" >&2
+    ERROR=1
+  fi
+else
+  echo "WARN local photos cache 缺檔（$PHOTO_CACHE）——未抓資產，不影響上游判定"
 fi
 
 # 2. 上游 HEAD（不下載任何內容）
@@ -145,6 +167,20 @@ compare "day" "maps/tiles/6/day"
 compare "yanis,18" "maps/tiles/6/yanis,18"
 compare "yanis,15" "maps/tiles/6/yanis,15"
 
+# 5. 社群照片樹（HEAD vs MANIFEST.photos.tree_sha）
+if [[ -n "$PHOTO_TREE" ]]; then
+  photo_head=$(tree_sha "$HEAD" "map/photos/6")
+  echo "photos tree: HEAD $photo_head vs MANIFEST $PHOTO_TREE"
+  if [[ "$photo_head" == "MISSING" ]]; then
+    echo "WARN photos：HEAD 缺 map/photos/6，無法比對"
+  elif [[ "$photo_head" == "$PHOTO_TREE" ]]; then
+    echo "OK  photos tree 未動"
+  else
+    echo "CHANGED photos：照片樹變動（需增量補照片並重建 build_data）"
+    UPDATED=1
+  fi
+fi
+
 if [[ "$ERROR" -ne 0 ]]; then
   echo "結論：ERROR（本地副本或驗證失敗）"
   exit 2
@@ -153,5 +189,5 @@ if [[ "$UPDATED" -ne 0 ]]; then
   echo "結論：UPSTREAM CHANGED（按 playbook 九處理；tile 樹未變的項目不要重抓）"
   exit 1
 fi
-echo "結論：UP TO DATE（pin 與 tile 樹皆未動，無需 fetch／部署）"
+echo "結論：UP TO DATE（pin、tile 與照片樹皆未動，無需 fetch／部署）"
 exit 0

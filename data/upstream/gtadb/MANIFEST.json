@@ -25,5 +25,14 @@
     "sha256": "0d779f29459e5ccbf7b2afaf1fb260a39465cf76291421c376551c703bc24620",
     "git_blob_sha": "5867e982f20aa38915a0958999d6f87a13ca0d2c",
     "note": "上游自己的地名層（給它的 3D 地圖用的 gazetteer）。CC BY 4.0，與 landmarks.json 同一輪取回。build_names.py 的 merge_place_labels() 把其中我方表裡沒有的 106 筆補進 names.json（zh 依序取 oplay → landmarks name_zh → 保留英文）。上游 raw 只留這一份衍生用副本，不進 .cache。"
+  },
+  "photos": {
+    "path": "map/photos/6",
+    "upstream_commit": "b0bf84bfd9f77da9be665712249f40a4d614d99f",
+    "tree_sha": "89f1cfea119e56f63894acec85c1dd5e2038fbec",
+    "ig": 3450,
+    "rl": 2077,
+    "total": 5527,
+    "note": "社群照片（,ig in-game／,rl real-life），CC BY 4.0，本地副本在 .cache/gtadb-up/gtadb/map/photos/6（不進 repo）。2026-12-30 以 blob-less HEAD 驗證：tree SHA 與本地 cache 檔名清單一致；check_upstream.sh 比對 HEAD tree SHA 與 cache 檔數，fetch_assets.sh 預期值讀此處。"
   }
 }
