@@ -782,6 +782,24 @@ def merge_place_labels(recs, places, mt_map=None):
             n_en += 1
         elif src == "mt":
             row["zh_pending"] = True
+        # 大水域多錨點：上游只有一個 point 與 boxArea（無多邊形／bbox）。
+        # 以 sqrt(boxArea)/2 為半徑撈附近的真實 landmark 點當支撐點，
+        # 再走與挖掘管線同一套 area_anchors（farthest-point、只挑真實點）。
+        # 半徑取一半是保守：錨點落在主點附近的岸／沿岸，不沿主軸插點猜位置。
+        # 小水域（sqrt(boxArea) < ~900 m）支撐點 span 不到 gap，area_anchors
+        # 本身會回空＝維持單點，不硬加。
+        if kind == "water" and lb.get("boxArea"):
+            rad = math.sqrt(lb["boxArea"]) / 2.0
+            supp = [(p["x"], p["y"]) for p in places if p.get("x") is not None
+                    and not p.get("reallife")
+                    and math.hypot(p["x"] - pt[0], p["y"] - pt[1]) <= rad]
+            apts, _span = area_anchors(supp, (pt[0], pt[1]), "water")
+            if apts:
+                row["anchors"] = [p for p, _t in apts]
+                gap = GAP_BY_KIND["water"]
+                row["azooms"] = [max(row["min_zoom"], repeat_azoom(gap / (2 ** t)))
+                                 for _p, t in apts]
+                row["azoom"] = min(row["azooms"])
         recs.append(row)
         have_en.add(k)
         have_zh.add(zh)
