@@ -923,24 +923,26 @@ def main():
         if "airport" in tags and "train-station" in tags:
             r["tags"] = [t for t in tags if t != "train-station"]
             n_tagfix += 1
-    # 同址連結（2026-12-30，僅 gas）：oplay 玩法點與 gtadb 地標常是同一間加油站
-    # 的兩種記錄（距離 ≤15 單位、品牌 token 重疊且地區對上，或名稱完全相同）。
+    # 同址連結（2026-12-30）：oplay 玩法點與 gtadb 地標常是同一間店的兩種記錄
+    # （距離 ≤15 單位、共用 tag、品牌 token 重疊且地區對上，或名稱完全相同）。
     # 距離單獨不足以證明同址（購物街相鄰店也 <15），故只掛 A 級：
     # 品牌＋地區雙證據，或名稱完全相同；其餘維持獨立。
     _generic = {"gas", "station", "oil", "mart", "fuel", "petroleum", "petrol",
-                "gasoline", "the", "and", "&", "!", "247", "24/7", "24"}
+                "gasoline", "the", "and", "&", "!", "247", "24/7", "24",
+                "shop", "store", "restaurant", "cafe", "bar", "market", "mini", "express"}
     def _brand_tokens(name):
         return {t.lower() for t in re.split(r"[^A-Za-z0-9]", name or "")
                 if t and t.lower() not in _generic and len(t) > 1}
     def _norm_name(name):
         return re.sub(r"[^A-Za-z0-9]", "", name or "").lower()
-    _gas_gt = [r for r in out if "gas" in (r.get("tags") or []) and r.get("src") == "gtadb"]
-    _gas_op = [r for r in out if "gas" in (r.get("tags") or []) and r.get("src") == "oplay"]
+    _gt = [r for r in out if r.get("src") == "gtadb" and r.get("x") is not None and r.get("y") is not None]
+    _op = [r for r in out if r.get("src") == "oplay" and r.get("x") is not None and r.get("y") is not None]
     n_same = 0
-    for b in _gas_op:
-        if not _gas_gt:
+    for b in _op:
+        _cand = [r for r in _gt if set(r.get("tags") or []) & set(b.get("tags") or [])]
+        if not _cand:
             continue
-        a = min(_gas_gt, key=lambda r: math.hypot(r["x"] - b["x"], r["y"] - b["y"]))
+        a = min(_cand, key=lambda r: math.hypot(r["x"] - b["x"], r["y"] - b["y"]))
         if math.hypot(a["x"] - b["x"], a["y"] - b["y"]) > 15:
             continue
         _area = (a.get("area_en") or "").split(",")[0].strip().lower()
@@ -951,7 +953,7 @@ def main():
             a["same_site"] = b["id"]
             b["same_site"] = a["id"]
             n_same += 1
-    print(f"same_site: {n_same} pairs (gas A-tier)")
+    print(f"same_site: {n_same} pairs (A-tier)")
     out.sort(key=lambda r: r["id"])
 
     BUILD.mkdir(parents=True, exist_ok=True)
