@@ -1,0 +1,651 @@
+{
+  "generatedAt": "2026-12-27T11:46:34.973243+00:00",
+  "source": "gtascoop.com/guides/gta-6-missions-list (任務名＋章節事實）",
+  "counts": {
+    "total": 91,
+    "chapter_1": 22,
+    "chapter_2": 11,
+    "chapter_3": 26,
+    "chapter_4": 25,
+    "chapter_5": 7
+  },
+  "missions": [
+    {
+      "num": 1,
+      "en": "Prologue",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 2,
+      "en": "Gone Fishing",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 3,
+      "en": "Gear Up",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 4,
+      "en": "Just A Scratch",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 5,
+      "en": "Lab Fees",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 6,
+      "en": "Unwanted Attention",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 7,
+      "en": "Pipework",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 8,
+      "en": "Hey Arnold!",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 9,
+      "en": "Island Dreams",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 10,
+      "en": "Feng Shui",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 11,
+      "en": "Coming Home",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 12,
+      "en": "Buck Me",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 13,
+      "en": "Clean Up After Donnie",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 14,
+      "en": "Down to Earth",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 15,
+      "en": "Clear Skies",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 16,
+      "en": "Day Release",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 17,
+      "en": "Swamped",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 18,
+      "en": "Don Gone",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 19,
+      "en": "Recalibration",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 20,
+      "en": "Tourist Trap",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 21,
+      "en": "Home Sweet Home",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 22,
+      "en": "Discharge Time",
+      "chapter": 1,
+      "chapter_title": "Just Like Paradise",
+      "verified": false
+    },
+    {
+      "num": 23,
+      "en": "What's in the Bag?",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 24,
+      "en": "Ambulance Chaser",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 25,
+      "en": "Just Moved In",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 26,
+      "en": "Girls' Trip",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 27,
+      "en": "Moses",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 28,
+      "en": "Daily Driver",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 29,
+      "en": "Slam Dunk",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 30,
+      "en": "Breakfast Run",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 31,
+      "en": "Coffee Break",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 32,
+      "en": "Afternoon Delight",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 33,
+      "en": "Checking Out",
+      "chapter": 2,
+      "chapter_title": "Paradise Lost",
+      "verified": false
+    },
+    {
+      "num": 34,
+      "en": "Welcome to Vice City",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 35,
+      "en": "Dealer's Choice",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 36,
+      "en": "Meet the Heders",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 37,
+      "en": "Dubious Provenance",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 38,
+      "en": "Mami Knows Best",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 39,
+      "en": "South Leonida Real Estate",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 40,
+      "en": "Tyrone",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 41,
+      "en": "Here, Kitty Kitty",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 42,
+      "en": "Car Service",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 43,
+      "en": "Top Billing",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 44,
+      "en": "Boobie Time",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 45,
+      "en": "First Impressions",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 46,
+      "en": "Caught Slipping",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 47,
+      "en": "Crosstown Traffic",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 48,
+      "en": "Credit Check",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 49,
+      "en": "Clonin' Keys, Makin' GS",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 50,
+      "en": "Sinfrontera National Bank",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 51,
+      "en": "Security Expert",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 52,
+      "en": "Ride or Die",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 53,
+      "en": "Company Property",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 54,
+      "en": "The Missing Link",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 55,
+      "en": "Safe Word",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 56,
+      "en": "Cooties",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 57,
+      "en": "Bricked Up",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 58,
+      "en": "Hidden Charges",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 59,
+      "en": "The Cartel Heist",
+      "chapter": 3,
+      "chapter_title": "TADM, welcome to Vice City",
+      "verified": false
+    },
+    {
+      "num": 60,
+      "en": "Ocean Beach",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 61,
+      "en": "Another Life",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 62,
+      "en": "Company Cars",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 63,
+      "en": "Lawyer Up",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 64,
+      "en": "Party Hard",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 65,
+      "en": "Heavy Lifting",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 66,
+      "en": "Photo/Shoot",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 67,
+      "en": "Making Gainz",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 68,
+      "en": "Watch It",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 69,
+      "en": "Cash Injections",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 70,
+      "en": "Amateur Hour",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 71,
+      "en": "Dirty Work",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 72,
+      "en": "Too Much Baggage",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 73,
+      "en": "Adventures in Babysitting",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 74,
+      "en": "Fresh Evidence",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 75,
+      "en": "Power Play",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 76,
+      "en": "Child's Play",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 77,
+      "en": "Headliners",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 78,
+      "en": "Close Surveillance",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 79,
+      "en": "Delivery Method",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 80,
+      "en": "Team Building",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 81,
+      "en": "Fully Catered",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 82,
+      "en": "VCIA Takedown",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 83,
+      "en": "Sunset",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 84,
+      "en": "Starting From Zero",
+      "chapter": 4,
+      "chapter_title": "Vice City, Baby",
+      "verified": false
+    },
+    {
+      "num": 85,
+      "en": "Bird in the Hand",
+      "chapter": 5,
+      "chapter_title": "Top of the World, Ma",
+      "verified": false
+    },
+    {
+      "num": 86,
+      "en": "Taking Liberties",
+      "chapter": 5,
+      "chapter_title": "Top of the World, Ma",
+      "verified": false
+    },
+    {
+      "num": 87,
+      "en": "VC Baby",
+      "chapter": 5,
+      "chapter_title": "Top of the World, Ma",
+      "verified": false
+    },
+    {
+      "num": 88,
+      "en": "Doggie Bag",
+      "chapter": 5,
+      "chapter_title": "Top of the World, Ma",
+      "verified": false
+    },
+    {
+      "num": 89,
+      "en": "Operation Savage Glory",
+      "chapter": 5,
+      "chapter_title": "Top of the World, Ma",
+      "verified": false
+    },
+    {
+      "num": 90,
+      "en": "Protective Custody",
+      "chapter": 5,
+      "chapter_title": "Top of the World, Ma",
+      "verified": false
+    },
+    {
+      "num": 91,
+      "en": "The End of the Road",
+      "chapter": 5,
+      "chapter_title": "Top of the World, Ma",
+      "verified": false
+    }
+  ]
+}
