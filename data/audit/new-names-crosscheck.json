@@ -1,8 +1,8 @@
 {
  "note": "上游新解出的英文名 × 官方來源對照（未採納、供裁定）。來源與守門見 scripts/crosscheck_new_names.py",
  "max_dist": 150.0,
- "count": 344,
- "with_official_zh": 86,
+ "count": 367,
+ "with_official_zh": 88,
  "points": {
   "L155": {
    "name_en": "Washington Beach West Bridge",
@@ -3275,6 +3275,192 @@
     "dist": 108.1
    },
    "status": "official_zh"
+  },
+  "L203": {
+   "name_en": "Badger Data Center",
+   "area_en": "Downtown, Vice City",
+   "tags": [
+    "l4"
+   ],
+   "status": "none"
+  },
+  "L3105": {
+   "name_en": "Priscilla Kennedy Field",
+   "area_en": "Belville",
+   "tags": [
+    "sports"
+   ],
+   "status": "none"
+  },
+  "L3672": {
+   "name_en": "Rimini Mall",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L6646": {
+   "name_en": "Grassrivers Ranch",
+   "area_en": "Mariana County",
+   "tags": [],
+   "status": "none"
+  },
+  "L7293": {
+   "name_en": "C",
+   "area_en": "",
+   "tags": [],
+   "oplays": {
+    "id": "M1091623",
+    "zh": "碎食魚餌海產屋",
+    "dist": 3.3
+   },
+   "g6map": {
+    "mid": "gc09r1gj",
+    "zh_tw": "碎食魚餌海產屋",
+    "zh_cn": "海鲜诱惑",
+    "dist": 5.6
+   },
+   "status": "official_zh"
+  },
+  "L7489": {
+   "name_en": "Bargain Basement Supermercado",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "convenience"
+   ],
+   "status": "none"
+  },
+  "L7490": {
+   "name_en": "WhazMobile",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "electronics"
+   ],
+   "status": "none"
+  },
+  "L7491": {
+   "name_en": "Ropa de Alta Calidad",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7492": {
+   "name_en": "Juan's Food Stop",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7493": {
+   "name_en": "Quick-Seams - Alterations",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L7494": {
+   "name_en": "Vice Electronics",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "electronics"
+   ],
+   "status": "none"
+  },
+  "L7495": {
+   "name_en": "Javier's - Salon & Barber Shop",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "hair"
+   ],
+   "status": "none"
+  },
+  "L7496": {
+   "name_en": "Diego - Deli & Grocery",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "convenience"
+   ],
+   "status": "none"
+  },
+  "L7497": {
+   "name_en": "Fernando's - Cafeteria & Take-out",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7498": {
+   "name_en": "Sofia's Taverva - Restaurant",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L7499": {
+   "name_en": "Beauty Palace",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7500": {
+   "name_en": "Chavela's",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L7501": {
+   "name_en": "Espinosa Jewels",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [
+    "jewels"
+   ],
+   "status": "none"
+  },
+  "L7502": {
+   "name_en": "Liquidation",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7503": {
+   "name_en": "NW 4th Ave",
+   "area_en": "Little Cuba, Vice City",
+   "tags": [],
+   "oplays": {
+    "id": "M1090889",
+    "zh": "西北第四大街：I",
+    "dist": 43.5
+   },
+   "g6map": {
+    "mid": "q15myzdc",
+    "zh_tw": "西北第四大街：H",
+    "zh_cn": "西北4号大街：H",
+    "dist": 43.3
+   },
+   "status": "official_zh"
+  },
+  "L7504": {
+   "name_en": "Vice Dental Office",
+   "area_en": "Centro Shopping Mall, NW 4th Ave, Little Cuba, Vice City",
+   "tags": [],
+   "status": "none"
+  },
+  "L7510": {
+   "name_en": "Hazelwood Nursery",
+   "area_en": "Bluegrass",
+   "tags": [
+    "property"
+   ],
+   "status": "none"
+  },
+  "L7515": {
+   "name_en": "Hornback Farm",
+   "area_en": "Big Pine, Mariana County",
+   "tags": [
+    "property"
+   ],
+   "status": "none"
   }
  }
 }
