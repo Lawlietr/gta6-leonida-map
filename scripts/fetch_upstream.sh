@@ -53,7 +53,7 @@ if [[ "$sha_new" != "$sha_pinned" ]]; then
     fi
     python3 - "$DIR/MANIFEST.json" "$SHA" "$sha_new" "$BYTES" "$CDATE" "$CMSG" "$FETCHED" "$PHOTO_TREE" "$PHOTO_IG" "$PHOTO_RL" "$PHOTO_TOTAL" <<'PY'
 import json, sys
-p, sha, digest, nbytes, cdate, cmsg, fetched, photo_tree, photo_ig, photo_rl, photo_total = sys.argv[1:11]
+p, sha, digest, nbytes, cdate, cmsg, fetched, photo_tree, photo_ig, photo_rl, photo_total = sys.argv[1:12]
 m = json.load(open(p, encoding="utf-8"))
 m["upstream_commit"], m["sha256"] = sha, digest
 m["upstream_commit_date"], m["upstream_commit_message"] = cdate, cmsg
@@ -68,6 +68,7 @@ if photo_tree:
     })
     m["photos"] = photos
 json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+open(p, "a", encoding="utf-8").write("\n")
 print("MANIFEST.json updated")
 PY
   else
@@ -81,6 +82,15 @@ echo "wrote $DIR/landmarks.json"
 PSRC="$WORK/repo/$PLACE_PATH"
 if [[ -f "$PSRC" ]]; then
   cp "$PSRC" "$DIR/place_labels.json"
+  python3 - "$DIR/MANIFEST.json" "$SHA" <<'PY'
+import json, sys
+p, sha = sys.argv[1], sys.argv[2]
+m = json.load(open(p, encoding="utf-8"))
+if "place_labels" in m:
+    m["place_labels"]["upstream_commit"] = sha
+    json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    open(p, "a", encoding="utf-8").write("\n")
+PY
   echo "wrote $DIR/place_labels.json ($(wc -c <"$PSRC") bytes, sha256 $(sha256sum "$PSRC" | cut -c1-16))"
 else
   echo "WARN: upstream has no $PLACE_PATH at $SHA — keeping the local copy"

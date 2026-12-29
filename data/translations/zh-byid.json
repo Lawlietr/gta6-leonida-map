@@ -4,10 +4,10 @@
  "upstream": {
   "repo": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "commit": "b0bf84bfd9f77da9be665712249f40a4d614d99f",
-  "commit_date": "2026-12-23T21:58:54+01:00"
+  "commit": "99d320ab94ebe1561e42f21d1544926443e19729",
+  "commit_date": "2026-12-27T21:14:36Z"
  },
- "count": 10642,
+ "count": 10643,
  "ids": {
   "Batm-225": {
    "zh": "ATM 提款機・加泰蘭礁島 #3",
@@ -17832,7 +17832,7 @@
   },
   "L1416": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L1417": {
@@ -17863,6 +17863,11 @@
   "L1421": {
    "zh": "布萊恩碼頭工坊",
    "name_en": "Key Lento Marina Club Office",
+   "zh_src": "oplay"
+  },
+  "L1422": {
+   "zh": "未命名建築",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L1423": {
@@ -20740,11 +20745,6 @@
   },
   "L2029": {
    "zh": "火車站",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
-  "L203": {
-   "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
   },
@@ -26000,24 +26000,19 @@
    "name_en": "Leonard County Sheriff's Office",
    "zh_src": "oplay"
   },
-  "L3105": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L3106": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L3107": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L3108": {
    "zh": "公車站",
-   "name_en": "",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L3109": {
@@ -26881,7 +26876,7 @@
   },
   "L3287": {
    "zh": "加油站",
-   "name_en": "24/7/Bean Machine",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L3288": {
@@ -28468,11 +28463,6 @@
   "L3671": {
    "zh": "斷脊-霍巴特畫廊-伊芙·坦納",
    "name_en": "Broken Spines-Hobart Gallery-Eve Tanner"
-  },
-  "L3672": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
   },
   "L3673": {
    "zh": "合金熱塑性材料",
@@ -33304,6 +33294,10 @@
    "name_en": "Tybee Channel North Bridge",
    "zh_src": "oplay"
   },
+  "L7487": {
+   "zh": "紅蘋果果園",
+   "name_en": "Red Apple Orchard"
+  },
   "L749": {
    "zh": "未命名住宅",
    "name_en": "? (S)",
@@ -33318,6 +33312,14 @@
    "zh": "未命名建築",
    "name_en": "?",
    "zh_src": "oplay"
+  },
+  "L7513": {
+   "zh": "豆機",
+   "name_en": "Bean Machine"
+  },
+  "L7514": {
+   "zh": "247 超級市場",
+   "name_en": "247 Supermarket"
   },
   "L752": {
    "zh": "海浪",
@@ -33705,7 +33707,7 @@
   },
   "L844": {
    "zh": "圓頂山",
-   "name_en": "Domed Hills",
+   "name_en": "Stone Hills",
    "zh_src": "oplay"
   },
   "L845": {

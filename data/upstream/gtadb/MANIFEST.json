@@ -1,12 +1,12 @@
 {
   "source": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "upstream_commit": "99d320ab94ebe1561e42f21d1544926443e19729",
-  "upstream_commit_date": "2026-12-27T21:14:36Z",
+  "upstream_commit": "bc04e5508f52104bdf5a3a741f55aefef20243de",
+  "upstream_commit_date": "2026-12-29T01:38:06+01:00",
   "upstream_commit_message": "update map data",
-  "fetched_at": "2026-12-28T06:19:09.577382Z",
-  "bytes": 1311861,
-  "sha256": "03cf0d1946598a1d956f8b1043e61ea729fd7fcbad7758ed1b3ce25487399258",
+  "fetched_at": "2026-12-29T07:08:47Z",
+  "bytes": 1313582,
+  "sha256": "48d962c556c38d0fa6e3bc734f32d13ec4144496f68f39b60c5d2d5a348d99f5",
   "license": "CC BY 4.0 (see LICENSE-DATA in upstream repo)",
   "attribution": [
     "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org",
@@ -18,7 +18,7 @@
   "tile_note": "本地 tile（.cache/gtadb-up/gtadb/maps/tiles/6/day z0–z5）是 2026-12-03 依 ab8ea601 抓的舊 tileset（4 px/m）。2026-12-12 驗證：上游 HEAD d24c2e6 的 map/tiles 與 maps/tiles 樹雜湊與 ab8ea601 完全相同（day、yanis,18 等全部未動），landmarks／照片同步不影響 tile。是否換 v2 tileset（2 px/m、解析度減半）仍待使用者裁定（C1＝維持舊 tile、C2＝升級）；在裁定前 fetch_assets.sh --tiles 不要跑。2026-12-14 比對 d24c2e6→d9a1232：tile 樹 0 檔變動（day、yanis,18 未動），tile_commit 維持 ab8ea60。\n2026-12-19 比對 c3fe4f18：maps/tiles 整棵樹 tree SHA 與 ab8ea60 相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-20 比對 7f624743：maps/tiles 整棵樹 tree SHA 仍相同（01a94e5e），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-21 比對 6761fd06：GitHub compare API 檔案清單 0 條 tile 路徑（maps/tiles 樹未動），day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-25 比對 b0bf84bf：maps/tiles 三個子樹 SHA 與 6761fd06 完全相同，day／yanis,18 未動，tile_commit 維持 ab8ea60。\n2026-12-28 比對 99d320ab：maps/tiles、day、yanis,18、yanis,15 樹 SHA 與 ab8ea60 相同，tile_commit 維持 ab8ea60。",
   "place_labels": {
     "path": "leonida/data/place_labels.json",
-    "upstream_commit": "99d320ab94ebe1561e42f21d1544926443e19729",
+    "upstream_commit": "bc04e5508f52104bdf5a3a741f55aefef20243de",
     "labels": 245,
     "bytes": 43466,
     "sha256": "0d779f29459e5ccbf7b2afaf1fb260a39465cf76291421c376551c703bc24620",
@@ -27,11 +27,11 @@
   },
   "photos": {
     "path": "map/photos/6",
-    "upstream_commit": "99d320ab94ebe1561e42f21d1544926443e19729",
-    "tree_sha": "802b4d12d8f5dc06eaa4e39147ba40a05368d1a4",
+    "upstream_commit": "bc04e5508f52104bdf5a3a741f55aefef20243de",
+    "tree_sha": "fc84fc38ec11341b1be202adb07078fe3a3a5f0e",
     "ig": 3451,
-    "rl": 2092,
-    "total": 5543,
+    "rl": 2099,
+    "total": 5550,
     "note": "社群照片（,ig in-game／,rl real-life），CC BY 4.0，本地副本在 .cache/gtadb-up/gtadb/map/photos/6（不進 repo）。2026-12-30 以 blob-less HEAD 驗證：tree SHA 與本地 cache 檔名清單一致；check_upstream.sh 比對 HEAD tree SHA 與 cache 檔數，fetch_assets.sh 預期值讀此處。"
   }
 }
