@@ -4,8 +4,8 @@
  "upstream": {
   "repo": "https://github.com/rolux/gtadb.org",
   "path": "map/data/6/landmarks.json",
-  "commit": "99d320ab94ebe1561e42f21d1544926443e19729",
-  "commit_date": "2026-12-27T21:14:36Z"
+  "commit": "bc04e5508f52104bdf5a3a741f55aefef20243de",
+  "commit_date": "2026-12-29T01:38:06+01:00"
  },
  "count": 10643,
  "ids": {
@@ -23335,11 +23335,6 @@
    "name_en": "?",
    "zh_src": "oplay"
   },
-  "L2564": {
-   "zh": "未命名建築",
-   "name_en": "?",
-   "zh_src": "oplay"
-  },
   "L2565": {
    "zh": "公園",
    "name_en": "?",
@@ -23524,7 +23519,7 @@
   },
   "L2603": {
    "zh": "基地台",
-   "name_en": "Cell Tower",
+   "name_en": "?",
    "zh_src": "oplay"
   },
   "L2604": {
@@ -26316,7 +26311,7 @@
   },
   "L3166": {
    "zh": "加油站",
-   "name_en": "Gas Station",
+   "name_en": "Ruth & Tamar's Market",
    "zh_src": "oplay"
   },
   "L3167": {
@@ -29829,7 +29824,8 @@
   },
   "L4659": {
    "zh": "露絲與塔瑪的市場-Ewo A 草藥店",
-   "name_en": "Ruth & Tamar's Market-Ewo A Botanica"
+   "name_en": "Ewo A Botanica",
+   "zh_src": "carryover"
   },
   "L466": {
    "zh": "未命名住宅",
@@ -33320,6 +33316,11 @@
   "L7514": {
    "zh": "247 超級市場",
    "name_en": "247 Supermarket"
+  },
+  "L7518": {
+   "zh": "幸運長角牛",
+   "name_en": "Lucky Longhorn",
+   "zh_src": "oplay"
   },
   "L752": {
    "zh": "海浪",

@@ -1,39 +1,827 @@
 {
  "note": "上游新解出的英文名 × 官方來源對照（未採納、供裁定）。來源與守門見 scripts/crosscheck_new_names.py",
  "max_dist": 150.0,
- "count": 3,
- "with_official_zh": 1,
+ "count": 112,
+ "with_official_zh": 4,
  "points": {
-  "L2564": {
-   "name_en": "South-East Engineering",
-   "area_en": "NW 16th St, Balsero, Vice City",
+  "L394": {
+   "name_en": "Lobster Lodge - Oyster & Seefood Bar",
+   "area_en": "Longship Dr, Watson Bay",
    "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L395": {
+   "name_en": "SpoonBills - Bar & Eatery",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "enterable",
+    "restaurant"
+   ],
+   "status": "none"
+  },
+  "L725": {
+   "name_en": "Sea Brisket",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "ice",
+    "enterable"
+   ],
+   "status": "none"
+  },
+  "L777": {
+   "name_en": "Motel",
+   "area_en": "Seabell Ave, Watson Bay",
+   "tags": [
+    "hotel",
     "unconfirmed"
    ],
    "status": "none"
   },
-  "L7518": {
-   "name_en": "Lucky Longhorn",
-   "area_en": "Southside, Vice City",
+  "L781": {
+   "name_en": "Crab Trap Motel",
+   "area_en": "Longship Dr, Watson Bay",
    "tags": [
-    "streetfood"
+    "hotel"
+   ],
+   "status": "none"
+  },
+  "L817": {
+   "name_en": "_ Azalea St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L920": {
+   "name_en": "Little Hardin Island",
+   "area_en": "Leonard County",
+   "tags": [
+    "l1",
+    "natural"
+   ],
+   "status": "none"
+  },
+  "L939": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L941": {
+   "name_en": "_ Azalea St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L1326": {
+   "name_en": "Powell Lumber and Hardwood",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L1327": {
+   "name_en": "Powell Lumber and Hardwood",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L1771": {
+   "name_en": "Kamar Devon Community Center",
+   "area_en": "El Joven Blvd, Southside, Vice City",
+   "tags": [
+    "demolished",
+    "property"
    ],
    "oplays": {
-    "id": "M1091606",
-    "zh": "幸運長角牛",
-    "dist": 8.4
+    "id": "M1091973",
+    "zh": "卡瑪戴文社區中心",
+    "dist": 13.0
    },
    "g6map": {
-    "mid": "f6vjved0",
-    "zh_tw": "幸運長角牛",
-    "zh_cn": "幸运长角号",
-    "dist": 10.0
+    "mid": "sjxhjw3c",
+    "zh_tw": "扣扳機少年$-卡瑪戴文社區中心",
+    "zh_cn": "扣扳机青年帮$-卡玛德文社区中心",
+    "dist": 18.1
    },
    "status": "official_zh"
   },
-  "L7520": {
-   "name_en": "Fontana Motorsports Side Building",
-   "area_en": "Sweetbay Road, Capri",
+  "L1894": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L1896": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L1897": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L1898": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L1899": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L2474": {
+   "name_en": "Florist",
+   "area_en": "Crossroad Park Minimall, I-404, Port Gellhorn",
+   "tags": [
+    "demolished",
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L3380": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3381": {
+   "name_en": "_ Clovis Way",
+   "area_en": "Capri",
+   "tags": [
+    "enterable"
+   ],
+   "status": "none"
+  },
+  "L3559": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3560": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3561": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3562": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3563": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3564": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3565": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3566": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3594": {
+   "name_en": "JDs Fabrication",
+   "area_en": "Beaumont Ave, Watson Bay",
+   "tags": [],
+   "status": "none"
+  },
+  "L3617": {
+   "name_en": "_ Clovis Way",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3618": {
+   "name_en": "_ Clovis Way",
+   "area_en": "Capri",
+   "tags": [
+    "enterable"
+   ],
+   "status": "none"
+  },
+  "L3619": {
+   "name_en": "_ Clovis Way",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3620": {
+   "name_en": "_ Clovis Way",
+   "area_en": "Capri",
+   "tags": [
+    "enterable"
+   ],
+   "status": "none"
+  },
+  "L3632": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3633": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3634": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3635": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3645": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3646": {
+   "name_en": "_ Gellhorn Ave",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L3692": {
+   "name_en": "_ West Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3693": {
+   "name_en": "_ Clovis Way",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3694": {
+   "name_en": "_ Clovis Way",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3695": {
+   "name_en": "_ Clovis Way",
+   "area_en": "Capri",
+   "tags": [
+    "enterable"
+   ],
+   "status": "none"
+  },
+  "L3836": {
+   "name_en": "_ Azalea St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3837": {
+   "name_en": "_ Azalea St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3838": {
+   "name_en": "_ Azalea St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3839": {
+   "name_en": "_ Fortuna St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3840": {
+   "name_en": "_ Fortuna St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3841": {
+   "name_en": "_ Fortuna St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3842": {
+   "name_en": "_ Fortuna St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3843": {
+   "name_en": "_ Fortuna St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3846": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3847": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3848": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3849": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3850": {
+   "name_en": "_ East Buckley Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3854": {
+   "name_en": "_ Azalea St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3855": {
+   "name_en": "_ Azalea St",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L3992": {
+   "name_en": "Restrooms",
+   "area_en": "Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L4292": {
+   "name_en": "She's All That",
+   "area_en": "Chickweed St, Port Gellhorn",
+   "tags": [
+    "hair"
+   ],
+   "oplays": {
+    "id": "Bstandout-vehicle-132",
+    "zh": "丁卡天菜旅行家",
+    "dist": 25.8
+   },
+   "status": "official_zh"
+  },
+  "L4503": {
+   "name_en": "The Clams Kitchen",
+   "area_en": "Beaumont Ave, Watson Bay",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L4524": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4525": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4526": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4527": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4528": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4529": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4530": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "enterable",
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4531": {
+   "name_en": "_ Kingston Rd",
+   "area_en": "Watson Bay",
+   "tags": [
+    "residential"
+   ],
+   "status": "none"
+  },
+  "L4572": {
+   "name_en": "Rusty Hook - Bar & Grill",
+   "area_en": "Watson Bay",
+   "tags": [
+    "food"
+   ],
+   "status": "none"
+  },
+  "L4587": {
+   "name_en": "Watson Marina - Boat Repairs",
+   "area_en": "Watson Bay",
+   "tags": [
+    "reused"
+   ],
+   "status": "none"
+  },
+  "L4593": {
+   "name_en": "Ivring Fish Market",
+   "area_en": "Watson Bay",
+   "tags": [],
+   "status": "none"
+  },
+  "L4661": {
+   "name_en": "Ivring Brothers - Bait & Tackle",
+   "area_en": "Watson Bay",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L5643": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5644": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5645": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5646": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5647": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5648": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5649": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5650": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [
+    "reused"
+   ],
+   "status": "none"
+  },
+  "L5656": {
+   "name_en": "_ Ravella Dr",
+   "area_en": "Capri",
+   "tags": [],
+   "status": "none"
+  },
+  "L5719": {
+   "name_en": "Goliath Global",
+   "area_en": "Breakwater Quarry, Mariana County",
+   "tags": [],
+   "status": "none"
+  },
+  "L5803": {
+   "name_en": "Camp Kelly Historic State Park",
+   "area_en": "Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L5828": {
+   "name_en": "Bayking - Boat Storage",
+   "area_en": "Watson Bay",
+   "tags": [],
+   "status": "none"
+  },
+  "L6713": {
+   "name_en": "Bunker",
+   "area_en": "Camp Kelly Historic State Park, Sabal Palms, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6765": {
+   "name_en": "Bunker",
+   "area_en": "Camp Kelly Historic State Park, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L6766": {
+   "name_en": "Bunker",
+   "area_en": "Camp Kelly Historic State Park, Waning Sands",
+   "tags": [],
+   "status": "none"
+  },
+  "L7027": {
+   "name_en": "Fish Market",
+   "area_en": "Seabell Ave, Watson Bay",
+   "tags": [],
+   "status": "none"
+  },
+  "L7195": {
+   "name_en": "ÜM",
+   "area_en": "Sweetbay Rd, Watson Bay",
+   "tags": [],
+   "status": "none"
+  },
+  "L7197": {
+   "name_en": "Claim to Frame",
+   "area_en": "Sweetbay Rd, Watson Bay",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L7198": {
+   "name_en": "Birchers Medical Center",
+   "area_en": "Sweetbay Rd, Watson Bay",
+   "tags": [],
+   "status": "none"
+  },
+  "L7387": {
+   "name_en": "Basketball Courts",
+   "area_en": "Gellhorn Ave",
+   "tags": [
+    "sports"
+   ],
+   "status": "none"
+  },
+  "L7511": {
+   "name_en": "Unidentified Animal Pen (UAP)",
+   "area_en": "Kingston Rd, Watson Bay",
+   "tags": [
+    "curiosity"
+   ],
+   "oplays": {
+    "id": "M1091707",
+    "zh": "不明動物圍欄（UAP）",
+    "dist": 5.0
+   },
+   "g6map": {
+    "mid": "v3x2j9nn",
+    "zh_tw": "不明動物圍欄（UAP）",
+    "zh_cn": "不明禽舍（UAP）",
+    "dist": 1.6
+   },
+   "status": "official_zh"
+  },
+  "L7521": {
+   "name_en": "Breeze Paving",
+   "area_en": "Chickweed St, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L7574": {
+   "name_en": "Gellhorn Drive-In Sign",
+   "area_en": "I-404, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L7575": {
+   "name_en": "Wells Accounting Group",
+   "area_en": "Crossroad Park Minimall, I-404, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L7576": {
+   "name_en": "Discount",
+   "area_en": "Crossroad Park Minimall, I-404, Port Gellhorn",
+   "tags": [],
+   "status": "none"
+  },
+  "L7578": {
+   "name_en": "Camp Kelly Historic State Park",
+   "area_en": "Sabal Palms, Waning Sands",
+   "tags": [
+    "statepark"
+   ],
+   "status": "none"
+  },
+  "L7580": {
+   "name_en": "Rosita's Flowers",
+   "area_en": "Port Gellhorn",
+   "tags": [
+    "flowers"
+   ],
+   "status": "none"
+  },
+  "L7585": {
+   "name_en": "Open Water Outfitters",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "souvenirs"
+   ],
+   "status": "none"
+  },
+  "L7586": {
+   "name_en": "The Mermaid's Hole",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "souvenirs"
+   ],
+   "status": "none"
+  },
+  "L7587": {
+   "name_en": "Watson Bay Tattoo",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [],
+   "status": "none"
+  },
+  "L7588": {
+   "name_en": "The Admiral's Treasure",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "souvenirs"
+   ],
+   "status": "none"
+  },
+  "L7589": {
+   "name_en": "Hookers - Bait Shop",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "retail"
+   ],
+   "status": "none"
+  },
+  "L7590": {
+   "name_en": "Aye's Cream",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "ice"
+   ],
+   "status": "none"
+  },
+  "L7591": {
+   "name_en": "Holy Stone Gift Shop",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "souvenirs"
+   ],
+   "status": "none"
+  },
+  "L7592": {
+   "name_en": "Queen's Cream",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "ice"
+   ],
+   "status": "none"
+  },
+  "L7594": {
+   "name_en": "Yellow Jack - Sports Bar",
+   "area_en": "Longship Dr, Watson Bay",
+   "tags": [
+    "beer"
+   ],
+   "status": "none"
+  },
+  "L7595": {
+   "name_en": "Motel",
+   "area_en": "Seabell Ave, Watson Bay",
+   "tags": [
+    "hotel"
+   ],
+   "status": "none"
+  },
+  "L7597": {
+   "name_en": "Guns Aplenty",
+   "area_en": "Watson Bay",
+   "tags": [
+    "guns"
+   ],
+   "oplays": {
+    "id": "M1090016",
+    "zh": "好槍多多！",
+    "dist": 6.7
+   },
+   "g6map": {
+    "mid": "naztgy9k",
+    "zh_tw": "好槍多多！",
+    "zh_cn": "千枪万弹！",
+    "dist": 8.4
+   },
+   "status": "official_zh"
+  },
+  "L7603": {
+   "name_en": "Vacation Houseboats",
+   "area_en": "Watson Bay",
    "tags": [],
    "status": "none"
   }
