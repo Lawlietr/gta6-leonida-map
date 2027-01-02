@@ -1,13 +1,22 @@
 {
  "kind": "audit-results",
  "v": 1,
- "updated": "2027-01-02T09:21:17.367066+00:00",
+ "updated": "2027-01-02T09:37:23.840388+00:00",
  "note": "人工核對記錄（audit.html 匯出→本腳本併入）。語意見 build_data.apply_audit。",
  "results": {
   "Cplace.maroon-key": {
    "v": "mismatch",
    "n": "馬龍礁島",
    "at": "2027-01-02T09:21:17.319511+00:00"
+  },
+  "Cplace.bobcat-key": {
+   "v": "match",
+   "at": "2027-01-02T09:37:23.840388+00:00"
+  },
+  "Bhelipad-013": {
+   "v": "mismatch",
+   "n": "馬龍礁島直升機坪",
+   "at": "2027-01-02T09:37:23.840388+00:00"
   }
  }
 }
