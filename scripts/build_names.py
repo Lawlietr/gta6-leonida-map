@@ -335,17 +335,21 @@ def suppress_sub_buildings(pois, regions):
       1. 點落在某個較大記錄的外框（放 300 m）內；
       2. 名字是部分名（含 PART_WORD）且詞幹（前三/前兩字）出現在該記錄名裡，
          或一方包含另一方。
-    只在同塊地上判，所以不會誤刪另一塊地上的同名詞，也不會砍掉獨立的重要場所。"""
+    只在同塊地上判，所以不會誤刪另一塊地上的同名詞，也不會砍掉獨立的重要場所。
+    2027-01-02（feat/en-dedup）：同 en（身分錨）也算命中——landmark 層改名後，
+    場域自己的 place 點（例 Cplace.maroon-key）的 POI 候選與場域記錄 zh 不同字，
+    舊的containment 比對抓不到，會多出一筆重疊標籤；en 相同＝同一地物，照樣壓掉。"""
     dropped = 0
     for key in list(pois.keys()):
         c = pois[key]
         x, y = c["pts"][0]
         nm = c["zh"]
+        pen = nk(c["en"]) if c.get("en") else ""
         is_part = bool(PART_WORD.search(nm))
-        for rz, rx0, ry0, rx1, ry1 in regions:
+        for rz, ren, rx0, ry0, rx1, ry1 in regions:
             if not (rx0 - 300 <= x <= rx1 + 300 and ry0 - 300 <= y <= ry1 + 300):
                 continue
-            hit = nm in rz or rz in nm
+            hit = nm in rz or rz in nm or (pen and pen == nk(ren or ""))
             if not hit and is_part:
                 # 共享一個 2 字詞幹（例：州立監獄主樓 / 雷歐奈達監獄 → 「監獄」）
                 grams = {nm[i:i + 2] for i in range(len(nm) - 1)}
@@ -389,6 +393,38 @@ def merge_short_variants(cand):
         del cand[name]
         merged += 1
     return merged
+
+
+def merge_by_en(cand):
+    """同 en（身分錨）的候選併成一筆（2027-01-02，feat/en-dedup）。
+
+    背景：landmark 層改名後，oplay／landmark 兩來源的候選 zh 分裂，
+    同字鍵去重抓不到，會產生同名雙記錄（Maroon Key 實測：Cplace.maroon-key
+    改名後 栗紅礁／馬龍礁島 變兩筆）。en 是地物身分錨：same en＝same feature。
+    勝者留點數多者（與同名去重同一規則）、pts／srcs 取聯集；勝者 en 為空時
+    採敗者 en。實測：現行資料多候選 en 群組＝0（對現行表零爆炸半徑）；
+    若未來通用英文名（如 "Cove"）相撞，在此加停列。
+    """
+    groups = {}
+    for zh, c in cand.items():
+        en = c["en"] or EN_OF_ZH.get(zh)
+        if en:
+            groups.setdefault(nk(en), []).append(zh)
+    n = 0
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        g.sort(key=lambda z: (-cand[z]["n"], z))
+        w = cand[g[0]]
+        for z in g[1:]:
+            l = cand.pop(z)
+            w["n"] += l["n"]
+            w["pts"] = w["pts"] + l["pts"]
+            w["srcs"] = w["srcs"] + l["srcs"]
+            if not w["en"] and l["en"]:
+                w["en"] = l["en"]
+            n += 1
+    return n
 
 
 def extent_min_zoom(bbox, target_px=200):
@@ -865,6 +901,9 @@ def main():
         labels_mt = json.loads(LABELS_MT.read_text(encoding="utf-8")).get("translations", {})
 
     cand = mine(places)
+    # en 合併要在外框擴展之前：先併回同一地物，擴展才認得全份點
+    # （否則被吸收者的擴展點數回不來，Maroon Key 實測 n 13→12）。
+    n_en_merged = merge_by_en(cand)
     n_grew = expand_footprints(cand, places)
     n_merged = merge_short_variants(cand)
     area_keys = {nk(n) for n in cand}
@@ -983,7 +1022,7 @@ def main():
     recs, n_street_var = dedupe_street_variants(recs)
     recs, n_street_short = mark_short_streets(recs)
 
-    regions = [(r["zh"], r["bbox"][0], r["bbox"][1], r["bbox"][2], r["bbox"][3])
+    regions = [(r["zh"], r.get("en"), r["bbox"][0], r["bbox"][1], r["bbox"][2], r["bbox"][3])
                for r in by_key.values()]
     pois = mine_pois(places)
     n_sub = suppress_sub_buildings(pois, regions)
@@ -1200,7 +1239,7 @@ def main():
     print("層級分佈:", {k: lv[k] for k in sorted(lv)})
     print("種類分佈:", dict(kd))
     print("丟棄:", dict(dropped))
-    print("短名彙併到官方長名:", n_merged, "| 外框擴展點數:", n_grew)
+    print("短名彙併到官方長名:", n_merged, "| 外框擴展點數:", n_grew, "| 同 en 合併:", n_en_merged)
     print("具名場所筆數:", sum(1 for r in recs if r["kind"] == "poi"), "| 場域級 ground:",
           sum(1 for r in recs if r["kind"] == "ground"), "| 次建築丟:", n_sub)
     print("機翻草稿筆數:", sum(1 for r in recs if r["zh_src"] == "mt"))
