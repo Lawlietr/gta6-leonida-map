@@ -18,6 +18,7 @@
   {"zh": "卡拉加河", "en": "Kalaga River", "kind": "water", "level": 2, "x": -2436, "y": 7531, "cat": null, "min_zoom": 4}
  ],
  "override": {
-  "第 35 彎": {"min_zoom": 4}
+  "第 35 彎": {"min_zoom": 4},
+  "栗紅礁": {"zh": "馬龍礁島", "zh_src": "game", "verified": true}
  }
 }
